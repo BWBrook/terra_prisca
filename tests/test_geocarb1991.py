@@ -128,3 +128,19 @@ def test_blag_only_inversion_of_cretaceous_grid():
 
 def test_time_scale_has_23_printed_intervals_plus_quaternary():
     assert len(g.TIME_SCALE_RONOV1976) - 1 == 24
+
+
+def test_printed_570_isotopes_force_identity_masses():
+    # Berner (1990), Table 2 prints dC(570) = 1.5 and dG(570) = -23.5. With both
+    # invariants and an exact return to Table 1, C(570) must then be 5000, so
+    # those printed values and exact retrieval cannot both hold under forcing.
+    C = (-21875.0 - 6250.0 * g.DELTA_G0) / (g.DELTA_C0 - g.DELTA_G0)
+    assert C == pytest.approx(5000.0)
+
+
+def test_default_run_shoots_and_identity_misses():
+    f = wavy_forcings()
+    shot = g.run(f).states[-1]
+    ident = g.run(f, g.with_readings(start="identity")).states[-1]
+    assert shot.C == pytest.approx(g.C0, abs=1e-6)
+    assert abs(ident.C - g.C0) > 1.0

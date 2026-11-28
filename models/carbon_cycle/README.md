@@ -39,7 +39,7 @@ redistributed.
 | `garrels_lerman1984.pdf` | Garrels, R. M. & Lerman, A. (1984). *Am. J. Sci.* 284, 989–1007. [doi:10.2475/ajs.284.9.989](https://doi.org/10.2475/ajs.284.9.989) | `46cdcd8207858c97e9f413a73aedd77b272498dce265b4c3fb47551cfa1d1dcf` |
 | `wilkinson_walker1989.pdf` | Wilkinson, B. H. & Walker, J. C. G. (1989). Phanerozoic cycling of sedimentary carbonate. *Am. J. Sci.* 289, 525–548. [doi:10.2475/ajs.289.4.525](https://doi.org/10.2475/ajs.289.4.525) | `708b17f25e38fabce639944a43a8a1ab9ff02905dfbd293a71d8f8cf0419f288` |
 | `berner1989.pdf` | Berner, R. A. (1989). Biogeochemical cycles of carbon and sulfur and their effect on atmospheric oxygen over Phanerozoic time. *Global Planet. Change* 1, 97–122, [doi:10.1016/0921-8181(89)90018-0](https://doi.org/10.1016/0921-8181(89)90018-0). The held copy is the simultaneous printing in *Palaeogeogr. Palaeoclimatol. Palaeoecol.* 75, 97–122. | `10697ae9952f003688922e5e0ad990fb9cd8fa6dd14ff79ab4b9d29581201e40` |
-| `volk1989a.pdf` | Volk, T. (1989). Rise of angiosperms as a factor in long-term climatic cooling. *Geology* 17, 107–110. [doi:10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2](https://doi.org/10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2) | `ad7c157ab3885c3d070cd07d37bac7979b107f11ea79c1f53ef49fe7be35434e` |
+| `volk1989a.pdf` | Volk, T. (1989). Rise of angiosperms as a factor in long-term climatic cooling. *Geology* 17, 107–110. [doi:10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2](https://doi.org/10.1130/0091-7613(1989)017%3C0107:ROAAAF%3E2.3.CO;2) | `ad7c157ab3885c3d070cd07d37bac7979b107f11ea79c1f53ef49fe7be35434e` |
 | `volk1989b.pdf` | Volk, T. (1989). *Nature* 337, 637–640. [doi:10.1038/337637a0](https://doi.org/10.1038/337637a0) | `fd6fbac7d1ae546ced9a808721d1dfb0dc86474c890a61ac07270725ea0cb62a` |
 | `ronov1994.pdf` | Ronov, A. B. (1994). *Am. J. Sci.* 294, 777–801. [doi:10.2475/ajs.294.7.777](https://doi.org/10.2475/ajs.294.7.777). This is a later plausibility check on land area, not a GEOCARB input. | `092ca117d7295217ce74508683b3fd30246141f6574ff9910aa1c4e7af1495cf` |
 | `berner1994_geocarb2.pdf` | Berner, R. A. (1994). GEOCARB II. *Am. J. Sci.* 294, 56–91. [doi:10.2475/ajs.294.1.56](https://doi.org/10.2475/ajs.294.1.56). This is the next paper in the lineage. | `d2dffe8d601c5e4d31c7297ddf1fd72d8630ecdbcf5b1741a5d88310efe2cc28` |
@@ -93,13 +93,13 @@ Cδ_c + Gδ_g = −21875 × 10¹⁸ mol ‰, and forward Euler keeps both exactl
 
 ### Readings
 
-Declared on thread 199 (message 3904) before any scoring. The defaults in
+Declared on thread 199 (message 3904, with R2 corrected in 3907) before any scoring. The defaults in
 `Readings` are the primary readings.
 
 | ID | Choice the source leaves open | Primary | Alternatives |
 |---|---|---|---|
-| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8; fitted history (labelled as calibration) |
-| R2 | 570 Ma starting state (unprinted) | identity start: Table 1's present values at 570 Ma, Berner's 1987 method | two-parameter shooting to Table 1's present C and δ_c |
+| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8, whose endpoint is anchored on Table 3's 0 Ma row, so that row is left out of its score; fitted history (labelled as calibration) |
+| R2 | 570 Ma starting state (unprinted) | shooting: C(570) and δ_c(570) chosen so the run ends on Table 1's present C and δ_c. P. 344 says initial values "are adjusted in order to retrieve correct present values" | identity start: Table 1's present values at 570 Ma, as in Berner 1987, p. 186. Berner 1990's printed δ(570) values imply this start, because with both invariants and an exact return to Table 1 they force C(570) = 5000 |
 | R3 | Interpolating between f_B laws | mix the laws at fixed RCO₂ | blend the inverted RCO₂ values |
 | R4 | f_C after 150 Ma | eq. (14) | Table 2(b) as printed |
 | R5 | Pre-plant f_E | 0.15 (Table 2, Fig. 8) | 0.16 (pp. 348, 357) |
@@ -116,7 +116,9 @@ From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
 - **Present-day closure.** With Table 1's present values and all factors 1,
   eq. (2) balances the printed burial fluxes only at α_c = 22.5‰, where
   f_B = 0.992. Table 3's 0.97 at 0 Ma is matched by α_c = 21.8‰ (f_B = 0.967),
-  the lower end of Arthur's range. With 25‰ the model ends at 1.070. Through
+  the lower end of Arthur's range. With the literal eq. (14), f_C(0) = 0.99722
+  and the value is 0.964, which prints as 0.96. With 25‰ the model ends at
+  1.070. Through
   the angiosperm law, Table 3's 0.97 means RCO₂ = 0.93 today, not 1.
 - **Table 3 against Table 2.** Before 350 Ma the law is linear, so RCO₂ equals
   Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, which

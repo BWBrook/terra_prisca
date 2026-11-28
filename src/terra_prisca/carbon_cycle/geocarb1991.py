@@ -175,6 +175,7 @@ class Readings:
     fert: float = 0.4
     forcing_point: str = "start"  # R7a start of step; R7b midpoint
     dt: float = 1.0               # R7c 0.1
+    start: str = "shoot"         # R2a shoot to Table 1 today (p. 344); R2b identity
 
 
 def alpha_c(a: float, reading: str = "R1a") -> float:
@@ -300,8 +301,20 @@ class Run:
 
 
 def run(forcings: Forcings, readings: Readings = Readings(),
-        start: State = IDENTITY_START, fixed_reservoirs: bool = False) -> Run:
-    """Step from 570 Ma to 0 Ma. ``fixed_reservoirs`` is the GC-R9 control."""
+        start: State | None = None, fixed_reservoirs: bool = False) -> Run:
+    """Step from 570 Ma to 0 Ma. ``fixed_reservoirs`` is the GC-R9 control.
+
+    With no explicit ``start``, R2a shoots to Table 1's present values and R2b
+    starts from them. The R9 lagged and two-pass controls advance the rocks on
+    the fluxes of their own (unconverged) f_B.
+    """
+    if start is None:
+        if fixed_reservoirs or readings.start == "identity":
+            start = IDENTITY_START
+        elif readings.start == "shoot":
+            start = shoot(forcings, readings)
+        else:
+            raise ValueError(readings.start)
     n = int(round(START_AGE / readings.dt))
     ages = START_AGE - readings.dt * np.arange(n + 1)
     s, seed = start, None
