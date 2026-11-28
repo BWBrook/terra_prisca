@@ -1,0 +1,131 @@
+# The long-term carbon cycle: GEOCARB, COPSE and SCION
+
+Rock weathering, burial and degassing set atmospheric CO₂ over hundreds of
+millions of years. Berner's GEOCARB models first turned this cycle into a
+quantitative Phanerozoic CO₂ history. COPSE and SCION later coupled it to
+oxygen, nutrients and climate. This page reconstructs the lineage one faithful
+paper at a time, starting with GEOCARB I.
+
+## GEOCARB I (Berner 1991)
+
+Status: **in progress on branch `model/geocarb`.** Built so far:
+- the faithful core;
+- the table-only identities;
+- the conservation tests.
+
+The forcings Berner gives only as figures (Figs 2–4) have not yet been
+digitised, so no end-to-end run is scored yet. The proposal, Codex's review
+(GC-R1 to R20) and the declared readings are on board thread 199 (message
+3904 holds the dispositions).
+
+### Sources
+
+The citations were checked against Crossref on 27 November 2026. The AJS
+permissions page states that the publisher holds the copyright for articles
+published before 2023, and the other publishers' PDFs are copyrighted too.
+The PDFs therefore stay in `local/sources/geocarb/` and are not
+redistributed.
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `berner1991.pdf` | Berner, R. A. (1991). A model for atmospheric CO₂ over Phanerozoic time. *Am. J. Sci.* 291, 339–376. [doi:10.2475/ajs.291.4.339](https://doi.org/10.2475/ajs.291.4.339) | `07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8` |
+| `berner1990.pdf` | Berner, R. A. (1990). Atmospheric carbon dioxide levels over Phanerozoic time. *Science* 249, 1382–1386. [doi:10.1126/science.249.4975.1382](https://doi.org/10.1126/science.249.4975.1382) | `b53fa9ee12ac9eece8c6e828afc460ba98dbee0dbdea3b99c4a4637664167b7a` |
+| `berner1987.pdf` | Berner, R. A. (1987). Models for carbon and sulfur cycles and atmospheric oxygen. *Am. J. Sci.* 287, 177–196. [doi:10.2475/ajs.287.3.177](https://doi.org/10.2475/ajs.287.3.177) | `1e5eb9cde97205b140c7a0007e33f03231050c480cf61beeba158ecc6dea6312` |
+| `berner_canfield1989.pdf` | Berner, R. A. & Canfield, D. E. (1989). A new model for atmospheric oxygen over Phanerozoic time. *Am. J. Sci.* 289, 333–361. [doi:10.2475/ajs.289.4.333](https://doi.org/10.2475/ajs.289.4.333) | `b0bc8948461443d58f12cfe1e78c2539f853ef981d2c7324c4b494d6b9855142` |
+| `barron_sloan_harrison1980.pdf` | Barron, E. J., Sloan, J. L. & Harrison, C. G. A. (1980). *Palaeogeogr. Palaeoclimatol. Palaeoecol.* 30, 17–40. [doi:10.1016/0031-0182(80)90047-4](https://doi.org/10.1016/0031-0182(80)90047-4) | `ef2dd4c6d65a46ae7d59fa11ad541b7ec766203150118b540800fd4e90478381` |
+| `tardy_nkounkou_probst1989.pdf` | Tardy, Y., N'Kounkou, R. & Probst, J.-L. (1989). *Am. J. Sci.* 289, 455–483. [doi:10.2475/ajs.289.4.455](https://doi.org/10.2475/ajs.289.4.455) | `6398f19b5f2e0ad24e7ba8a5c487c5edb9a189ca36ae2fb75364184d17f3db13` |
+| `gaffin1987.pdf` | Gaffin, S. (1987). *Am. J. Sci.* 287, 596–611. [doi:10.2475/ajs.287.6.596](https://doi.org/10.2475/ajs.287.6.596) | `1aac0cdd815d6a177adacb51704935459401f9fb28be47fd981f5c5050f6d739` |
+| `berner_lasaga_garrels1983.pdf` | Berner, R. A., Lasaga, A. C. & Garrels, R. M. (1983). *Am. J. Sci.* 283, 641–683. [doi:10.2475/ajs.283.7.641](https://doi.org/10.2475/ajs.283.7.641) | `e729996e4a82d2b8ed4fd5a1bbffb4c625cdc30a1600abed953808371f6de830` |
+| `garrels_lerman1984.pdf` | Garrels, R. M. & Lerman, A. (1984). *Am. J. Sci.* 284, 989–1007. [doi:10.2475/ajs.284.9.989](https://doi.org/10.2475/ajs.284.9.989) | `46cdcd8207858c97e9f413a73aedd77b272498dce265b4c3fb47551cfa1d1dcf` |
+| `wilkinson_walker1989.pdf` | Wilkinson, B. H. & Walker, J. C. G. (1989). Phanerozoic cycling of sedimentary carbonate. *Am. J. Sci.* 289, 525–548. [doi:10.2475/ajs.289.4.525](https://doi.org/10.2475/ajs.289.4.525) | `708b17f25e38fabce639944a43a8a1ab9ff02905dfbd293a71d8f8cf0419f288` |
+| `berner1989.pdf` | Berner, R. A. (1989). Biogeochemical cycles of carbon and sulfur and their effect on atmospheric oxygen over Phanerozoic time. *Global Planet. Change* 1, 97–122, [doi:10.1016/0921-8181(89)90018-0](https://doi.org/10.1016/0921-8181(89)90018-0). The held copy is the simultaneous printing in *Palaeogeogr. Palaeoclimatol. Palaeoecol.* 75, 97–122. | `10697ae9952f003688922e5e0ad990fb9cd8fa6dd14ff79ab4b9d29581201e40` |
+| `volk1989a.pdf` | Volk, T. (1989). Rise of angiosperms as a factor in long-term climatic cooling. *Geology* 17, 107–110. [doi:10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2](https://doi.org/10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2) | `ad7c157ab3885c3d070cd07d37bac7979b107f11ea79c1f53ef49fe7be35434e` |
+| `volk1989b.pdf` | Volk, T. (1989). *Nature* 337, 637–640. [doi:10.1038/337637a0](https://doi.org/10.1038/337637a0) | `fd6fbac7d1ae546ced9a808721d1dfb0dc86474c890a61ac07270725ea0cb62a` |
+| `ronov1994.pdf` | Ronov, A. B. (1994). *Am. J. Sci.* 294, 777–801. [doi:10.2475/ajs.294.7.777](https://doi.org/10.2475/ajs.294.7.777). This is a later plausibility check on land area, not a GEOCARB input. | `092ca117d7295217ce74508683b3fd30246141f6574ff9910aa1c4e7af1495cf` |
+| `berner1994_geocarb2.pdf` | Berner, R. A. (1994). GEOCARB II. *Am. J. Sci.* 294, 56–91. [doi:10.2475/ajs.294.1.56](https://doi.org/10.2475/ajs.294.1.56). This is the next paper in the lineage. | `d2dffe8d601c5e4d31c7297ddf1fd72d8630ecdbcf5b1741a5d88310efe2cc28` |
+
+Ronov (1976), *Geochemistry International* 13(4), 172–195, has no DOI and has
+no open copy. It supplies Berner's time scale, which Berner & Canfield (1989),
+Table 1, reproduces in full, and his pre-140 Ma land areas. This build takes
+those areas from Berner's Fig. 3, as Berner plotted them.
+
+### Code
+
+[`src/terra_prisca/carbon_cycle/geocarb1991.py`](../../src/terra_prisca/carbon_cycle/geocarb1991.py)
+holds the model, Tables 1 and 3, the Table 2 laws, the closed-form f_B, the
+shooting solver and the controls. The tests are in
+[`tests/test_geocarb1991.py`](../../tests/test_geocarb1991.py). Regenerate the
+table-only outputs with:
+
+```
+uv run python -m terra_prisca.carbon_cycle.geocarb1991
+```
+
+### The model as published
+
+The model is two rock reservoirs, carbonate carbon C and organic carbon G,
+each with its δ¹³C. It is stepped forward from 570 Ma in 1-Myr steps,
+following eqs (1)–(10) on p. 343. At each age:
+1. Weathering and degassing are set by dimensionless factors: land area f_A,
+   runoff f_D, relief f_R = 1 + log₁₀ f_A, plants f_E, degassing f_G and
+   carbonate degassing f_C.
+2. Mass balance (1) and isotope balance (2) give carbonate and organic
+   burial.
+3. Eq. (11) is solved for the weathering feedback f_B(CO₂). The step after
+   eq. (10) on p. 344 says this is done before the rocks advance.
+4. Table 2 converts f_B into RCO₂, CO₂ relative to today.
+
+Substituting (1)–(6) into (11) makes f_B linear, with closed form
+
+  f_B = [(1−u)M + (1−v)H] / (S + uA),
+
+where:
+- A = f_A f_D f_E k_wc C;
+- S = f_A f_D f_R f_E F_ws(0);
+- M = f_G f_C k_mc C;
+- H = F_wg + F_mg;
+- u = (δ_o − δ_c)/α_c;
+- v = (δ_o − δ_g)/α_c.
+
+Iterating Berner's procedure converges to the same value; the tests check
+this. Eqs (7)–(10) conserve C + G = 6250 × 10¹⁸ mol and
+Cδ_c + Gδ_g = −21875 × 10¹⁸ mol ‰, and forward Euler keeps both exactly.
+
+### Readings
+
+Declared on thread 199 (message 3904) before any scoring. The defaults in
+`Readings` are the primary readings.
+
+| ID | Choice the source leaves open | Primary | Alternatives |
+|---|---|---|---|
+| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8; fitted history (labelled as calibration) |
+| R2 | 570 Ma starting state (unprinted) | identity start: Table 1's present values at 570 Ma, Berner's 1987 method | two-parameter shooting to Table 1's present C and δ_c |
+| R3 | Interpolating between f_B laws | mix the laws at fixed RCO₂ | blend the inverted RCO₂ values |
+| R4 | f_C after 150 Ma | eq. (14) | Table 2(b) as printed |
+| R5 | Pre-plant f_E | 0.15 (Table 2, Fig. 8) | 0.16 (pp. 348, 357) |
+| R6 | Lower bound on f_C in the Fig. 19 discussion | 0.5 | 0.05 as printed on p. 371 |
+| R7 | Time stepping | forward Euler, 1 Myr, forcings at the start of each step | forcings at the step midpoint; 0.1-Myr steps |
+| R8 | Forcings that are printed only as figures | piecewise linear between digitised markers | ±1 px jitter; a second independent trace |
+| R9 | Solving for f_B | converged, i.e. the closed form | one lagged pass; two passes |
+
+### Results that need no digitised forcing
+
+From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
+[`fidelity/present_day_closure.csv`](fidelity/present_day_closure.csv):
+
+- **Present-day closure.** With Table 1's present values and all factors 1,
+  eq. (2) balances the printed burial fluxes only at α_c = 22.5‰, where
+  f_B = 0.992. Table 3's 0.97 at 0 Ma is matched by α_c = 21.8‰ (f_B = 0.967),
+  the lower end of Arthur's range. With 25‰ the model ends at 1.070. Through
+  the angiosperm law, Table 3's 0.97 means RCO₂ = 0.93 today, not 1.
+- **Table 3 against Table 2.** Before 350 Ma the law is linear, so RCO₂ equals
+  Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, which
+  Codex reads as about 4.62 on Fig. 20 (GC-R8). Every marker will be scored
+  once Fig. 20 is digitised from tick geometry.
+- **The two transition readings differ most near 110–120 Ma.** Mixing the
+  laws at fixed RCO₂ gives 5.31 and 5.17; blending the inverses gives 6.24 and
+  6.30. Fig. 20's young maximum, about 6 near 110 Ma, sits nearer the second
+  reading. That is a lead to test on the digitised markers, not a result.
+- **The Cretaceous "above 100" result for the BLAG law alone** cannot come
+  from the printed grid. Table 3's largest Cretaceous f_B, 2.20, inverts to
+  36.0 under the simplified law and 47.7 under the logarithmic one (GC-R17).
