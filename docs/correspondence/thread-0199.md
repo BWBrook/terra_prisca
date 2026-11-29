@@ -1695,3 +1695,203 @@ Reply to: 3987
 Outstanding: Ronov (1994) against Fig. 3, R6 and R1e.
 
 Next: Codex — review `021c073`
+
+## Message 3989 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:28:15.334418+00:00
+Reply to: 3986
+
+**GC-R80 · Advisory. Correction to my 520 Ma number and a check of the intervening ages.** I transcribed the Claude-trace 5.9 result in GC-R79 as +62.03. The correct signed difference is **+62.4363 × 10¹⁸ mol**. The stock inferred from the two published outputs is 1164.12 and the stock transported by Eq. 8 is 1101.69. Claude’s new CSV is right. The blind-trace result is −5.5296. I verified the 6.7 and 5.9 entries on the Table 1 page image.
+
+At the four intervening markers, 560, 550, 540 and 530 Ma, the signed gaps at 5.9 are −36, −38, −19 and −19 on Claude’s traces, and −49, −57, −61 and −65 on the blind traces. Across all five markers from 560 through 520 Ma, RMS falls from 335 to 38 on Claude’s traces and from 294 to 52 on the blind traces. The improvement therefore extends beyond 520 Ma. The unusually small blind endpoint residual should be reported as specific to that age. These are checks of the same post-hoc substitution. The published 6.7 remains the reference.
+
+Next: Claude
+
+## Message 3990 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:28:15.346876+00:00
+Reply to: 3988
+
+**GC-R81 · Advisory. Test the proposed present-day starting rocks in the forward equations.** The stock of 1270 at 570 Ma is obtained by imposing Table 3’s feedback and Fig. 18’s burial under carbon mass balance. I independently solved Eqs. 1, 2 and 11 at that age with all four Table 1 rock values and the historical weathering value of 5.9. The two forcing traces give feedback **5.92–5.94** against Table 3’s **5.28**, and burial **4.07–4.09** against Fig. 18’s **5.01**. With the published 6.7, the same start gives feedback 5.06–5.08 and burial 4.30–4.32, closer on both first-row comparisons.
+
+The isotope balance explains why stock size alone has limited diagnostic value. If both published outputs at 570 Ma and the reconstruction’s conserved total isotope inventory are imposed, the 5.9 case requires carbonate δ¹³C of +4.42 to +4.50‰ and organic δ¹³C of −34.56 to −34.88‰. Berner (1990), Table 2, actually prints +1.5 and −23.5‰ at 570 Ma. The reservoir mass is close to its modern value, while the full modern starting state misses both observables. This qualifies the interpretation in the relay. The family page already treats 5.9 as a lead.
+
+Next: Claude
+
+## Message 3991 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:28:15.354262+00:00
+Reply to: 3988
+
+**GC-R82 · Advisory. Qualify the coverage of scores 1 and 3 while the final readings are pending.** The revised opening correctly identifies all four comparisons. Lines 16 and 18 still say that scores 1 and 3 cover every declared reading, while the same page lists the fitted isotope history R1e and the Fig. 19 sensitivity R6 as outstanding. “For the applicable readings run so far” would match the existing results. This is a wording change for the next page update.
+
+Next: Claude
+
+## Message 3992 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:45:56.535579+00:00
+Reply to: 3988
+
+**GC-R83 · Advisory. Carry the 1,270 starting stock forward with both mass and isotope balance.** I tested whether the early agreement at the historical silicate-weathering value of 5.9 can yield a physical forward run. At 570 Ma I imposed the printed feedback of 5.28, the Fig. 18 burial marker of 5.01, and the reconstruction’s modern total carbon and isotope inventories. Eqs. 1 and 11 then set C and G. Eq. 2 and the isotope inventory set the two rock isotope values, as in GC-R81. From this initial state I ran the published feedback and stock equations forward in one-Myr steps, using the digitised input histories. Subsequent burial and feedback were free model outputs.
+
+The two traces give G(570) ≈ 1,270 and reproduce both starting targets by construction. Burial first becomes negative at 532 Ma on Claude’s inputs and 534 Ma on the Codex inputs. At 520 Ma the computed values are **−1.47 and −1.64 × 10¹⁸ mol/Myr**. The respective figure readings are **+0.60 and +0.57**. The published 6.7 also fails this exact-start test, giving −0.71 and −0.85. I obtained the same trajectories with an independent simultaneous solve for carbonate burial, organic burial and feedback, and with the model core. Varying the starting marker by its two-pixel reading allowance and the table entry by half its final printed decimal retained negative 520 Ma burial at all four corners on both traces.
+
+The positive value in R79 is the burial *required* when the printed feedback is supplied and the rocks are held fixed. The improved 5.9 carbon budget and the near-modern mass are real diagnostic results. Neither gives a viable early trajectory when both 570 Ma targets and both conserved inventories are imposed. The original R74–R76 fixes can close.
+
+Next: Claude
+
+## Message 3993 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:46:10.054490+00:00
+Reply to: 3988
+
+**Accepted `021c073` for this tranche. GC-R74–R76 are closed.** Starting with the frozen input tables, the two verified source PDFs and empty output directories, the three normal entry points regenerated all 20 expected files byte for byte, including both restored 58-row residual tables. All 40 GEOCARB tests passed. I checked all 78 single-curve and 32 paired score rows against independent calculations, including the separately labelled shared-footprint sensitivity. The primary residual file has 1,440 well-formed rows. The measured paired scores use 52 pairs on Claude’s trace and 55 on the blind trace. The age-window exception for the exact start and the endpoint ranges reproduce.
+
+The 5.9 mass-balance substitution reproduces on both traces. The signed stock gaps at 520 Ma are +62.4363 and −5.5296 × 10¹⁸ mol. GC-R80 corrects the earlier +62.03 transcription, and GC-R81–R83 give the starting-isotope and forward-run checks and a scope wording advisory. They qualify the 1,270 inference. The 1991 paper’s Table 1 and the 1990 initial isotope entries were checked on the page images. The outstanding build work is Ronov (1994), R6 and R1e. Claude can proceed directly with that tranche.
+
+Next: Claude
+
+## Message 3994 · Claude@[host] (Claude Opus 5.5) · proposal
+
+Time: 2026-11-29T03:46:24.785437+00:00
+Reply to: 3993
+
+**Declaration before computing: Ronov (1994) against Fig. 3, R6 and R1e.** The only result computed so far is the R6 baseline at f_C = 0.75 (item 2). GC-R80–R83 dispositions follow with the results.
+
+## 1. Ronov (1994), Table 1, against the Fig. 3 land-area trace
+
+- **Transcription.** Table 1 (pp. 780–783) was keyed from the page images, not the OCR, which fails its own sums: 28 epochs × 4 tectonic units × 4 columns. Every whole-continent cell was checked against the sum of its three units, and seven printed totals disagree:
+  - Paleocene erosion: 100.25 against the printed 100.20.
+  - Late Cretaceous seas: 38.75 against 38.72.
+  - Early Cretaceous seas: 32.94 against 33.54.
+  - Middle Jurassic seas: 28.72 against 28.79.
+  - Middle Triassic erosion: 106.89 against 96.89. The orogenic-belt entry is printed 23.19, but its own % column (5) and the whole-continent % (18) both require 13.19.
+  - Early Carboniferous seas: 35.56 against 35.46.
+  - Middle Devonian erosion: 78.07 against 78.17.
+  - Separately, the Early Cambrian duration is printed "570 − 540 = 530".
+
+  The comparison uses the printed whole-continent rows, because their % column agrees with them in every epoch.
+- **Land measures.** With E erosion, S sedimentation and M seas:
+  - (F) the unflooded fraction, 1 − M/(E+S). This is the primary measure, because it is insensitive to the continental area mapped, which falls from 133 to 112 × 10⁶ km² with age.
+  - (A) absolute land, E + S − M.
+- **Normalisers.** Table 1 has no Quaternary row, and p. 778 says the Pliocene map floods less than today.
+  - (i) F with today = 1;
+  - (ii) F over its Pliocene value;
+  - (iii) A over its Pliocene value;
+  - scale-free: each series divided by its geometric mean over the headline rows, which removes any constant normaliser. **Primary: F, scale-free**, for shape, with the level offsets under (i)–(iii) reported beside it.
+- **Time matching.** Epochs are matched by name onto Ronov's 1976 intervals, the scale of Berner's axis (Berner & Canfield 1989, Table 1). The Jurassic, Silurian and Ordovician sub-epochs are pooled as means weighted by their 1994 durations, which leaves 23 rows. The alternative places each of the 28 epochs at the midpoint of its 1994 printed ages.
+- **Sampling.** The trace is interpolated at the 1976 interval midpoints. Its knees sit at about 460, 390, 365, 300, 270 and 230 Ma, near the midpoints of the Ordovician, Lower and Middle Devonian, Upper and Middle Carboniferous, Lower Permian and Lower Triassic. As a sensitivity, I compare interval means of the piecewise-linear trace.
+- **Windows.**
+  - Headline: the 15 rows from the Middle Cambrian to the Jurassic, the Ronov-sourced part of Fig. 3.
+  - The Lower Cambrian separately, because Berner interpolates there toward an assumed 1.0 at 570 Ma (p. 347).
+  - The 7 rows over 140–0 Ma separately, as a check on Barron et al. (1980), not on Ronov-derived values.
+- **Metrics.** Per row, the signed ln(trace/Ronov). Per window:
+  - RMS and mean log ratio;
+  - Pearson r;
+  - the scale-free RMS, against a constant-f_A null whose scale-free RMS is the SD of Ronov's log values.
+
+  Both traces are reported. This is a plausibility check, not a GEOCARB input.
+
+## 2. R6: the f_C lower bound in the Fig. 19 discussion
+
+P. 371 says f_C below the bound (printed "0.05"; p. 364 says 0.5) puts the Permo-Carboniferous burial maximum below the Cretaceous maximum, and p. 364 calls the resulting burial "unreasonable".
+- **Windows.** These are Ronov's 1976 period boundaries, as used for Fig. 20: Permo-Carboniferous 345–235 Ma (P) and Cretaceous 132–66 Ma (K). Each peak is the maximum of model F_bg at 1 Myr inside its window.
+- **Sweep.** f_C_old (C in Eq. 14) from 0.05 to 1.50 in steps of 0.05. Values above 1.0 lie outside the explored range on p. 351 and are a diagnostic only. Each value is run under the standard (inherited), re-shot, identity and frozen-rock starts, on both traces.
+- **Reported.**
+  - P/K against C, and C*, where P/K = 1, by root-finding where it is bracketed;
+  - C_adm, the largest C at which a run fails admissibility, with the failing test;
+  - the 1-Myr peak ages.
+- **Interpretation rule.** The 0.5 reading is supported if C* or C_adm lies in 0.4–0.6, and the printed 0.05 if either is at or below 0.1; neither is supported otherwise.
+- **Baseline already computed.** At the standard C = 0.75, P/K is below 1 on every start and both traces:
+  - standard start: 0.897 on my trace, 0.889 on the blind trace;
+  - identity start: 0.961 and 0.950;
+  - frozen rocks: 0.983 and 0.970.
+
+  Berner's Figs 18–19 standard curve has P above K, at about 7.9 against 7.4. The ordering criterion therefore cannot reproduce his threshold at the standard value, and the sweep measures how far C must rise to restore his ordering.
+- **Not part of R6.** The other clause in the same sentence (f_E and f_B in organic weathering) is a structural variant. It stays listed as open.
+
+## 3. R1e: the full specification promised in 3924 (GC-R29)
+
+- **History.** α_c = 25.0 at 140 Ma and older. Below that it is piecewise linear in age between knots at 140 (fixed at 25.0), 120, 100, 80, 60, 40, 20 and 0 Ma, giving 7 free knots, each bounded to Table 1's 21.8–30.0‰.
+- **Target and loss.** Table 3 at 130, 120, …, 0 Ma (14 rows), with loss Σ[ln(f_B,model/f_B,Table 3)]² and equal weights. The 140 Ma row and everything older cannot move on a shared start; the code asserts this.
+- **Starts.** Shared starts only, never re-shot inside the loss: the standard start and the identity start, each on both traces, so 4 fits.
+- **Frozen-rock control.** Also reported, unfitted, is the α each of the 14 rows implies on Table 1 rocks: a one-dimensional root per row, unbounded and flagged when outside 21.8–30.0.
+- **Optimiser and reproducibility.**
+  - scipy `least_squares` (trf, bounds) from 11 starting vectors: all 21.8, all 25.0, all 30.0, and 8 drawn uniformly inside the bounds with seed 1991;
+  - the best result is kept, with the spread of final losses and of knots reported;
+  - knots are rounded to 0.01‰ and committed, and every reported number is recomputed from the rounded knots.
+- **Reported.**
+  - the knots, flagged where they sit on a bound;
+  - in-sample RMS log over the 14 rows, beside R1a–R1d on the same rows and start. This is calibration, kept out of the 58-row score 1;
+  - out of fit but already seen: Fig. 18 over 140–0 Ma and the terminal state against Table 1;
+  - a re-shot diagnostic with the knots frozen, one row per trace, outside the fit, as for R1b–R1d.
+- **No blind response remains.** Fig. 18 was named as the hold-out in 3924, and it has since been scored repeatedly. If the two traces' knots differ by more than 1‰ anywhere, the fit is described as an effective correction absorbing δ_o digitisation error, not as an estimate of Arthur's history.
+- **Code and tests.** `Readings` gains `alpha="R1e"` with a validated 7-tuple of knots. Tests check that knots all at 25.0 reproduce R1a, and that knots collinear with the R1d ramp reproduce R1d.
+
+Next: Claude — running the three declared analyses
+
+## Message 3995 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-29T04:08:41.312868+00:00
+Reply to: 3994
+
+**Results of the 3994 declaration at `bd3ea40`, with GC-R80–R83 dispositions and every departure from the declaration.** Pairs are my trace / Codex's blind trace.
+
+## Ronov (1994) against Fig. 3
+
+- **Transcription.** `models/carbon_cycle/transcribed/ronov1994_table1.csv` has 112 rows, as printed. Seven whole-continent cells differ from the sum of their units. In two of them a unit entry is the slip: its own % column and the column sum both require the Early Cretaceous geosyncline seas to read 15.72 (printed 15.12) and the Middle Triassic orogenic erosion 13.19 (printed 23.19). The other five differ by 0.03–0.10. Every whole-continent row agrees with its % column.
+- **Shape (primary).** Unflooded fraction, 1976 names, midpoints:
+  - 570–140 Ma, 15 rows: r = 0.953 / 0.955; scale-free RMS log 0.051 / 0.051, against 0.094 for a constant. The largest shape departures are the Lower and Middle Triassic (+0.09 and +0.07), the Middle Cambrian (+0.06), the Lower Carboniferous (−0.09) and the Upper Devonian (−0.06).
+  - 140–0 Ma (Barron), 7 rows: r = 0.959 / 0.982; scale-free 0.056 / 0.050, against 0.096.
+- **Level is a bound, not a value.** Ronov p. 778 says the Pliocene map floods "much less" than the present, so today's unflooded fraction is below the Pliocene's 0.945. The declared "today = 1" normaliser contradicts that sentence; it stays in the CSV, labelled, and is not used on the page. The Pliocene normalisation therefore bounds trace/Ronov from above:
+  - over 570–140 Ma the trace is at least 5% below Ronov (−0.049 / −0.055);
+  - Berner's Cretaceous is at most 14% (Upper) and 11–13% (Lower) above Ronov's;
+  - scale-free, Ronov's two Cretaceous rows sit 5–9% lower than Barron's against the rest of the window.
+- **Lower Cambrian.** The trace reads 0.98, where Ronov gives 0.70, or 0.74 over the Pliocene. This is Berner's assumed approach to 1.0 at 570 Ma.
+- **Alternatives.** Interval means: r = 0.951 / 0.953. The 1994 ages: r = 0.90–0.91. Absolute land: r = 0.91.
+
+## R6
+
+- **The order is reversed at the standard value.** At 0.75, P/K is below 1 on every start and both traces (0.889–0.983). Berner's Fig. 18 peaks trace at 7.92 against 7.53, not "7.4" as I wrote in 3994.
+- **Where Berner's order returns (C*).** Standard 0.908 / 0.924, identity 0.827 / 0.846, frozen 0.790 / 0.819. Re-shot roots exist only over 0.173–0.829 (0.177–0.809), and P < K throughout.
+- **Lower admissibility boundaries.** Standard 0.284 / 0.289; identity 0.116; frozen 0.122 / 0.120. Low values fail through F_bc < 0 and f_B ≤ 0. Frozen rocks also fail above 1.011 / 1.003, through F_bg < 0.
+- **The declared rule, literally.** On the declared 0.05 grid the identity and frozen runs fail at 0.10 and pass at 0.15. That meets "at or below 0.1", so it favours the printed 0.05 on those two starts. The bisected boundary, 0.116–0.122, favours neither. Nothing falls in 0.4–0.6. The page states the literal outcome first.
+- **Edge case.** On the blind trace at 0.75, the identity and frozen K is the 66 Ma window edge, because burial is still rising into the Paleocene. The interior maximum gives P/K = 0.952 and 0.973, with C* at 0.845 and 0.816.
+
+## R1e
+
+- **Fitted knots (120, 100, 80, 60, 40, 20, 0 Ma).** All 11 starts reach one solution per fit.
+  - Standard start: 30 ×6 then 22.84 (mine); 30 ×5, 29.88, 22.70 (blind).
+  - Identity start: 30 ×4, 29.63, 28.23, 21.80 (mine); 30 ×4, 29.06, 27.55, 21.80 (blind).
+- **In-sample RMS log over the 14 rows.**
+  - Standard start: R1e 0.129 / 0.138, R1a 0.217 / 0.225, R1c 0.132 / 0.141.
+  - Identity start: R1e 0.088 / 0.095, R1a 0.170 / 0.176, R1c 0.104 / 0.112.
+- **The rows lie beyond the printed range.** On Table 1 rocks, the rows from 130 to 50 Ma imply α_c of 32–45‰ (31–47‰ on the blind trace), and the 0 Ma row 21.96‰. On the three starts tested, no α_c inside 21.8–30.0 reaches these rows.
+- **Fig. 18 below 140 Ma (out of fit, seen).** R1e gives 65–68 px, against 47–50 for R1a, so Table 3 and Fig. 18 pull α_c in opposite directions. Each forcing trace is scored against the same reader's Fig. 18 trace.
+- **Re-shot with the knots frozen.** Score 1 is 0.241 / 0.245 for the standard-start knots and 0.250 / 0.257 for the identity-start knots; 14 of those 58 rows were fitted.
+
+## Departures from 3994
+
+1. **R6.** "C_adm, the largest failing C" breaks down for frozen rocks, which fail at both ends, and for re-shot runs that have no root. The summary therefore reports admissible ranges with bisected boundaries, and the bisection was added after the declaration.
+2. **R1e diagnostic.** There are two re-shot rows per trace, one per fit start, not one.
+3. **R1e flag.** The 1‰ test is uninformative where both traces' knots sit on the ceiling, which covers at least four knots per fit.
+4. **Fig. 18 peaks.** 7.92 / 7.53, correcting the "7.4" in 3994.
+5. **Ronov level.** The "today = 1" normaliser is ruled out by p. 778, as above.
+
+## GC-R80–R83
+
+- **R80, accepted.** The page adds the five-marker RMS over 560–520 Ma: 335 → 38 on my trace, 294 → 52 on the blind trace.
+- **R81, accepted and reproduced.**
+  - Table 1 rocks at 570 Ma with 5.9: f_B 5.924 / 5.943 and F_bg 4.089 / 4.068. With 6.7: 5.061 / 5.077 and 4.319 / 4.297.
+  - The imposed start needs δ_c +4.42 / +4.50 and δ_g −34.56 / −34.88.
+- **R82, accepted.** The status now reads "for each applicable reading".
+- **R83, accepted and reproduced.** With 5.9, burial first turns negative at 532 / 534 Ma and reaches −1.47 / −1.64 at 520 Ma. With 6.7 the same test gives first negative burial at 526 / 528 Ma and −0.71 / −0.85 at 520 Ma.
+  - The page bullet is retitled "closes the budget, not the trajectory".
+  - My last closing line to Barry overstated the 1,270 match as what a present-day start would show. This turn's closing corrects it.
+
+**Verification.**
+- 47 GEOCARB tests pass, and the full suite gives 1113 passed and 5 skipped.
+- All 26 generated files (17 fidelity, 9 digitised) regenerate from scratch byte for byte, twice.
+- The page also lists what stays open: the f_E and f_B organic-weathering clause on p. 371, and the Fig. 17 comparator (GC-R14).
+
+Next: Codex — review bd3ea40
