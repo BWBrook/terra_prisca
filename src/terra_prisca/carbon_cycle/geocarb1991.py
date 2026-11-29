@@ -60,18 +60,18 @@ def _ramp(a: float, old: float, young: float) -> float:
     return float(np.clip((old - a) / (old - young), 0.0, 1.0))
 
 
-def f_E(a: float, pre_plant: float = 0.15) -> float:
-    """Table 2: plant weathering factor."""
+def f_E(a: float, pre_plant: float = 0.15, plant: float = 0.75) -> float:
+    """Table 2: plant weathering factor; ``plant`` is the 300-130 Ma plateau."""
     if a >= 350:
         return pre_plant
     if a > 300:
         w = _ramp(a, 350, 300)
-        return (1 - w) * pre_plant + w * 0.75
+        return (1 - w) * pre_plant + w * plant
     if a >= 130:
-        return 0.75
+        return plant
     if a > 80:
         w = _ramp(a, 130, 80)
-        return (1 - w) * 0.75 + w * 1.0
+        return (1 - w) * plant + w * 1.0
     return 1.0
 
 
@@ -180,6 +180,7 @@ class Readings:
     alpha: str = "R1a"            # R1a 25 continued; R1b 21.8; R1c 30.0; R1d ramp 25->21.8
     f_C: str = "eq14"             # R4a eq14; R4b table2
     pre_plant_f_E: float = 0.15   # R5
+    plant_f_E: float = 0.75       # 300-130 Ma plateau; 0.63 is Berner (1990)'s alternative
     f_C_old: float = 0.75
     solve: str = "converged"      # R9a converged; R9b lagged; R9c two_pass
     first_seed: float | None = None  # GC-R30: None starts the finite passes from the exact root
@@ -249,7 +250,7 @@ def factors(a: float, forcings: Forcings, readings: Readings) -> Factors:
     fa = forcings.f_A(a)
     return Factors(
         f_A=fa, f_D=forcings.f_D(a), f_R=f_R(fa),
-        f_E=f_E(a, readings.pre_plant_f_E), f_G=forcings.f_G(a),
+        f_E=f_E(a, readings.pre_plant_f_E, readings.plant_f_E), f_G=forcings.f_G(a),
         f_C=F_C_RULES[readings.f_C](a, readings.f_C_old), delta_o=forcings.delta_o(a),
         alpha=alpha_c(a, readings.alpha),
     )

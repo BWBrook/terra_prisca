@@ -9,14 +9,13 @@ paper at a time, starting with GEOCARB I.
 ## GEOCARB I (Berner 1991)
 
 Status: **in progress on branch `model/geocarb`.** Built so far:
-- the faithful core;
-- the table-only identities;
-- the conservation tests.
+- the faithful core, the table-only identities and the conservation tests;
+- traces of Figs 2, 3, 4 and 20 and of Berner (1990) Fig. 5, with Codex's
+  blind trace beside them;
+- the three declared scores for every reading, with signed residuals.
 
-The forcings Berner gives only as figures (Figs 2–4) have not yet been
-digitised, so no end-to-end run is scored yet. The proposal, Codex's review
-(GC-R1 to R20) and the declared readings are on board thread 199 (message
-3904 holds the dispositions).
+The proposal, Codex's reviews (GC-R1 to R51) and the dispositions are on board
+thread 199 (messages 3904, 3907, 3924 and the replies to GC-R33–R51).
 
 ### Sources
 
@@ -58,7 +57,19 @@ shooting solver and the controls. The tests are in
 table-only outputs with:
 
 ```
-uv run python -m terra_prisca.carbon_cycle.geocarb1991
+uv run python -m terra_prisca.carbon_cycle.geocarb1991            # table-only outputs
+uv run python -m terra_prisca.carbon_cycle.digitise               # traces (needs the scans)
+uv run python -m terra_prisca.carbon_cycle.geocarb1991_fidelity   # scores and residuals
+```
+
+The digitiser reads native page images that are not redistributed. A reader
+with the two PDFs (SHA-256 in the Sources table) can recreate them with
+Poppler; the files must match `calibration.json`'s page numbers:
+
+```
+mkdir -p local/digitise/b91 local/digitise/b90
+for p in 7 8 12 33; do pdfimages -f $p -l $p -png berner1991.pdf local/digitise/b91/p$p; done
+pdfimages -f 5 -l 5 -png berner1990.pdf local/digitise/b90/p5
 ```
 
 ### The model as published
@@ -142,7 +153,7 @@ From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
   against 5.34), then at 110 Ma (1.13) and 120 Ma (0.92). At 120 and 110 Ma,
   mixing the laws at fixed RCO₂ gives 5.31 and 5.17 and blending the inverses
   gives 6.24 and 6.30. Fig. 20's young maximum, about 6 near 110 Ma, sits
-  nearer the second reading: a lead to test on the digitised markers.
+  nearer the second reading, and score 2 below favours that reading overall.
 - **The Cretaceous "above 100" result for the BLAG law alone** cannot come
   from the printed grid. Table 3's largest Cretaceous f_B, 2.20, inverts to
   36.0 under the simplified law and 47.7 under the logarithmic one (GC-R17).
@@ -150,102 +161,161 @@ From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
 ### Digitised inputs
 
 [`digitise.py`](../../src/terra_prisca/carbon_cycle/digitise.py) traces Figs 2,
-3, 4 and 20 and Berner (1990) Fig. 5 from the native scans, which stay in
-`local/`. It writes the marker tables in [`digitised/`](digitised/), and
-Codex's blind trace of the same figures sits beside them as `codex_*.csv`
-(reading R8c).
+3, 4 and 20 and Berner (1990) Fig. 5 from the native scans and writes the
+marker tables in [`digitised/`](digitised/). Codex's blind trace of the same
+figures sits beside them as `codex_*.csv` (R8c), and my first frozen trace
+(dd95518) is kept in `digitised/first_freeze/` (R8f).
 
+- **Time axis.** Every figure, Fig. 20 and the 1990 figure included, carries
+  short labelled ticks at 500–100 Ma. Each is found near where the frame
+  corners predict it, so the taller period dividers beside some of them are
+  excluded. Tick residuals are at most 2.3 native px. On that scale the frame
+  corners sit at 600.5–600.9 Ma and 1.1–2.4 Ma; they are recorded as a check,
+  not used.
+- **Value axis.** Each axis is fitted to every detected tick. The iso-value
+  direction comes from the dashed line each figure draws at exactly 1.0,
+  because the frame lines bend by up to 11 px near their corners. I adopted
+  that line after comparing my first trace with Codex's.
 - **Markers.** Open circles are found by ring templates and f_A's stars by a
   filled-core test. One marker per 10-Myr node is chosen by a Viterbi chain
-  that trades template score against vertical jumps. Six picks were re-made
-  after the overlay check, where the detector had taken the line junction
-  beside a V-shaped minimum. One hidden marker, f_A at 240 Ma, takes the
-  centre of the f_D circle that covers it.
-- **Axes.** Each axis is fitted to every detected tick. The iso-value
-  direction comes from the dashed line each figure draws at exactly 1.0,
-  because the frame lines bend by up to 11 px near their corners. Figs 20
-  and 1990-5 have no time ticks, so their frame corners carry −600 and 0.
-- **Second trace.** Against Codex's blind trace, my first frozen trace
-  (dd95518) differed by +0.055 ± 0.029‰ on Fig. 2, and ten nodes were off by
-  more than 4 px. That comparison prompted the tilt check against the y = 1
-  line and the six re-picks, whose starting coordinates came from Codex's
-  picks, so R8c is not independent at those six nodes. After that revision,
-  the difference has a standard deviation of 0.002–0.003 on Fig. 3, 0.0015 on
-  Fig. 4 and 0.017 on Fig. 20. On Fig. 2 it is 0.014‰ about an offset of
-  +0.027‰ that grows to +0.05‰ at the young end. My trace gives δ_o(0) =
-  1.019‰ and Codex's 1.069‰, against the 1.0‰ of p. 365.
-- **Anchors.** The traced f_A(570) is 0.997, against the 1 assumed on p. 347.
-  The present-day ratios trace within 0.005 of 1 and are pinned there in the
-  primary reading.
-- **The time grid.** The markers form a regular comb. On my axes they sit on
-  average 1.2–2.2 Myr younger than the 10-Myr nodes (standard deviation about
-  1 Myr), and only 5–24% lie within ±1 px of a node; Codex's axes put the
-  offset at 0 to −2 Myr, so its size depends on the calibration. The declared
-  grid test fails either way. The primary forcings use the traced ages, and node ages are a
+  with a jump penalty of 0.2 per px. I chose the penalty by inspecting
+  overlays: at 1.0, Fig. 20's 520 Ma pick moves 45 px off the summit. The
+  period-letter strip is masked, and blobs at the joins of touching f_D
+  circles are rejected as stars. Six picks were re-made where the detector
+  had taken the line junction beside a V-shaped minimum. f_A at 240 Ma is
+  imputed from the f_D circle that hides it (0.886); interpolating its
+  neighbours instead gives 0.876 (R8g).
+- **Second trace.** My first freeze differed from Codex's blind trace by
+  +0.055 ± 0.029‰ on Fig. 2, and ten nodes were more than 4 px apart. That
+  comparison prompted the value-axis change above and the six re-picks,
+  whose starting points came from Codex's picks, so R8c is not independent at
+  those nodes. After the revision, primary minus blind on common nodes
+  (mean ± sd, largest absolute) is:
+  - f_A: +0.0045 ± 0.0026 (0.0175);
+  - f_D: +0.0045 ± 0.0018 (0.0079);
+  - f_G: +0.0026 ± 0.0015 (0.0050);
+  - Fig. 20: −0.018 ± 0.017 (0.041);
+  - Fig. 2: −0.027 ± 0.014‰ (0.052‰).
+
+  My δ_o(0) is 1.019‰ and Codex's 1.069‰, against the 1.0‰ of p. 365.
+- **Anchors.** The traced f_A(570) is 0.997, against the 1 assumed on p. 347;
+  R8h uses the printed value. The present-day ratios trace within 0.005 of 1
+  and are pinned there in the primary reading; R8d uses the traced values.
+- **The time grid.** The markers form a regular comb whose mean offset from
+  the 10-Myr nodes is −0.3 to −2.1 Myr, depending on the figure; only 9–24%
+  of markers lie within ±1 px of a node. The declared grid test fails, so the
+  primary forcings use the measured ages, and the nominal-node clock is a
   post-hoc alternative (R8e).
-- **Fig. 20 is Berner (1990) Fig. 5.** The two traces agree to 0.4 ± 0.8%
-  over 54 nodes, which is within digitisation error.
+- **The period strip disagrees with the stated time scale.** On the tick
+  scale, Fig. 20's dividers read 568, 505, 432, 403, 341, 275, 233, 190, 135
+  and 64 Ma, against Ronov's 570, 490, 435, 400, 345, 280, 235, 185, 132 and
+  66. The 1990 figure gives the same readings: in both, the Cambrian–Ordovician
+  divider sits older than the 500 Ma tick. The CO₂ markers are calibrated on
+  the ticks, not on the strip.
+- **Fig. 20 reuses Berner (1990) Fig. 5.** The evidence is the caption, the
+  shared extrema, the matching period strip and the marker values. Over 54
+  nodes, 1990/1991 − 1 is +0.44% on average (sd 0.82%, RMS 0.93%, largest
+  3.8%). The four excluded nodes, 310–280 Ma, are where the 1990 circles merge
+  with the dashed curve. Over all 58 picks the RMS is 5.5%. The two figures
+  are therefore two reproductions of one historical target.
 
 ### Score 2: Table 3 against Fig. 20, no model
 
-| Conversion | No shift | Table 10 Myr younger | Table 10 Myr older |
-|---|---|---|---|
-| Laws mixed at fixed RCO₂ (R3a) | 0.096 | 0.291 | 0.196 |
-| Inverses blended (R3b) | 0.071 | 0.267 | 0.226 |
+From [`fidelity/score2.csv`](fidelity/score2.csv): RMS log ratio, with the RMS
+vertical residual in native px in brackets.
 
-The values are RMS log ratios over 10–560 Ma. Before 350 Ma, where the law
-is linear, the table and the figure agree within 0.3–0.7%. Over 250–130 Ma,
-Table 3 converted runs 8–12% above Fig. 20. At 300 Ma the figure shows 0.93,
-above the 0.90 that either law allows for f_B = 0.90. Table 3 and the 1990
-curve need not come from different runs. Over 300–130 Ma, Fig. 20's RCO₂ is
-a single-valued function of Table 3's f_B, but not the printed root law:
-RCO₂/f_B² falls from 1.14 at f_B = 0.90 to about 0.90 when f_B is above 1.3.
-That points to a difference in conversion, which cannot explain the model's
-f_B gap below.
+| Pairing | Laws mixed at fixed RCO₂ (R3a) | Inverses blended (R3b) |
+|---|---|---|
+| Nominal nodes, all 58 | 0.097 (20.2 px) | 0.073 (12.2 px) |
+| Measured ages, 57 in 0–570 Ma, RCO₂ interpolated | 0.103 (22.3 px) | 0.077 (14.1 px) |
+| Measured ages, f_B interpolated, then converted | 0.103 (22.0 px) | 0.077 (14.3 px) |
+| Table 10 Myr younger, nominal nodes 10–560 Ma | 0.291 | 0.267 |
+| Table 10 Myr older, nominal nodes 10–560 Ma | 0.196 | 0.226 |
+
+Before 350 Ma, where the law is linear, the table and the figure agree within
+0.3–0.7%. Over 300–130 Ma, Fig. 20's RCO₂ is a single-valued function of
+Table 3's f_B, but it does not follow the printed square law: RCO₂/f_B² falls
+from 1.14 at f_B = 0.90 to about 0.90 above f_B = 1.3. Equal printed f_B at
+150 and 210 Ma (2.15) give equal plotted RCO₂ (4.200 and 4.194). That is
+consistent with a shared conversion, but it cannot identify an unpublished
+law, and Fig. 5 and pp. 354–355 print the square law. A different conversion
+stays a hypothesis. At 300 Ma both readings predict 0.81, against the plotted
+0.93. The plotted value's excess over 0.90 (0.027) is smaller than the
+calibration error at the y = 1 reference (0.05), so I withdraw my earlier
+statement that it "exceeds both laws".
 
 ### Scores 1 and 3: the model on the digitised forcings
 
 All runs are in [`fidelity/scores.csv`](fidelity/scores.csv), produced by
-[`geocarb1991_fidelity.py`](../../src/terra_prisca/carbon_cycle/geocarb1991_fidelity.py).
-Score 1 is the RMS log ratio of model f_B to Table 3 at its 58 ages. Score 3
-compares model RCO₂ with the 58 markers of Fig. 20.
+[`geocarb1991_fidelity.py`](../../src/terra_prisca/carbon_cycle/geocarb1991_fidelity.py),
+with signed residuals in `residuals_table3.csv` and `residuals_fig20.csv`.
+- **Score 1** is the RMS log ratio of model f_B to Table 3 at its 58 ages.
+  R1d is scored on 57 ages, because its endpoint was set from the 0 Ma row.
+- **Score 3** compares model RCO₂ with the 57 Fig. 20 markers whose measured
+  ages fall inside 0–570 Ma; the 570 Ma marker reads 570.5 Ma.
 
-| Run | Start | Score 1 | ≥ 350 Ma | < 350 Ma | Score 3 |
-|---|---|---|---|---|---|
-| Primary readings | standard shot | 0.382 | 0.509 | 0.266 | 0.552 |
-| Identity start (R2b) | Table 1 at 570 Ma | 0.187 | 0.195 | 0.181 | 0.346 |
-| Rocks frozen at Table 1 (control) | — | 0.159 | 0.102 | 0.187 | 0.343 |
-| α_c 30‰ (R1c) | re-shot | 0.228 | 0.303 | 0.160 | 0.319 |
-| α_c 21.8‰ or the ramp (R1b, R1d) | re-shot | failed: G < 0 | | | |
-| Trace variants (R8b–e) | re-shot | 0.372–0.391 | | | 0.539–0.564 |
-| Finite passes (R9b, R9c) | standard | 0.381–0.382 | | | 0.550–0.553 |
-| Forcing ratio, best scale (comparator) | — | 0.331 | | | |
-| Constant f_B at the Table 3 mean (null) | — | 1.141 | | | |
+| Run | Start | Score 1 | 300–130 Ma | Score 3 (px) |
+|---|---|---|---|---|
+| Primary readings | standard shot | 0.381 | 0.308 | 0.541 (164) |
+| Identity start (R2b) | Table 1 at 570 Ma | 0.186 | 0.206 | 0.339 (90) |
+| Rocks frozen at Table 1 (control) | — | 0.159 | 0.212 | 0.337 (64) |
+| α_c 30‰ (R1c) | re-shot | 0.227 | 0.202 | 0.316 (123) |
+| α_c 21.8‰ or the ramp (R1b, R1d) | re-shot | failed: G < 0 | | |
+| Input-trace variants (R8b–h) | standard | 0.361–0.388 | | 0.489–0.547 |
+| Finite passes (R9b, R9c) | standard | 0.380–0.381 | | 0.540–0.543 |
+| Forcing ratio, as declared (control) | — | 0.346 | 0.337 | 0.462 (145) |
+| Forcing ratio × fitted 1.107 (calibration) | — | 0.330 | 0.358 | 0.474 (124) |
+| Constant f_B at the Table 3 mean (null) | — | 1.141 | | |
+| f_E plateau 0.63 (post hoc) | identity | 0.139 | 0.043 | 0.243 (83) |
+| f_E plateau 0.63, rocks frozen (post hoc) | — | 0.102 | 0.051 | 0.239 (54) |
 
-- **The exact shot is implausible.** The search finds a single root, and
-  landing exactly on Table 1 then needs C(570) = 6061, G(570) = 189 and
-  δ_g(570) = −81‰, an isotopically absurd organic reservoir. The run passes
-  the declared admissibility tests but scores worse than the forcing-ratio
-  comparator. Three pieces of evidence favour a start near present-day rocks:
-  Berner (1990) prints the present-day isotopes as the 570 Ma values; p. 351
-  says the end values were "close to" present-day ones; and the identity
-  start ends with C 2.2% low, δ_c = 1.80‰ and δ_g = −22.61‰. Score rank
-  cannot decide between the starts while the gap below is unexplained, since
-  the frozen-rock control beats both. The identity start also misses Table 3's
-  first row: with Table 1 rocks at 570 Ma the model gives f_B = 5.06 (5.04–5.08
-  across the trace variants), against 5.28. Shifting the comparison by ±10 Myr
-  worsens score 1 for both starts.
-- **Digitisation and the solver are not the issue.** The trace variants move
-  score 1 by ±0.01. Berner's single iteration (R9b) leaves Eq. 11 residuals
-  of up to 0.21 × 10¹⁸ mol/Myr, yet it leaves the score unchanged, which
-  bears out "repeated iteration was found to be unnecessary" (p. 344).
-- **Open: a systematic gap after 350 Ma.** Even with the rocks frozen, the
-  model sits 2–15% below Table 3 before 350 Ma and 15–24% below after it, and
-  the gap opens as f_E ramps up from 340 Ma. Neither the start, the traces
-  nor any declared reading accounts for it. The next tranche tests candidate
-  causes (the f_E and f_C prescriptions, the runoff dependence, and inputs
-  that differ from those printed) with labelled inverse diagnostics.
+- **The signed misfit.** With the rocks frozen, the model is below Table 3 at
+  all 23 ages from 570 to 350 Ma, by 1.8–18.4% (median −5.3%). After 350 Ma
+  it is below at 31 of 35 ages (median −17.5%, worst −24.8% at 130 Ma), and
+  above at 340 and 330 Ma (+0.8% and +0.1%), at 10 Ma, and today (+10.0%).
+  The identity start has the same shape. The exact shot is 24–58% below
+  throughout the Paleozoic.
+- **The exact shot.** It has a single root: C(570) = 6061, G(570) = 189,
+  δ_g(570) = −81‰. Its organic reservoir then grows 6.6-fold, although
+  p. 349 says the masses of C and G "vary little with time". Even with exact
+  modern masses, its modern fluxes are 21.4, 4.48 and 7.15 against Table 1's
+  20, 5 and 6.7, because f_B(0) = 1.067. The better-scoring R1c re-shot root
+  starts at δ_g(570) = −5.8‰, implausible the other way.
+- **The identity start.** It uses the 570 Ma isotopes that Berner (1990)
+  prints and keeps G within a 1.45-fold range. Its modern state is:
+  - masses: C 2.2% low and G 8.6% high;
+  - isotopes: δ_c 0.31‰ and δ_g 0.89‰ heavier;
+  - fluxes: F_bc 22.0, F_bg 4.45 and F_ws 7.47, against 20, 5 and 6.7.
 
-Not yet done: the check of Fig. 20's period dividers against Ronov's ages (a
-first detection was inconclusive), the upstream checks on the forcing figures
-(Barron Fig. 14, Tardy Table 7, Ronov 1994), R6 and R1e.
+  Page 351 gives no tolerance for "close". With Table 1 rocks the first row is
+  missed by 4.2% (5.06 against 5.28), or 4.5% with the printed f_A(570) = 1.
+  The start is source-supported and scores better, but these results do not
+  recover Berner's starting state.
+- **Fig. 20 cannot separate evolving from frozen rocks.** They score 0.339
+  and 0.337 on my figure trace and 0.349 and 0.347 on Codex's, and the order
+  reverses with Codex's forcing trace (GC-R40). Fig. 18's organic burial is
+  the response to test, although a change in f_E alone leaves organic burial
+  unchanged.
+- **A published alternative explains much of the 300–130 Ma gap.** Berner
+  (1990), Table 2 lists f_E = 0.50, 0.63, 0.75 and 1.00 for that interval.
+  With converged feedback, f_E × f_B and the rocks do not change, so 0.63
+  rescales f_B exactly (GC-R47). It cuts the identity-start plateau error from
+  0.206 to 0.043, and the frozen-rock score from 0.159 to 0.102. The 570 Ma
+  and modern misses remain, and the frozen 340 Ma residual grows to +10.6%.
+  Both papers name 0.75 as the standard, so 0.63 is a post-hoc diagnostic,
+  not a reading.
+- **The digitisation and the solver are minor.** With the standard start
+  inherited, the 16 sign choices of ±1 px span score 1 = 0.373–0.388. The
+  blind forcing trace gives 0.372 and the first freeze 0.361. Berner's single
+  iteration (R9b) leaves Eq. 11 residuals of up to 0.21 × 10¹⁸ mol/Myr but
+  does not change the scores, which bears out "repeated iteration was found
+  to be unnecessary" (p. 344).
+- **Upstream checks (Codex, GC-R48 and R49).** Tardy et al. (1989), Table 7,
+  as runoff per area with Berner's 30% Carboniferous adjustment (p. 347),
+  gives 1.215 at 313 Ma, against 1.215 on the trace. The other comparisons
+  are 1.35 against 1.33 at 99 Ma and 1.65 against 1.655 at 463 Ma. The
+  exception is 373 Ma, where the source gives 1.21 and the trace 1.455.
+  Barron et al. (1980), Table I, gives f_A ≈ 0.84 at 100 Ma, against 0.846 on
+  the trace.
+
+Not yet done: Ronov (1994) against Fig. 3; Fig. 18 as a response; R6; R1e.

@@ -299,35 +299,38 @@ class FigureSpec:
     min_sep: float = 7.0
     frame_thick: int = 4
     reference: float | None = 1.0  # value of the dashed reference line; None if absent
+    divider_min: int | None = None  # minimum height of the period dividers, if drawn
 
+
+TICKS = [-500, -400, -300, -200, -100]
 
 FIGURES = {
     "fig2": FigureSpec("b91/p7-000.png", (162, 174, 1509, 1216),
-                       [-500, -400, -300, -200, -100], [6, 5, 4, 3, 2, 0, -1, -2],
+                       TICKS, [6, 5, 4, 3, 2, 0, -1, -2],
                        {"delta_o": "circle"}, exclude=[(540, 320, 720, 410)]),
     "fig3": FigureSpec("b91/p8-000.png", (181, 818, 1529, 1970),
-                       [-400, -300, -200, -100], [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
+                       TICKS, [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
                        {"f_D": "circle", "f_A": "star"},
                        exclude=[(840, 880, 1470, 970), (840, 1245, 940, 1310), (790, 1655, 890, 1725)],
                        hidden={("f_A", 240): "f_D"},
                        uncertain={("f_A", 210): "star merged with the f_D circle"},
                        repick={("f_D", 0): (1526.0, 1456.6)}),
     "fig4": FigureSpec("b91/p12-000.png", (165, 172, 1509, 1321),
-                       [-500, -400, -300, -200, -100], [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
+                       TICKS, [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
                        {"f_G": "circle"}, repick={("f_G", 280): (885.0, 763.7)}),
     "fig20": FigureSpec("b91/p33-000.png", (157, 934, 1503, 1978),
-                        None, [18, 16, 14, 12, 10, 8, 6, 4, 2],
-                        {"rco2": "circle"}, exclude=[(140, 1942, 1520, 2000)]),
+                        TICKS, [18, 16, 14, 12, 10, 8, 6, 4, 2],
+                        {"rco2": "circle"}, exclude=[(140, 1942, 1520, 2000)], divider_min=32),
     "b90fig5": FigureSpec("b90/p5-000.png", (521, 343, 2439, 1835),
-                          None, [18, 16, 14, 12, 10, 8, 6, 4, 2, None],
+                          TICKS, [18, 16, 14, 12, 10, 8, 6, 4, 2],
                           {"rco2": "circle"}, exclude=[(500, 1790, 2460, 1850)],
                           uncertain={("rco2", n): "circles merged with the dashed envelope; "
                                      "pick off-centre in the overlay" for n in (310, 300, 290, 280)},
                           repick={("rco2", 20): (2367.2, 1731.0), ("rco2", 140): (1989.5, 1619.0),
                                   ("rco2", 320): (1415.8, 1731.3), ("rco2", 390): (1194.5, 1230.5)},
                           ring_r=10.0, ring_w=5.0, ring_min=190.0,
-                          cand_min=150.0, tick_len=(10, 60), region_pad=15, min_sep=12.0,
-                          frame_thick=8),
+                          cand_min=150.0, tick_len=(10, 40), region_pad=15, min_sep=12.0,
+                          frame_thick=8, divider_min=56),
 }
 
 
@@ -340,6 +343,71 @@ def corner_ticks(ink: np.ndarray, frame: Frame, box) -> list[tuple[float, float]
     return [(float(np.median(lc)), -600.0), (float(np.median(rc)), 0.0)]
 
 
+def _runs_up(ink: np.ndarray, frame: Frame, x0: int, x1: int, thick: int, cap: int) -> np.ndarray:
+    """Per column, the ink run above the bottom line, measured from its local outer edge.
+
+    The fitted line can sit a few pixels off the ink where the frame bends, so
+    each column first finds the line within 12 px of the fit and then counts
+    the contiguous ink above it, less ``thick`` for the line itself.
+    """
+    out = np.zeros(x1 - x0, int)
+    for i, p in enumerate(range(x0, x1)):
+        y = int(round(frame.bottom[0] + frame.bottom[1] * p)) + 8
+        stop = y - 20
+        while y > stop and not ink[y, p]:
+            y -= 1
+        run = 0
+        while run < cap + thick and ink[y - run, p]:
+            run += 1
+        out[i] = max(run - thick, 0)
+    return out
+
+
+def expected_ticks(ink: np.ndarray, frame: Frame, box, labels, thick: int, length: tuple,
+                   window: int = 15) -> list[tuple[float, float]]:
+    """Find each labelled time tick near where the frame corners predict it.
+
+    Columns whose upward run from the bottom line is tick-length (within
+    ``length``) are clustered, and the cluster nearest the prediction is
+    taken; taller dividers beside a tick are excluded by their length.
+    """
+    (xl, _), (xr, _) = corner_ticks(ink, frame, box)
+    found = []
+    for lab in labels:
+        xe = xl + (lab + 600) / 600 * (xr - xl)
+        lo = int(xe) - window
+        runs = _runs_up(ink, frame, lo, int(xe) + window + 1, thick, length[1] + 2)
+        ok = (runs >= length[0]) & (runs <= length[1])
+        lab_, n = ndimage.label(ok)
+        best = None
+        for k in range(1, n + 1):
+            idx = np.nonzero(lab_ == k)[0]
+            if len(idx) <= 2 * thick + 2:
+                c = lo + idx.mean()
+                if best is None or abs(c - xe) < abs(best - xe):
+                    best = c
+        if best is not None:
+            found.append((float(best), float(lab)))
+    return found
+
+
+def dividers(ink: np.ndarray, frame: Frame, box, axes: "Axes", thick: int, min_len: int,
+             y_ref: float) -> list[float]:
+    """Ages of the tall period dividers rising from the bottom line (Figs 20, 1990-5)."""
+    x0, _, x1, _ = box
+    runs = _runs_up(ink, frame, x0 + 8, x1 - 8, thick, min_len + 2)
+    lab_, n = ndimage.label(runs >= min_len)
+    ages = []
+    for k in range(1, n + 1):
+        idx = np.nonzero(lab_ == k)[0]
+        if len(idx) <= 3 * thick:
+            ages.append(float(axes.to_data(x0 + 8 + idx.mean(), y_ref)[0]))
+    return ages
+
+
+RONOV_DIVIDERS = (570, 490, 435, 400, 345, 280, 235, 185, 132, 66)
+
+
 def _excluded(x, y, boxes) -> bool:
     return any(bx0 <= x <= bx1 and by0 <= y <= by1 for bx0, by0, bx1, by1 in boxes)
 
@@ -350,14 +418,9 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
     ink = load(spec.scan)
     frame = fit_frame(ink, spec.box)
     x0, y0, x1, y1 = spec.box
-    if spec.x_labels is None:
-        xt = corner_ticks(ink, frame, spec.box)
-    else:
-        found = find_ticks(ink, frame, "x", (x0 + 8, x1 - 8), thick=spec.frame_thick,
-                           length=spec.tick_len)
-        if len(found) != len(spec.x_labels):
-            raise RuntimeError(f"{key}: {len(found)} x ticks for {len(spec.x_labels)} labels")
-        xt = list(zip(found, spec.x_labels))
+    xt = expected_ticks(ink, frame, spec.box, spec.x_labels, spec.frame_thick, spec.tick_len)
+    if len(xt) != len(spec.x_labels):
+        raise RuntimeError(f"{key}: found {len(xt)} of {len(spec.x_labels)} time ticks")
     found = find_ticks(ink, frame, "y", (y0 + 8, y1 - 8), thick=spec.frame_thick,
                        length=spec.tick_len)
     if len(found) != len(spec.y_labels):
@@ -386,7 +449,13 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
         mids = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(strong[:-1], strong[1:])
                 if 15 < b[0] - a[0] < 30 and abs(b[1] - a[1]) < 30]
         stars = [c for c in stars if all(np.hypot(c[0] - m[0], c[1] - m[1]) > 7 for m in mids)]
-    out = {"figure": key, "scan": spec.scan, "frame": {
+    corners = {f"{lab:g}": float(axes.to_data(px, frame.bottom[0] + frame.bottom[1] * px)[0])
+               for px, lab in corner_ticks(ink, frame, spec.box)}
+    divs = None
+    if spec.divider_min:
+        divs = dividers(ink, frame, spec.box, axes, spec.frame_thick, spec.divider_min,
+                        frame.bottom[0] - 2 * spec.divider_min)
+    out = {"figure": key, "scan": spec.scan, "corner_ages": corners, "dividers": divs, "frame": {
         "bottom": [float(v) for v in frame.bottom], "left": [float(v) for v in frame.left],
         "right": [float(v) for v in frame.right]}, "axes": axes.record(), "reference_line": ref,
         "series": {}}
@@ -423,7 +492,8 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
             m = dict(next(r_ for r_ in out["series"][cover]["markers"] if r_["node_Ma"] == node))
             s["markers"].append(m)
             s["markers"].sort(key=lambda r_: -r_["node_Ma"])
-            s["flags"][node] = f"hidden under the {cover} marker; its centre is used"
+            s["flags"][node] = (f"imputed: the star is hidden under the {cover} marker, whose "
+                                f"centre is used")
     tmpl = ring(spec.ring_r, spec.ring_w)
     for (name, node), (ax_, ay_) in spec.repick.items():
         h = int(round(spec.min_sep * 0.6))
@@ -460,7 +530,11 @@ def write_outputs(out_dir: str | Path = "models/carbon_cycle/digitised") -> None
         t = trace(key)
         pdf, ppi, sha = SOURCES[t["scan"].split("/")[0]]
         record[key] = {"pdf": pdf, "pdf_sha256": sha, "pdf_page": PAGES[key], "ppi": ppi,
-                       "frame": t["frame"], "axes": t["axes"]}
+                       "frame": t["frame"], "axes": t["axes"], "corner_ages": t["corner_ages"],
+                       "reference_line": t["reference_line"]}
+        if t["dividers"] is not None:
+            record[key]["dividers"] = t["dividers"]
+            record[key]["ronov_dividers"] = list(RONOV_DIVIDERS)
         for name, s in t["series"].items():
             rows = ["node_Ma,age_Ma,value,x_px,y_px,score,dx_px,flag"]
             for m in s["markers"]:

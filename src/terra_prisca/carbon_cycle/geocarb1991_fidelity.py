@@ -1,15 +1,17 @@
 """GEOCARB I fidelity runs: digitised forcings, labelled readings and the three scores.
 
-Score 1 compares model f_B with Table 3 at its 58 ages; score 2 compares
-Table 3, converted through Table 2, with Fig. 20; score 3 compares model RCO2
-with Fig. 20. Each is the RMS of the natural-log ratio over a fixed age set.
-An inadmissible or non-finite run is a failed row, never a partial score.
-The protocol is on board thread 199 (messages 3904, 3907 and 3924).
+Score 1 compares model f_B with Table 3; score 2 compares Table 3, converted
+through Table 2, with Fig. 20; score 3 compares model RCO2 with Fig. 20. Each
+is the RMS of the natural-log ratio over a stated support, and the figure
+scores also give the declared RMS vertical residual in native pixels. An
+inadmissible run is a failed row, never a partial score. Protocol: board
+thread 199, messages 3904, 3907, 3924 and the GC-R33-R51 dispositions.
 """
 
 from __future__ import annotations
 
 import csv
+import itertools
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -19,36 +21,56 @@ import numpy as np
 from . import geocarb1991 as g
 
 TRACES = Path("models/carbon_cycle/digitised")
+FIRST_FREEZE = TRACES / "first_freeze"
+OUT = Path("models/carbon_cycle/fidelity")
 FIGURE_OF = {"delta_o": "fig2_delta_o", "f_A": "fig3_f_A", "f_D": "fig3_f_D", "f_G": "fig4_f_G"}
+T_AGES = np.array(sorted(g.TABLE3))
+T_FB = np.array([g.TABLE3[a] for a in T_AGES])
+SUPPORTS = {"all 58": T_AGES >= 0, "10-570 (R1d holdout)": T_AGES >= 10,
+            ">=350": T_AGES >= 350, "<350": T_AGES < 350,
+            "300-130 plateau": (T_AGES <= 300) & (T_AGES >= 130)}
 
 
-def read_trace(name: str, source: str = "claude") -> list[dict]:
-    path = TRACES / (name + ".csv" if source == "claude" else f"codex_{name}.csv")
-    return list(csv.DictReader(path.open()))
+def read_trace(name: str, source: str = "claude", root: Path = TRACES) -> list[dict]:
+    return list(csv.DictReader((root / (name if source == "claude" else f"codex_{name}")
+                                ).with_suffix(".csv").open()))
 
 
-def _per_px(name: str) -> float:
-    cal = json.loads((TRACES / "calibration.json").read_text())
+def per_px(name: str, root: Path = TRACES) -> float:
+    cal = json.loads((root / "calibration.json").read_text())
     return cal[name.split("_")[0]]["axes"]["value_per_px"]
 
 
-def series(name: str, source: str = "claude", ages: str = "traced", pin: float | None = 1.0,
-           shift_px: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
-    """(ages ascending, values) for one trace, with the declared options (R8)."""
-    rows = read_trace(name, source)
-    a = np.array([float(r["age_Ma"] if ages == "traced" else r["node_Ma"]) for r in rows])
-    v = np.array([float(r["value"]) for r in rows]) + shift_px * _per_px(name)
+def series(name: str, source: str = "claude", clock: str = "measured", present: str = "pinned",
+           shift_px: float = 0.0, drop: tuple = (), root: Path = TRACES,
+           oldest: float | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """(ages ascending, values) for one input trace under the R8 options.
+
+    ``present`` 'pinned' puts 1 at 0 Ma (primary); 'traced' puts the youngest
+    marker's own value at 0 Ma (R8d). ``oldest`` replaces the oldest value
+    (R8h, the printed f_A = 1). ``drop`` removes nodes, which are then
+    interpolated (R8g).
+    """
+    rows = [r for r in read_trace(name, source, root) if int(r["node_Ma"]) not in drop]
+    a = np.array([float(r["age_Ma"] if clock == "measured" else r["node_Ma"]) for r in rows])
+    v = np.array([float(r["value"]) for r in rows]) + shift_px * per_px(name, root)
     order = np.argsort(a)
     a, v = a[order], v[order]
-    if pin is not None:
-        a[0], v[0] = 0.0, pin
+    a[0] = 0.0
+    if present == "pinned":
+        v[0] = 1.0
+    if oldest is not None:
+        a[-1], v[-1] = max(a[-1], 570.0), oldest
     return a, v
 
 
-def forcings(source: str = "claude", ages: str = "traced", pin: bool = True,
-             shift_px: float = 0.0) -> g.Forcings:
+def forcings(source: str = "claude", clock: str = "measured", present: str = "pinned",
+             shifts: dict | None = None, drop: dict | None = None, root: Path = TRACES,
+             f_A_570: float | None = None) -> g.Forcings:
     """Piecewise-linear forcings through the markers, held constant beyond them."""
-    tab = {k: series(n, source, ages, 1.0 if pin else None, shift_px) for k, n in FIGURE_OF.items()}
+    tab = {k: series(n, source, clock, present, (shifts or {}).get(k, 0.0),
+                     (drop or {}).get(k, ()), root, f_A_570 if k == "f_A" else None)
+           for k, n in FIGURE_OF.items()}
 
     def f(k):
         xa, ya = tab[k]
@@ -56,61 +78,108 @@ def forcings(source: str = "claude", ages: str = "traced", pin: bool = True,
     return g.Forcings(f_A=f("f_A"), f_D=f("f_D"), f_G=f("f_G"), delta_o=f("delta_o"))
 
 
-def figure20(ages: str = "traced") -> tuple[np.ndarray, np.ndarray]:
-    a, v = series("fig20_rco2", pin=None, ages=ages)
-    return a, v
+def figure_markers(source: str = "claude", clock: str = "measured"):
+    """Fig. 20 markers inside the model's 0-570 Ma domain: (ages, values, nodes, excluded)."""
+    rows = read_trace("fig20_rco2", source)
+    a = np.array([float(r["age_Ma"] if clock == "measured" else r["node_Ma"]) for r in rows])
+    v = np.array([float(r["value"]) for r in rows])
+    n = np.array([int(r["node_Ma"]) for r in rows])
+    keep = (a >= 0) & (a <= 570)
+    return a[keep], v[keep], n[keep], [int(x) for x in n[~keep]]
 
 
-def rms_log(model: np.ndarray, target: np.ndarray) -> float:
+FIG20_PX = per_px("fig20_rco2")
+
+
+def rms_log(model, target) -> float:
     with np.errstate(all="ignore"):
-        r = np.log(model / target)
+        r = np.log(np.asarray(model, float) / np.asarray(target, float))
     return float(np.sqrt(np.mean(r ** 2))) if np.all(np.isfinite(r)) else float("nan")
 
 
-def score_row(label: str, start_label: str, r: g.Run | None, extra: dict | None = None,
-              fig_ages: str = "traced") -> dict:
-    row = {"reading": label, "start": start_label}
+def rms_px(model, target, value_per_px: float = FIG20_PX) -> float:
+    d = (np.asarray(model, float) - np.asarray(target, float)) / value_per_px
+    return float(np.sqrt(np.mean(d ** 2)))
+
+
+def rco2_at(r: g.Run, ages) -> np.ndarray:
+    return np.interp(ages, r.ages[::-1], r.rco2[::-1])
+
+
+def score3_cols(rco2_of_age) -> dict:
+    """Score 3 on Claude's Fig. 20 trace, on the blind trace, and on the nominal-node clock."""
+    out = {}
+    for tag, src, clock in (("", "claude", "measured"), ("_blind_target", "codex", "measured"),
+                            ("_nominal_clock", "claude", "nominal")):
+        a, v, _, excl = figure_markers(src, clock)
+        m = rco2_of_age(a)
+        out |= {f"score3{tag}": rms_log(m, v), f"n3{tag}": len(a)}
+        if tag == "":
+            out |= {"score3_px": rms_px(m, v), "fig20_excluded": " ".join(map(str, excl))}
+    return out
+
+
+def score1_cols(fb_at_tables: np.ndarray, support: str = "all 58") -> dict:
+    s = SUPPORTS[support]
+    return {"support1": support, "n1": int(s.sum()), "score1": rms_log(fb_at_tables[s], T_FB[s]),
+            "score1_ge350": rms_log(fb_at_tables[T_AGES >= 350], T_FB[T_AGES >= 350]),
+            "score1_lt350": rms_log(fb_at_tables[T_AGES < 350], T_FB[T_AGES < 350]),
+            "score1_plateau": rms_log(fb_at_tables[SUPPORTS["300-130 plateau"]],
+                                      T_FB[SUPPORTS["300-130 plateau"]])}
+
+
+def table_fb(r: g.Run) -> np.ndarray:
+    idx = {int(round(a * 1000)): i for i, a in enumerate(r.ages)}
+    fb = r.series("f_B")
+    return np.array([fb[idx[a * 1000]] for a in T_AGES])
+
+
+def row(label: str, start: str, r: g.Run | None, inputs: str = "Claude trace",
+        support: str = "all 58", note: str = "", extra: dict | None = None) -> dict:
+    base = {"reading": label, "start": start, "inputs": inputs, "note": note}
     if r is None:
-        return row | (extra or {}) | {"status": "failed"}
+        return base | {"status": "failed"} | (extra or {})
     fails = r.failures()
     res = r.residuals()
-    row |= {"status": "ok" if not fails else "failed",
-            "failures": "; ".join(f"{k} at {len(v)} ages ({v.max():g}-{v.min():g} Ma)"
-                                  for k, v in fails.items()),
-            "eq1_max": res["eq1"], "eq2_max": res["eq2"], "eq11_max": res["eq11"]}
-    ages = r.ages
-    idx = {int(round(a * 1000)): i for i, a in enumerate(ages)}
-    fb = r.series("f_B")
-    t_ages = np.array(sorted(g.TABLE3))
-    t3 = np.array([fb[idx[a * 1000]] for a in t_ages])
-    tv = np.array([g.TABLE3[a] for a in t_ages])
-    old_ = t_ages >= 350
-    fa, fv = figure20(fig_ages)
-    model_rco2 = np.interp(fa, ages[::-1], r.rco2[::-1])
-    if not fails:
-        row |= {"score1_fB_vs_table3": rms_log(t3, tv),
-                "score1_paleozoic_ge350": rms_log(t3[old_], tv[old_]),
-                "score1_post350": rms_log(t3[~old_], tv[~old_]),
-                "score3_rco2_vs_fig20": rms_log(model_rco2, fv),
-                "f_B_0": fb[-1], "rco2_0": r.rco2[-1], "f_B_570": fb[0],
-                "C_570": r.states[0].C, "dC_570": r.states[0].dC,
-                "C_end": r.states[-1].C, "dC_end": r.states[-1].dC}
-    return row | (extra or {})
+    base |= {"status": "ok" if not fails else "failed",
+             "failures": "; ".join(f"{k} at {len(v)} ages ({v.max():g}-{v.min():g} Ma)"
+                                   for k, v in fails.items()),
+             "eq1_max": res["eq1"], "eq2_max": res["eq2"], "eq11_max": res["eq11"]}
+    if fails:
+        return base | (extra or {})
+    s0, s1 = r.states[0], r.states[-1]
+    f1 = r.fluxes[-1]
+    base |= score1_cols(table_fb(r), support) | score3_cols(lambda a: rco2_at(r, a))
+    base |= {"f_B_570": r.series("f_B")[0], "f_B_0": r.series("f_B")[-1], "rco2_0": r.rco2[-1],
+             "C_570": s0.C, "G_570": s0.G, "dC_570": s0.dC, "dG_570": s0.dG,
+             "C_0": s1.C, "G_0": s1.G, "dC_0": s1.dC, "dG_0": s1.dG,
+             "F_bc_0": f1.F_bc, "F_bg_0": f1.F_bg, "F_ws_0": f1.F_ws,
+             "G_range": float(r.series("G").max() / r.series("G").min())}
+    return base | (extra or {})
 
 
-def run_all() -> list[dict]:
-    F = forcings()
-    R = g.Readings()
+def shot_row(label, F, rd, inputs="Claude trace", support="all 58", note=""):
+    s = g.shoot(F, rd)
+    extra = {"shot_roots": s.roots, "shot_miss_C": s.miss[0], "shot_miss_dC": s.miss[1]}
+    if s.ok:
+        return row(label, "re-shot", g.run(F, rd, s.start), inputs, support, note, extra)
+    return row(label, "re-shot", None, inputs, support, note, extra | {
+        "failures": "; ".join(f"{k} at {len(v)} ages" for k, v in s.failures.items())})
+
+
+def forcing_only(F, R, scale: float = 1.0):
+    """GC-R9 control: f_G f_C / (f_A f_D f_R f_E), normalised to today, as f_B."""
+    return lambda a: scale * np.array([g.forcing_ratio(x, F, R) for x in np.atleast_1d(a)])
+
+
+def run_all() -> tuple[list[dict], dict]:
+    F, R = forcings(), g.Readings()
     shot = g.shoot(F, R)
-    rows = []
-    if not shot.ok:
-        rows.append(score_row("primary", "standard", None,
-                              {"failures": f"standard shot failed: {shot.failures}"}))
-        return rows
     std = shot.start
-    rows.append(score_row("primary", "standard", g.run(F, R, std),
-                          {"shot_roots": shot.roots, "shot_miss_C": shot.miss[0],
-                           "shot_miss_dC": shot.miss[1]}))
+    runs = {"primary": g.run(F, R, std), "identity": g.run(F, R, g.IDENTITY_START),
+            "frozen": g.table1_control(F, R)}
+    rows = [row("primary", "standard", runs["primary"], extra={
+        "shot_roots": shot.roots, "shot_miss_C": shot.miss[0], "shot_miss_dC": shot.miss[1]})]
     variants = {
         "R1b alpha 21.8": {"alpha": "R1b"}, "R1c alpha 30.0": {"alpha": "R1c"},
         "R1d alpha ramp": {"alpha": "R1d"}, "R3b blend inverses": {"mix": "blend_inverse"},
@@ -121,53 +190,137 @@ def run_all() -> list[dict]:
     }
     for label, kw in variants.items():
         rd = replace(R, **kw)
-        rows.append(score_row(label, "standard", g.run(F, rd, std)))
+        sup = "10-570 (R1d holdout)" if label.startswith("R1d") else "all 58"
+        rows.append(row(label, "standard", g.run(F, rd, std), support=sup))
         if label.startswith(("R1", "R4", "R7")):
-            s = g.shoot(F, rd)
-            extra = {"shot_roots": s.roots, "shot_miss_C": s.miss[0], "shot_miss_dC": s.miss[1]}
-            if s.ok:
-                rows.append(score_row(label, "re-shot", g.run(F, rd, s.start), extra))
-            else:
-                rows.append(score_row(label, "re-shot", None, extra | {
-                    "failures": "; ".join(f"{k} at {len(v)} ages" for k, v in s.failures.items())}))
-    ident = g.run(F, R, g.IDENTITY_START)
-    rows.append(score_row("R2b identity start", "identity", ident))
-    for label, F2, fig_ages in (
-            ("R8b +1 px", forcings(shift_px=1.0), "traced"),
-            ("R8b -1 px", forcings(shift_px=-1.0), "traced"),
-            ("R8c second trace (Codex)", forcings(source="codex"), "traced"),
-            ("R8d traced present day", forcings(pin=False), "traced"),
-            ("R8e node ages (post hoc)", forcings(ages="nodes"), "nodes")):
-        s = g.shoot(F2, R)
-        if s.ok:
-            rows.append(score_row(label, "re-shot", g.run(F2, R, s.start), fig_ages=fig_ages))
-        else:
-            rows.append(score_row(label, "re-shot", None, {"failures": str(list(s.failures))}))
-    rows.append(score_row("control: Table 1 rocks fixed", "Table 1", g.table1_control(F, R)))
-    tv = np.array([g.TABLE3[a] for a in sorted(g.TABLE3)])
-    rows.append({"reading": "null: constant f_B at Table 3 mean", "start": "-", "status": "ok",
-                 "score1_fB_vs_table3": rms_log(np.full_like(tv, tv.mean()), tv)})
-    ratio = np.array([g.forcing_ratio(a, F, R) for a in sorted(g.TABLE3)])
-    k = np.exp(np.mean(np.log(tv / ratio)))
-    rows.append({"reading": "comparator: forcing ratio, best scale", "start": "-", "status": "ok",
-                 "score1_fB_vs_table3": rms_log(k * ratio, tv), "scale": k})
-    return rows
+            rows.append(shot_row(label, F, rd, support=sup))
+    rows.append(row("R2b identity start", "identity", runs["identity"]))
+    inputs = {
+        "R8c blind forcing trace": dict(source="codex"),
+        "R8d traced present-day values": dict(present="traced"),
+        "R8e nominal-node clock (post hoc)": dict(clock="nominal"),
+        "R8f first freeze (dd95518)": dict(root=FIRST_FREEZE),
+        "R8g f_A(240) from its neighbours": dict(drop={"f_A": (240,)}),
+        "R8h f_A(570) = 1 as printed": dict(f_A_570=1.0),
+    }
+    for label, kw in inputs.items():
+        F2 = forcings(**kw)
+        rows.append(row(label, "standard", g.run(F2, R, std), inputs=label.split(" ", 1)[1]))
+        if label.startswith(("R8c", "R8f")):
+            rows.append(shot_row(label, F2, R, inputs=label.split(" ", 1)[1]))
+    jitter = []
+    for signs in itertools.product((-1.0, 1.0), repeat=4):
+        F2 = forcings(shifts=dict(zip(FIGURE_OF, signs)))
+        r2 = g.run(F2, R, std)
+        jitter.append((rms_log(table_fb(r2), T_FB), signs))
+    for tag, (val, signs) in (("min", min(jitter)), ("max", max(jitter))):
+        rows.append({"reading": f"R8b ±1 px, 16 sign choices: {tag}", "start": "standard",
+                     "inputs": "Claude trace shifted", "status": "ok", "support1": "all 58",
+                     "n1": 58, "score1": val,
+                     "note": "signs (delta_o f_A f_D f_G) " + " ".join(f"{s:+.0f}" for s in signs)})
+    rows.append(row("control: rocks frozen at Table 1", "Table 1", runs["frozen"]))
+    ratio = forcing_only(F, R)
+    fb_ratio = ratio(T_AGES)
+    k = float(np.exp(np.mean(np.log(T_FB / fb_ratio))))
+    for label, sc, note in (("control: forcing ratio, as declared", 1.0, "normalised to today; no fit"),
+                            ("calibration: forcing ratio x fitted scale", k,
+                             f"scale {k:.5f} fitted to the 58 Table 3 rows")):
+        fr = forcing_only(F, R, sc)
+        rows.append({"reading": label, "start": "-", "inputs": "Claude trace", "status": "ok",
+                     "note": note} | score1_cols(fr(T_AGES))
+                    | score3_cols(lambda a, fr=fr: np.array([g.rco2(x, y) for x, y in zip(a, fr(a))])))
+    rows.append({"reading": "null: constant f_B at the Table 3 mean", "start": "-", "status": "ok",
+                 "support1": "all 58", "n1": 58,
+                 "score1": rms_log(np.full_like(T_FB, T_FB.mean()), T_FB)})
+    rd = replace(R, plant_f_E=0.63)
+    for label, start, r2 in (("post hoc: f_E plateau 0.63", "standard", g.run(F, rd, std)),
+                             ("post hoc: f_E plateau 0.63", "identity", g.run(F, rd, g.IDENTITY_START)),
+                             ("post hoc: f_E plateau 0.63, rocks frozen", "Table 1", g.table1_control(F, rd))):
+        rows.append(row(label, start, r2, note="Berner (1990) Table 2 alternative; 0.75 stays standard"))
+    return rows, runs
 
 
-COLUMNS = ["reading", "start", "status", "score1_fB_vs_table3", "score1_paleozoic_ge350",
-           "score1_post350", "score3_rco2_vs_fig20", "f_B_0", "rco2_0", "f_B_570", "C_570",
-           "dC_570", "C_end", "dC_end", "eq1_max", "eq2_max", "eq11_max", "shot_roots",
-           "shot_miss_C", "shot_miss_dC", "scale", "failures"]
+def score2_rows() -> list[dict]:
+    """Table 3 through Table 2 against Fig. 20, by clock, conversion, interpolation and shift."""
+    out = []
+    for mix in ("fixed_r", "blend_inverse"):
+        conv = {a: g.rco2(a, fb, mix) for a, fb in g.TABLE3.items()}
+        a, v, n, excl = figure_markers("claude", "nominal")
+        for shift in (0, -10, 10):
+            for sup, keep in (("all 58", (n + shift >= 0) & (n + shift <= 570) & (shift == 0)),
+                              ("10-560", (n >= 10) & (n <= 560))):
+                if not keep.any():
+                    continue
+                m = np.array([conv[x + shift] for x in n[keep]])
+                out.append({"conversion": mix, "clock": "nominal nodes", "interpolated": "-",
+                            "shift_Myr": shift, "support": sup, "n": int(keep.sum()),
+                            "rms_log": rms_log(m, v[keep]), "rms_px": rms_px(m, v[keep])})
+        a, v, n, excl = figure_markers("claude", "measured")
+        for shift in (0, -10, 10):
+            for interp in ("RCO2", "f_B"):
+                for sup, keep in (("0-570", (a >= 0) & (shift == 0)),
+                                  ("10-560", (a >= 10) & (a <= 560))):
+                    if not keep.any():
+                        continue
+                    ages = a[keep] + shift
+                    if interp == "RCO2":
+                        m = np.interp(ages, T_AGES, [conv[x] for x in T_AGES])
+                    else:
+                        fbi = np.interp(ages, T_AGES, T_FB)
+                        m = np.array([g.rco2(x, y, mix) for x, y in zip(ages, fbi)])
+                    out.append({"conversion": mix, "clock": "measured ages",
+                                "interpolated": interp, "shift_Myr": shift, "support": sup,
+                                "n": int(keep.sum()), "rms_log": rms_log(m, v[keep]),
+                                "rms_px": rms_px(m, v[keep])})
+    return out
 
 
-def write(rows: list[dict], path: str | Path = "models/carbon_cycle/fidelity/scores.csv") -> None:
+def residual_tables(runs: dict) -> tuple[list[str], list[str]]:
+    F, R = forcings(), g.Readings()
+    fbs = {k: table_fb(r) for k, r in runs.items()}
+    fbs["forcing_only"] = forcing_only(F, R)(T_AGES)
+    t_lines = ["age_Ma,f_B_table3," + ",".join(f"f_B_{k},pct_{k}" for k in fbs)]
+    for i, a in enumerate(T_AGES):
+        t_lines.append(f"{a},{T_FB[i]:.2f}," + ",".join(
+            f"{fbs[k][i]:.5f},{100 * (fbs[k][i] / T_FB[i] - 1):+.3f}" for k in fbs))
+    rows = read_trace("fig20_rco2")
+    blind = {int(r["node_Ma"]): float(r["value"]) for r in read_trace("fig20_rco2", "codex")}
+    conv = {m: {a: g.rco2(a, fb, m) for a, fb in g.TABLE3.items()} for m in ("fixed_r", "blend_inverse")}
+    f_lines = ["node_Ma,age_Ma,in_domain,fig20,fig20_blind,table3_fixed_r,table3_blend_inverse,"
+               + ",".join(f"model_{k}" for k in runs) + ",px_table3_fixed_r,"
+               + ",".join(f"px_model_{k}" for k in runs) + ",flag"]
+    for r in rows:
+        n, a, v = int(r["node_Ma"]), float(r["age_Ma"]), float(r["value"])
+        dom = 0 <= a <= 570
+        mods = [float(rco2_at(runs[k], a)) if dom else float("nan") for k in runs]
+        f_lines.append(
+            f"{n},{a:.3f},{int(dom)},{v:.5f},{blind.get(n, float('nan')):.5f},"
+            f"{conv['fixed_r'][n]:.5f},{conv['blend_inverse'][n]:.5f},"
+            + ",".join(f"{m:.5f}" for m in mods)
+            + f",{(conv['fixed_r'][n] - v) / FIG20_PX:+.2f},"
+            + ",".join(f"{(m - v) / FIG20_PX:+.2f}" for m in mods) + "," + r["flag"])
+    return t_lines, f_lines
+
+
+def _csv(rows: list[dict], path: Path) -> None:
+    cols = list(dict.fromkeys(k for r in rows for k in r))
+
     def fmt(v):
         if isinstance(v, (float, np.floating)):
             return f"{v:.6g}"
         return str(v).replace(",", ";")
-    lines = [",".join(COLUMNS)] + [",".join(fmt(r.get(c, "")) for c in COLUMNS) for r in rows]
-    Path(path).write_text("\n".join(lines) + "\n", newline="\n")
+    path.write_text("\n".join([",".join(cols)] + [",".join(fmt(r.get(c, "")) for c in cols)
+                                                 for r in rows]) + "\n", newline="\n")
+
+
+def write_all(out: Path = OUT) -> None:
+    rows, runs = run_all()
+    _csv(rows, out / "scores.csv")
+    _csv(score2_rows(), out / "score2.csv")
+    t_lines, f_lines = residual_tables(runs)
+    (out / "residuals_table3.csv").write_text("\n".join(t_lines) + "\n", newline="\n")
+    (out / "residuals_fig20.csv").write_text("\n".join(f_lines) + "\n", newline="\n")
 
 
 if __name__ == "__main__":
-    write(run_all())
+    write_all()

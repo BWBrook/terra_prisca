@@ -1,0 +1,25 @@
+conversion,clock,interpolated,shift_Myr,support,n,rms_log,rms_px
+fixed_r,nominal nodes,-,0,all 58,58,0.096957,20.1873
+fixed_r,nominal nodes,-,0,10-560,56,0.0958798,20.5058
+fixed_r,nominal nodes,-,-10,10-560,56,0.291301,75.0653
+fixed_r,nominal nodes,-,10,10-560,56,0.195697,61.6423
+fixed_r,measured ages,RCO2,0,0-570,57,0.103258,22.2594
+fixed_r,measured ages,RCO2,0,10-560,55,0.103147,22.627
+fixed_r,measured ages,f_B,0,0-570,57,0.1025,22.027
+fixed_r,measured ages,f_B,0,10-560,55,0.102335,22.3899
+fixed_r,measured ages,RCO2,-10,10-560,55,0.301094,77.831
+fixed_r,measured ages,f_B,-10,10-560,55,0.300343,77.6107
+fixed_r,measured ages,RCO2,10,10-560,55,0.183111,58.6798
+fixed_r,measured ages,f_B,10,10-560,55,0.183743,58.7866
+blend_inverse,nominal nodes,-,0,all 58,58,0.072945,12.239
+blend_inverse,nominal nodes,-,0,10-560,56,0.0704809,12.3915
+blend_inverse,nominal nodes,-,-10,10-560,56,0.267091,70.6039
+blend_inverse,nominal nodes,-,10,10-560,56,0.225564,65.635
+blend_inverse,measured ages,RCO2,0,0-570,57,0.0767232,14.1096
+blend_inverse,measured ages,RCO2,0,10-560,55,0.0754312,14.3111
+blend_inverse,measured ages,f_B,0,0-570,57,0.0765827,14.3406
+blend_inverse,measured ages,f_B,0,10-560,55,0.0752489,14.5466
+blend_inverse,measured ages,RCO2,-10,10-560,55,0.276668,73.354
+blend_inverse,measured ages,f_B,-10,10-560,55,0.274958,72.2244
+blend_inverse,measured ages,RCO2,10,10-560,55,0.213282,62.5156
+blend_inverse,measured ages,f_B,10,10-560,55,0.216002,63.8028

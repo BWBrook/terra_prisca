@@ -273,3 +273,15 @@ def test_digitised_forcings_start_findings():
     assert shot.ok and shot.start.G < 200 and shot.start.dG < -80
     end = g.run(F, g.Readings(), g.IDENTITY_START).states[-1]
     assert abs(end.C / g.C0 - 1) < 0.025
+
+
+def test_plant_f_E_plateau_rescales_f_B_only(standard):
+    # GC-R47: with converged feedback f_E * f_B and the rocks are unchanged, so
+    # Berner (1990)'s 0.63 alternative rescales f_B exactly on the plateau.
+    f = wavy_forcings()
+    a = g.run(f, g.Readings(), standard)
+    b = g.run(f, g.with_readings(plant_f_E=0.63), standard)
+    np.testing.assert_allclose(a.series("C"), b.series("C"), rtol=1e-12)
+    plateau = (a.ages <= 300) & (a.ages >= 130)
+    np.testing.assert_allclose(b.series("f_B")[plateau], a.series("f_B")[plateau] * 0.75 / 0.63,
+                               rtol=1e-10)
