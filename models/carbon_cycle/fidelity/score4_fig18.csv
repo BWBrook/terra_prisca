@@ -1,0 +1,79 @@
+trace,clock,curve,run,start,n,rms_px,rms_px_ge350,rms_px_lt350,rms_px_lt140,rms_log,model_F_bg_570,model_F_bg_0,note
+claude,measured,standard,exact shot,standard shot,56,90.2932,121.877,61.7803,49.5749,0.393343,3.46256,4.48247,
+claude,measured,standard,identity start,identity,56,56.9908,72.0596,44.6055,46.9847,0.261885,4.31869,4.4524,
+claude,measured,standard,rocks frozen,Table 1,56,42.6469,47.1877,39.4311,46.4373,0.16133,4.31869,4.48247,
+claude,measured,standard,R1b alpha 21.8 (identity start),identity,56,85.2098,72.0596,92.7303,138.114,0.27509,4.31869,5.13818,
+claude,measured,standard,R1b alpha 21.8 (standard start),standard shot,56,110.056,121.877,101.678,138.421,0.402096,3.46256,5.16009,
+claude,measured,standard,R1c alpha 30.0 (identity start),identity,56,67.1283,72.0596,63.7345,83.6188,0.269253,4.31869,3.68138,
+claude,measured,standard,R1c alpha 30.0 (standard start),standard shot,56,95.7059,121.877,73.9933,78.6597,0.397512,3.46256,3.71561,
+claude,measured,standard,R1d alpha ramp (identity start),identity,56,67.6708,72.0596,64.6724,89.1243,0.266638,4.31869,5.14668,
+claude,measured,standard,R1d alpha ramp (standard start),standard shot,56,97.3254,121.877,77.3944,90.2319,0.396488,3.46256,5.16546,
+claude,measured,no_tectonics,exact shot,standard shot,52,79.788,91.3601,72.9219,36.8075,0.25168,2.71425,4.49021,
+claude,measured,no_tectonics,identity start,identity,52,54.5141,66.9157,46.6319,42.7583,0.194178,2.24183,4.45563,
+claude,measured,no_tectonics,rocks frozen,Table 1,52,44.4343,51.0623,40.4885,41.0945,0.160231,2.24183,4.48132,
+claude,measured,no_tectonics,re-shot for no tectonics,re-shot,52,74.8312,91.5061,64.2752,38.976,0.250283,2.73472,4.48132,
+claude,nominal,standard,exact shot,standard shot,58,91.7457,124.026,61.9696,50.6422,0.389934,3.46256,4.48247,
+claude,nominal,standard,identity start,identity,58,57.8762,72.2656,46.0332,49.0001,0.258419,4.31869,4.4524,
+claude,nominal,standard,rocks frozen,Table 1,58,44.4588,49.3892,40.8965,48.4503,0.160034,4.31869,4.48247,
+claude,nominal,standard,R1b alpha 21.8 (identity start),identity,58,83.7278,72.2656,90.4727,132.539,0.270143,4.31869,5.13818,
+claude,nominal,standard,R1b alpha 21.8 (standard start),standard shot,58,109.767,124.026,99.2892,132.702,0.397733,3.46256,5.16009,
+claude,nominal,standard,R1c alpha 30.0 (identity start),identity,58,68.9842,72.2656,66.74,90.7686,0.267508,4.31869,3.68138,
+claude,nominal,standard,R1c alpha 30.0 (standard start),standard shot,58,97.8542,124.026,75.8913,85.8066,0.395193,3.46256,3.71561,
+claude,nominal,standard,R1d alpha ramp (identity start),identity,58,67.8327,72.2656,64.7546,87.0992,0.262618,4.31869,5.14668,
+claude,nominal,standard,R1d alpha ramp (standard start),standard shot,58,98.3017,124.026,76.8438,87.9004,0.392731,3.46256,5.16546,
+claude,nominal,no_tectonics,exact shot,standard shot,53,80.365,90.663,73.9885,34.3917,0.251668,2.71425,4.49021,
+claude,nominal,no_tectonics,identity start,identity,53,56.9584,70.8014,47.4967,40.4943,0.200828,2.24183,4.45563,
+claude,nominal,no_tectonics,rocks frozen,Table 1,53,46.7946,56.9376,40.0221,38.8227,0.168656,2.24183,4.48132,
+claude,nominal,no_tectonics,re-shot for no tectonics,re-shot,53,75.3712,90.6495,65.2944,36.6374,0.250076,2.73472,4.48132,
+codex,measured,standard,exact shot,standard shot,56,90.9874,123.933,60.8033,47.4561,0.402833,3.46256,4.48247,
+codex,measured,standard,identity start,identity,56,57.8295,74.2313,44.0761,45.0879,0.271297,4.31869,4.4524,
+codex,measured,standard,rocks frozen,Table 1,56,43.172,49.0946,38.8617,44.8209,0.167642,4.31869,4.48247,
+codex,measured,standard,R1b alpha 21.8 (identity start),identity,56,85.1107,74.2313,91.4633,137.39,0.283629,4.31869,5.13818,
+codex,measured,standard,R1b alpha 21.8 (standard start),standard shot,56,110.182,123.933,100.284,137.596,0.411127,3.46256,5.16009,
+codex,measured,standard,R1c alpha 30.0 (identity start),identity,56,67.1639,74.2313,62.1641,82.8467,0.277451,4.31869,3.68138,
+codex,measured,standard,R1c alpha 30.0 (standard start),standard shot,56,95.8877,123.933,72.148,77.5262,0.406259,3.46256,3.71561,
+codex,measured,standard,R1d alpha ramp (identity start),identity,56,68.8707,74.2313,65.1675,89.7758,0.276226,4.31869,5.14668,
+codex,measured,standard,R1d alpha ramp (standard start),standard shot,56,98.3052,123.933,77.3213,90.6631,0.406127,3.46256,5.16546,
+codex,measured,no_tectonics,exact shot,standard shot,56,79.187,87.2166,73.5256,34.2422,0.252213,2.71425,4.49021,
+codex,measured,no_tectonics,identity start,identity,56,56.5758,68.6091,47.1816,40.2907,0.202761,2.24183,4.45563,
+codex,measured,no_tectonics,rocks frozen,Table 1,56,46.4416,54.7404,40.1683,38.636,0.170224,2.24183,4.48132,
+codex,measured,no_tectonics,re-shot for no tectonics,re-shot,56,74.4622,87.229,64.8762,36.4653,0.250869,2.73472,4.48132,
+codex,nominal,standard,exact shot,standard shot,58,92.4914,125.666,61.6341,50.1565,0.39933,3.46256,4.48247,
+codex,nominal,standard,identity start,identity,58,58.5541,73.9243,45.722,48.5396,0.26778,4.31869,4.4524,
+codex,nominal,standard,rocks frozen,Table 1,58,44.459,49.7628,40.5981,47.9825,0.166483,4.31869,4.48247,
+codex,nominal,standard,R1b alpha 21.8 (identity start),identity,58,83.9776,73.9243,89.9744,131.789,0.278974,4.31869,5.13818,
+codex,nominal,standard,R1b alpha 21.8 (standard start),standard shot,58,110.228,125.666,98.7786,131.954,0.406858,3.46256,5.16009,
+codex,nominal,standard,R1c alpha 30.0 (identity start),identity,58,69.8598,73.9243,67.0549,91.4917,0.276748,4.31869,3.68138,
+codex,nominal,standard,R1c alpha 30.0 (standard start),standard shot,58,98.7658,125.666,76.0749,86.5288,0.404592,3.46256,3.71561,
+codex,nominal,standard,R1d alpha ramp (identity start),identity,58,68.263,73.9243,64.2717,86.3538,0.271749,4.31869,5.14668,
+codex,nominal,standard,R1d alpha ramp (standard start),standard shot,58,98.8979,125.666,76.3587,87.1516,0.402006,3.46256,5.16546,
+codex,nominal,no_tectonics,exact shot,standard shot,56,79.2571,87.1378,73.7103,34.1851,0.252217,2.71425,4.49021,
+codex,nominal,no_tectonics,identity start,identity,56,56.652,68.6673,47.2772,40.2598,0.202817,2.24183,4.45563,
+codex,nominal,no_tectonics,rocks frozen,Table 1,56,46.2862,54.7532,39.8604,38.6015,0.170122,2.24183,4.48132,
+codex,nominal,no_tectonics,re-shot for no tectonics,re-shot,56,74.5313,87.2005,65.0314,36.4196,0.25089,2.73472,4.48132,
+claude,measured,standard,exact shot,standard shot,56,90.2932,121.877,61.7803,49.5749,0.393343,3.46256,4.48247,shared-footprint sensitivity
+claude,measured,standard,identity start,identity,56,56.9908,72.0596,44.6055,46.9847,0.261885,4.31869,4.4524,shared-footprint sensitivity
+claude,measured,standard,rocks frozen,Table 1,56,42.6469,47.1877,39.4311,46.4373,0.16133,4.31869,4.48247,shared-footprint sensitivity
+claude,measured,standard,R1b alpha 21.8 (identity start),identity,56,85.2098,72.0596,92.7303,138.114,0.27509,4.31869,5.13818,shared-footprint sensitivity
+claude,measured,standard,R1b alpha 21.8 (standard start),standard shot,56,110.056,121.877,101.678,138.421,0.402096,3.46256,5.16009,shared-footprint sensitivity
+claude,measured,standard,R1c alpha 30.0 (identity start),identity,56,67.1283,72.0596,63.7345,83.6188,0.269253,4.31869,3.68138,shared-footprint sensitivity
+claude,measured,standard,R1c alpha 30.0 (standard start),standard shot,56,95.7059,121.877,73.9933,78.6597,0.397512,3.46256,3.71561,shared-footprint sensitivity
+claude,measured,standard,R1d alpha ramp (identity start),identity,56,67.6708,72.0596,64.6724,89.1243,0.266638,4.31869,5.14668,shared-footprint sensitivity
+claude,measured,standard,R1d alpha ramp (standard start),standard shot,56,97.3254,121.877,77.3944,90.2319,0.396488,3.46256,5.16546,shared-footprint sensitivity
+claude,measured,no_tectonics,exact shot,standard shot,53,79.8691,90.9865,72.9219,36.8075,0.24996,2.71425,4.49021,shared-footprint sensitivity
+claude,measured,no_tectonics,identity start,identity,53,54.2735,65.7681,46.6319,42.7583,0.192519,2.24183,4.45563,shared-footprint sensitivity
+claude,measured,no_tectonics,rocks frozen,Table 1,53,44.0826,49.8719,40.4885,41.0945,0.158755,2.24183,4.48132,shared-footprint sensitivity
+claude,measured,no_tectonics,re-shot for no tectonics,re-shot,53,74.7253,90.4612,64.2752,38.976,0.248351,2.73472,4.48132,shared-footprint sensitivity
+claude,nominal,standard,exact shot,standard shot,58,91.7457,124.026,61.9696,50.6422,0.389934,3.46256,4.48247,shared-footprint sensitivity
+claude,nominal,standard,identity start,identity,58,57.8762,72.2656,46.0332,49.0001,0.258419,4.31869,4.4524,shared-footprint sensitivity
+claude,nominal,standard,rocks frozen,Table 1,58,44.4588,49.3892,40.8965,48.4503,0.160034,4.31869,4.48247,shared-footprint sensitivity
+claude,nominal,standard,R1b alpha 21.8 (identity start),identity,58,83.7278,72.2656,90.4727,132.539,0.270143,4.31869,5.13818,shared-footprint sensitivity
+claude,nominal,standard,R1b alpha 21.8 (standard start),standard shot,58,109.767,124.026,99.2892,132.702,0.397733,3.46256,5.16009,shared-footprint sensitivity
+claude,nominal,standard,R1c alpha 30.0 (identity start),identity,58,68.9842,72.2656,66.74,90.7686,0.267508,4.31869,3.68138,shared-footprint sensitivity
+claude,nominal,standard,R1c alpha 30.0 (standard start),standard shot,58,97.8542,124.026,75.8913,85.8066,0.395193,3.46256,3.71561,shared-footprint sensitivity
+claude,nominal,standard,R1d alpha ramp (identity start),identity,58,67.8327,72.2656,64.7546,87.0992,0.262618,4.31869,5.14668,shared-footprint sensitivity
+claude,nominal,standard,R1d alpha ramp (standard start),standard shot,58,98.3017,124.026,76.8438,87.9004,0.392731,3.46256,5.16546,shared-footprint sensitivity
+claude,nominal,no_tectonics,exact shot,standard shot,55,80.5491,90.9024,73.9853,38.5768,0.248691,2.71425,4.49021,shared-footprint sensitivity
+claude,nominal,no_tectonics,identity start,identity,55,57.3263,70.0154,48.6103,44.1741,0.198549,2.24183,4.45563,shared-footprint sensitivity
+claude,nominal,no_tectonics,rocks frozen,Table 1,55,47.2332,55.9679,41.4231,42.4171,0.166908,2.24183,4.48132,shared-footprint sensitivity
+claude,nominal,no_tectonics,re-shot for no tectonics,re-shot,55,75.4632,90.1829,65.5852,40.572,0.246906,2.73472,4.48132,shared-footprint sensitivity

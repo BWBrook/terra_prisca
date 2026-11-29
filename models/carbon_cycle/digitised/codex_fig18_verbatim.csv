@@ -1,0 +1,117 @@
+series_id,source_series,symbol,age_nominal_ma,native_x_px,native_y_px,age_measured_ma,burial_flux_1e18_mol_C_per_Myr,quality,reading_y_halfwidth_px,footprint_native_x_px,footprint_native_y_px,footprint_age_measured_ma,footprint_burial_flux,approx_flux_min,approx_flux_max
+standard,standard reference situation,open rounded mark,570,233.5,1502.5,570.169,5.0069,clear,2,,,,,4.9875,5.0264
+standard,standard reference situation,open rounded mark,560,257.0,1666.5,560.229,3.4164,clear,2,,,,,3.3972,3.4357
+standard,standard reference situation,open rounded mark,550,280.0,1674.5,550.022,3.3389,clear,2,,,,,3.3196,3.3581
+standard,standard reference situation,open rounded mark,540,302.5,1819.5,540.074,1.9413,clear,2,,,,,1.9219,1.9608
+standard,standard reference situation,open rounded mark,530,325.5,1893.0,530.100,1.2253,clear,2,,,,,1.2059,1.2448
+standard,standard reference situation,open rounded mark,520,348.5,1960.0,519.866,0.5719,clear,2,,,,,0.5525,0.5914
+standard,standard reference situation,open rounded mark,510,371.0,1931.5,509.812,0.8475,clear,2,,,,,0.8280,0.8669
+standard,standard reference situation,open rounded mark,500,393.0,1896.0,499.964,1.1912,clear,2,,,,,1.1717,1.2106
+standard,standard reference situation,open rounded mark,490,415.5,1884.5,489.935,1.3014,clear,2,,,,,1.2819,1.3208
+standard,standard reference situation,open rounded mark,480,438.0,1877.5,479.922,1.3678,clear,2,,,,,1.3484,1.3873
+standard,standard reference situation,open rounded mark,470,460.5,1880.0,469.929,1.3420,clear,2,,,,,1.3226,1.3615
+standard,standard reference situation,open rounded mark,460,483.0,1861.5,459.910,1.5209,clear,2,,,,,1.5014,1.5403
+standard,standard reference situation,open rounded mark,450,505.5,1826.0,449.892,1.8653,clear,2,,,,,1.8458,1.8847
+standard,standard reference situation,open rounded mark,440,527.5,1785.5,440.043,2.2561,partial symbol overlap,3,,,,,2.2271,2.2850
+standard,standard reference situation,open rounded mark,430,550.0,1754.5,429.999,2.5534,partial symbol overlap,3,,,,,2.5245,2.5823
+standard,standard reference situation,open rounded mark,420,572.0,1707.0,420.261,3.0093,partial symbol overlap,3,,,,,2.9805,3.0382
+standard,standard reference situation,open rounded mark,410,594.0,1665.5,410.479,3.4070,partial symbol overlap,3,,,,,3.3781,3.4359
+standard,standard reference situation,open rounded mark,400,616.5,1616.0,400.448,3.8830,clear,2,,,,,3.8637,3.9022
+standard,standard reference situation,open rounded mark,390,638.5,1553.0,390.827,4.4940,clear,2,,,,,4.4746,4.5135
+standard,standard reference situation,open rounded mark,380,661.0,1545.5,380.807,4.5668,partial symbol overlap,3,,,,,4.5376,4.5959
+standard,standard reference situation,open rounded mark,370,683.5,1511.0,370.620,4.9006,partial symbol overlap,3,,,,,4.8715,4.9298
+standard,standard reference situation,open rounded mark,360,706.0,1451.0,360.452,5.4830,partial symbol overlap,3,,,,,5.4538,5.5122
+standard,standard reference situation,open rounded mark,350,728.5,1349.0,350.214,6.4657,partial symbol overlap,3,,,,,6.4370,6.4943
+standard,standard reference situation,open rounded mark,340,751.5,1307.5,339.869,6.8620,clear,2,,,,,6.8429,6.8811
+standard,standard reference situation,open rounded mark,330,773.5,1330.5,330.121,6.6423,clear,2,,,,,6.6232,6.6614
+standard,standard reference situation,open rounded mark,320,796.5,1298.5,319.766,6.9480,clear,2,,,,,6.9289,6.9671
+standard,standard reference situation,open rounded mark,310,819.0,1238.5,309.452,7.5247,clear,2,,,,,7.5054,7.5440
+standard,standard reference situation,open rounded mark,300,841.5,1198.5,299.226,7.9089,clear,2,,,,,7.8896,7.9282
+standard,standard reference situation,open rounded mark,290,864.0,1199.5,289.195,7.8977,clear,2,,,,,7.8785,7.9170
+standard,standard reference situation,open rounded mark,280,886.0,1282.5,279.788,7.0970,clear,2,,,,,7.0777,7.1163
+standard,standard reference situation,open rounded mark,270,908.5,1299.5,269.841,6.9337,clear,2,,,,,6.9146,6.9528
+standard,standard reference situation,open rounded mark,260,931.0,1326.0,259.902,6.6805,clear,2,,,,,6.6614,6.6996
+standard,standard reference situation,open rounded mark,250,953.5,1383.0,249.942,6.1363,clear,2,,,,,6.1172,6.1554
+standard,standard reference situation,open rounded mark,240,975.0,1465.5,240.452,5.3354,clear,2,,,,,5.3159,5.3548
+standard,standard reference situation,open rounded mark,230,997.0,1546.5,230.799,4.5455,clear,2,,,,,4.5260,4.5650
+standard,standard reference situation,open rounded mark,220,1019.5,1690.5,220.092,3.1478,clear,2,,,,,3.1285,3.1671
+standard,standard reference situation,open rounded mark,210,1041.5,1677.5,210.256,3.2717,clear,2,,,,,3.2524,3.2911
+standard,standard reference situation,open rounded mark,200,1064.0,1665.5,200.234,3.3861,clear,2,,,,,3.3667,3.4055
+standard,standard reference situation,open rounded mark,190,1087.0,1651.5,190.005,3.5211,clear,2,,,,,3.5018,3.5405
+standard,standard reference situation,open rounded mark,180,1109.5,1632.5,180.031,3.7052,clear,2,,,,,3.6858,3.7246
+standard,standard reference situation,open rounded mark,170,1132.0,1606.5,170.118,3.9571,clear,2,,,,,3.9377,3.9764
+standard,standard reference situation,open rounded mark,160,1154.5,1579.5,160.253,4.2199,clear,2,,,,,4.2003,4.2395
+standard,standard reference situation,open rounded mark,150,1177.5,1566.0,150.077,4.3506,clear,2,,,,,4.3310,4.3701
+standard,standard reference situation,open rounded mark,140,1201.0,1466.0,139.633,5.3265,blended estimate,4,,,,,5.2874,5.3656
+standard,standard reference situation,open rounded mark,130,1224.0,1419.0,129.353,5.7847,clear,2,,,,,5.7651,5.8042
+standard,standard reference situation,open rounded mark,120,1246.5,1345.5,119.266,6.4933,clear,2,,,,,6.4741,6.5125
+standard,standard reference situation,open rounded mark,110,1268.5,1340.5,109.455,6.5406,clear,2,,,,,6.5214,6.5598
+standard,standard reference situation,open rounded mark,100,1291.0,1279.5,99.197,7.1278,clear,2,,,,,7.1084,7.1472
+standard,standard reference situation,open rounded mark,90,1312.5,1237.0,89.271,7.5401,clear,2,,,,,7.5207,7.5595
+standard,standard reference situation,open rounded mark,80,1335.0,1294.0,79.489,6.9872,clear,2,,,,,6.9680,7.0065
+standard,standard reference situation,open rounded mark,70,1357.0,1284.0,69.531,7.0846,clear,2,,,,,7.0652,7.1040
+standard,standard reference situation,open rounded mark,60,1379.5,1308.5,59.559,6.8494,clear,2,,,,,6.8301,6.8686
+standard,standard reference situation,open rounded mark,50,1401.5,1354.5,49.713,6.4077,clear,2,,,,,6.3884,6.4269
+standard,standard reference situation,open rounded mark,40,1424.0,1359.5,39.591,6.3601,clear,2,,,,,6.3409,6.3794
+standard,standard reference situation,open rounded mark,30,1445.5,1395.5,29.924,6.0137,clear,2,,,,,5.9943,6.0329
+standard,standard reference situation,open rounded mark,20,1468.0,1447.5,19.806,5.5033,clear,2,,,,,5.4837,5.5230
+standard,standard reference situation,open rounded mark,10,1490.0,1437.5,9.903,5.6016,partial symbol overlap,3,,,,,5.5722,5.6311
+standard,standard reference situation,open rounded mark,0,1512.5,1473.5,-0.225,5.2479,outer mark on right frame,3,,,,,5.2184,5.2773
+constant_tectonics,no change in tectonics with time,asterisk,570,235.5,1667.0,569.811,3.4141,clear,2,,,,,3.3948,3.4333
+constant_tectonics,no change in tectonics with time,asterisk,560,258.5,1886.0,559.986,1.2969,clear,2,,,,,1.2774,1.3163
+constant_tectonics,no change in tectonics with time,asterisk,550,281.0,1876.0,549.896,1.3930,clear,2,,,,,1.3735,1.4124
+constant_tectonics,no change in tectonics with time,asterisk,540,303.0,1866.5,540.038,1.4842,clear,2,,,,,1.4648,1.5037
+constant_tectonics,no change in tectonics with time,asterisk,530,325.5,1859.0,529.972,1.5560,clear,2,,,,,1.5366,1.5755
+constant_tectonics,no change in tectonics with time,asterisk,520,348.0,1851.5,519.912,1.6273,clear,2,,,,,1.6079,1.6468
+constant_tectonics,no change in tectonics with time,asterisk,510,370.5,1845.0,509.860,1.6889,clear,2,,,,,1.6694,1.7083
+constant_tectonics,no change in tectonics with time,asterisk,500,392.5,1839.5,500.039,1.7408,clear,2,,,,,1.7213,1.7602
+constant_tectonics,no change in tectonics with time,asterisk,490,415.0,1834.5,490.045,1.7878,clear,2,,,,,1.7683,1.8072
+constant_tectonics,no change in tectonics with time,asterisk,480,437.5,1830.0,480.055,1.8299,clear,2,,,,,1.8104,1.8494
+constant_tectonics,no change in tectonics with time,asterisk,470,459.5,1825.5,470.290,1.8722,clear,2,,,,,1.8527,1.8917
+constant_tectonics,no change in tectonics with time,asterisk,460,482.5,1804.5,460.041,2.0748,clear,2,,,,,2.0555,2.0941
+constant_tectonics,no change in tectonics with time,asterisk,450,504.5,1784.5,450.238,2.2667,clear,2,,,,,2.2474,2.2859
+constant_tectonics,no change in tectonics with time,asterisk,440,527.0,1765.5,440.219,2.4489,partial symbol overlap,3,,,,,2.4200,2.4779
+constant_tectonics,no change in tectonics with time,asterisk,430,549.5,1748.0,430.224,2.6161,partial symbol overlap,3,,,,,2.5872,2.6450
+constant_tectonics,no change in tectonics with time,asterisk,420,571.5,1715.5,420.480,2.9275,partial symbol overlap,3,,,,,2.8986,2.9564
+constant_tectonics,no change in tectonics with time,asterisk,410,594.0,1685.0,410.505,3.2193,partial symbol overlap,3,,,,,3.1904,3.2482
+constant_tectonics,no change in tectonics with time,asterisk,400,616.5,1642.5,400.475,3.6279,clear,2,,,,,3.6086,3.6471
+constant_tectonics,no change in tectonics with time,asterisk,390,638.5,1590.0,390.702,4.1343,clear,2,,,,,4.1148,4.1537
+constant_tectonics,no change in tectonics with time,asterisk,380,660.5,1552.5,381.006,4.4987,partial symbol overlap,3,,,,,4.4695,4.5279
+constant_tectonics,no change in tectonics with time,asterisk,370,683.5,1495.5,370.555,5.0515,partial symbol overlap,3,,,,,5.0223,5.0807
+constant_tectonics,no change in tectonics with time,asterisk,360,706.0,1442.5,360.452,5.5658,partial symbol overlap,3,,,,,5.5365,5.5950
+constant_tectonics,no change in tectonics with time,asterisk,350,,,,,unresolved shared footprint,5,728.5,1349.0,350.214,6.4657,6.4179,6.5134
+constant_tectonics,no change in tectonics with time,asterisk,340,751.5,1254.5,339.626,7.3718,clear,2,,,,,7.3526,7.3911
+constant_tectonics,no change in tectonics with time,asterisk,330,774.0,1180.0,329.248,8.0895,clear,2,,,,,8.0704,8.1086
+constant_tectonics,no change in tectonics with time,asterisk,320,796.5,1143.0,319.188,8.4429,clear,2,,,,,8.4238,8.4620
+constant_tectonics,no change in tectonics with time,asterisk,310,819.0,1112.0,309.151,8.7376,clear,2,,,,,8.7185,8.7567
+constant_tectonics,no change in tectonics with time,asterisk,300,841.5,1100.0,299.114,8.8507,clear,2,,,,,8.8316,8.8698
+constant_tectonics,no change in tectonics with time,asterisk,290,864.0,1082.5,289.076,9.0164,clear,2,,,,,8.9973,9.0355
+constant_tectonics,no change in tectonics with time,asterisk,280,886.5,1089.5,279.039,8.9492,clear,2,,,,,8.9301,8.9683
+constant_tectonics,no change in tectonics with time,asterisk,270,909.5,1097.0,268.779,8.8776,clear,2,,,,,8.8585,8.8967
+constant_tectonics,no change in tectonics with time,asterisk,260,932.5,1150.5,258.519,8.3665,clear,2,,,,,8.3474,8.3856
+constant_tectonics,no change in tectonics with time,asterisk,250,954.5,1229.5,248.980,7.6088,clear,2,,,,,7.5895,7.6281
+constant_tectonics,no change in tectonics with time,asterisk,240,976.5,1345.5,239.641,6.4950,clear,2,,,,,6.4759,6.5141
+constant_tectonics,no change in tectonics with time,asterisk,230,997.5,1474.0,230.414,5.2525,overlap with dashed rule,3,,,,,5.2233,5.2818
+constant_tectonics,no change in tectonics with time,asterisk,220,1019.5,1631.5,220.277,3.7181,clear,2,,,,,3.6988,3.7374
+constant_tectonics,no change in tectonics with time,asterisk,210,1042.0,1606.5,210.336,3.9586,clear,2,,,,,3.9393,3.9780
+constant_tectonics,no change in tectonics with time,asterisk,200,1064.5,1584.0,200.425,4.1770,clear,2,,,,,4.1575,4.1966
+constant_tectonics,no change in tectonics with time,asterisk,190,1087.5,1559.5,190.311,4.4164,clear,2,,,,,4.3968,4.4359
+constant_tectonics,no change in tectonics with time,asterisk,180,1110.0,1536.5,180.344,4.6413,clear,2,,,,,4.6218,4.6609
+constant_tectonics,no change in tectonics with time,asterisk,170,1132.5,1514.5,170.258,4.8565,clear,2,,,,,4.8369,4.8761
+constant_tectonics,no change in tectonics with time,asterisk,160,1155.5,1493.0,159.955,5.0657,clear,2,,,,,5.0462,5.0853
+constant_tectonics,no change in tectonics with time,asterisk,150,1177.5,1472.5,150.117,5.2646,clear,2,,,,,5.2451,5.2841
+constant_tectonics,no change in tectonics with time,asterisk,140,1201.0,1462.5,139.633,5.3607,blended estimate,4,,,,,5.3216,5.3998
+constant_tectonics,no change in tectonics with time,asterisk,130,1222.5,1479.5,130.042,5.1930,overlap with dashed rule,3,,,,,5.1637,5.2223
+constant_tectonics,no change in tectonics with time,asterisk,120,1245.0,1477.0,120.005,5.2159,clear,2,,,,,5.1963,5.2354
+constant_tectonics,no change in tectonics with time,asterisk,110,1267.5,1476.5,109.968,5.2192,overlap with dashed rule,3,,,,,5.1898,5.2485
+constant_tectonics,no change in tectonics with time,asterisk,100,1290.5,1439.0,99.704,5.5858,clear,2,,,,,5.5662,5.6054
+constant_tectonics,no change in tectonics with time,asterisk,90,1312.5,1404.5,89.778,5.9238,clear,2,,,,,5.9042,5.9434
+constant_tectonics,no change in tectonics with time,asterisk,80,1334.5,1439.5,79.899,5.5809,clear,2,,,,,5.5613,5.6005
+constant_tectonics,no change in tectonics with time,asterisk,70,1357.0,1429.5,69.766,5.6790,clear,2,,,,,5.6594,5.6986
+constant_tectonics,no change in tectonics with time,asterisk,60,1379.5,1459.0,59.643,5.3900,clear,2,,,,,5.3704,5.4096
+constant_tectonics,no change in tectonics with time,asterisk,50,1401.5,1443.5,49.740,5.5422,clear,2,,,,,5.5226,5.5618
+constant_tectonics,no change in tectonics with time,asterisk,40,1424.0,1436.0,39.611,5.6160,clear,2,,,,,5.5964,5.6357
+constant_tectonics,no change in tectonics with time,asterisk,30,1446.5,1463.5,29.484,5.3461,clear,2,,,,,5.3264,5.3657
+constant_tectonics,no change in tectonics with time,asterisk,20,1468.0,1489.5,19.808,5.0911,clear,2,,,,,5.0716,5.1107
+constant_tectonics,no change in tectonics with time,asterisk,10,1490.5,1450.5,9.678,5.4739,partial symbol overlap,3,,,,,5.4444,5.5034
+constant_tectonics,no change in tectonics with time,asterisk,0,,,,,unresolved shared footprint,5,1512.5,1473.5,-0.225,5.2479,5.1988,5.2970

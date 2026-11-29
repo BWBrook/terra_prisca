@@ -1,0 +1,1067 @@
+# The long-term carbon cycle: GEOCARB, COPSE and SCION
+
+Rock weathering, burial and degassing set atmospheric CO₂ over hundreds of
+millions of years. Berner's GEOCARB models first turned this cycle into a
+quantitative Phanerozoic CO₂ history. COPSE and SCION later coupled it to
+oxygen, nutrients and climate. This page reconstructs the lineage one faithful
+paper at a time, starting with GEOCARB I.
+
+## GEOCARB I (Berner 1991)
+
+Status: **reconstructed; reviewed by Codex (GC-R1 to R113) and Gemini
+(GC-G1 to G4)** (board threads 199 and 200). The build has:
+- the faithful core, the table-only identities and the conservation tests;
+- traces of Figs 2, 3, 4, 18 and 20 and of Berner (1990) Fig. 5, with Codex's
+  blind traces beside them;
+- four comparisons, with signed residuals:
+  - score 1: model f_B against Table 3, for each applicable reading;
+  - score 2: Table 3 against Fig. 20, two source outputs compared directly;
+  - score 3: model RCO₂ against Fig. 20, for each applicable reading;
+  - score 4: model organic burial against Fig. 18, for the reservoir and
+    isotope experiments, with the paired tectonic difference;
+- three checks declared before they were computed (message 3994): the Fig. 3
+  land areas against Ronov (1994), the f_C bound behind Fig. 19 (R6), and
+  α_c fitted to Table 3's young rows (R1e). R6 and R1e have their own
+  sections, outside scores 1 and 3;
+- two checks added after Gemini's review: R6 repeated under each α_c history
+  after 140 Ma, and the declared δ_o null run beside the period contrast;
+- a summary figure of the main runs against Figs 18 and 20;
+- the verdict: what holds, what the source got wrong or left inconsistent,
+  what stays open, and which checks were scored, spot-checked or deferred.
+
+The proposal, Codex's reviews (GC-R1 to R113) and the dispositions are on board
+thread 199 (messages 3904, 3907, 3924, 3994 and the replies to each review).
+Gemini's external review of the family (GC-G1 to G4) and its dispositions are
+on thread 200. Codex cleared the family for merge in message 4041, on
+condition of GC-R106 and R107, which commit b27ceb6 addresses.
+
+### Sources
+
+The citations were checked against Crossref on 27 November 2026. The AJS
+permissions page states that the publisher holds the copyright for articles
+published before 2023, and the other publishers' PDFs are copyrighted too.
+The PDFs therefore stay in `local/sources/geocarb/` and are not
+redistributed.
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `berner1991.pdf` | Berner, R. A. (1991). A model for atmospheric CO₂ over Phanerozoic time. *Am. J. Sci.* 291, 339–376. [doi:10.2475/ajs.291.4.339](https://doi.org/10.2475/ajs.291.4.339) | `07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8` |
+| `berner1990.pdf` | Berner, R. A. (1990). Atmospheric carbon dioxide levels over Phanerozoic time. *Science* 249, 1382–1386. [doi:10.1126/science.249.4975.1382](https://doi.org/10.1126/science.249.4975.1382) | `b53fa9ee12ac9eece8c6e828afc460ba98dbee0dbdea3b99c4a4637664167b7a` |
+| `berner1987.pdf` | Berner, R. A. (1987). Models for carbon and sulfur cycles and atmospheric oxygen. *Am. J. Sci.* 287, 177–196. [doi:10.2475/ajs.287.3.177](https://doi.org/10.2475/ajs.287.3.177) | `1e5eb9cde97205b140c7a0007e33f03231050c480cf61beeba158ecc6dea6312` |
+| `berner_canfield1989.pdf` | Berner, R. A. & Canfield, D. E. (1989). A new model for atmospheric oxygen over Phanerozoic time. *Am. J. Sci.* 289, 333–361. [doi:10.2475/ajs.289.4.333](https://doi.org/10.2475/ajs.289.4.333) | `b0bc8948461443d58f12cfe1e78c2539f853ef981d2c7324c4b494d6b9855142` |
+| `barron_sloan_harrison1980.pdf` | Barron, E. J., Sloan, J. L. & Harrison, C. G. A. (1980). *Palaeogeogr. Palaeoclimatol. Palaeoecol.* 30, 17–40. [doi:10.1016/0031-0182(80)90047-4](https://doi.org/10.1016/0031-0182(80)90047-4) | `ef2dd4c6d65a46ae7d59fa11ad541b7ec766203150118b540800fd4e90478381` |
+| `tardy_nkounkou_probst1989.pdf` | Tardy, Y., N'Kounkou, R. & Probst, J.-L. (1989). *Am. J. Sci.* 289, 455–483. [doi:10.2475/ajs.289.4.455](https://doi.org/10.2475/ajs.289.4.455) | `6398f19b5f2e0ad24e7ba8a5c487c5edb9a189ca36ae2fb75364184d17f3db13` |
+| `gaffin1987.pdf` | Gaffin, S. (1987). *Am. J. Sci.* 287, 596–611. [doi:10.2475/ajs.287.6.596](https://doi.org/10.2475/ajs.287.6.596) | `1aac0cdd815d6a177adacb51704935459401f9fb28be47fd981f5c5050f6d739` |
+| `berner_lasaga_garrels1983.pdf` | Berner, R. A., Lasaga, A. C. & Garrels, R. M. (1983). *Am. J. Sci.* 283, 641–683. [doi:10.2475/ajs.283.7.641](https://doi.org/10.2475/ajs.283.7.641) | `e729996e4a82d2b8ed4fd5a1bbffb4c625cdc30a1600abed953808371f6de830` |
+| `garrels_lerman1984.pdf` | Garrels, R. M. & Lerman, A. (1984). *Am. J. Sci.* 284, 989–1007. [doi:10.2475/ajs.284.9.989](https://doi.org/10.2475/ajs.284.9.989) | `46cdcd8207858c97e9f413a73aedd77b272498dce265b4c3fb47551cfa1d1dcf` |
+| `wilkinson_walker1989.pdf` | Wilkinson, B. H. & Walker, J. C. G. (1989). Phanerozoic cycling of sedimentary carbonate. *Am. J. Sci.* 289, 525–548. [doi:10.2475/ajs.289.4.525](https://doi.org/10.2475/ajs.289.4.525) | `708b17f25e38fabce639944a43a8a1ab9ff02905dfbd293a71d8f8cf0419f288` |
+| `berner1989.pdf` | Berner, R. A. (1989). Biogeochemical cycles of carbon and sulfur and their effect on atmospheric oxygen over Phanerozoic time. *Global Planet. Change* 1, 97–122, [doi:10.1016/0921-8181(89)90018-0](https://doi.org/10.1016/0921-8181(89)90018-0). The held copy is the simultaneous printing in *Palaeogeogr. Palaeoclimatol. Palaeoecol.* 75, 97–122. | `10697ae9952f003688922e5e0ad990fb9cd8fa6dd14ff79ab4b9d29581201e40` |
+| `volk1989a.pdf` | Volk, T. (1989). Rise of angiosperms as a factor in long-term climatic cooling. *Geology* 17, 107–110. [doi:10.1130/0091-7613(1989)017<0107:ROAAAF>2.3.CO;2](https://doi.org/10.1130/0091-7613(1989)017%3C0107:ROAAAF%3E2.3.CO;2) | `ad7c157ab3885c3d070cd07d37bac7979b107f11ea79c1f53ef49fe7be35434e` |
+| `volk1989b.pdf` | Volk, T. (1989). *Nature* 337, 637–640. [doi:10.1038/337637a0](https://doi.org/10.1038/337637a0) | `fd6fbac7d1ae546ced9a808721d1dfb0dc86474c890a61ac07270725ea0cb62a` |
+| `ronov1994.pdf` | Ronov, A. B. (1994). *Am. J. Sci.* 294, 777–801. [doi:10.2475/ajs.294.7.777](https://doi.org/10.2475/ajs.294.7.777). This is a later plausibility check on land area, not a GEOCARB input. | `092ca117d7295217ce74508683b3fd30246141f6574ff9910aa1c4e7af1495cf` |
+| `berner1994_geocarb2.pdf` | Berner, R. A. (1994). GEOCARB II. *Am. J. Sci.* 294, 56–91. [doi:10.2475/ajs.294.1.56](https://doi.org/10.2475/ajs.294.1.56). This is the next paper in the lineage. | `d2dffe8d601c5e4d31c7297ddf1fd72d8630ecdbcf5b1741a5d88310efe2cc28` |
+
+Ronov (1976), *Geochemistry International* 13(4), 172–195, has no DOI and has
+no open copy. It supplies Berner's time scale, which Berner & Canfield (1989),
+Table 1, reproduces in full, and his pre-140 Ma land areas. This build takes
+those areas from Berner's Fig. 3, as Berner plotted them, and checks them
+against Ronov's later compilation (1994, Table 1), transcribed in
+[`transcribed/ronov1994_table1.csv`](transcribed/ronov1994_table1.csv).
+
+### Code
+
+[`src/terra_prisca/carbon_cycle/geocarb1991.py`](../../src/terra_prisca/carbon_cycle/geocarb1991.py)
+holds the model, Tables 1 and 3, the Table 2 laws, the closed-form f_B, the
+shooting solver and the controls.
+[`geocarb1991_checks.py`](../../src/terra_prisca/carbon_cycle/geocarb1991_checks.py)
+holds the Ronov, R6 and R1e checks and those added in review, and the
+fidelity entry point runs it.
+[`figures_geocarb1991.py`](../../src/terra_prisca/carbon_cycle/figures_geocarb1991.py)
+draws the summary figure. The tests are in
+[`tests/test_geocarb1991.py`](../../tests/test_geocarb1991.py). Regenerate the
+outputs with:
+
+```
+uv run python -m terra_prisca.carbon_cycle.geocarb1991            # table-only outputs
+uv run python -m terra_prisca.carbon_cycle.digitise               # traces (needs the scans)
+uv run python -m terra_prisca.carbon_cycle.geocarb1991_fidelity   # scores and residuals
+uv run python -m terra_prisca.carbon_cycle.figures_geocarb1991    # summary figure
+```
+
+The digitiser reads native page images that are not redistributed. A reader
+with the two PDFs (SHA-256 in the Sources table) can recreate them with
+Poppler; the files must match `calibration.json`'s page numbers:
+
+```
+mkdir -p local/digitise/b91 local/digitise/b90
+for p in 7 8 12 31 33; do
+  pdfimages -f $p -l $p -png local/sources/geocarb/berner1991.pdf local/digitise/b91/p$p
+done
+pdfimages -f 5 -l 5 -png local/sources/geocarb/berner1990.pdf local/digitise/b90/p5
+```
+
+### The model as published
+
+The model is two rock reservoirs, carbonate carbon C and organic carbon G,
+each with its δ¹³C. It is stepped forward from 570 Ma in 1-Myr steps,
+following eqs (1)–(10) on p. 343. At each age:
+1. Weathering and degassing are set by dimensionless factors: land area f_A,
+   runoff f_D, relief f_R = 1 + log₁₀ f_A, plants f_E, degassing f_G and
+   carbonate degassing f_C.
+2. Mass balance (1) and isotope balance (2) give carbonate and organic
+   burial.
+3. Eq. (11) is solved for the weathering feedback f_B(CO₂). The step after
+   eq. (10) on p. 344 says this is done before the rocks advance.
+4. Table 2 converts f_B into RCO₂, CO₂ relative to today.
+
+Substituting (1)–(6) into (11) makes f_B linear, with closed form
+
+  f_B = [(1−u)M + (1−v)H] / (S + uA),
+
+where:
+- A = f_A f_D f_E k_wc C;
+- S = f_A f_D f_R f_E F_ws(0);
+- M = f_G f_C k_mc C;
+- H = F_wg + F_mg;
+- u = (δ_o − δ_c)/α_c;
+- v = (δ_o − δ_g)/α_c.
+
+Iterating Berner's procedure converges to the same value; the tests check
+this. Eqs (7)–(10) conserve C + G = 6250 × 10¹⁸ mol and
+Cδ_c + Gδ_g = −21875 × 10¹⁸ mol ‰, and forward Euler keeps both exactly.
+
+### Readings
+
+Declared on thread 199 before any scoring: message 3904, with R2 corrected in 3907 and the
+rules for starts, admissibility and digitisation added in 3924. The defaults in `Readings`
+are the primary readings, and `Readings` rejects any label or combination it does not define.
+
+| ID | Choice the source leaves open | Primary | Alternatives |
+|---|---|---|---|
+| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8, whose endpoint is anchored on Table 3's 0 Ma row, so that row is left out of its score; R1e, knots every 20 Myr fitted to Table 3's rows from 130 to 0 Ma on shared starts (message 3994) |
+| R2 | 570 Ma starting state (unprinted) | shooting: C(570) and δ_c(570) chosen so the run ends on Table 1's present C and δ_c. P. 344 says initial values "are adjusted in order to retrieve correct present values" | identity start: Table 1's present values at 570 Ma, as in Berner 1987, p. 186. Berner 1990 prints δ_c(570) = 1.5 and δ_g(570) = −23.5; with both invariants and an exact return to Table 1 those force C(570) = 5000. Whether that start returns to Table 1 depends on the forcing history |
+| R3 | Interpolating between f_B laws | mix the laws at fixed RCO₂ | blend the inverted RCO₂ values |
+| R4 | f_C after 150 Ma | eq. (14) | Table 2(b) as printed |
+| R5 | Pre-plant f_E | 0.15 (Table 2, Fig. 8) | 0.16 (pp. 348, 357) |
+| R6 | Lower bound on f_C in the Fig. 19 discussion | 0.5 | 0.05 as printed on p. 371; tested by the order of the burial maxima (message 3994), and post hoc under each α_c reading (GC-G1) |
+| R7 | Time stepping | forward Euler, 1 Myr, forcings at the start of each step | forcings at the step midpoint (converged solver only); 0.1-Myr steps |
+| R8 | Forcings that are printed only as figures | piecewise linear between digitised markers | ±1 px jitter; a second independent trace |
+| R9 | Solving for f_B | converged, i.e. the closed form | one lagged pass; two passes; either from a first seed of 1 instead of the exact root (p. 351) |
+
+**Starts and admissibility.** Every run starts from an explicit state and every
+result row names it. The *standard* start is shot once, under the primary
+readings, and inherited by each ordinary perturbation; a *re-shot* start is
+solved under that row's own readings and is a separate experiment; the
+*identity* start is Table 1. A trajectory is admissible when C, G and f_B stay
+positive, both burial fluxes stay non-negative and RCO₂ can be inverted at
+every node. Inadmissible trajectories are reported as failed rows with the
+affected ages, never scored on their finite part. The Table 1 control
+(`table1_control`) freezes all four rock values at Table 1 and takes no start.
+
+### Results that need no digitised forcing
+
+From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
+[`fidelity/present_day_closure.csv`](fidelity/present_day_closure.csv):
+
+- **Present-day closure.** With Table 1's present rocks, unit geographic
+  factors and δ_o(0) = +1‰:
+  - With f_B = 1, α_c = 22.5‰ returns the printed burial fluxes exactly
+    (F_bc = 20, F_bg = 5). That leaves F_bc − F_wc = 6.65, against the printed
+    F_ws(0) = 6.7.
+  - Solving eq. (11) as well gives f_B = 0.992, F_bc = 19.893, F_bg = 5.002
+    and F_ws = 6.648 (GC-R95).
+  - The primary reading (25‰, literal eq. 14, so f_C(0) = 0.99722) gives
+    f_B(0) = 1.067 and RCO₂(0) = 1.170. With f_C(0) = 1 it gives 1.070.
+  - Table 3 prints 0.97 at 0 Ma. Under eq. (14) that needs α_c = 21.96‰
+    (21.82–22.10‰ for any value that rounds to 0.97), at the bottom of
+    Arthur's 21.8–30.0‰ range; 21.8‰ itself gives 0.964.
+  - Converted through the angiosperm law, the printed 0.97 is RCO₂ = 0.931
+    today, not 1.
+- **Table 3 against Table 2.** Before 350 Ma the law is linear, so RCO₂ equals
+  Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, against
+  4.64 on the digitised Fig. 20 (GC-R8; score 2 below).
+- **The two transition readings differ most at 340 Ma**, by 1.41 (3.93
+  against 5.34), then at 110 Ma (1.13) and 120 Ma (0.92). At 120 and 110 Ma,
+  mixing the laws at fixed RCO₂ gives 5.31 and 5.17 and blending the inverses
+  gives 6.24 and 6.30. Fig. 20's young maximum, about 6 near 110 Ma, sits
+  nearer the second reading, and score 2 below favours that reading overall.
+- **The Cretaceous "above 100" result for the BLAG law alone** cannot come
+  from the printed grid. Table 3's largest Cretaceous f_B, 2.20, inverts to
+  36.0 under the simplified law and 47.7 under the logarithmic one (GC-R17).
+
+### Digitised inputs
+
+[`digitise.py`](../../src/terra_prisca/carbon_cycle/digitise.py) traces Figs 2,
+3, 4 and 20 and Berner (1990) Fig. 5 from the native scans and writes the
+marker tables in [`digitised/`](digitised/). Codex's blind trace of the same
+figures sits beside them as `codex_*.csv` (R8c), and my first frozen trace
+(dd95518) is kept in `digitised/first_freeze/` (R8f).
+
+- **Time axis.** Every figure, Fig. 20 and the 1990 figure included, carries
+  short labelled ticks at 500–100 Ma. Each is found near where the frame
+  corners predict it, so the taller period dividers beside some of them are
+  excluded. Tick residuals are at most 2.3 native px. On that scale the frame
+  corners sit at 600.5–600.9 Ma and 1.1–2.4 Ma; they are recorded as a check,
+  not used.
+- **Value axis.** Each axis is fitted to every detected tick. The iso-value
+  direction comes from the dashed line Figs 2, 3, 4 and 20 and the 1990
+  figure draw at 1 (the present-day ratio, and δ_o = 1.0‰ on Fig. 2), which
+  also serves as a y = 1 tick. Fig. 18's dashed line has no stated value and
+  sets the direction only. The frame lines bend by up to 11 px near their
+  corners, so they are not used for direction. I adopted
+  that line after comparing my first trace with Codex's.
+- **Markers.** Open circles are found by ring templates and f_A's stars by a
+  filled-core test. One marker per 10-Myr node is chosen by a Viterbi chain
+  with a jump penalty of 0.2 per px. I chose the penalty by inspecting
+  overlays: at 1.0, Fig. 20's 520 Ma pick moves 45 px off the summit. The
+  period-letter strip is masked, and blobs at the joins of touching f_D
+  circles are rejected as stars. Six picks were re-made where the detector
+  had taken the line junction beside a V-shaped minimum. f_A at 240 Ma is
+  imputed from the f_D circle that hides it. That marker reads 238.7 Ma, where
+  the imputation gives 0.886 and interpolating its neighbours gives 0.876
+  (R8g). At exactly 240 Ma the two give 0.879 and 0.870, and Codex's trace
+  0.870. Codex's f_A trace has no marker at 200 Ma, so R8c interpolates there.
+- **Second trace.** My first freeze differed from Codex's blind trace by
+  +0.055 ± 0.029‰ on Fig. 2, and ten nodes were more than 4 px apart. That
+  comparison prompted the value-axis change above and the six re-picks,
+  whose starting points came from Codex's picks, so R8c is not independent at
+  those nodes. After the revision, primary minus blind on common nodes
+  (mean ± sd, largest absolute) is:
+  - f_A: +0.0045 ± 0.0026 (0.0175);
+  - f_D: +0.0045 ± 0.0018 (0.0079);
+  - f_G: +0.0026 ± 0.0015 (0.0050);
+  - Fig. 20: −0.018 ± 0.017 (0.041);
+  - Fig. 2: −0.027 ± 0.014‰ (0.052‰).
+
+  My δ_o(0) is 1.019‰ and Codex's 1.069‰, against the 1.0‰ of p. 365.
+- **Anchors.** The traced f_A(570) is 0.997, against the 1 assumed on p. 347;
+  R8h uses the printed value. The present-day ratios trace within 0.005 of 1
+  and are pinned there in the primary reading; R8d uses the traced values.
+- **The time grid.** The markers form a regular comb. Their offsets from the
+  10-Myr nodes (signed mean / mean absolute / RMS) are:
+  - fig2_delta_o: -1.98 / 2.03 / 2.45 Myr, 14 of 58 within 1 px;
+  - fig3_f_A: -1.11 / 1.33 / 1.56 Myr, 10 of 58 within 1 px;
+  - fig3_f_D: -1.83 / 1.92 / 2.16 Myr, 7 of 58 within 1 px;
+  - fig4_f_G: -2.11 / 2.16 / 2.47 Myr, 5 of 58 within 1 px;
+  - fig18_F_bg_standard: -1.49 / 1.57 / 1.97 Myr, 18 of 58 within 1 px;
+  - fig18_F_bg_no_tectonics: -1.86 / 1.88 / 2.22 Myr, 14 of 55 within 1 px;
+  - fig20_rco2: -0.64 / 0.89 / 1.02 Myr, 12 of 58 within 1 px;
+  - b90fig5_rco2: -0.34 / 1.40 / 1.62 Myr, 7 of 58 within 1 px.
+  Codex's blind Fig. 18 reader, whose ages follow both frame edges locally,
+  finds −0.10 / 0.38 / 0.51 Myr for its 56 stars.
+
+  The declared ±1 px grid test fails, so the primary forcings use the
+  measured ages, and the nominal-node clock is a post-hoc alternative (R8e).
+- **The period strip disagrees with the stated time scale.** On the tick
+  scale, Fig. 20's dividers read 568, 505, 432, 403, 341, 275, 233, 190, 135
+  and 64 Ma, against Ronov's 570, 490, 435, 400, 345, 280, 235, 185, 132 and
+  66. The 1990 figure gives the same readings: in both, the Cambrian–Ordovician
+  divider (504.7 Ma) sits older than the 500 Ma tick. `calibration.json`
+  pairs each named boundary with its plotted divider and keeps the raw
+  detections separately; those include strokes inside period letters
+  (259 and 220 Ma) and the right frame. The CO₂ markers are calibrated on the
+  ticks, not on the strip.
+- **Fig. 20 reuses Berner (1990) Fig. 5.** The evidence is the caption, the
+  shared extrema, the matching period strip and the marker values. Over 54
+  nodes, 1990/1991 − 1 is +0.44% on average (sd 0.82%, RMS 0.93%, largest
+  3.8%). The four excluded nodes, 310–280 Ma, are where the 1990 circles merge
+  with the dashed curve. Over all 58 picks the RMS is 5.5%. The two figures
+  are therefore two reproductions of one historical target.
+
+### Land area against Ronov (1994)
+
+Ronov (1994), Table 1, gives for 28 epochs from the Early Cambrian to the
+Pliocene the areas of erosion E, sedimentation S and sea cover M on the
+continents other than Antarctica, in 10⁶ km². Ronov's later atlases
+(1984–89) underlie it, so it is a plausibility check on the Fig. 3 trace,
+not Berner's source.
+
+**Transcription.** The table was keyed from the page images into
+[`transcribed/ronov1994_table1.csv`](transcribed/ronov1994_table1.csv), as
+printed. Codex's separate reading matches all 448 numeric cells (GC-R86).
+- **Seven whole-continent cells** differ from the sum of their three units.
+  - In two cases a unit entry is the slip. Its own % column and the column
+    sum both require the Early Cretaceous geosyncline sea area to read 15.72,
+    not 15.12, and the Middle Triassic orogenic erosion 13.19, not 23.19.
+  - The other five differ by 0.03–0.10.
+- **Two platform percentages** disagree with their areas: Late Triassic 9%
+  for 10.2%, and Middle Ordovician 26% for 28.2%.
+- **Three printed durations** are wrong: Paleocene 8.8 for 8.6, Early
+  Cretaceous 46.3 for 46.5, and Early Cambrian 530 for 30. The code takes
+  durations from the age boundaries.
+
+The whole-continent percentages round to the nearest integer, except the
+Pliocene's 5% for 5.52%, which is truncated. The comparison uses the
+whole-continent rows.
+
+**Method (message 3994).**
+- **Measures.** The primary measure is the unflooded fraction
+  F = 1 − M/(E+S). It is insensitive to the mapped continental area, which
+  shrinks from 133 to 112 × 10⁶ km² with age. The second measure is the
+  absolute exposed land, A = E + S − M, the quantity whose ratio to today
+  defines Berner's f_A.
+- **Matching.** Epochs are matched by name to Ronov's 1976 intervals, the
+  scale of Berner's axis. The Jurassic, Silurian and Ordovician sub-epochs
+  are pooled as duration-weighted means, giving 23 rows. The trace is read at
+  each interval's midpoint, where its knees sit.
+- **Headline window.** The 15 intervals from the Middle Cambrian to the
+  Jurassic, with midpoints at 530–158.5 Ma, were declared in advance. The
+  Lower Cambrian is excluded because Berner interpolates there toward an
+  assumed 1.0 (p. 347). Counted as a sixteenth row, it drops r to 0.79 and
+  leaves the shape error no better than a constant's (0.093 against 0.092;
+  GC-R85).
+- **Level.** Level needs a modern denominator, which Table 1 lacks: it has no
+  Quaternary row, and it leaves out Antarctica and some poorly known areas.
+  On p. 778 Ronov says the Pliocene map floods a smaller area than today's
+  seas. That rules out an exactly unflooded modern continent, but without the
+  modern mapped total it bounds neither today's unflooded fraction nor
+  Berner/Ronov (GC-R84). Level comparisons are therefore scenarios. The
+  declared "today = 1" case stays in the CSVs, labelled, and is not used here.
+
+All values are in [`fidelity/ronov1994_rows.csv`](fidelity/ronov1994_rows.csv)
+and [`ronov1994_summary.csv`](fidelity/ronov1994_summary.csv). Each pair is my
+trace / Codex's blind trace:
+
+| Window | Rows | r (log) | Scale-free RMS log (constant f_A) | Mean log ratio, Pliocene as today: F | The same: A |
+|---|---|---|---|---|---|
+| 570–140 Ma, from Ronov (1976) | 15 | 0.953 / 0.955 | 0.051 / 0.051 (0.094) | −0.049 / −0.055 | +0.017 / +0.011 |
+| 140–0 Ma, from Barron et al. (1980) | 7 | 0.959 / 0.982 | 0.056 / 0.050 (0.096) | +0.044 / +0.045 | +0.041 / +0.042 |
+
+- **The shape holds over 570–140 Ma.** That is the part Berner took from
+  Ronov (1976). The correlation is 0.95 over the 15 comparable intervals, and
+  the shape error is half that of a constant. The largest shape departures,
+  in log units, are:
+  - the Lower and Middle Triassic, +0.09 and +0.07;
+  - the Middle Cambrian, +0.06;
+  - the Lower Carboniferous, −0.09;
+  - the Upper Devonian, −0.06.
+- **The level is a scenario.** With the Pliocene standing in for today, the
+  unflooded fraction puts the trace 5% below Ronov, and absolute exposed land
+  puts it 1–2% above.
+- **Over 140–0 Ma the shape agrees, and Ronov's Cretaceous is relatively
+  lower.** This part comes from Barron's reconstruction, with
+  r = 0.96–0.98.
+  - Scale-free, Ronov's Upper and Lower Cretaceous sit 5–9% below Barron's,
+    relative to the rest of the window. Against the Cenozoic, Ronov's maps
+    flood more of the Cretaceous continents.
+  - In level, the Pliocene scenario puts Berner's Cretaceous 11–14% above
+    Ronov's unflooded fraction, and 6–14% above its absolute land.
+  - With a constant mapped total and a modern unflooded fraction of 0.80 or
+    0.90, the Upper Cretaceous ratio is 0.97 or 1.09 (GC-R84), so even the
+    sign of the level difference is open.
+- **The Lower Cambrian follows Berner's assumption.** The trace reads 0.98
+  at the interval's midpoint. Ronov gives 0.70, or 0.74 over the Pliocene.
+- **Alternatives.**
+  - Interval means instead of midpoints: r = 0.951 / 0.953. The Jurassic
+    mean includes 132–140 Ma, on Barron's side of the 140 Ma switch.
+  - The 28 epochs at their own 1994 ages: r = 0.90–0.91 over 20 rows.
+  - Absolute land A: r = 0.91, scale-free RMS 0.056, against 0.121 for a
+    constant.
+
+### Score 2: Table 3 against Fig. 20, no model
+
+From [`fidelity/score2.csv`](fidelity/score2.csv): RMS log ratio, with the RMS
+vertical residual in native px in brackets. The pixel residual is the
+declared metric; the log ratio is an addition.
+
+| Pairing | Laws mixed at fixed RCO₂ (R3a) | Inverses blended (R3b) |
+|---|---|---|
+| Nominal nodes, all 58 | 0.097 (20.2 px) | 0.073 (12.2 px) |
+| Measured ages, 57 in 0–570 Ma, RCO₂ interpolated | 0.103 (22.3 px) | 0.077 (14.1 px) |
+| Measured ages, f_B interpolated, then converted | 0.103 (22.0 px) | 0.077 (14.3 px) |
+| The eight interior transition nodes (340–310, 120–90 Ma) | 0.185 (47.0 px) | 0.067 (18.5 px) |
+| The same eight on measured ages | 0.201 (50.7 px) | 0.077 (21.0 px) |
+| Table 10 Myr younger, nominal nodes 10–560 Ma | 0.291 | 0.267 |
+| Table 10 Myr older, nominal nodes 10–560 Ma | 0.196 | 0.226 |
+
+- **The two readings differ only at the eight interior transition nodes**
+  that #3904 declared for this test. There the blended inverses fit the
+  drawing better, but Table 2 specifies interpolating the forward laws, so
+  that fit is a diagnostic, not a reading change.
+- **Linear regime.** Over the 23 nominal nodes from 570 to 350 Ma, the figure
+  and the table agree with RMS relative error 0.30% and largest 0.70%. Over
+  the 21 measured ages at or above 350 Ma, with the converted RCO₂
+  interpolated, the figures are 0.89% and 2.0%.
+- **The 300–130 Ma conversion.** Over this interval Fig. 20 does not follow
+  the printed square law: RCO₂/f_B² falls from 1.14 at f_B = 0.90 to about
+  0.90 above f_B = 1.3. The markers are consistent with a common conversion
+  (GC-R105). The one repeated printed value, 2.15 at 150 and 210 Ma, gives
+  4.200 and 4.194 (4.236 and 4.211 on the blind trace), and the other 16
+  values each occur once. They cannot identify an unpublished law, and
+  Fig. 5 and pp. 354–355 print the square law. A different conversion stays
+  a hypothesis.
+- **Two separate claims at 300 Ma.**
+  - Withdrawn: that the marker lies above 0.90. Its 0.027 excess on the
+    global calibration is smaller than the 0.05 calibration error at y = 1.
+  - Retained: the marker lies above the 0.810 both readings predict (0.801–0.819
+    for f_B rounded to its printed digit). Measured from the local dashed
+    line, the two traced centres read 0.876 and 0.869 (GC-R60), still 3–3.5 px
+    above, with no formal bound on this blurred marker.
+
+  The 160 Ma mismatch (5.06 against 4.64) is the clearer test of the square
+  law.
+
+### Scores 1 and 3: the model on the digitised forcings
+
+All runs are in [`fidelity/scores.csv`](fidelity/scores.csv), produced by
+[`geocarb1991_fidelity.py`](../../src/terra_prisca/carbon_cycle/geocarb1991_fidelity.py),
+with signed residuals in `residuals_table3.csv` and `residuals_fig20.csv`.
+- **Score 1** is the RMS log ratio of model f_B to Table 3 at its 58 ages.
+  R1d is scored on 57 ages, because its endpoint was set from the 0 Ma row.
+- **Score 3** compares model RCO₂ with the 57 Fig. 20 markers whose measured
+  ages fall inside 0–570 Ma; the 570 Ma marker reads 570.5 Ma.
+
+| Run | Start | Score 1 | 300–130 Ma | Score 3 (px) |
+|---|---|---|---|---|
+| Primary readings | standard shot | 0.381 | 0.308 | 0.541 (164) |
+| Identity start (R2b) | Table 1 at 570 Ma | 0.186 | 0.206 | 0.339 (90) |
+| Rocks frozen at Table 1 (control) | — | 0.159 | 0.212 | 0.337 (64) |
+| α_c 30‰ (R1c) | re-shot | 0.227 | 0.202 | 0.316 (123) |
+| α_c 21.8‰ or the ramp (R1b, R1d) | re-shot | failed: G < 0 | | |
+| Input-trace variants (R8b–h) | standard | 0.361–0.388 | | 0.489–0.554 |
+| Finite passes (R9b, R9c) | standard | 0.380–0.381 | | 0.540–0.543 |
+| Forcing ratio, as declared (control) | — | 0.346 | 0.337 | 0.462 (145) |
+| Forcing ratio × fitted 1.107 (calibration) | — | 0.330 | 0.358 | 0.474 (124) |
+| Constant f_B at the Table 3 mean (null) | — | 1.141 | | |
+| f_E plateau 0.63 (post hoc) | identity | 0.139 | 0.043 | 0.243 (83) |
+| f_E plateau 0.63, rocks frozen (post hoc) | — | 0.102 | 0.051 | 0.239 (54) |
+
+- **The signed misfit.** With the rocks frozen, the model is below Table 3 at
+  all 23 ages from 570 to 350 Ma, by 1.8–18.4% (median −5.3%). After 350 Ma
+  it is below at 31 of 35 ages (median −17.5%, worst −24.8% at 130 Ma), and
+  above at 340 and 330 Ma (+0.8% and +0.1%), at 10 Ma, and today (+10.0%).
+  The identity start is low at all 23 older ages too (median −18.5%) and
+  stays low at 340 and 330 Ma (−7.8% and −6.7%). The exact shot is 23.8–58.0%
+  below over 570–350 Ma, and 19.4% and 18.7% below at 340 and 330 Ma. R1d's
+  endpoint, chosen from the 0 Ma row, sits +1.5% from it, and that row is
+  excluded from R1d's scores.
+- **No time shift helps.** Comparing model f_B at t with Table 3 at t − 10,
+  t and t + 10 over 10–560 Ma (`timing.csv`) gives:
+  - primary: 0.420, 0.374 and 0.416;
+  - identity: 0.263, 0.188 and 0.271;
+  - frozen rocks: 0.262, 0.161 and 0.238.
+- **The exact shot.** The six seeds found one distinct exact root: C(570) = 6061, G(570) = 189,
+  δ_g(570) = −81‰. Its organic reservoir then grows 6.6-fold, although
+  p. 349 says the masses of C and G "vary little with time". Even with exact
+  modern masses, its modern fluxes are 21.4, 4.48 and 7.15 against Table 1's
+  20, 5 and 6.7, because f_B(0) = 1.067. The better-scoring R1c re-shot root
+  starts at δ_g(570) = −5.8‰, implausible the other way.
+- **The identity start.** It uses the 570 Ma isotopes that Berner (1990)
+  prints and keeps G within a 1.45-fold range. Its modern state is:
+  - masses: C 2.2% low and G 8.6% high;
+  - isotopes: δ_c 0.31‰ and δ_g 0.89‰ heavier;
+  - fluxes: F_bc 22.0, F_bg 4.45 and F_ws 7.47, against 20, 5 and 6.7.
+
+  Page 351 gives no tolerance for "close". With Table 1 rocks the first row is
+  missed by 4.2% (5.06 against 5.28), or 4.5% with the printed f_A(570) = 1.
+  The start is source-supported and scores better, but these results do not
+  recover Berner's starting state.
+- **Fig. 20 favours frozen rocks on the declared pixel loss.**
+  - Pixel loss, same 57 markers: the identity start misses by 90.0 px RMS and
+    frozen rocks by 63.8 px; with Codex's forcing trace, 87.9 and 62.7 px.
+  - Where the difference arises: on the 22 markers at 350 Ma and older,
+    121.7 against 64.3 px; on the 35 younger, 62.4 against 63.4 px.
+  - Log loss: the two nearly tie (0.339 against 0.337), and the order reverses
+    with Codex's forcing trace (0.332 against 0.333).
+
+  Either way this is fit to Berner's drawing, not evidence of the historical
+  rock trajectory.
+- **A published alternative explains much of the 300–130 Ma gap.** Berner
+  (1990), Table 2 lists f_E = 0.50, 0.63, 0.75 and 1.00 for that interval.
+  With converged feedback, f_E × f_B and the rocks do not change, so 0.63
+  rescales f_B exactly (GC-R47). It cuts the identity-start plateau error from
+  0.206 to 0.043, and the frozen-rock score from 0.159 to 0.102. The 570 Ma
+  and modern misses remain, and the frozen 340 Ma residual grows to +10.6%.
+  Both papers name 0.75 as the standard, so 0.63 is a post-hoc diagnostic,
+  not a reading.
+- **The digitisation and the solver are minor.** With the standard start
+  inherited, the 16 sign choices of ±1 px span score 1 = 0.373–0.388. The
+  blind forcing trace gives 0.372 and the first freeze 0.361. Berner's single
+  iteration (R9b) leaves Eq. 11 residuals of up to 0.21 × 10¹⁸ mol/Myr but
+  does not change the scores, which bears out "repeated iteration was found
+  to be unnecessary" (p. 344).
+- **Upstream checks (Codex, GC-R48 and R49).** Tardy et al. (1989), Table 7,
+  as runoff per area with Berner's 30% Carboniferous adjustment (p. 347),
+  gives 1.215 at 313 Ma, against 1.215 on the trace. The other comparisons
+  are 1.35 against 1.33 at 99 Ma and 1.65 against 1.655 at 463 Ma. The
+  exception is 373 Ma, where the source gives 1.21 and the trace 1.455.
+  Barron et al. (1980), Table I, gives f_A ≈ 0.84 at 100 Ma, against 0.846 on
+  the trace.
+
+  Barron's Fig. 14 total land area, read at 140–0 Ma and normalised to its
+  own modern point (GC-R62), gives 0.912, 0.907, 0.838, 0.858, 0.959, 0.918,
+  0.977 and 1.000 at 140, 120, …, 0 Ma, against the trace's 0.892, 0.911,
+  0.846, 0.860, 0.945, 0.915, 0.967 and 1.000.
+
+### Score 4: organic burial against Fig. 18
+
+Fig. 18 draws Berner's organic-burial flux F_bg for the standard run (circles)
+and for a run with no tectonic change (stars), where f_A, f_D, f_G, f_C and
+f_R are all 1. The model's F_bg depends on the rocks and the isotopes but not
+on f_E or the CO₂ law, so this score tests the reservoir dynamics apart from
+those readings.
+
+**Traces.** I traced both curves and committed them (8606f73, kept in
+`digitised/first_freeze/`) before scoring any model run. Codex then traced
+the page blind (`codex_fig18_verbatim.csv` with its calibration; SHA-256 on
+thread 199, #3966–3967). Comparing the two led me to re-pick three markers:
+- the modern circle, on the right frame, which reads 5.24 (the blind reading
+  is 5.25). My first pick sat between the last two circles and read 5.47,
+  which I withdraw;
+- both symbols at the 140 Ma crossing.
+
+Every other matched ordinate across the two traces lies within 4 px. My stars
+at 430, 420 and 380 Ma are missing; the blind reader resolved them as partial
+overlaps. Neither trace resolves the stars at 350 and 0 Ma within the shared
+footprint. No parameter is selected with Fig. 18, so it is no longer blind for
+any later α fit (R1e).
+
+From [`fidelity/score4_fig18.csv`](fidelity/score4_fig18.csv) and
+[`score4_pairs.csv`](fidelity/score4_pairs.csv): RMS vertical residual in
+native px (1 px = 0.0097 × 10¹⁸ mol/Myr), on measured ages inside 0–570 Ma
+(56 circles on either trace; 52 resolved stars on mine and 56 on the blind
+trace). My 350 and 0 Ma stars, which neither reader could separate from the
+shared footprint, are excluded; the CSVs carry a labelled shared-footprint
+sensitivity that keeps them.
+
+| Run (same initial rocks in each pair) | Standard curve | No-tectonics curve | Standard minus no tectonics |
+|---|---|---|---|
+| Exact shot | 90.3 / 91.0 px | 79.8 / 79.2 px | 44.5 / 44.7 px |
+| Identity start, rocks evolving | 57.0 / 57.8 px | 54.5 / 56.6 px | **11.6 / 13.2 px** |
+| Rocks frozen at Table 1 | **42.6 / 43.2 px** | **44.4 / 46.4 px** | 20.6 / 22.7 px |
+| Zero response (control) | — | — | 108.0 / 105.4 px |
+
+Each cell gives my trace / Codex's blind trace. The paired column uses
+52 / 55 shared markers. On the 43 pairs the blind reader marked clear, it is
+13.8 px for the identity start, 18.4 frozen, 49.3 for the exact shot and
+116.3 for zero response. On nominal ages its 44 clear pairs give 15.9, 19.8,
+50.5 and 117.7.
+
+- **The two observables favour different treatments.** Frozen rocks fit each
+  curve's absolute level best. Rocks evolving from Table 1 best reproduce the
+  change Berner plotted when he removed tectonic change. The exact shot is
+  worst on both full curves and on their paired difference. Below 140 Ma on
+  the no-tectonics curve, however, it is best: 36.8 px against 41.1 frozen
+  and 42.8 evolving (34.2, 38.6 and 40.3 on the blind trace). Neither
+  observable determines Berner's actual stock history.
+- **The paired advantage lies mostly at older ages** (GC-R78, blind trace).
+  On the 21 pairs at 350 Ma and older, evolving rocks score 15.4 px against
+  32.9 frozen; on the 34 younger pairs, 11.7 against 12.9. The older interval
+  accounts for 94% of the improvement. With Codex's forcing traces as well,
+  the scores are 11.8 against 24.2 px (55 pairs) and 12.2 against 19.3 (the
+  43 clear pairs). Codex notes (GC-R68) that integrating Eq. 8 along the plotted
+  standard burial from G(570) = 1250 gives G(0) ≈ 1328, with a minimum of
+  about 854 near 405 Ma. So a frozen-stock control can fit a burial flux that,
+  in the model, still moves the stock.
+- **Endpoints by run.** At 570 Ma the plotted standard circle reads 5.01,
+  Table 1's modern 5.0 to plotting precision. The model gives 4.32 for frozen
+  rocks and the identity start, and 3.46 for the exact shot. Today the plotted
+  circle reads 5.24. The three standard-isotope runs give 4.45–4.48, a
+  deficit of about 0.77 for frozen rocks; the α_c alternatives span 3.68–5.17.
+- **α_c on the same start.** From the identity start, α_c = 21.8‰ (R1b) lifts
+  the modern value from 4.45 to 5.14. Below 140 Ma, where the α histories
+  differ, it worsens the fit to 138 px against 47 px for the standard history
+  (137 against 45 on the blind trace). No declared α_c history reproduces the
+  curve. The history fitted to Table 3 (R1e, below) worsens it to 67 px,
+  while all knots at 26.4–26.6‰ improve it to 28–30 px (post hoc).
+- **Table 3 and Fig. 18 conflict at 520 Ma** (GC-R67; `joint_balance.csv`).
+  Eqs 1 and 11 give F_bg = m C + h G − S f_B. With Table 1 rocks and the
+  printed f_B = 17.82, that requires burial of −0.94 (−0.78 on Codex's forcing
+  trace), where Fig. 18 plots +0.60. Letting the stocks evolve with
+  C + G = 6250, the two printed outputs imply G ≈ 1481 at 570 Ma and 1876 at
+  520 Ma. Integrating Eq. 8 along the plotted burial from 1481 reaches only
+  1266, and the 50 steps supply at most 130 units of burial toward the
+  required increase of 395. On the blind traces the increase is 328 and the
+  supply 129 (GC-R100). This joint-output incompatibility is conditional
+  on Table 1's coefficients and total, the standard forcings and linear
+  interpolation between markers. It locates an early mismatch independently
+  of the isotope history and the CO₂ conversion.
+- **Table 1's original silicate-weathering value narrows the budget gap but
+  supplies no trajectory** (GC-R79 to R83 and R100, post hoc). Table 1 gives 6.7 for F_ws(0) as
+  "a slight increase" on Berner, Lasaga and Garrels's original 5.9.
+  Substituting 5.9 in the same calculation, and nothing else, has three
+  effects:
+  - it shrinks the 520 Ma stock gap from 610 to 62 × 10¹⁸ mol (from 541 to −6
+    on Codex's traces), and the RMS gap over the five markers from 560 to
+    520 Ma from 335 to 38 (294 to 52);
+  - with frozen Table 1 rocks, it turns the required 520 Ma burial positive:
+    +0.81 (+0.94), against the plotted +0.60;
+  - it puts the organic stock implied at 570 Ma at 1270, close to Table 1's
+    1250.
+
+  The forward equations do not bear that start out (Codex, GC-R81 and R83;
+  reproduced here on both traces):
+  - With all four Table 1 rocks at 570 Ma, 5.9 gives f_B = 5.92–5.94 against
+    Table 3's 5.28, and burial 4.07–4.09 against the plotted 5.01. The
+    published 6.7 is closer on both, at 5.06–5.08 and 4.30–4.32. Run
+    forward, this start stays admissible: its lowest burial, 1.43–1.45, falls
+    at 520 Ma (GC-R93).
+  - Imposing both 570 Ma outputs and the two conserved inventories needs
+    δ_c = +4.4 to +4.5‰ and δ_g = −34.6 to −34.9‰. Berner (1990) prints +1.5
+    and −23.5.
+  - Run forward from that start, burial turns negative at 532–534 Ma and
+    reaches −1.47 to −1.64 at 520 Ma, against the plotted +0.60. The same
+    test with 6.7 also fails, at −0.71 to −0.85.
+
+  5.9 also raises the modern requirement to 5.91, further from the plotted
+  5.24 than 6.7's 5.13. Over the early interval only the product
+  F_ws(0) × f_E is identified. The value of 6.7 stays the reference, and 5.9
+  locates part of the budget mismatch without supplying a viable start.
+- **The first no-tectonics step** (GC-R69). Berner's stars fall from 3.41 to
+  1.30 between 570 and 560 Ma, while every model start predicts almost no
+  change (2.24 to 2.25 for frozen rocks). This is a sharp test for any
+  proposed initial state. The standard curve's first point matching Table 1's
+  5.0 cannot by itself identify one.
+
+### R1e: α_c fitted to Table 3's young rows
+
+Berner's α_c over 140–0 Ma comes from unpublished data (p. 374). R1e asks
+which history inside the printed 21.8–30.0‰ range best returns Table 3's
+rows from 130 to 0 Ma. The specification was posted before the fit
+(message 3994):
+- piecewise linear between knots every 20 Myr, with the 140 Ma knot fixed at
+  25.0;
+- squared log ratios over those 14 rows, with older rows unchanged by
+  construction;
+- shared starts only;
+- 11 optimiser starts, all of which reach one solution per fit.
+
+These are calibration rows, kept out of score 1. Fig. 18 was promised as the
+hold-out, but it has since been scored repeatedly, so no blind response
+remains. The values are in [`fidelity/r1e_fits.csv`](fidelity/r1e_fits.csv)
+and [`r1e_implied_alpha.csv`](fidelity/r1e_implied_alpha.csv).
+
+| Start, forcing trace | Knots at 120, 100, 80, 60, 40, 20, 0 Ma (‰) | RMS log, 14 rows: R1e / R1a / R1c | Fig. 18 below 140 Ma: R1e / R1a / R1c (px) |
+|---|---|---|---|
+| Standard, mine | 30, 30, 30, 30, 30, 30, 22.84 | 0.129 / 0.217 / 0.132 | 67.7 / 49.6 / 78.7 |
+| Standard, blind | 30, 30, 30, 30, 30, 29.88, 22.70 | 0.138 / 0.225 / 0.141 | 66.7 / 49.8 / 76.3 |
+| Identity, mine | 30, 30, 30, 30, 29.63, 28.23, 21.80 | 0.088 / 0.170 / 0.104 | 67.4 / 47.0 / 83.6 |
+| Identity, blind | 30, 30, 30, 30, 29.06, 27.55, 21.80 | 0.095 / 0.176 / 0.112 | 65.2 / 47.1 / 81.8 |
+
+Each forcing trace is scored against the same reader's Fig. 18 trace.
+
+- **The fit runs into the ceiling.** Four to six of the seven knots sit at
+  30‰, and α_c falls to about 22‰ only in the last 20–40 Myr. The identity
+  fits also put the 0 Ma knot on the 21.8‰ floor. The fitted history improves
+  on a constant 30‰ (R1c) by 0.003–0.017 in RMS log. The two traces agree
+  within 0.7‰ at every knot, inside the declared 1‰ flag. At least four
+  knots agree only because both sit on the ceiling, so the flag tests just
+  the youngest two or three.
+- **Both targets favour a modest rise from 25‰, and they part beyond about
+  26.5‰** (post hoc, GC-R90;
+  [`r1e_level_profile.csv`](fidelity/r1e_level_profile.csv)). With all seven
+  knots at one level:
+  - Fig. 18 below 140 Ma is best at 26.4–26.6‰, at 28–30 px against 47–50 at
+    25‰;
+  - Table 3's 14 rows improve all the way to the 30‰ ceiling;
+  - at 26‰ both improve on both traces and both starts. On the identity start
+    and my trace, Table 3 goes from 0.170 to 0.152 and Fig. 18 from 47.0 to
+    31.9 px.
+
+  The Table-3-only fit, at the ceiling, worsens Fig. 18 to 65–68 px.
+- **No bounded history reaches all the young rows.**
+  - On Table 1 rocks the rows from 130 to 50 Ma imply α_c of 32–45‰ on my
+    trace (31–47‰ on the blind trace), and the 0 Ma row 21.96‰.
+  - Evolving rocks can reach single rows inside the range with histories
+    tailored to them: 50 Ma on the blind trace and 60 Ma on mine (GC-R91).
+  - At 130 Ma no path closes the gap. Codex's interval bound (GC-R92) caps
+    f_B there at 1.78 / 1.74 on the standard start and 1.91 / 1.88 on the
+    identity start. That covers any α_c inside 21.8–30‰, chosen
+    independently for every Myr after 140 Ma. The best path found here
+    reaches 1.74 / 1.70 and 1.86 / 1.83, holding 21.8‰ to 131 Ma and 30‰
+    at 130 Ma. Table 3 prints 2.19, so under the standard plant factor
+    (f_E = 0.75 on the plateau) the deficit there lies outside α_c. With
+    Berner (1990)'s alternative plateau of 0.63, 30‰ from the identity start
+    gives 2.21 on my trace and 2.17 on the blind trace (post hoc, GC-R103).
+- **Terminal state.** The standard start under R1e ends at C = 5093,
+  G = 1157, δ_c = 1.55‰ and δ_g = −25.74‰, against Table 1's 5000, 1250,
+  1.5 and −23.5. The identity start ends at 4978, 1272, 1.84 and −24.38.
+- **Re-shot with the knots frozen** (a diagnostic; 14 of the 58 rows were
+  fitted): the runs are admissible, with score 1 of 0.241 / 0.245 for the
+  standard-start knots and 0.250 / 0.257 for the identity-start knots. The
+  primary run scores 0.381, and R1c re-shot 0.227.
+
+### R6: the f_C bound behind Fig. 19
+
+On p. 371 Berner writes that f_C below a bound before 150 Ma puts the
+Permo-Carboniferous burial maximum below the Cretaceous one. That contradicts
+the rock-abundance curves of Fig. 19 (Berner & Canfield 1989). The bound is
+printed "0.05" there, and 0.5 on p. 364 and in the next sentence. P. 364 says
+values below 0.5 gave "unreasonable values for organic carbon burial rates".
+The text states the inversion and the limit adopted, but not the value at
+which the two peaks are equal.
+
+The test (message 3994) takes the ratio P/K of the model's F_bg maxima in
+345–235 Ma and 132–66 Ma, Ronov's 1976 period boundaries, over
+f_C_old = 0.05–1.50, under the primary readings, which hold α_c at 25‰ after
+140 Ma (R1a). Values above 1.0 lie outside Berner's explored range
+(p. 351) and serve only as a diagnostic. Every re-shot setting has an exact
+endpoint root, so the sweep records convergence and the declared checks
+separately (GC-R87). The sweep is in
+[`fidelity/r6_sweep.csv`](fidelity/r6_sweep.csv), with the summary in
+[`r6_summary.csv`](fidelity/r6_summary.csv) (my trace / blind trace):
+
+| Start | P/K at 0.5 | P/K at 0.75 | P/K at 1.0 | C* where P = K | Admissible f_C_old, approximately |
+|---|---|---|---|---|---|
+| Standard, inherited | 0.718 / 0.707 | 0.897 / 0.889 | 1.055 / 1.045 | 0.908 / 0.924 | from 0.284 / 0.289 |
+| Re-shot | 0.781 / 0.768 | 0.897 / 0.889 | 1.028 / 1.018, inadmissible | none among admissible runs | 0.173–0.829 / 0.178–0.808 |
+| Identity | 0.834 / 0.821 | 0.961 / 0.950 | 1.087 / 1.077 | 0.827 / 0.846 | from 0.116 / 0.117 |
+| Rocks frozen | 0.877 / 0.860 | 0.983 / 0.970 | 1.088 / 1.075 | 0.790 / 0.819 | 0.122–1.011 / 0.120–1.003 |
+
+The boundaries are bisected, then rounded toward the admissible side, and
+they hold only under the declared checks (GC-R89). C* is sought over the
+admissible part of every grid interval, up to the bisected edge where one end
+fails, and each root found passes the checks (GC-R106).
+
+- **Under R1a, at the standard 0.75, the reconstruction has the reverse
+  order.** Its
+  Cretaceous maximum exceeds its Permo-Carboniferous one on every start and
+  both traces. Berner's Figs 18–19 plot 7.92 against 7.53 on my Fig. 18
+  trace (7.91 and 7.54 on the blind trace). Each treatment with a fixed
+  start crosses to his order at its own threshold (GC-R102): frozen rocks at
+  0.790 / 0.819, the identity start at 0.827 / 0.846 and the standard start at
+  0.908 / 0.924, with P above K beyond it. All of these lie above the standard
+  value but inside his explored range. Every re-shot run that passes the
+  checks, over 0.173–0.829 / 0.178–0.808, has P below K: P/K reaches only
+  0.938 / 0.918 at the upper edge.
+- **The literal rule depends on the domain counted** (GC-R88).
+  - Over the full declared grid the largest failing values are 0.25
+    (standard), 1.50 (re-shot), 0.10 (identity) and 1.50 (frozen). Only the
+    identity start meets the declared "at or below 0.1" test, which favours
+    the printed 0.05.
+  - Counting only the low failures, or treating values above 1.0 as
+    diagnostic, adds frozen rocks.
+  - The bisected lower boundaries, 0.116–0.122, favour neither, and under R1a
+    no start puts C* or a boundary in 0.4–0.6, the band for 0.5.
+  - The rule is an analysis convention, because p. 371 does not define the
+    equality point.
+- **What fails, and where.**
+  - Low values fail through carbonate burial and the feedback (F_bc < 0,
+    f_B ≤ 0), not organic burial.
+  - Frozen rocks fail above about 1.01, where organic burial turns negative.
+  - Re-shot roots above about 0.83 need a negative organic stock at 570 Ma.
+    Just below that the declared checks still pass with absurd starting
+    isotopes: δ_g(570) at 0.80 is −175‰ on my trace and −524‰ on the blind
+    trace. It is below −1000‰, which is
+    physically impossible, at 0.825 on my trace and 0.805 on the blind trace
+    (GC-R89).
+  - On the blind trace at 0.75, the identity and frozen windows peak at
+    their 66 Ma edge, because burial is still rising into the Paleocene.
+    Taking the interior Cretaceous maximum instead gives P/K = 0.952 and
+    0.973, with C* at 0.845 and 0.816.
+- **R6 stays a question of print.** Pp. 351 and 364 and the sentence after
+  the "0.05" all carry 0.5, so 0.5 remains the primary reading. Under R1a the
+  reconstruction cannot reproduce Berner's selection argument, because its
+  burial maxima are already in reverse order at the standard value. With α_c
+  at 30‰ after 140 Ma the order inverts below f_C = 0.52 / 0.54 on the
+  identity start, as the table below shows.
+
+**The order turns with α_c after 140 Ma** (post hoc, GC-G1;
+[`r6_alpha.csv`](fidelity/r6_alpha.csv)). Eq. 2 makes organic burial
+inversely proportional to α_c, other fluxes being equal. Raising α_c after
+140 Ma therefore lowers the Cretaceous maximum and leaves a fixed start's
+Permo-Carboniferous maximum unchanged; a re-shot start moves both. Each cell
+gives P/K at f_C = 0.75, then C* (my trace / blind trace). C* is found as in
+the declared sweep, over the admissible part of every grid interval (GC-R106).
+The CSV keeps the grid entries that the declared rule reads apart from the
+bisected admissible spans:
+
+| α_c after 140 Ma | Standard, inherited | Re-shot | Identity | Rocks frozen |
+|---|---|---|---|---|
+| 21.8‰ (R1b) | 0.793 / 0.787; 1.139 / 1.157 | fails at every grid point | 0.846 / 0.835; 1.103 / 1.125 | 0.867 / 0.855; none |
+| 25‰ falling to 21.8‰ (R1d) | 0.856 / 0.837; 0.988 / 1.024 | of the grid points only 0.60 passes, in a bisected run of 0.557–0.623 / 0.554–0.605; no C* | 0.910 / 0.890; 0.934 / 0.980 | 0.932 / 0.909; 0.915 / 0.971 |
+| 25‰ (R1a, declared) | 0.897 / 0.889; 0.908 / 0.924 | 0.897 / 0.889; none | 0.961 / 0.950; 0.827 / 0.846 | 0.983 / 0.970; 0.790 / 0.819 |
+| 26.5‰, Fig. 18's optimum | 0.946 / 0.936; 0.826 / 0.842 | 0.955 / 0.944; 0.836 / 0.857 | 1.015 / 1.005; 0.723 / 0.742 | 1.037 / 1.023; 0.667 / 0.700 |
+| 30‰ (R1c) | 1.060 / 1.048; 0.677 / 0.692 | 1.090 / 1.075; 0.579 / 0.607 | 1.141 / 1.129; 0.519 / 0.539 | 1.164 / 1.148; 0.425 / 0.465 |
+
+The 26.5‰ row ramps from 25‰ over 140–120 Ma, as in the R1e level profile;
+R1c steps to 30‰ at 140 Ma.
+
+- **Lower α_c deepens the reversal, and higher α_c removes it.** Under R1b
+  and R1d every admissible start has P below K at 0.75 (0.79–0.93). At
+  26.5‰, the level Fig. 18's young markers favour, the identity start and
+  frozen rocks reach Berner's order narrowly: 1.005–1.037, against 1.05 on
+  his Fig. 18. The standard and re-shot starts stay at 0.94–0.96 and cross
+  only at 0.83–0.86. At 30‰ every start has his order at 0.75 (1.05–1.16),
+  including the re-shot root, which passes the declared checks. Both peaks
+  stay low: on the inherited standard start they are 6.826 and 6.438 on my
+  trace (6.765 and 6.457 blind), against Fig. 18's 7.92 and 7.53 (7.91 and
+  7.54). A recent α_c near 30‰ is enough to restore the order, but not the
+  burial rates (GC-R108).
+- **At 30‰ the declared rule gives a different answer on each start**
+  (post hoc in α_c; GC-R107). On its full 0.05–1.50 grid:
+  - the identity start meets both indicators: C* = 0.519 / 0.539 lies in
+    0.4–0.6, the band for 0.5, and its largest failing value, 0.10, favours
+    the printed 0.05;
+  - frozen rocks meet the 0.5 indicator on both traces (C* = 0.425 / 0.465),
+    and the 0.05 indicator as well if only the low failures count (0.10);
+  - the re-shot start meets the 0.5 indicator on my trace only
+    (C* = 0.579 / 0.607), and it passes at every grid point up to 1.0, so
+    the low-failure clause is silent;
+  - the inherited standard start meets neither (C* = 0.677 / 0.692, largest
+    failing value 0.25).
+
+  At f_C = 0.5 every start with evolving rocks has P below K (0.830–0.989),
+  the inversion p. 371 describes. On the three starts whose rocks at 570 Ma
+  are fixed, the admissibility clause does not move with α_c, because their
+  low-f_C failures occur before 140 Ma, where the run is unchanged. The
+  re-shot start's failures move with α_c, as the next bullet shows.
+- **The re-shot start changes character.** Refitting it to reach today moves
+  its rocks at 570 Ma with α_c after 140 Ma, and with them its admissibility
+  before 140 Ma (GC-R107). At 0.75 the exact root needs G(570) = 1002 / 934
+  and δ_g(570) = −5.8 / −5.1‰ under R1c, against 189 / 142 and −81 / −102‰
+  under R1a. The organic stock is no longer extreme, but its isotope ratio is
+  now implausible in the opposite direction. At f_C = 0.05 the root fails
+  under R1a, through F_bc < 0 and f_B ≤ 0 in two stretches between 570 and
+  237 Ma, and passes under R1c from G(570) = 2002 / 1965. At 1.0 it needs a negative
+  organic stock under R1a, and under R1c it passes from δ_g(570) =
+  +63 / +117‰. Its admissible span widens from 0.173–0.829 / 0.178–0.808
+  under R1a to everything from the sweep's floor of 0.05 up to
+  1.052 / 1.030 under R1c.
+- **R1e gives the 30‰ order, and nearly the same C*, on the fixed starts.** All four fits hold the
+  30‰ bound from 120 to 60 Ma (`r1e_fits.csv`); the identity fits fall below
+  it only from 40 Ma (29.63 / 29.06‰). Either fit moves P/K at 0.75 by less
+  than 0.0004 from R1c's on the standard and identity starts, and C* by less
+  than 0.0005; on frozen rocks the two are identical. The small differences
+  come from R1e's ramp over 140–120 Ma, which moves evolving rocks before
+  the Cretaceous maximum (GC-R108).
+- **The two observables pull apart, and here they are not independent.**
+  The 26.5‰ level was chosen on Fig. 18's young markers, the curve that also
+  carries Berner's Cretaceous peak. The Table 3 fit (R1e, at the 30‰ bound)
+  worsens that curve's young-marker fit to 65–68 px, from 47–50 px at 25‰.
+
+### The main runs against Figs 18 and 20
+
+![The main runs against Berner's Figs 20 and 18](figures/geocarb1991_summary.png)
+
+The runs use my forcing traces and the primary readings: the exact shot, the
+identity start, rocks frozen at Table 1, the forcing-ratio control (RCO₂
+only) and frozen rocks with δ_o held at 1.0‰. The circles are all 58
+digitised Fig. 20 markers and all 58 Fig. 18 standard-curve markers at their
+measured ages. They include three endpoints just outside the 0–570 Ma domain
+that the scores use: 570.5 Ma in Fig. 20, and 570.4 and −2.5 Ma in Fig. 18
+(GC-R112).
+Panel b shows the burial-peak order reversed under R1a: the model's
+Cretaceous maximum stands above its Permo-Carboniferous one, where Berner's
+does not. With δ_o held constant, burial flattens (b) and the
+Mesozoic–Permo-Carboniferous contrast in RCO₂ disappears (a). The curves are
+tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv).
+
+### What holds
+
+- **The published balance runs once its unprinted inputs are chosen.**
+  Berner gives the mass and isotope balances (eqs 1–11), Tables 1 and 2, and
+  the order of the 1-Myr step (p. 344). He does not give the four rock values
+  at 570 Ma, Arthur's α_c after 140 Ma (p. 374), or the forcing histories
+  between the plotted markers. Once those are declared, the solver conserves
+  C + G = 6250 and the isotope inventory exactly.
+
+  Eq. (11) is linear in f_B, so it has a closed form. That form agrees with
+  Berner's iteration, and a single pass moves score 1 by at most 0.001, as
+  p. 344 says. The paper therefore specifies the calculation, not a unique
+  reference trajectory (GC-R94).
+- **Table 1's modern fluxes are nearly consistent.** With unit factors and
+  f_B = 1, α_c = 22.5‰ returns the printed burial fluxes exactly. That leaves
+  F_bc − F_wc = 6.65, against the printed F_ws(0) = 6.7. Solving eq. (11) as
+  well gives f_B = 0.992 and F_ws = 6.648.
+- **Fig. 20 matches Table 3 in the linear regime.** Over 570–350 Ma the
+  plotted RCO₂ equals Table 3 within 0.30% RMS (23 nodes). Fig. 20 redraws
+  Berner (1990) Fig. 5, to 0.93% RMS over 54 nodes.
+- **The seawater isotope record gives Berner's high Mesozoic and low
+  Permo-Carboniferous CO₂** (post hoc, GC-R97 and GC-G2;
+  [`period_contrast.csv`](fidelity/period_contrast.csv)). Fig. 20's median
+  RCO₂ over 66–235 Ma (17 markers) is 2.78 / 2.75 times its median over
+  235–345 Ma (11 markers). The same ratio is:
+  - 2.85 / 2.70 for the primary run;
+  - 2.81 / 2.58 for the identity start;
+  - 2.77 / 2.59 for frozen rocks;
+  - 1.04 / 1.01 for the forcing ratio alone, converted through the same CO₂
+    laws;
+  - 1.03–1.17 for the same three rock treatments with δ_o held at 1.0‰,
+    Fig. 15's setting and the null declared in #3863.
+
+  Holding δ_o constant removes the contrast. Berner's own run with δ_o at
+  1.0‰, Fig. 15, shows the same. Over the same windows the medians of its
+  filled symbols are the 170 and 310 Ma symbols: 4.49 and 4.39 in Codex's
+  reading of the native page scan (GC-R109), and 4.45 and 4.37 in mine, a
+  ratio of 1.02 either way. In the model it lifts
+  the Permo-Carboniferous median about threefold, to 2.3–3.3, and raises the
+  Mesozoic median by 10–31%. It also returns score 1 for frozen rocks and
+  the identity start to 0.33, near the forcing-ratio control's 0.346, and
+  score 3 to 127–133 px, against the control's 143–145 px. The isotope record
+  therefore carries both the contrast and most of the rock treatments'
+  advantage over the control. It acts through organic burial, as p. 365
+  describes for the Permo-Carboniferous. Holding δ_o at its 570–0 Ma mean
+  (1.73 / 1.76‰) gives ratios of 0.93–1.15. Re-shooting with δ_o at 1.0‰
+  finds no exact root, and Codex's backward calculation shows that none
+  exists under R1a on either trace (GC-R110). The contrast describes
+  Berner's pattern; it is not evidence of the historical reservoirs.
+- **End to end, a source-supported start or frozen rocks fit both published
+  outputs better than the forcing-ratio control, and the primary run does
+  not** (GC-R96). In the order primary run, forcing ratio, identity start and
+  frozen rocks, the scores are:
+  - on Table 3's 58 rows: 0.381, 0.346, 0.186 and 0.159 RMS log, against
+    1.141 for a constant;
+  - on Fig. 20's 57 markers: 164.5, 145.1, 90.0 and 63.8 px.
+
+  No ±10 Myr shift improves any of the three rock treatments. On the
+  standard start, digitisation and solver choices move score 1 by less than
+  0.03. The primary run's deficit belongs to R1a. With α_c at 30‰ after
+  140 Ma (R1c), the exact-return start scores 0.227 and 123 px, better than
+  the control, but it starts from δ_g(570) = −5.8‰ and ends with modern
+  fluxes of 23.7, 3.71 and 7.92, against Table 1's 20, 5 and 6.7
+  (`scores.csv`).
+- **Fig. 18's tectonic signal is reproduced.** Rocks evolving from Table 1
+  match the standard-minus-no-tectonics burial difference to 11.6 px.
+  Frozen rocks give 20.6 px there, and no response gives 108 px. Frozen rocks
+  fit each curve's level best, at 42.6 px. The burial history has Berner's
+  two maxima, in the Permo-Carboniferous and the Cretaceous.
+- **The plotted forcings agree with their sources at most checked points**
+  (GC-R48, R62, R98; GC-G3).
+  - Runoff was compared with all ten pre-modern rows of Tardy et al. (1989),
+    Table 7. The largest misses are at 373 Ma, where the source gives 1.21
+    and the traces 1.455 / 1.442, and at 530 Ma, 1.49 against 1.54. The other
+    eight agree within 0.026 / 0.047.
+  - Land area agrees with Barron et al. (1980), Fig. 14, within 0.02 at eight
+    20-Myr checkpoints over 140–0 Ma. The Paleozoic–Jurassic curve has the
+    shape of Ronov's later compilation: r = 0.95 over 15 intervals.
+  - Degassing was compared with the three values Gaffin (1987) prints, all
+    in 120–0 Ma, as ratios to today's accretion of 3.0 km²/yr (pp. 607–608).
+    On the model's measured clock the traces give 1.233 / 1.230 at 30 Ma,
+    against 3.6 km²/yr (1.20); 1.636 / 1.632 at 80 Ma, against f_sr = 1.6
+    (eq. 21); and 1.634 / 1.625 at 120 Ma, against 4.8 km²/yr (1.60). Each is
+    about 0.03 high, but three rounded values in 10-Myr bins cannot show a
+    systematic offset (GC-R113).
+
+### What the source got wrong or left inconsistent
+
+- **Printed conflicts, each checked on the page images.**
+  - Eq. (14) and Table 2(b) give opposite f_C histories after 150 Ma, ending
+    at 0.997 and 0.753 today.
+  - Pre-plant f_E is 0.15 in Table 2 and Fig. 8, but 0.16 on pp. 348
+    and 357.
+  - The f_C bound is "0.05" on p. 371, but 0.5 on pp. 351 and 364.
+  - Fig. 13's "Standard" arrow points at the open-circle curve, near 6 at
+    220 Ma; open circles carry the standard run in Figs 12 and 14. In
+    Fig. 13 the stars carry the standard values: 17.8 at 520 Ma and about 4
+    at 220 Ma. The caption calls the standard "the upper curve", but the
+    curve for f_C = f_A lies above it over about 230–125 Ma. This was
+    checked on the page images (GC-R15, #3907; GC-G3), not digitised.
+  - P. 367 twice cites Table 2 for F_ws(0), whose 6.7 is printed in Table 1
+    (GC-R19).
+- **Fig. 20's period strip departs from the Ronov (1976) scale it cites.**
+  On the tick calibration its Cambrian–Ordovician divider sits at 505 Ma, not
+  490.
+- **Table 3 does not end at today's CO₂.** Its 0.97 at 0 Ma converts to
+  RCO₂ = 0.931. On Table 1 rocks, eq. (14) gives exactly 0.97 at
+  α_c = 21.96‰, and a value that prints as 0.97 anywhere in 21.82–22.10‰.
+  All of these lie just above Table 1's lower limit of 21.8‰.
+- **Fig. 20 departs from the printed conversion over 300–130 Ma.** The
+  markers are consistent with a common conversion of Table 3's f_B, but not
+  with the printed square law: at 160 Ma they read 4.64 against 5.06. In the
+  transition intervals the drawing sits nearer blended inverses (18.5 px)
+  than the printed interpolation of the forward laws (47.0 px). Which
+  conversion Berner used stays a hypothesis.
+- **Table 3 and Fig. 18 conflict at 520 Ma.** The test assumes Table 1's
+  inventories and rates, the standard forcings and linear interpolation of
+  the plotted burial.
+  - The printed f_B = 17.82 needs organic burial of −0.94 on Table 1 rocks,
+    where Fig. 18 plots +0.60.
+  - With evolving stocks, the two outputs need G to rise by 395 in 50 Myr
+    (328 on the blind traces). The plotted burial supplies at most 130 (129).
+  - Table 1's earlier 5.9 for F_ws(0) removes that impossible growth. The gap
+    at 520 Ma falls from +610 to +62 (+541 to −6), but RMS residuals of
+    38 / 52 remain over 560–520 Ma. The start fitted to both 570 Ma outputs
+    under 5.9 turns burial negative at 532–534 Ma.
+
+### What stays open
+
+- **Berner's α_c history after 140 Ma**, from Arthur's unpublished data
+  (p. 374). Several results on this page turn on it.
+  - Both scored observables favour a rise above 25‰. Fig. 18 is best at
+    26.4–26.6‰, and Table 3's young rows push α_c to the 30‰ ceiling.
+  - The burial-peak order follows it (GC-G1). At 25‰ or below, the
+    reconstruction's Cretaceous maximum exceeds its Permo-Carboniferous one
+    at the standard f_C = 0.75 on every start that passes the checks there,
+    where Figs 18–19 show the opposite; the re-shot start fails at 0.75
+    under R1b and R1d. At 26.5‰ the identity start and frozen rocks have
+    Berner's order, and at 30‰ every start has it. There the declared R6
+    rule gives a different answer on each start (post hoc in α_c; GC-R107):
+    both indicators on the identity start, whose order inverts below
+    f_C = 0.52 / 0.54, near his bound of 0.5; the 0.5 indicator on frozen
+    rocks and, on my trace only, the re-shot start; and neither on the
+    inherited standard start.
+  - The exact-return start follows it too. Under R1a it needs G(570) = 189 and
+    δ_g(570) = −81‰ and fits worse than the forcing-ratio control. At 30‰
+    it fits better than the control, but starts from δ_g(570) = −5.8‰.
+  - Fig. 18 cannot settle this alone, because its young-marker level and its
+    Cretaceous peak come from the same curve.
+- **Berner's 570 Ma starting state** (GC-R101). No tested start combines
+  Berner's calibration (p. 344), a plausible starting state and the
+  published outputs; his starting values are unknown.
+  - Under the primary readings the six seeds found one exact start that
+    returns to Table 1. It needs G(570) = 189 and δ_g(570) = −81‰. G then
+    grows 6.6-fold, against p. 349's "vary little", and the modern fluxes
+    are 21.4, 4.48 and 7.15, against 20, 5 and 6.7. At 30‰ after 140 Ma the
+    exact start needs δ_g(570) = −5.8‰ instead.
+  - The identity start keeps G within a 1.45-fold range. Under R1a it ends
+    with C 2.2% low and G 8.6% high; under R1e, on my trace, 0.4% low and
+    1.8% high. It misses the 570 Ma outputs. P. 351 calls the endpoints
+    "close" without a tolerance.
+  - No tested start gives Fig. 18's first no-tectonics step, from 3.41 to
+    1.30 between 570 and 560 Ma.
+- **The young-row deficit in Table 3.** Under the standard plant factor it is
+  not an effect of α_c.
+  - With f_E = 0.75 on the plateau, no α_c path inside 21.8–30‰ lifts f_B at
+    130 Ma above 1.91 from the two shared starts. That is Codex's interval
+    bound (GC-R92, R103), against 2.19 printed.
+  - With Berner (1990)'s alternative plateau of 0.63, 30‰ from the identity
+    start gives 2.21 on my trace and 2.17 on the blind trace (post hoc,
+    GC-R103; `r1e_fits.csv`). So the bound belongs to the standard choices;
+    it is not proof of a faulty row.
+  - No bounded seven-knot history reaches all the young rows.
+
+  The candidate causes are:
+  - the land-area history, since Ronov's later maps flood relatively more of
+    the Cretaceous continents;
+  - the f_E plateau;
+  - unprinted details of the run.
+- **The conversion behind Fig. 20 over 300–130 Ma.**
+- **The level of land area.** Ronov (1976) has no open copy, and Ronov (1994)
+  gives no modern mapped total.
+- **The runoff values at 373 and 530 Ma**, against Tardy et al.
+
+### Checks scored, spot-checked and deferred
+
+The proposal (#3863) named Fig. 5 and the sensitivity runs of Figs 6–17
+among its targets. This build scores the standard run, and the sensitivity
+figures are deferred to a later tranche (GC-R104).
+- **Scored:**
+  - Table 3 (score 1);
+  - Fig. 20's central markers (scores 2 and 3);
+  - Fig. 18 (score 4);
+  - the declared δ_o null, with δ_o held at 1.0‰ in the model beside the
+    period contrast (GC-G2), and Fig. 15's two period medians, read on the
+    page image (GC-R109); Fig. 15 is not digitised point by point;
+  - the input Figs 2–4, digitised twice, with Figs 3 and 4 also checked
+    upstream;
+  - Berner (1990) Fig. 5, as Fig. 20's source.
+- **Spot-checked:**
+  - Fig. 8: the pre-plant f_E rescaling is an identity tested in code, and
+    Codex's readings at 520 Ma (17.8, 8.9 and 5.3) follow it.
+  - Fig. 10: the fertilisation identity (f_B unchanged, and RCO₂ unchanged
+    before 130 Ma) is tested in code. The visible Jurassic separation near
+    the 160 Ma maximum (GC-R16) was not measured.
+  - Fig. 13: the arrow conflict, on the page image only.
+  - Fig. 19: the rock-abundance peak order, on the page image only, with the
+    standard curve taken from the Fig. 18 trace.
+- **Deferred:**
+  - Fig. 5 as plotted;
+  - the sensitivity curves of Figs 6–16;
+  - Fig. 17's rapid-recycling comparator (GC-R14);
+  - Fig. 19's rock-abundance curves;
+  - Fig. 20's dashed envelope;
+  - the paired F_ws(0)/F_mc(0) experiment on pp. 367–368, whose pairing is
+    unprinted (GC-R19);
+  - the organic-weathering variant on p. 371, with f_E and f_B in the organic
+    term.

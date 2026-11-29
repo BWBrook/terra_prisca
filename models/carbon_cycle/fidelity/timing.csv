@@ -1,0 +1,10 @@
+run,lag_Myr,convention,support,n,rms_log
+primary,-10,Table 3 at t + lag against model at t,10-560 Ma,56,0.41984
+primary,0,Table 3 at t + lag against model at t,10-560 Ma,56,0.37389
+primary,10,Table 3 at t + lag against model at t,10-560 Ma,56,0.415673
+identity,-10,Table 3 at t + lag against model at t,10-560 Ma,56,0.263468
+identity,0,Table 3 at t + lag against model at t,10-560 Ma,56,0.188495
+identity,10,Table 3 at t + lag against model at t,10-560 Ma,56,0.270539
+frozen,-10,Table 3 at t + lag against model at t,10-560 Ma,56,0.261733
+frozen,0,Table 3 at t + lag against model at t,10-560 Ma,56,0.160762
+frozen,10,Table 3 at t + lag against model at t,10-560 Ma,56,0.238172

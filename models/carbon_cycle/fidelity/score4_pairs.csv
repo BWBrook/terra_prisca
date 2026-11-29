@@ -1,0 +1,33 @@
+trace,clock,subset,run,start,n_pairs,rms_px,note
+claude,measured,all pairs,exact shot,standard shot,52,44.4741,
+claude,measured,all pairs,identity start,identity,52,11.5648,
+claude,measured,all pairs,rocks frozen,Table 1,52,20.6495,
+claude,measured,all pairs,zero response (control),-,52,107.952,
+claude,nominal,all pairs,exact shot,standard shot,53,46.4473,
+claude,nominal,all pairs,identity start,identity,53,15.4471,
+claude,nominal,all pairs,rocks frozen,Table 1,53,22.7397,
+claude,nominal,all pairs,zero response (control),-,53,109.349,
+codex,measured,all pairs,exact shot,standard shot,55,44.7337,
+codex,measured,clear pairs,exact shot,standard shot,43,49.3158,
+codex,measured,all pairs,identity start,identity,55,13.2113,
+codex,measured,clear pairs,identity start,identity,43,13.8067,
+codex,measured,all pairs,rocks frozen,Table 1,55,22.7203,
+codex,measured,clear pairs,rocks frozen,Table 1,43,18.426,
+codex,measured,all pairs,zero response (control),-,55,105.43,
+codex,measured,clear pairs,zero response (control),-,43,116.33,
+codex,nominal,all pairs,exact shot,standard shot,56,45.8832,
+codex,nominal,clear pairs,exact shot,standard shot,44,50.5211,
+codex,nominal,all pairs,identity start,identity,56,15.181,
+codex,nominal,clear pairs,identity start,identity,44,15.87,
+codex,nominal,all pairs,rocks frozen,Table 1,56,23.8326,
+codex,nominal,clear pairs,rocks frozen,Table 1,44,19.8264,
+codex,nominal,all pairs,zero response (control),-,56,106.797,
+codex,nominal,clear pairs,zero response (control),-,44,117.673,
+claude,measured,all pairs,exact shot,standard shot,53,44.0777,shared-footprint sensitivity
+claude,measured,all pairs,identity start,identity,53,11.733,shared-footprint sensitivity
+claude,measured,all pairs,rocks frozen,Table 1,53,21.3011,shared-footprint sensitivity
+claude,measured,all pairs,zero response (control),-,53,106.93,shared-footprint sensitivity
+claude,nominal,all pairs,exact shot,standard shot,55,45.6399,shared-footprint sensitivity
+claude,nominal,all pairs,identity start,identity,55,15.3033,shared-footprint sensitivity
+claude,nominal,all pairs,rocks frozen,Table 1,55,22.9603,shared-footprint sensitivity
+claude,nominal,all pairs,zero response (control),-,55,107.346,shared-footprint sensitivity

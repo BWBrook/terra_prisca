@@ -1,0 +1,17 @@
+F_ws0,forcings,age_Ma,table3_f_B,fig18_F_bg,F_bg_needed_with_Table1_rocks,G_implied,note,G_integrated,G_gap,max_burial_supply
+6.7,claude,570,5.28,5.00908,3.99692,1481.13,,,,
+6.7,claude,520,17.82,0.59701,-0.939615,1875.69,,,,
+6.7,claude,0,0.97,5.24305,5.13253,1291.34,,,,
+6.7,claude,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial,1266.15,609.539,130.045
+6.7,codex,570,5.28,5.0069,4.00106,1480.88,,,,
+6.7,codex,520,17.82,0.5719,-0.781571,1808.73,,,,
+6.7,codex,0,0.97,5.2479,5.13253,1293.15,,,,
+6.7,codex,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial,1267.46,541.268,129.331
+5.9,claude,570,5.28,5.00908,4.92128,1270.05,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,claude,520,17.82,0.59701,0.807912,1164.12,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,claude,0,0.97,5.24305,5.90853,1001.1,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,claude,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial; post hoc: Table 1's earlier Berner-Lasaga-Garrels value,1101.69,62.4363,130.045
+5.9,codex,570,5.28,5.0069,4.92064,1269.8,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,codex,520,17.82,0.5719,0.942086,1097.18,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,codex,0,0.97,5.2479,5.90853,1002.91,post hoc: Table 1's earlier Berner-Lasaga-Garrels value,,,
+5.9,codex,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial; post hoc: Table 1's earlier Berner-Lasaga-Garrels value,1102.71,-5.52962,129.331
