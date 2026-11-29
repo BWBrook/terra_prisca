@@ -748,7 +748,8 @@ they hold only under the declared checks (GC-R89).
   the "0.05" all carry 0.5, so 0.5 remains the primary reading. Under R1a the
   reconstruction cannot reproduce Berner's selection argument, because its
   burial maxima are already in reverse order at the standard value. With α_c
-  at 30‰ after 140 Ma it can, as the table below shows.
+  at 30‰ after 140 Ma the order inverts below f_C = 0.52 / 0.54 on the
+  identity start, as the table below shows.
 
 **The order turns with α_c after 140 Ma** (post hoc, GC-G1;
 [`r6_alpha.csv`](fidelity/r6_alpha.csv)). Eq. 2 makes organic burial
@@ -775,14 +776,20 @@ R1c steps to 30‰ at 140 Ma.
   his Fig. 18. The standard and re-shot starts stay at 0.94–0.96. At 30‰
   every start has his order at 0.75 (1.05–1.16), including the re-shot root,
   which passes the declared checks.
-- **At 30‰ the declared rule supports the 0.5 reading** (post hoc in α_c).
-  C* falls inside the 0.4–0.6 band on the identity start (0.519 / 0.539) and
-  on frozen rocks (0.425 / 0.465). The re-shot root crosses at
-  0.579 / 0.607, either side of the band's edge, and the standard start at
-  0.677 / 0.692. At f_C = 0.5 every start with evolving rocks has P below K
-  (0.830–0.989), the inversion p. 371 describes. R1e's fitted knots sit at
-  the 30‰ bound across the Cretaceous window (`r1e_fits.csv`), so for this
-  test R1e is the 30‰ row.
+- **At 30‰ the equality point moves into the band for 0.5, and the
+  declared rule then points both ways** (post hoc in α_c). C* falls inside
+  0.4–0.6 on the identity start (0.519 / 0.539) and on frozen rocks
+  (0.425 / 0.465). The re-shot root crosses at 0.579 / 0.607, either side of
+  the band's edge, and the standard start at 0.677 / 0.692. At f_C = 0.5
+  every start with evolving rocks has P below K (0.830–0.989), the inversion
+  p. 371 describes. The rule's admissibility clause does not move with α_c,
+  because the low-f_C failures occur before 140 Ma. The identity start's
+  largest failing value is still 0.10, which the rule reads as favouring
+  the printed 0.05, and frozen rocks give the same if only low failures are
+  counted.
+- **R1e matches the 30‰ row on the fixed starts.** Its fitted knots sit at
+  or near the 30‰ bound across the Cretaceous window (`r1e_fits.csv`), so
+  on the standard, identity and frozen starts it gives the 30‰ result.
 - **The re-shot start changes character.** At 0.75 the exact root needs
   G(570) = 1002 / 934 and δ_g(570) = −5.8 / −5.1‰ under R1c, against
   189 / 142 and −81 / −102‰ under R1a. The organic stock is no longer
@@ -937,9 +944,10 @@ tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv
     reconstruction's Cretaceous maximum exceeds its Permo-Carboniferous one
     at the standard f_C = 0.75 on every start, where Figs 18–19 show the
     opposite. At 26.5‰ the identity start and frozen rocks have Berner's
-    order, and at 30‰ every start has it. There the identity start crosses
-    at f_C = 0.52 / 0.54, so the declared R6 rule supports his bound of 0.5
-    at 30‰ (post hoc in α_c), and not under R1a.
+    order, and at 30‰ every start has it. There the identity start's order
+    inverts below f_C = 0.52 / 0.54, near his bound of 0.5 (post hoc in
+    α_c). The declared R6 rule's admissibility clause still points to the
+    printed 0.05.
   - The exact-return start follows it too. Under R1a it needs G(570) = 189 and
     δ_g(570) = −81‰ and fits worse than the forcing-ratio control. At 30‰
     it fits better than the control, but starts from δ_g(570) = −5.8‰.

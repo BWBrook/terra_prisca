@@ -61,9 +61,10 @@ def main(outdir: Path) -> None:
     fig, (top, bot) = plt.subplots(2, 1, figsize=(7.4, 8.2), sharex=True)
     for lab, (rco2, fbg) in curves.items():
         colour, dash = STYLE[lab]
-        top.plot(ages, rco2, color=colour, ls=dash, lw=1.6, label=lab)
+        shown = lab.replace("delta_o held at 1.0", "$\\delta_o$ held at 1.0‰")
+        top.plot(ages, rco2, color=colour, ls=dash, lw=1.6, label=shown)
         if fbg is not None:
-            bot.plot(ages, fbg, color=colour, ls=dash, lw=1.6, label=lab)
+            bot.plot(ages, fbg, color=colour, ls=dash, lw=1.6, label=shown)
     for ax, x, y in ((top, a20, v20), (bot, a18, v18)):
         ax.plot(x, y, "o", ms=4.5, mfc="white", mec=INK, mew=1.0, label="Berner (1991), digitised", zorder=5)
         ax.grid(color=GRID, lw=0.6)
