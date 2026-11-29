@@ -355,3 +355,13 @@ def test_f_B_130_paths_step_the_model(standard):
     fb = ck.f_B_130_function(f, standard)
     for path, rd in (((30.0,) * 10, g.with_readings(alpha="R1c")), ((25.0,) * 10, g.Readings())):
         assert abs(fb(path) - ck._fb_at(g.run(f, rd, standard), [130])[0]) < 1e-12
+
+
+def test_period_contrast_comes_from_the_balance():
+    # GC-R97: Mesozoic over Permo-Carboniferous median RCO2 at the Fig. 20 markers.
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    ratio = {(r["trace"], r["series"]): r["ratio"] for r in ck.period_contrast()}
+    for trace in ("claude", "codex"):
+        assert ratio[(trace, "plotted (Fig. 20)")] > 2.5
+        assert ratio[(trace, "rocks frozen at Table 1")] > 2.5
+        assert ratio[(trace, "forcing ratio (control)")] < 1.1

@@ -337,8 +337,11 @@ def r1e_rows() -> tuple[list[dict], list[dict]]:
                 row[f"{lab}_fig18_rms_px_lt140"] = fid.rms_px(fid._f_bg(r, a18[young18]),
                                                              v18[young18], fid.FIG18_PX)
             mx, path = max_f_B_130(F, start)
+            alt = g.run(F, replace(g.Readings(), alpha="R1c", plant_f_E=0.63), start)
             row |= {"table3_f_B_130": g.TABLE3[130], "max_f_B_130_found": mx,
-                    "max_path_alpha_139_to_130": " ".join(f"{v:g}" for v in path)}
+                    "max_path_alpha_139_to_130": " ".join(f"{v:g}" for v in path),
+                    "post_hoc_f_B_130_alpha30_plateau_0.63": float(_fb_at(alt, [130])[0]),
+                    "post_hoc_plateau_0.63_admissible": alt.admissible}
             r = g.run(F, labels["R1e"], start)
             older = fid.T_AGES >= 140
             assert np.array_equal(_fb_at(r, fid.T_AGES[older]), _fb_at(base, fid.T_AGES[older]))
@@ -412,6 +415,34 @@ def max_f_B_130(F: g.Forcings, start: g.State) -> tuple[float, tuple]:
     return fb(best), tuple(float(round(v, 2)) for v in best)
 
 
+PERIODS = {"Mesozoic": (66.0, 235.0), "Permo-Carboniferous": (235.0, 345.0)}  # Ronov 1976
+
+
+def period_contrast() -> list[dict]:
+    """Post hoc (GC-R97): median RCO2 at the measured Fig. 20 markers over the
+    Mesozoic divided by the Permo-Carboniferous median, for the plotted curve,
+    three rock treatments and the forcing ratio converted by the same laws."""
+    R, rows = g.Readings(), []
+    for s in SOURCES:
+        F = fid.forcings(source=s)
+        a, v, _, _ = fid.figure_markers(s, "measured")
+        (m0, m1), (p0, p1) = PERIODS["Mesozoic"], PERIODS["Permo-Carboniferous"]
+        meso, pc = (a >= m0) & (a <= m1), (a > p0) & (a <= p1)
+        fo = fid.forcing_only(F, R)(a)
+        series = {"plotted (Fig. 20)": v,
+                  "primary, standard shot": fid.rco2_at(g.run(F, R, g.shoot(F, R).start), a),
+                  "identity start": fid.rco2_at(g.run(F, R, g.IDENTITY_START), a),
+                  "rocks frozen at Table 1": fid.rco2_at(g.table1_control(F, R), a),
+                  "forcing ratio (control)": np.array([g.rco2(x, fb, R.mix, R.fert) for x, fb in zip(a, fo)])}
+        for lab, x in series.items():
+            rows.append({"trace": s, "series": lab, "n_mesozoic": int(meso.sum()),
+                         "n_permo_carboniferous": int(pc.sum()),
+                         "median_mesozoic": float(np.median(x[meso])),
+                         "median_permo_carboniferous": float(np.median(x[pc])),
+                         "ratio": float(np.median(x[meso]) / np.median(x[pc]))})
+    return rows
+
+
 def write_all(out: Path = fid.OUT) -> None:
     rows, summary = ronov_comparison()
     fid._csv(rows, out / "ronov1994_rows.csv")
@@ -423,6 +454,7 @@ def write_all(out: Path = fid.OUT) -> None:
     fid._csv(fits, out / "r1e_fits.csv")
     fid._csv(implied, out / "r1e_implied_alpha.csv")
     fid._csv(r1e_level_profile(), out / "r1e_level_profile.csv")
+    fid._csv(period_contrast(), out / "period_contrast.csv")
 
 
 if __name__ == "__main__":

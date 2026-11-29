@@ -1,0 +1,11 @@
+trace,series,n_mesozoic,n_permo_carboniferous,median_mesozoic,median_permo_carboniferous,ratio
+claude,plotted (Fig. 20),17,11,4.00397,1.44035,2.77986
+claude,"primary, standard shot",17,11,2.34878,0.825514,2.84523
+claude,identity start,17,11,2.88588,1.0256,2.81384
+claude,rocks frozen at Table 1,17,11,2.79808,1.00845,2.77463
+claude,forcing ratio (control),17,11,2.98219,2.87478,1.03737
+codex,plotted (Fig. 20),17,11,4.03,1.468,2.74523
+codex,"primary, standard shot",17,11,2.35317,0.871444,2.70031
+codex,identity start,17,11,2.82668,1.09557,2.58011
+codex,rocks frozen at Table 1,17,11,2.78415,1.07306,2.5946
+codex,forcing ratio (control),17,11,2.97945,2.96427,1.00512
