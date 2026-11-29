@@ -530,6 +530,8 @@ def write_all(out: Path = OUT) -> None:
     _csv(joint_balance() + [r | {"note": (r.get("note", "") + "; post hoc: Table 1's earlier "
                                       "Berner-Lasaga-Garrels value").lstrip("; ")}
                             for r in joint_balance(5.9)], out / "joint_balance.csv")
+    from . import geocarb1991_checks
+    geocarb1991_checks.write_all(out)
 
 
 if __name__ == "__main__":

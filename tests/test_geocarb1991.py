@@ -130,6 +130,8 @@ def test_table1_control_holds_all_four_and_ties_at_present(primary):
     {"forcing_point": "midpoint", "solve": "lagged"},
     {"forcing_point": "midpoint", "solve": "two_pass"},
     {"first_seed": 1.0}, {"dt": 4}, {"dt": 11}, {"dt": 0}, {"dt": -1},
+    {"alpha_knots": (25.0,) * 7}, {"alpha": "R1e", "alpha_knots": (25.0,) * 6},
+    {"alpha": "R1e", "alpha_knots": (30.5,) * 7},
 ])
 def test_unsupported_readings_raise(kw):
     # GC-R24, R30, R31, R32: a mislabel or an undefined combination never runs.
@@ -285,3 +287,59 @@ def test_plant_f_E_plateau_rescales_f_B_only(standard):
     plateau = (a.ages <= 300) & (a.ages >= 130)
     np.testing.assert_allclose(b.series("f_B")[plateau], a.series("f_B")[plateau] * 0.75 / 0.63,
                                rtol=1e-10)
+
+
+def test_r1e_knots_reproduce_r1a_and_r1d(standard):
+    # R1e (message 3994): flat knots are R1a and knots on the ramp are R1d.
+    f = wavy_forcings()
+    flat = g.run(f, g.with_readings(alpha="R1e", alpha_knots=(25.0,) * 7), standard)
+    np.testing.assert_array_equal(flat.series("f_B"), g.run(f, g.Readings(), standard).series("f_B"))
+    ramp = tuple(21.8 + 3.2 * a / 140 for a in g.R1E_KNOT_AGES[1:])
+    e = g.run(f, g.with_readings(alpha="R1e", alpha_knots=ramp), standard)
+    d = g.run(f, g.with_readings(alpha="R1d"), standard)
+    np.testing.assert_allclose(e.series("f_B"), d.series("f_B"), rtol=1e-12)
+
+
+def test_ronov1994_transcription_and_matching():
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    rows = ck.ronov_table()
+    assert len(rows) == 112
+    slips = {(s["epoch"], s["column"]): (s["units_sum"], s["printed"])
+             for s in ck.ronov_sum_slips(rows)}
+    assert slips == {("Paleocene", "erosion"): (100.25, 100.20),
+                     ("Late Cretaceous", "seas"): (38.75, 38.72),
+                     ("Early Cretaceous", "seas"): (32.94, 33.54),
+                     ("Middle Jurassic", "seas"): (28.72, 28.79),
+                     ("Middle Triassic", "erosion"): (106.89, 96.89),
+                     ("Early Carboniferous", "seas"): (35.56, 35.46),
+                     ("Middle Devonian", "erosion"): (78.07, 78.17)}
+    for r in rows:
+        if r["unit"] == "whole continent":
+            pc = 100 * r["seas"] / (r["erosion"] + r["sedimentation"])
+            assert r["seas_pct"] in (np.floor(pc), np.round(pc))
+    pooled = ck.ronov_rows("1976 names")
+    assert [(r["young_Ma"], r["old_Ma"]) for r in pooled] == list(
+        zip(g.TIME_SCALE_RONOV1976[1:-1], g.TIME_SCALE_RONOV1976[2:]))
+    assert [r["window"] for r in pooled].count("570-140 headline") == 15
+    assert len(ck.ronov_rows("1994 ages")) == 28
+
+
+def test_r6_burial_ordering_on_digitised_forcings():
+    # At the standard f_C_old = 0.75 the Cretaceous burial maximum exceeds the
+    # Permo-Carboniferous one on every start; f_C_old = 1 restores Berner's order.
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    from terra_prisca.carbon_cycle import geocarb1991_fidelity as fid
+    F = fid.forcings()
+    std = g.shoot(F).start
+    for start in ("standard", "identity", "frozen"):
+        assert ck.burial_peaks(ck.r6_run(F, start, 0.75, std))["P_over_K"] < 1
+        assert ck.burial_peaks(ck.r6_run(F, start, 1.0, std))["P_over_K"] > 1
+
+
+def test_r1e_implied_alpha_on_table1_rocks():
+    # Table 3's 0 Ma row needs about 22 permil; its 100 Ma row needs more than 30.
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    from terra_prisca.carbon_cycle import geocarb1991_fidelity as fid
+    F = fid.forcings()
+    assert abs(ck.implied_alpha_frozen(F, 0) - 21.96) < 0.01
+    assert ck.implied_alpha_frozen(F, 100) > 30

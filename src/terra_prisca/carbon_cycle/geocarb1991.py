@@ -167,7 +167,7 @@ def unit_forcings(delta_o: float = DELTA_O0) -> Forcings:
 
 
 CHOICES = {
-    "alpha": ("R1a", "R1b", "R1c", "R1d"),
+    "alpha": ("R1a", "R1b", "R1c", "R1d", "R1e"),
     "f_C": ("eq14", "table2", "unit"),
     "solve": ("converged", "lagged", "two_pass"),
     "mix": ("fixed_r", "blend_inverse"),
@@ -177,7 +177,8 @@ CHOICES = {
 
 @dataclass(frozen=True)
 class Readings:
-    alpha: str = "R1a"            # R1a 25 continued; R1b 21.8; R1c 30.0; R1d ramp 25->21.8
+    alpha: str = "R1a"            # R1a 25 continued; R1b 21.8; R1c 30.0; R1d ramp 25->21.8; R1e knots
+    alpha_knots: tuple[float, ...] | None = None  # R1e: alpha_c at R1E_KNOT_AGES[1:], 120..0 Ma
     f_C: str = "eq14"             # R4a eq14; R4b table2
     pre_plant_f_E: float = 0.15   # R5
     plant_f_E: float = 0.75       # 300-130 Ma plateau; 0.63 is Berner (1990)'s alternative
@@ -195,6 +196,12 @@ class Readings:
                 raise ValueError(f"{name}={getattr(self, name)!r} is not one of {allowed}")
         if self.forcing_point == "midpoint" and self.solve != "converged":
             raise ValueError("midpoint forcing is defined only with the converged solver")
+        if (self.alpha == "R1e") != (self.alpha_knots is not None):
+            raise ValueError("alpha_knots are given with alpha='R1e' and only then")
+        if self.alpha_knots is not None and (
+                len(self.alpha_knots) != len(R1E_KNOT_AGES) - 1
+                or not all(ALPHA_RECENT_RANGE[0] <= k <= ALPHA_RECENT_RANGE[1] for k in self.alpha_knots)):
+            raise ValueError(f"alpha_knots must be {len(R1E_KNOT_AGES) - 1} values in {ALPHA_RECENT_RANGE}")
         if self.first_seed is not None and self.solve == "converged":
             raise ValueError("first_seed applies only to the finite-pass solvers")
         n = round(START_AGE / self.dt) if self.dt > 0 else 0
@@ -206,9 +213,14 @@ class Readings:
         return round(START_AGE / self.dt)
 
 
-def alpha_c(a: float, reading: str = "R1a") -> float:
+R1E_KNOT_AGES = (140, 120, 100, 80, 60, 40, 20, 0)  # R1e (message 3994); 140 Ma fixed at 25.0
+
+
+def alpha_c(a: float, reading: str = "R1a", knots: tuple[float, ...] | None = None) -> float:
     if a >= 140 or reading == "R1a":
         return ALPHA_OLD
+    if reading == "R1e":
+        return float(np.interp(a, R1E_KNOT_AGES[::-1], (*knots[::-1], ALPHA_OLD)))
     if reading == "R1b":
         return ALPHA_RECENT_RANGE[0]
     if reading == "R1c":
@@ -252,7 +264,7 @@ def factors(a: float, forcings: Forcings, readings: Readings) -> Factors:
         f_A=fa, f_D=forcings.f_D(a), f_R=f_R(fa),
         f_E=f_E(a, readings.pre_plant_f_E, readings.plant_f_E), f_G=forcings.f_G(a),
         f_C=F_C_RULES[readings.f_C](a, readings.f_C_old), delta_o=forcings.delta_o(a),
-        alpha=alpha_c(a, readings.alpha),
+        alpha=alpha_c(a, readings.alpha, readings.alpha_knots),
     )
 
 
