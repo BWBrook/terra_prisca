@@ -12,9 +12,12 @@ Status: **in progress on branch `model/geocarb`.** Built so far:
 - the faithful core, the table-only identities and the conservation tests;
 - traces of Figs 2, 3, 4, 18 and 20 and of Berner (1990) Fig. 5, with Codex's
   blind traces beside them;
-- four scores for every reading, with signed residuals: Table 3 (score 1),
-  Table 3 against Fig. 20 (score 2), Fig. 20 (score 3) and Fig. 18's organic
-  burial (score 4, with its paired tectonic difference).
+- four comparisons, with signed residuals:
+  - score 1: model f_B against Table 3, for every declared reading;
+  - score 2: Table 3 against Fig. 20, two source outputs compared directly;
+  - score 3: model RCO₂ against Fig. 20, for every declared reading;
+  - score 4: model organic burial against Fig. 18, for the reservoir and
+    isotope experiments, with the paired tectonic difference.
 
 The proposal, Codex's reviews (GC-R1 to R51) and the dispositions are on board
 thread 199 (messages 3904, 3907, 3924 and the replies to GC-R33–R51).
@@ -402,33 +405,44 @@ any later α fit (R1e).
 From [`fidelity/score4_fig18.csv`](fidelity/score4_fig18.csv) and
 [`score4_pairs.csv`](fidelity/score4_pairs.csv): RMS vertical residual in
 native px (1 px = 0.0097 × 10¹⁸ mol/Myr), on measured ages inside 0–570 Ma
-(56 circles on either trace; 53 stars on mine and 56 on the blind trace).
+(56 circles on either trace; 52 resolved stars on mine and 56 on the blind
+trace). My 350 and 0 Ma stars, which neither reader could separate from the
+shared footprint, are excluded; the CSVs carry a labelled shared-footprint
+sensitivity that keeps them.
 
 | Run (same initial rocks in each pair) | Standard curve | No-tectonics curve | Standard minus no tectonics |
 |---|---|---|---|
-| Exact shot | 90.3 / 91.0 px | 79.9 / 79.2 px | 44.1 / 44.7 px |
-| Identity start, rocks evolving | 57.0 / 57.8 px | 54.3 / 56.6 px | **11.7 / 13.2 px** |
-| Rocks frozen at Table 1 | **42.6 / 43.2 px** | **44.1 / 46.4 px** | 21.3 / 22.7 px |
-| Zero response (control) | — | — | 106.9 / 105.4 px |
+| Exact shot | 90.3 / 91.0 px | 79.8 / 79.2 px | 44.5 / 44.7 px |
+| Identity start, rocks evolving | 57.0 / 57.8 px | 54.5 / 56.6 px | **11.6 / 13.2 px** |
+| Rocks frozen at Table 1 | **42.6 / 43.2 px** | **44.4 / 46.4 px** | 20.6 / 22.7 px |
+| Zero response (control) | — | — | 108.0 / 105.4 px |
 
 Each cell gives my trace / Codex's blind trace. The paired column uses
-53 / 55 shared markers. On the 43 pairs the blind reader marked clear, it is
+52 / 55 shared markers. On the 43 pairs the blind reader marked clear, it is
 13.8 px for the identity start, 18.4 frozen, 49.3 for the exact shot and
 116.3 for zero response; on nominal ages, 15.2, 23.8, 45.9 and 106.8.
 
 - **The two observables favour different treatments.** Frozen rocks fit each
   curve's absolute level best. Rocks evolving from Table 1 best reproduce the
   change Berner plotted when he removed tectonic change. The exact shot is
-  worst on every measure. Neither observable determines Berner's actual stock
-  history. Codex notes (GC-R68) that integrating Eq. 8 along the plotted
+  worst on both full curves and on their paired difference. Below 140 Ma on
+  the no-tectonics curve, however, it is best: 36.8 px against 41.1 frozen
+  and 42.8 evolving (34.2, 38.6 and 40.3 on the blind trace). Neither
+  observable determines Berner's actual stock history.
+- **The paired advantage lies mostly at older ages** (GC-R78, blind trace).
+  On the 21 pairs at 350 Ma and older, evolving rocks score 15.4 px against
+  32.9 frozen; on the 34 younger pairs, 11.7 against 12.9. The older interval
+  accounts for 94% of the improvement. With Codex's forcing traces as well,
+  the scores are 11.8 against 24.2 px (55 pairs) and 12.2 against 19.3 (the
+  43 clear pairs). Codex notes (GC-R68) that integrating Eq. 8 along the plotted
   standard burial from G(570) = 1250 gives G(0) ≈ 1328, with a minimum of
   about 854 near 405 Ma. So a frozen-stock control can fit a burial flux that,
   in the model, still moves the stock.
 - **Endpoints by run.** At 570 Ma the plotted standard circle reads 5.01,
   Table 1's modern 5.0 to plotting precision. The model gives 4.32 for frozen
   rocks and the identity start, and 3.46 for the exact shot. Today the plotted
-  circle reads 5.24. Every run gives 4.45–4.48, a deficit of about 0.77 for
-  frozen rocks.
+  circle reads 5.24. The three standard-isotope runs give 4.45–4.48, a
+  deficit of about 0.77 for frozen rocks; the α_c alternatives span 3.68–5.17.
 - **α_c on the same start.** From the identity start, α_c = 21.8‰ (R1b) lifts
   the modern value from 4.45 to 5.14. Below 140 Ma, where the α histories
   differ, it worsens the fit to 138 px against 47 px for the standard history
@@ -445,11 +459,25 @@ Each cell gives my trace / Codex's blind trace. The paired column uses
   on Table 1's coefficients and total, the standard forcings and linear
   interpolation between markers. It locates an early mismatch independently
   of the isotope history and the CO₂ conversion.
+- **Table 1's original silicate-weathering value nearly closes it** (GC-R79,
+  post hoc). Table 1 gives 6.7 for F_ws(0) as "a slight increase" on Berner,
+  Lasaga and Garrels's original 5.9. Substituting 5.9 in the same calculation,
+  and nothing else, has three effects:
+  - it shrinks the 520 Ma stock gap from 610 to 62 × 10¹⁸ mol (from 541 to −6
+    on Codex's traces);
+  - with frozen Table 1 rocks, it turns the required 520 Ma burial positive:
+    +0.81 (+0.94), against the plotted +0.60;
+  - it puts the organic stock implied at 570 Ma at 1270, close to Table 1's
+    1250.
+
+  But it raises the modern requirement to 5.91, further from the plotted 5.24
+  than 6.7's 5.13. Over the early interval only the product F_ws(0) × f_E is
+  identified. The value of 6.7 stays the reference: 5.9 is a lead about the
+  early mismatch, not evidence of what Berner used.
 - **The first no-tectonics step** (GC-R69). Berner's stars fall from 3.41 to
   1.30 between 570 and 560 Ma, while every model start predicts almost no
   change (2.24 to 2.25 for frozen rocks). This is a sharp test for any
   proposed initial state. The standard curve's first point matching Table 1's
   5.0 cannot by itself identify one.
 
-Not yet done: a second trace of Fig. 18; Ronov (1994) against Fig. 3; R6;
-R1e.
+Not yet done: Ronov (1994) against Fig. 3; R6; R1e.

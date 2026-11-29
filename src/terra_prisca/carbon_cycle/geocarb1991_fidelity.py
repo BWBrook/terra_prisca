@@ -364,9 +364,15 @@ def no_tectonics(F: g.Forcings) -> g.Forcings:
     return g.Forcings(f_A=one, f_D=one, f_G=one, delta_o=F.delta_o)
 
 
-def fig18_trace(curve: str, source: str = "claude", clock: str = "measured"):
-    """(nodes, ages, values, quality) of one Fig. 18 curve, inside 0-570 Ma on that clock."""
-    rows = read_trace(f"fig18_F_bg_{curve}", source)
+def fig18_trace(curve: str, source: str = "claude", clock: str = "measured",
+                shared_footprint: bool = False):
+    """(nodes, ages, values, quality) of one Fig. 18 curve, inside 0-570 Ma on that clock.
+
+    Stars that neither reader could resolve inside a shared footprint are
+    left out unless ``shared_footprint`` asks for the labelled sensitivity.
+    """
+    rows = [r for r in read_trace(f"fig18_F_bg_{curve}", source)
+            if shared_footprint or "unresolved" not in r.get("flag", "")]
     n = np.array([int(r["node_Ma"]) for r in rows])
     a = np.array([float(r["age_Ma"]) for r in rows]) if clock == "measured" else n.astype(float)
     v = np.array([float(r["value"]) for r in rows])
@@ -398,7 +404,7 @@ def _f_bg(r: g.Run, ages) -> np.ndarray:
     return np.interp(ages, r.ages[::-1], r.series("F_bg")[::-1])
 
 
-def fig18_rows() -> tuple[list[dict], list[list], list[dict]]:
+def fig18_rows(shared_footprint: bool = False) -> tuple[list[dict], list[list], list[dict]]:
     """Score 4: model organic burial F_bg against Fig. 18, and the paired difference.
 
     F_bg depends on the rock state and the isotopes but not on f_E or the CO2
@@ -412,7 +418,7 @@ def fig18_rows() -> tuple[list[dict], list[list], list[dict]]:
     for source in ("claude", "codex"):
         for clock in ("measured", "nominal"):
             for curve, idx in (("standard", 2), ("no_tectonics", 3)):
-                n, a, v, q = fig18_trace(curve, source, clock)
+                n, a, v, q = fig18_trace(curve, source, clock, shared_footprint)
                 for label, start, *rr in runs:
                     r = rr[idx - 2]
                     if r is None or r.failures():
@@ -429,8 +435,8 @@ def fig18_rows() -> tuple[list[dict], list[list], list[dict]]:
                     if clock == "measured":
                         resid += [[source, curve, label, nn, f"{aa:.3f}", f"{vv:.4f}", f"{mm:.4f}",
                                    f"{(mm - vv) / FIG18_PX:+.2f}"] for nn, aa, vv, mm in zip(n, a, v, m)]
-            ns, as_, vs, qs = fig18_trace("standard", source, clock)
-            nt, at, vt, qt = fig18_trace("no_tectonics", source, clock)
+            ns, as_, vs, qs = fig18_trace("standard", source, clock, shared_footprint)
+            nt, at, vt, qt = fig18_trace("no_tectonics", source, clock, shared_footprint)
             common = sorted(set(ns) & set(nt))
             i_s = [list(ns).index(c) for c in common]
             i_t = [list(nt).index(c) for c in common]
@@ -454,7 +460,7 @@ def fig18_rows() -> tuple[list[dict], list[list], list[dict]]:
     return single, resid, pairs
 
 
-def joint_balance() -> list[dict]:
+def joint_balance(F_ws0: float = g.F_WS0) -> list[dict]:
     """GC-R67: what Table 3's f_B and Fig. 18's F_bg jointly imply for the rocks.
 
     Eqs 1 and 11 give F_bg = m C + h G - S f_B with m = k_mc f_G f_C,
@@ -473,22 +479,23 @@ def joint_balance() -> list[dict]:
         def coef(age):
             x = g.factors(age, F, R)
             return (g.K_MC * x.f_G * x.f_C, g.K_WG * x.f_A * x.f_D * x.f_R + g.K_MG * x.f_G,
-                    g.F_WS0 * x.f_A * x.f_D * x.f_R * x.f_E)
+                    F_ws0 * x.f_A * x.f_D * x.f_R * x.f_E)
         implied = {}
-        for age in (570, 520):
+        for age in (570, 520, 0):
             m, h, S = coef(age)
             frozen_need = m * g.C0 + h * g.G0 - S * g.TABLE3[age]
             G = (burial(age) + S * g.TABLE3[age] - 6250 * m) / (h - m)
             implied[age] = G
-            out.append({"forcings": source, "age_Ma": age, "table3_f_B": g.TABLE3[age],
+            out.append({"F_ws0": F_ws0, "forcings": source, "age_Ma": age, "table3_f_B": g.TABLE3[age],
                         "fig18_F_bg": burial(age), "F_bg_needed_with_Table1_rocks": frozen_need,
                         "G_implied": G})
         G = implied[570]
         for age in range(570, 520, -1):
             _, h, _ = coef(age)
             G += burial(age) - h * G
-        out.append({"forcings": source, "age_Ma": 520, "note": "Eq. 8 integrated from G_implied(570) "
-                    "along the plotted burial", "G_integrated": G,
+        out.append({"F_ws0": F_ws0, "forcings": source, "age_Ma": 520,
+                    "note": "Eq. 8 integrated from G_implied(570) along the plotted burial",
+                    "G_integrated": G, "G_gap": implied[520] - G,
                     "max_burial_supply": sum(burial(age) for age in range(570, 520, -1))})
     return out
 
@@ -509,12 +516,20 @@ def write_all(out: Path = OUT) -> None:
     _csv(rows, out / "scores.csv")
     _csv(score2_rows(), out / "score2.csv")
     _csv(timing_rows(runs), out / "timing.csv")
+    t_lines, f_lines = residual_tables(runs)
+    (out / "residuals_table3.csv").write_text("\n".join(t_lines) + "\n", newline="\n")
+    (out / "residuals_fig20.csv").write_text("\n".join(f_lines) + "\n", newline="\n")
     s4, resid, pairs = fig18_rows()
-    _csv(s4, out / "score4_fig18.csv")
-    _csv(pairs, out / "score4_pairs.csv")
+    s4f, _, pairsf = fig18_rows(shared_footprint=True)
+    _csv(s4 + [r | {"note": "shared-footprint sensitivity"} for r in s4f if r["trace"] == "claude"],
+         out / "score4_fig18.csv")
+    _csv(pairs + [r | {"note": "shared-footprint sensitivity"} for r in pairsf if r["trace"] == "claude"],
+         out / "score4_pairs.csv")
     with (out / "residuals_fig18.csv").open("w", newline="") as fh:
         csv.writer(fh, lineterminator="\n").writerows(resid)
-    _csv(joint_balance(), out / "joint_balance.csv")
+    _csv(joint_balance() + [r | {"note": (r.get("note", "") + "; post hoc: Table 1's earlier "
+                                      "Berner-Lasaga-Garrels value").lstrip("; ")}
+                            for r in joint_balance(5.9)], out / "joint_balance.csv")
 
 
 if __name__ == "__main__":

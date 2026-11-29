@@ -521,7 +521,6 @@ claude,no_tectonics,exact shot,400,399.589,3.6426,3.7427,+10.39
 claude,no_tectonics,exact shot,390,389.594,4.1427,4.0618,-8.39
 claude,no_tectonics,exact shot,370,368.736,5.0463,4.6904,-36.96
 claude,no_tectonics,exact shot,360,358.738,5.5560,5.0533,-52.20
-claude,no_tectonics,exact shot,350,348.167,6.5085,5.6998,-83.98
 claude,no_tectonics,exact shot,340,338.067,7.3745,6.2856,-113.07
 claude,no_tectonics,exact shot,330,327.564,8.0863,6.8466,-128.74
 claude,no_tectonics,exact shot,320,317.160,8.4515,7.1588,-134.24
@@ -574,7 +573,6 @@ claude,no_tectonics,identity start,400,399.589,3.6426,3.8406,+20.56
 claude,no_tectonics,identity start,390,389.594,4.1427,4.2238,+8.42
 claude,no_tectonics,identity start,370,368.736,5.0463,4.9568,-9.30
 claude,no_tectonics,identity start,360,358.738,5.5560,5.3743,-18.86
-claude,no_tectonics,identity start,350,348.167,6.5085,6.1252,-39.81
 claude,no_tectonics,identity start,340,338.067,7.3745,6.7959,-60.08
 claude,no_tectonics,identity start,330,327.564,8.0863,7.4293,-68.23
 claude,no_tectonics,identity start,320,317.160,8.4515,7.7642,-71.37
@@ -627,7 +625,6 @@ claude,no_tectonics,rocks frozen,400,399.589,3.6426,3.7269,+8.75
 claude,no_tectonics,rocks frozen,390,389.594,4.1427,4.1762,+3.48
 claude,no_tectonics,rocks frozen,370,368.736,5.0463,5.0243,-2.28
 claude,no_tectonics,rocks frozen,360,358.738,5.5560,5.4972,-6.10
-claude,no_tectonics,rocks frozen,350,348.167,6.5085,6.3351,-18.01
 claude,no_tectonics,rocks frozen,340,338.067,7.3745,7.0589,-32.78
 claude,no_tectonics,rocks frozen,330,327.564,8.0863,7.7148,-38.59
 claude,no_tectonics,rocks frozen,320,317.160,8.4515,8.0258,-44.21
@@ -680,7 +677,6 @@ claude,no_tectonics,re-shot for no tectonics,400,399.589,3.6426,3.8009,+16.44
 claude,no_tectonics,re-shot for no tectonics,390,389.594,4.1427,4.1371,-0.58
 claude,no_tectonics,re-shot for no tectonics,370,368.736,5.0463,4.7928,-26.33
 claude,no_tectonics,re-shot for no tectonics,360,358.738,5.5560,5.1699,-40.09
-claude,no_tectonics,re-shot for no tectonics,350,348.167,6.5085,5.8441,-69.00
 claude,no_tectonics,re-shot for no tectonics,340,338.067,7.3745,6.4515,-95.85
 claude,no_tectonics,re-shot for no tectonics,330,327.564,8.0863,7.0302,-109.68
 claude,no_tectonics,re-shot for no tectonics,320,317.160,8.4515,7.3473,-114.66
