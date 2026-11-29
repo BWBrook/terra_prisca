@@ -313,10 +313,10 @@ def test_ronov1994_transcription_and_matching():
                      ("Middle Triassic", "erosion"): (106.89, 96.89),
                      ("Early Carboniferous", "seas"): (35.56, 35.46),
                      ("Middle Devonian", "erosion"): (78.07, 78.17)}
-    for r in rows:
+    for r in rows:  # GC-R86: nearest-integer percentages, except the Pliocene's truncated 5
         if r["unit"] == "whole continent":
             pc = 100 * r["seas"] / (r["erosion"] + r["sedimentation"])
-            assert r["seas_pct"] in (np.floor(pc), np.round(pc))
+            assert r["seas_pct"] == (np.floor(pc) if r["epoch"] == "Pliocene" else np.round(pc))
     pooled = ck.ronov_rows("1976 names")
     assert [(r["young_Ma"], r["old_Ma"]) for r in pooled] == list(
         zip(g.TIME_SCALE_RONOV1976[1:-1], g.TIME_SCALE_RONOV1976[2:]))
@@ -332,8 +332,11 @@ def test_r6_burial_ordering_on_digitised_forcings():
     F = fid.forcings()
     std = g.shoot(F).start
     for start in ("standard", "identity", "frozen"):
-        assert ck.burial_peaks(ck.r6_run(F, start, 0.75, std))["P_over_K"] < 1
-        assert ck.burial_peaks(ck.r6_run(F, start, 1.0, std))["P_over_K"] > 1
+        assert ck.burial_peaks(ck.r6_run(F, start, 0.75, std)["run"])["P_over_K"] < 1
+        assert ck.burial_peaks(ck.r6_run(F, start, 1.0, std)["run"])["P_over_K"] > 1
+    # GC-R87: at f_C_old = 1 the re-shot start is an exact root that fails the checks.
+    pt = ck.r6_run(F, "re-shot", 1.0, std)
+    assert pt["exact_root"] and not pt["admissible"] and pt["start"].G < 0
 
 
 def test_r1e_implied_alpha_on_table1_rocks():
@@ -343,3 +346,12 @@ def test_r1e_implied_alpha_on_table1_rocks():
     F = fid.forcings()
     assert abs(ck.implied_alpha_frozen(F, 0) - 21.96) < 0.01
     assert ck.implied_alpha_frozen(F, 100) > 30
+
+
+def test_f_B_130_paths_step_the_model(standard):
+    # GC-R92 search: its stepping must reproduce the model core along fixed paths.
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    f = wavy_forcings()
+    fb = ck.f_B_130_function(f, standard)
+    for path, rd in (((30.0,) * 10, g.with_readings(alpha="R1c")), ((25.0,) * 10, g.Readings())):
+        assert abs(fb(path) - ck._fb_at(g.run(f, rd, standard), [130])[0]) < 1e-12

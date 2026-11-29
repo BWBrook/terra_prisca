@@ -10,11 +10,12 @@
 from __future__ import annotations
 
 import csv
+import itertools
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import brentq, least_squares
+from scipy.optimize import brentq, least_squares, minimize
 
 from . import geocarb1991 as g
 from . import geocarb1991_fidelity as fid
@@ -168,68 +169,93 @@ def burial_peaks(r: g.Run) -> dict:
     return out
 
 
-def r6_run(F: g.Forcings, start: str, c: float, standard: g.State) -> g.Run | None:
+def r6_run(F: g.Forcings, start: str, c: float, standard: g.State) -> dict:
+    """One sweep point: the run, whether an exact start exists, and its failures.
+
+    A re-shot start can be an exact endpoint root that fails the declared
+    checks (GC-R87), so numerical convergence and admissibility are kept apart.
+    """
     R = replace(g.Readings(), f_C_old=c)
-    if start == "standard":
-        return g.run(F, R, standard)
-    if start == "identity":
-        return g.run(F, R, g.IDENTITY_START)
-    if start == "frozen":
-        return g.table1_control(F, R)
-    shot = g.shoot(F, R)
-    return g.run(F, R, shot.start) if shot.ok else None
+    if start == "re-shot":
+        shot = g.shoot(F, R)
+        exact = shot.roots > 0
+        r = g.run(F, R, shot.start) if exact else None
+        return {"run": r, "exact_root": exact, "admissible": shot.ok,
+                "failures": "; ".join(sorted(shot.failures)), "start": shot.start}
+    r = (g.run(F, R, standard) if start == "standard" else
+         g.run(F, R, g.IDENTITY_START) if start == "identity" else g.table1_control(F, R))
+    return {"run": r, "exact_root": "", "admissible": r.admissible,
+            "failures": "; ".join(sorted(r.failures())),
+            "start": standard if start == "standard" else g.IDENTITY_START}
+
+
+def _ranges(cs: list[float]) -> str:
+    out, grid = [], list(R6_GRID)
+    for c in cs:
+        if out and grid.index(c) == grid.index(out[-1][1]) + 1:
+            out[-1][1] = c
+        else:
+            out.append([c, c])
+    return ", ".join(f"{a:.2f}" if a == b else f"{a:.2f}-{b:.2f}" for a, b in out) or "none"
 
 
 def r6_rows() -> tuple[list[dict], list[dict]]:
-    """The declared f_C_old sweep (3994, item 2): burial-peak ordering and admissibility."""
+    """The declared f_C_old sweep (3994, item 2): burial-peak ordering and admissibility.
+
+    Boundaries are bisected to 1e-4 and rounded toward the admissible side, so
+    each reported value passes the declared checks; they are conditional on
+    those checks (GC-R89).
+    """
     sweep, summary = [], []
     for s in SOURCES:
         F = fid.forcings(source=s)
         standard = g.shoot(F, g.Readings()).start
         for start in ("standard", "re-shot", "identity", "frozen"):
-            def ratio(c):
-                r = r6_run(F, start, c, standard)
-                return None if r is None else (burial_peaks(r)["P_over_K"], r.admissible, r)
-            pts = []
+            pts = {}
             for c in R6_GRID:
-                res = ratio(c)
-                row = {"trace": s, "start": start, "f_C_old": c}
-                if res is None:
-                    row["failures"] = "no exact root"
-                    pts.append((c, None, False))
-                else:
-                    q, ok, r = res
-                    row |= burial_peaks(r) | {"admissible": ok,
-                                              "failures": "; ".join(sorted(r.failures()))}
-                    pts.append((c, q, ok))
+                pt = r6_run(F, start, c, standard)
+                row = {"trace": s, "start": start, "f_C_old": c, "exact_root": pt["exact_root"],
+                       "admissible": pt["admissible"], "failures": pt["failures"],
+                       "start_G": pt["start"].G, "start_dG": pt["start"].dG}
+                if pt["run"] is not None:
+                    row |= burial_peaks(pt["run"])
                 sweep.append(row)
-            roots = []
-            for (c0, q0, ok0), (c1, q1, ok1) in zip(pts, pts[1:]):
-                if q0 is not None and q1 is not None and ok0 and ok1 and (q0 - 1) * (q1 - 1) < 0:
-                    roots.append(brentq(lambda c: ratio(c)[0] - 1, c0, c1, xtol=1e-4))
-            ok_grid = [c for c, q, ok in pts if ok]
+                pts[c] = (row.get("P_over_K"), pt["admissible"])
 
-            def boundary(bad, good):
-                while abs(good - bad) > 1e-3:
-                    m = (bad + good) / 2
-                    res = ratio(m)
-                    bad, good = (bad, m) if res is not None and res[1] else (m, good)
-                return round(good, 3)
+            def ok(c):
+                return r6_run(F, start, c, standard)["admissible"]
 
-            def failing(cs):
-                return "; ".join(sorted({row["failures"] for row in sweep if row["trace"] == s
-                                         and row["start"] == start and row["f_C_old"] in cs}))
-            below = [c for c, q, ok in pts if not ok and ok_grid and c < min(ok_grid)]
-            above = [c for c, q, ok in pts if not ok and ok_grid and c > max(ok_grid)]
-            q = {c: qq for c, qq, ok in pts}
-            summary.append({"trace": s, "start": start, "P_over_K_at_0.5": q[0.5],
-                            "P_over_K_at_0.75": q[0.75], "P_over_K_at_1.0": q[1.0],
+            def ratio(c):
+                return burial_peaks(r6_run(F, start, c, standard)["run"])["P_over_K"]
+
+            roots = [brentq(lambda c: ratio(c) - 1, c0, c1, xtol=1e-4)
+                     for c0, c1 in zip(R6_GRID, R6_GRID[1:])
+                     if pts[c0][1] and pts[c1][1] and (pts[c0][0] - 1) * (pts[c1][0] - 1) < 0]
+            good = [c for c in R6_GRID if pts[c][1]]
+            bad = [c for c in R6_GRID if not pts[c][1]]
+
+            def boundary(b, a, up):
+                while abs(a - b) > 1e-4:
+                    m = (a + b) / 2
+                    a, b = (m, b) if ok(m) else (a, m)
+                edge = np.ceil(a * 1000) / 1000 if up else np.floor(a * 1000) / 1000
+                assert ok(edge)
+                return float(edge)
+            below = [c for c in bad if good and c < min(good)]
+            above = [c for c in bad if good and c > max(good)]
+            fails = lambda cs: "; ".join(sorted({r["failures"] for r in sweep if r["trace"] == s  # noqa: E731
+                                                 and r["start"] == start and r["f_C_old"] in cs}))
+            summary.append({"trace": s, "start": start,
+                            "P_over_K_at_0.5": pts[0.5][0], "P_over_K_at_0.75": pts[0.75][0],
+                            "P_over_K_at_1.0": pts[1.0][0],
                             "C_star": "; ".join(f"{x:.4f}" for x in roots) or "none in 0.05-1.50",
-                            "admissible_grid": f"{min(ok_grid):.2f}-{max(ok_grid):.2f}" if ok_grid else "none",
-                            "lower_boundary": boundary(max(below), min(ok_grid)) if below else "",
-                            "failing_below": failing(below),
-                            "upper_boundary": boundary(min(above), max(ok_grid)) if above else "",
-                            "failing_above": failing(above)})
+                            "admissible_grid": _ranges(good),
+                            "largest_failing_full_grid": max(bad) if bad else "none",
+                            "largest_failing_to_1.0": max((c for c in bad if c <= 1.0), default="none"),
+                            "lower_boundary": boundary(max(below), min(good), True) if below else "",
+                            "failing_below": fails(below),
+                            "upper_boundary": boundary(min(above), max(good), False) if above else "",
+                            "failing_above": fails(above)})
     return sweep, summary
 
 
@@ -310,6 +336,9 @@ def r1e_rows() -> tuple[list[dict], list[dict]]:
                 row[f"{lab}_rms_log_14_rows"] = fid.rms_log(_fb_at(r, R1E_AGES), t_young)
                 row[f"{lab}_fig18_rms_px_lt140"] = fid.rms_px(fid._f_bg(r, a18[young18]),
                                                              v18[young18], fid.FIG18_PX)
+            mx, path = max_f_B_130(F, start)
+            row |= {"table3_f_B_130": g.TABLE3[130], "max_f_B_130_found": mx,
+                    "max_path_alpha_139_to_130": " ".join(f"{v:g}" for v in path)}
             r = g.run(F, labels["R1e"], start)
             older = fid.T_AGES >= 140
             assert np.array_equal(_fb_at(r, fid.T_AGES[older]), _fb_at(base, fid.T_AGES[older]))
@@ -330,6 +359,59 @@ def r1e_rows() -> tuple[list[dict], list[dict]]:
     return fits, implied
 
 
+R1E_LEVELS = tuple(round(21.8 + 0.2 * i, 1) for i in range(42))  # 21.8-30.0 permil
+
+
+def r1e_level_profile() -> list[dict]:
+    """Post hoc (GC-R90): all seven knots at one level, scored on both targets.
+
+    The 140 Ma knot stays at 25.0, so alpha_c ramps to the level over 140-120 Ma.
+    """
+    rows, t = [], np.array([g.TABLE3[a] for a in R1E_AGES])
+    for s in SOURCES:
+        F = fid.forcings(source=s)
+        standard = g.shoot(F, g.Readings()).start
+        n18, a18, v18, _ = fid.fig18_trace("standard", s, "measured")
+        young = n18 < 140
+        for lab, st in (("standard", standard), ("identity", g.IDENTITY_START)):
+            for level in R1E_LEVELS:
+                r = g.run(F, r1e_readings((level,) * 7), st)
+                rows.append({"trace": s, "start": lab, "knot_level": level, "admissible": r.admissible,
+                             "rms_log_14_rows": fid.rms_log(_fb_at(r, R1E_AGES), t),
+                             "fig18_rms_px_lt140": fid.rms_px(fid._f_bg(r, a18[young]), v18[young],
+                                                              fid.FIG18_PX)})
+    return rows
+
+
+def f_B_130_function(F: g.Forcings, start: g.State):
+    """f_B at 130 Ma as a function of alpha_c at 139, ..., 130 Ma (140 Ma fixed
+    at 25.0), stepping the published equations from the primary run's 140 Ma state."""
+    base = g.run(F, g.Readings(), start)
+    s140 = base.states[list(base.ages).index(140)]
+    x = {a: g.factors(a, F, g.Readings()) for a in range(140, 129, -1)}
+
+    def fb(path) -> float:
+        s_ = s140
+        for a, al in zip(range(140, 130, -1), (g.ALPHA_OLD, *path[:-1])):
+            xa = replace(x[a], alpha=al)
+            s_ = g.advance(s_, g.fluxes(s_, xa, g.f_B_closed(s_, xa)), xa, 1.0)
+        return float(g.f_B_closed(s_, replace(x[130], alpha=path[-1])))
+    return fb
+
+
+def max_f_B_130(F: g.Forcings, start: g.State) -> tuple[float, tuple]:
+    """Post hoc (GC-R92): the largest f_B at 130 Ma found over alpha_c paths
+    inside 21.8-30 permil, one value per Myr after 140 Ma (corners, then
+    bounded refinement). A value reached bounds the supremum from below;
+    Codex's interval bound (GC-R92) bounds it from above."""
+    lo, hi = g.ALPHA_RECENT_RANGE
+    fb = f_B_130_function(F, start)
+    corner = max(itertools.product((lo, hi), repeat=10), key=fb)
+    res = minimize(lambda v: -fb(v), np.array(corner), bounds=[(lo, hi)] * 10, method="L-BFGS-B")
+    best = res.x if -res.fun > fb(corner) else np.array(corner)
+    return fb(best), tuple(float(round(v, 2)) for v in best)
+
+
 def write_all(out: Path = fid.OUT) -> None:
     rows, summary = ronov_comparison()
     fid._csv(rows, out / "ronov1994_rows.csv")
@@ -340,6 +422,7 @@ def write_all(out: Path = fid.OUT) -> None:
     fits, implied = r1e_rows()
     fid._csv(fits, out / "r1e_fits.csv")
     fid._csv(implied, out / "r1e_implied_alpha.csv")
+    fid._csv(r1e_level_profile(), out / "r1e_level_profile.csv")
 
 
 if __name__ == "__main__":
