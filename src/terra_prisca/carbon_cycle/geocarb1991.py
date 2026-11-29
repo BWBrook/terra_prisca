@@ -168,7 +168,7 @@ def unit_forcings(delta_o: float = DELTA_O0) -> Forcings:
 
 CHOICES = {
     "alpha": ("R1a", "R1b", "R1c", "R1d"),
-    "f_C": ("eq14", "table2"),
+    "f_C": ("eq14", "table2", "unit"),
     "solve": ("converged", "lagged", "two_pass"),
     "mix": ("fixed_r", "blend_inverse"),
     "forcing_point": ("start", "midpoint"),
@@ -243,7 +243,7 @@ class Factors:
     alpha: float
 
 
-F_C_RULES = {"eq14": f_C_eq14, "table2": f_C_table2}
+F_C_RULES = {"eq14": f_C_eq14, "table2": f_C_table2, "unit": lambda a, c: 1.0}
 
 
 def factors(a: float, forcings: Forcings, readings: Readings) -> Factors:

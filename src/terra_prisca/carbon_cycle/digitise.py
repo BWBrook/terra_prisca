@@ -300,6 +300,7 @@ class FigureSpec:
     frame_thick: int = 4
     reference: float | None = 1.0  # value of the dashed reference line; None if absent
     divider_min: int | None = None  # minimum height of the period dividers, if drawn
+    reference_is_tick: bool = True  # False: the dashed line's value is unstated, so use its slope only
 
 
 TICKS = [-500, -400, -300, -200, -100]
@@ -321,6 +322,11 @@ FIGURES = {
     "fig20": FigureSpec("b91/p33-000.png", (157, 934, 1503, 1978),
                         TICKS, [18, 16, 14, 12, 10, 8, 6, 4, 2],
                         {"rco2": "circle"}, exclude=[(140, 1942, 1520, 2000)], divider_min=32),
+    "fig18": FigureSpec("b91/p31-000.png", (166, 981, 1510, 2015),
+                        TICKS, [9, 8, 7, 6, 5, 4, 3, 2, 1],
+                        {"F_bg_standard": "circle", "F_bg_no_tectonics": "star"},
+                        exclude=[(960, 1060, 1480, 1165), (1075, 1680, 1280, 1725)],
+                        reference=5.2, reference_is_tick=False),
     "b90fig5": FigureSpec("b90/p5-000.png", (521, 343, 2439, 1835),
                           TICKS, [18, 16, 14, 12, 10, 8, 6, 4, 2],
                           {"rco2": "circle"}, exclude=[(500, 1790, 2460, 1850)],
@@ -405,7 +411,20 @@ def dividers(ink: np.ndarray, frame: Frame, box, axes: "Axes", thick: int, min_l
     return ages
 
 
-RONOV_DIVIDERS = (570, 490, 435, 400, 345, 280, 235, 185, 132, 66)
+RONOV_DIVIDERS = {"Precambrian/Cambrian": 570, "Cambrian/Ordovician": 490,
+                  "Ordovician/Silurian": 435, "Silurian/Devonian": 400,
+                  "Devonian/Carboniferous": 345, "Carboniferous/Permian": 280,
+                  "Permian/Triassic": 235, "Triassic/Jurassic": 185,
+                  "Jurassic/Cretaceous": 132, "Cretaceous/Tertiary": 66}
+
+
+def match_dividers(candidates: list[float], window: float = 20.0) -> dict:
+    """Pair each named Ronov boundary with the nearest detected divider within ``window``."""
+    out = {}
+    for name, age in RONOV_DIVIDERS.items():
+        near = [c for c in candidates if abs(c - age) <= window]
+        out[name] = {"ronov_Ma": age, "plotted_Ma": min(near, key=lambda c: abs(c - age)) if near else None}
+    return out
 
 
 def _excluded(x, y, boxes) -> bool:
@@ -432,7 +451,8 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
         c, s_, n_ref = reference_line(ink, frame, spec.box, axes, spec.reference,
                                       dash_px=spec.frame_thick - 1, max_ink=2 * spec.frame_thick + 1)
         y_at_left = (c + s_ * frame.left[0]) / (1 - s_ * frame.left[1])
-        yt = sorted(yt + [(y_at_left, spec.reference)])
+        if spec.reference_is_tick:
+            yt = sorted(yt + [(y_at_left, spec.reference)])
         axes = calibrate(frame, xt, yt, iso_value_slope=s_)
         ref = {"value": spec.reference, "intercept": c, "slope": s_, "dashes": n_ref,
                "skew_deg": float(np.degrees(np.arctan(s_)))}
@@ -518,7 +538,7 @@ SOURCES = {
     "b91": ("berner1991.pdf", 300, "07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8"),
     "b90": ("berner1990.pdf", 600, "b53fa9ee12ac9eece8c6e828afc460ba98dbee0dbdea3b99c4a4637664167b7a"),
 }
-PAGES = {"fig2": 7, "fig3": 8, "fig4": 12, "fig20": 33, "b90fig5": 5}
+PAGES = {"fig2": 7, "fig3": 8, "fig4": 12, "fig18": 31, "fig20": 33, "b90fig5": 5}
 
 
 def write_outputs(out_dir: str | Path = "models/carbon_cycle/digitised") -> None:
@@ -533,8 +553,8 @@ def write_outputs(out_dir: str | Path = "models/carbon_cycle/digitised") -> None
                        "frame": t["frame"], "axes": t["axes"], "corner_ages": t["corner_ages"],
                        "reference_line": t["reference_line"]}
         if t["dividers"] is not None:
-            record[key]["dividers"] = t["dividers"]
-            record[key]["ronov_dividers"] = list(RONOV_DIVIDERS)
+            record[key]["divider_candidates"] = t["dividers"]
+            record[key]["dividers_matched"] = match_dividers(t["dividers"])
         for name, s in t["series"].items():
             rows = ["node_Ma,age_Ma,value,x_px,y_px,score,dx_px,flag"]
             for m in s["markers"]:

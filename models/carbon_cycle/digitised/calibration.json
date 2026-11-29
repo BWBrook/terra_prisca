@@ -89,7 +89,7 @@
    "-600": 600.4821350965246,
    "0": 1.1173041535525954
   },
-  "dividers": [
+  "divider_candidates": [
    568.5711237548956,
    504.7290555792756,
    431.9459606567016,
@@ -102,6 +102,48 @@
    63.95212296627335,
    1.9923762110647658
   ],
+  "dividers_matched": {
+   "Cambrian/Ordovician": {
+    "plotted_Ma": 504.7290555792756,
+    "ronov_Ma": 490
+   },
+   "Carboniferous/Permian": {
+    "plotted_Ma": 274.45840181561465,
+    "ronov_Ma": 280
+   },
+   "Cretaceous/Tertiary": {
+    "plotted_Ma": 63.95212296627335,
+    "ronov_Ma": 66
+   },
+   "Devonian/Carboniferous": {
+    "plotted_Ma": 341.7513925953221,
+    "ronov_Ma": 345
+   },
+   "Jurassic/Cretaceous": {
+    "plotted_Ma": 134.69603635006843,
+    "ronov_Ma": 132
+   },
+   "Ordovician/Silurian": {
+    "plotted_Ma": 431.9459606567016,
+    "ronov_Ma": 435
+   },
+   "Permian/Triassic": {
+    "plotted_Ma": 232.7336103298287,
+    "ronov_Ma": 235
+   },
+   "Precambrian/Cambrian": {
+    "plotted_Ma": 568.5711237548956,
+    "ronov_Ma": 570
+   },
+   "Silurian/Devonian": {
+    "plotted_Ma": 403.08369887706016,
+    "ronov_Ma": 400
+   },
+   "Triassic/Jurassic": {
+    "plotted_Ma": 190.06765813383697,
+    "ronov_Ma": 185
+   }
+  },
   "frame": {
    "bottom": [
     1836.7282127112667,
@@ -126,19 +168,118 @@
    "skew_deg": 0.07533183608111611,
    "slope": 0.0013147893288000714,
    "value": 1.0
+  }
+ },
+ "fig18": {
+  "axes": {
+   "age_per_px": 0.44781770481566585,
+   "skew_bottom_deg": -0.19855119709473137,
+   "skew_left_deg": 0.3515142516459823,
+   "value_per_px": 0.009629768301168141,
+   "x_ticks": [
+    {
+     "label": -500.0,
+     "px": 393.5,
+     "resid_px": 0.5992066488153269
+    },
+    {
+     "label": -400.0,
+     "px": 618.0,
+     "resid_px": -0.6004158102139276
+    },
+    {
+     "label": -300.0,
+     "px": 841.0,
+     "resid_px": -0.30000637820698545
+    },
+    {
+     "label": -200.0,
+     "px": 1064.0,
+     "resid_px": 0.0004030537998297286
+    },
+    {
+     "label": -100.0,
+     "px": 1287.0,
+     "resid_px": 0.30081248580664494
+    }
+   ],
+   "y_ticks": [
+    {
+     "label": 9.0,
+     "px": 1087.0,
+     "resid_px": 1.2413348289561577
+    },
+    {
+     "label": 8.0,
+     "px": 1192.0,
+     "resid_px": 0.08376088696526247
+    },
+    {
+     "label": 7.0,
+     "px": 1296.5,
+     "resid_px": -0.5738024246803841
+    },
+    {
+     "label": 6.0,
+     "px": 1401.0,
+     "resid_px": -1.2313657363258461
+    },
+    {
+     "label": 5.0,
+     "px": 1504.0,
+     "resid_px": -0.3888971569355623
+    },
+    {
+     "label": 4.0,
+     "px": 1607.0,
+     "resid_px": 0.45357142245509047
+    },
+    {
+     "label": 3.0,
+     "px": 1711.5,
+     "resid_px": -0.20399188919037162
+    },
+    {
+     "label": 2.0,
+     "px": 1815.5,
+     "resid_px": -0.361544570490954
+    },
+    {
+     "label": 1.0,
+     "px": 1918.0,
+     "resid_px": 0.9809346392451318
+    }
+   ]
   },
-  "ronov_dividers": [
-   570,
-   490,
-   435,
-   400,
-   345,
-   280,
-   235,
-   185,
-   132,
-   66
-  ]
+  "corner_ages": {
+   "-600": 600.8039407356347,
+   "0": 1.150554788600175
+  },
+  "frame": {
+   "bottom": [
+    2022.935446177581,
+    -0.006925931271339168
+   ],
+   "left": [
+    155.019993042279,
+    0.0061351580332862695
+   ],
+   "right": [
+    1516.2074255322784,
+    -0.002632114706732288
+   ]
+  },
+  "pdf": "berner1991.pdf",
+  "pdf_page": 31,
+  "pdf_sha256": "07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8",
+  "ppi": 300,
+  "reference_line": {
+   "dashes": 120,
+   "intercept": 1480.5282353823645,
+   "skew_deg": -0.19855119709473137,
+   "slope": -0.0034653859948040435,
+   "value": 5.2
+  }
  },
  "fig2": {
   "axes": {
@@ -341,7 +482,7 @@
    "-600": 600.6920518719066,
    "0": 2.3510692758309233
   },
-  "dividers": [
+  "divider_candidates": [
    567.7978679806962,
    504.6968438552768,
    432.19779486011413,
@@ -356,6 +497,48 @@
    63.66096246803727,
    2.5738008147058054
   ],
+  "dividers_matched": {
+   "Cambrian/Ordovician": {
+    "plotted_Ma": 504.6968438552768,
+    "ronov_Ma": 490
+   },
+   "Carboniferous/Permian": {
+    "plotted_Ma": 274.6689970434644,
+    "ronov_Ma": 280
+   },
+   "Cretaceous/Tertiary": {
+    "plotted_Ma": 63.66096246803727,
+    "ronov_Ma": 66
+   },
+   "Devonian/Carboniferous": {
+    "plotted_Ma": 340.90269612546484,
+    "ronov_Ma": 345
+   },
+   "Jurassic/Cretaceous": {
+    "plotted_Ma": 134.81743648180804,
+    "ronov_Ma": 132
+   },
+   "Ordovician/Silurian": {
+    "plotted_Ma": 432.19779486011413,
+    "ronov_Ma": 435
+   },
+   "Permian/Triassic": {
+    "plotted_Ma": 232.60164762651817,
+    "ronov_Ma": 235
+   },
+   "Precambrian/Cambrian": {
+    "plotted_Ma": 567.7978679806962,
+    "ronov_Ma": 570
+   },
+   "Silurian/Devonian": {
+    "plotted_Ma": 402.88490776639094,
+    "ronov_Ma": 400
+   },
+   "Triassic/Jurassic": {
+    "plotted_Ma": 190.3105357126733,
+    "ronov_Ma": 185
+   }
+  },
   "frame": {
    "bottom": [
     1986.9906177392447,
@@ -380,19 +563,7 @@
    "skew_deg": -0.065187870984034,
    "slope": -0.001137743471957505,
    "value": 1.0
-  },
-  "ronov_dividers": [
-   570,
-   490,
-   435,
-   400,
-   345,
-   280,
-   235,
-   185,
-   132,
-   66
-  ]
+  }
  },
  "fig3": {
   "axes": {

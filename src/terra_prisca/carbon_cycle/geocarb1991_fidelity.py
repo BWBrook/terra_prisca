@@ -107,25 +107,33 @@ def rco2_at(r: g.Run, ages) -> np.ndarray:
 
 
 def score3_cols(rco2_of_age) -> dict:
-    """Score 3 on Claude's Fig. 20 trace, on the blind trace, and on the nominal-node clock."""
+    """Score 3 on Claude's Fig. 20 trace, on the blind trace, and on the nominal-node clock.
+
+    Both losses are given: RMS log ratio and the declared RMS vertical pixel
+    residual, the latter also split at the 350 Ma node label.
+    """
     out = {}
     for tag, src, clock in (("", "claude", "measured"), ("_blind_target", "codex", "measured"),
                             ("_nominal_clock", "claude", "nominal")):
-        a, v, _, excl = figure_markers(src, clock)
+        a, v, n, excl = figure_markers(src, clock)
         m = rco2_of_age(a)
-        out |= {f"score3{tag}": rms_log(m, v), f"n3{tag}": len(a)}
+        out |= {f"score3{tag}": rms_log(m, v), f"score3{tag}_px": rms_px(m, v), f"n3{tag}": len(a)}
         if tag == "":
-            out |= {"score3_px": rms_px(m, v), "fig20_excluded": " ".join(map(str, excl))}
+            old = n >= 350
+            out |= {"score3_px_ge350": rms_px(m[old], v[old]),
+                    "score3_px_lt350": rms_px(m[~old], v[~old]),
+                    "fig20_excluded": " ".join(map(str, excl))}
     return out
 
 
 def score1_cols(fb_at_tables: np.ndarray, support: str = "all 58") -> dict:
+    """Score 1 on the reading's support; every sub-score is intersected with it."""
     s = SUPPORTS[support]
-    return {"support1": support, "n1": int(s.sum()), "score1": rms_log(fb_at_tables[s], T_FB[s]),
-            "score1_ge350": rms_log(fb_at_tables[T_AGES >= 350], T_FB[T_AGES >= 350]),
-            "score1_lt350": rms_log(fb_at_tables[T_AGES < 350], T_FB[T_AGES < 350]),
-            "score1_plateau": rms_log(fb_at_tables[SUPPORTS["300-130 plateau"]],
-                                      T_FB[SUPPORTS["300-130 plateau"]])}
+    out = {"support1": support, "n1": int(s.sum()), "score1": rms_log(fb_at_tables[s], T_FB[s])}
+    for key, sub_ in (("ge350", ">=350"), ("lt350", "<350"), ("plateau", "300-130 plateau")):
+        m = s & SUPPORTS[sub_]
+        out |= {f"score1_{key}": rms_log(fb_at_tables[m], T_FB[m]), f"n1_{key}": int(m.sum())}
+    return out
 
 
 def table_fb(r: g.Run) -> np.ndarray:
@@ -208,16 +216,24 @@ def run_all() -> tuple[list[dict], dict]:
         rows.append(row(label, "standard", g.run(F2, R, std), inputs=label.split(" ", 1)[1]))
         if label.startswith(("R8c", "R8f")):
             rows.append(shot_row(label, F2, R, inputs=label.split(" ", 1)[1]))
+    for label, start, r2 in (
+            ("R8c blind forcing trace", "identity", g.run(forcings(source="codex"), R, g.IDENTITY_START)),
+            ("R8c blind forcing trace, rocks frozen", "Table 1", g.table1_control(forcings(source="codex"), R))):
+        rows.append(row(label, start, r2, inputs="blind forcing trace"))
     jitter = []
     for signs in itertools.product((-1.0, 1.0), repeat=4):
-        F2 = forcings(shifts=dict(zip(FIGURE_OF, signs)))
-        r2 = g.run(F2, R, std)
-        jitter.append((rms_log(table_fb(r2), T_FB), signs))
-    for tag, (val, signs) in (("min", min(jitter)), ("max", max(jitter))):
-        rows.append({"reading": f"R8b ±1 px, 16 sign choices: {tag}", "start": "standard",
-                     "inputs": "Claude trace shifted", "status": "ok", "support1": "all 58",
-                     "n1": 58, "score1": val,
-                     "note": "signs (delta_o f_A f_D f_G) " + " ".join(f"{s:+.0f}" for s in signs)})
+        r2 = g.run(forcings(shifts=dict(zip(FIGURE_OF, signs))), R, std)
+        a, v, _, _ = figure_markers()
+        m = rco2_at(r2, a)
+        jitter.append({"score1": rms_log(table_fb(r2), T_FB), "score3": rms_log(m, v),
+                       "score3_px": rms_px(m, v), "signs": signs})
+    for col in ("score1", "score3", "score3_px"):
+        for tag, j in (("min", min(jitter, key=lambda q: q[col])), ("max", max(jitter, key=lambda q: q[col]))):
+            rows.append({"reading": f"R8b ±1 px, 16 sign choices: {col} {tag}", "start": "standard",
+                         "inputs": "Claude trace shifted", "status": "ok", "support1": "all 58",
+                         "n1": 58, "n3": 57, "score1": j["score1"], "score3": j["score3"],
+                         "score3_px": j["score3_px"],
+                         "note": "signs (delta_o f_A f_D f_G) " + " ".join(f"{s:+.0f}" for s in j["signs"])})
     rows.append(row("control: rocks frozen at Table 1", "Table 1", runs["frozen"]))
     ratio = forcing_only(F, R)
     fb_ratio = ratio(T_AGES)
@@ -238,6 +254,23 @@ def run_all() -> tuple[list[dict], dict]:
                              ("post hoc: f_E plateau 0.63, rocks frozen", "Table 1", g.table1_control(F, rd))):
         rows.append(row(label, start, r2, note="Berner (1990) Table 2 alternative; 0.75 stays standard"))
     return rows, runs
+
+
+def timing_rows(runs: dict) -> list[dict]:
+    """Score 1 with the table shifted: model f_B(t) against Table 3 at t + lag, 10-560 Ma."""
+    ages = T_AGES[(T_AGES >= 10) & (T_AGES <= 560)]
+    out = []
+    for k, r in runs.items():
+        fb = dict(zip(T_AGES, table_fb(r)))
+        for lag in (-10, 0, 10):
+            m = np.array([fb[a] for a in ages])
+            tv = np.array([g.TABLE3[a + lag] for a in ages])
+            out.append({"run": k, "lag_Myr": lag, "convention": "Table 3 at t + lag against model at t",
+                        "support": "10-560 Ma", "n": len(ages), "rms_log": rms_log(m, tv)})
+    return out
+
+
+TRANSITION_NODES = (340, 330, 320, 310, 120, 110, 100, 90)
 
 
 def score2_rows() -> list[dict]:
@@ -272,12 +305,26 @@ def score2_rows() -> list[dict]:
                                 "interpolated": interp, "shift_Myr": shift, "support": sup,
                                 "n": int(keep.sum()), "rms_log": rms_log(m, v[keep]),
                                 "rms_px": rms_px(m, v[keep])})
+        an, vn, nn, _ = figure_markers("claude", "nominal")
+        am, vm, nm, _ = figure_markers("claude", "measured")
+        windows = (("eight interior transition nodes", np.isin(nn, TRANSITION_NODES), np.isin(nm, TRANSITION_NODES)),
+                   ("linear regime, nodes 570-350", nn >= 350, am >= 350))
+        for name, kn, km in windows:
+            mn = np.array([conv[x] for x in nn[kn]])
+            mm = np.interp(am[km], T_AGES, [conv[x] for x in T_AGES])
+            for clock, m, v in (("nominal nodes", mn, vn[kn]), ("measured ages, RCO2 interpolated", mm, vm[km])):
+                rel = 100 * (m / v - 1)
+                out.append({"conversion": mix, "clock": clock, "interpolated": "RCO2" if "measured" in clock else "-",
+                            "shift_Myr": 0, "support": name, "n": len(v), "rms_log": rms_log(m, v),
+                            "rms_px": rms_px(m, v), "rms_rel_pct": float(np.sqrt(np.mean(rel ** 2))),
+                            "max_abs_rel_pct": float(np.abs(rel).max())})
     return out
 
 
 def residual_tables(runs: dict) -> tuple[list[str], list[str]]:
     F, R = forcings(), g.Readings()
     fbs = {k: table_fb(r) for k, r in runs.items()}
+    fbs["R1d_standard"] = table_fb(g.run(F, replace(R, alpha="R1d"), g.shoot(F, R).start))
     fbs["forcing_only"] = forcing_only(F, R)(T_AGES)
     t_lines = ["age_Ma,f_B_table3," + ",".join(f"f_B_{k},pct_{k}" for k in fbs)]
     for i, a in enumerate(T_AGES):
@@ -286,18 +333,24 @@ def residual_tables(runs: dict) -> tuple[list[str], list[str]]:
     rows = read_trace("fig20_rco2")
     blind = {int(r["node_Ma"]): float(r["value"]) for r in read_trace("fig20_rco2", "codex")}
     conv = {m: {a: g.rco2(a, fb, m) for a, fb in g.TABLE3.items()} for m in ("fixed_r", "blend_inverse")}
-    f_lines = ["node_Ma,age_Ma,in_domain,fig20,fig20_blind,table3_fixed_r,table3_blend_inverse,"
-               + ",".join(f"model_{k}" for k in runs) + ",px_table3_fixed_r,"
-               + ",".join(f"px_model_{k}" for k in runs) + ",flag"]
+    f_lines = ["node_Ma,age_Ma,in_domain,fig20,fig20_blind,"
+               "table3_fixed_r_at_node,table3_blend_inverse_at_node,"
+               "table3_fixed_r_at_age_RCO2_interp,table3_fixed_r_at_age_fB_interp,"
+               + ",".join(f"model_{k}_at_age" for k in runs)
+               + ",px_table3_fixed_r_at_node,px_table3_fixed_r_at_age_RCO2_interp,"
+               + ",".join(f"px_model_{k}_at_age" for k in runs) + ",flag"]
+    nan = float("nan")
     for r in rows:
         n, a, v = int(r["node_Ma"]), float(r["age_Ma"]), float(r["value"])
         dom = 0 <= a <= 570
-        mods = [float(rco2_at(runs[k], a)) if dom else float("nan") for k in runs]
+        mods = [float(rco2_at(runs[k], a)) if dom else nan for k in runs]
+        at_r = float(np.interp(a, T_AGES, [conv["fixed_r"][x] for x in T_AGES])) if dom else nan
+        at_f = float(g.rco2(a, float(np.interp(a, T_AGES, T_FB)))) if dom else nan
         f_lines.append(
-            f"{n},{a:.3f},{int(dom)},{v:.5f},{blind.get(n, float('nan')):.5f},"
-            f"{conv['fixed_r'][n]:.5f},{conv['blend_inverse'][n]:.5f},"
+            f"{n},{a:.3f},{int(dom)},{v:.5f},{blind.get(n, nan):.5f},"
+            f"{conv['fixed_r'][n]:.5f},{conv['blend_inverse'][n]:.5f},{at_r:.5f},{at_f:.5f},"
             + ",".join(f"{m:.5f}" for m in mods)
-            + f",{(conv['fixed_r'][n] - v) / FIG20_PX:+.2f},"
+            + f",{(conv['fixed_r'][n] - v) / FIG20_PX:+.2f},{(at_r - v) / FIG20_PX:+.2f},"
             + ",".join(f"{(m - v) / FIG20_PX:+.2f}" for m in mods) + "," + r["flag"])
     return t_lines, f_lines
 
@@ -317,6 +370,7 @@ def write_all(out: Path = OUT) -> None:
     rows, runs = run_all()
     _csv(rows, out / "scores.csv")
     _csv(score2_rows(), out / "score2.csv")
+    _csv(timing_rows(runs), out / "timing.csv")
     t_lines, f_lines = residual_tables(runs)
     (out / "residuals_table3.csv").write_text("\n".join(t_lines) + "\n", newline="\n")
     (out / "residuals_fig20.csv").write_text("\n".join(f_lines) + "\n", newline="\n")
