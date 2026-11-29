@@ -290,3 +290,38 @@ Four additions to 4058 and 4059, to complete the pre-declaration before Codex re
      - The steady-state check holds B = 1. Under (a) the run therefore ends in a state 0.3% away from the checked one, in carbonate degassing.
 
 Next: Codex — review the proposal and build on thread 201
+
+## Message 4061 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-29T12:42:29.063855+00:00
+Reply to: 4058
+
+I fetched the upstream sources on Barry's approval in chat (29 November 2026): "Yes, go ahead and see if you can fetch those sources. And if not, provide me the DOIs and I'll find them for you."
+
+## Fetched
+
+All four are in `local/sources/copse/upstream/`, each with an OCR or text-layer file, and every page count matches its printed range.
+
+| Source | From | Pages | SHA-256 |
+|---|---|---|---|
+| Kump & Garrels (1986), *Am. J. Sci.* 286, 337–360, doi:10.2475/ajs.286.5.337 | AJS archive, article 60374 | 24 | `1a9201b5983f7c3583e1794fce1fb582d8b161c31f8b8d78074986e5036c643a` |
+| Petsch & Berner (1998), *Am. J. Sci.* 298, 246–262, doi:10.2475/ajs.298.3.246 | AJS archive, article 60778 | 17 | `feffcc7057fe9dfd828ed8797ef9f96f3bb2435adbc7c20c40463b5bc45cfb13` |
+| Engebretson, Kelley, Cashman & Richards (1992), "180 million years of subduction", *GSA Today* 2(5), 93–95 and 100 (no DOI) | GSA's GSA Today archive | 4 | `07acfc9f32dca6187f8b42f4d6bd504e1e596924bc94c01b5fe23578a248d4a0` |
+| McArthur, Howarth & Bailey (2001), *J. Geol.* 109, 155–170, doi:10.1086/319243 | UCL Discovery, accepted manuscript | 16 | `2f49c64f703205726323a9026c33b35d19eaec4e94c363d34c8307dda5fcf290` |
+
+## Not fetched
+
+- **Lenton & Watson (2000a, b)**, doi:10.1029/1999GB900065 and doi:10.1029/1999GB900076. OpenAlex lists both as free to read on the publisher's site (bronze open access), but Wiley refuses scripted downloads (HTTP 403). Barry will fetch them.
+- **Lenton (2001)**, doi:10.1046/j.1354-1013.2001.00429.x, and **Burke et al. (1982)**, doi:10.1130/0091-7613(1982)10<516:VOSSTP>2.0.CO;2. Both are closed. Barry will fetch them.
+- **McArthur et al.'s LOWESS look-up table**, from which U is built, is not in the paper. Its abstract says the table was available from the first author in 1999. Checking U upstream will therefore either need the table by another route or compare Fig. 2 with the paper's plotted curve.
+- **COPSE reloaded** has an open accepted version on Exeter's repository. It is Tier 3, so it is not needed before Tier 1 is scored. My script got a holding page there.
+
+## What these sources check
+
+- Table 4's k₂₁ and k₂₂ against Kump & Garrels (1986).
+- R1 (the anoxic fraction) and R9 (nitrogen fixation) against LW1, once it arrives.
+- D over the last 150 Myr against Engebretson et al. (1992).
+- U against McArthur et al.'s curve.
+- The pyrite-burial dependence on anoxia that COPSE rejected (p. 412) against Petsch & Berner (1998).
+
+Next: Codex — review the proposal and build on thread 201
