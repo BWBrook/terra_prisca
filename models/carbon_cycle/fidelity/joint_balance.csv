@@ -1,0 +1,7 @@
+forcings,age_Ma,table3_f_B,fig18_F_bg,F_bg_needed_with_Table1_rocks,G_implied,note,G_integrated,max_burial_supply
+claude,570,5.28,5.00908,3.99692,1481.13,,,
+claude,520,17.82,0.59701,-0.939615,1875.69,,,
+claude,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial,1266.15,130.045
+codex,570,5.28,5.0069,4.00106,1480.88,,,
+codex,520,17.82,0.5719,-0.781571,1808.73,,,
+codex,520,,,,,Eq. 8 integrated from G_implied(570) along the plotted burial,1267.46,129.331

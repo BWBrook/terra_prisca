@@ -326,7 +326,12 @@ FIGURES = {
                         TICKS, [9, 8, 7, 6, 5, 4, 3, 2, 1],
                         {"F_bg_standard": "circle", "F_bg_no_tectonics": "star"},
                         exclude=[(960, 1060, 1480, 1165), (1075, 1680, 1280, 1725)],
-                        reference=5.2, reference_is_tick=False),
+                        reference=5.2, reference_is_tick=False,
+                        uncertain={("F_bg_no_tectonics", n): "star unresolved inside the shared "
+                                   "footprint (blind reader, GC-R66)" for n in (350, 0)},
+                        repick={("F_bg_standard", 0): (1512.5, 1473.5),
+                                ("F_bg_standard", 140): (1201.0, 1466.0),
+                                ("F_bg_no_tectonics", 140): (1201.0, 1462.5)}),
     "b90fig5": FigureSpec("b90/p5-000.png", (521, 343, 2439, 1835),
                           TICKS, [18, 16, 14, 12, 10, 8, 6, 4, 2],
                           {"rco2": "circle"}, exclude=[(500, 1790, 2460, 1850)],
@@ -517,9 +522,10 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
     tmpl = ring(spec.ring_r, spec.ring_w)
     for (name, node), (ax_, ay_) in spec.repick.items():
         h = int(round(spec.min_sep * 0.6))
-        x, y, sc = max(match(ink, tmpl, (int(ax_) - 3 * h, int(ay_) - 3 * h, int(ax_) + 3 * h + 1,
-                                         int(ay_) + 3 * h + 1), 1, 0.0),
-                       key=lambda c: c[2] - 1e3 * (abs(c[0] - ax_) > h or abs(c[1] - ay_) > h))
+        win = (int(ax_) - 3 * h, int(ay_) - 3 * h, int(ax_) + 3 * h + 1, int(ay_) + 3 * h + 1)
+        cands = (match(ink, tmpl, win, 1, 0.0) if spec.series[name] == "circle"
+                 else core_fill(ink, win, min_fill=0.0, min_sep=1))
+        x, y, sc = max(cands, key=lambda c: c[2] - 1e3 * (abs(c[0] - ax_) > h or abs(c[1] - ay_) > h))
         a, v = axes.to_data(x, y)
         s = out["series"][name]
         s["markers"] = [m for m in s["markers"] if m["node_Ma"] != node] + [{

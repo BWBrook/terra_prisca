@@ -12,9 +12,9 @@ fixed_r,measured ages,f_B,-10,10-560,55,0.300343,77.6107,,
 fixed_r,measured ages,RCO2,10,10-560,55,0.183111,58.6798,,
 fixed_r,measured ages,f_B,10,10-560,55,0.183743,58.7866,,
 fixed_r,nominal nodes,-,0,eight interior transition nodes,8,0.184594,47.026,15.4507,36.784
-fixed_r,measured ages; RCO2 interpolated,RCO2,0,eight interior transition nodes,8,0.201506,50.6896,16.7305,38.723
-fixed_r,nominal nodes,-,0,linear regime; nodes 570-350,23,0.0029966,1.42146,0.298898,0.69943
-fixed_r,measured ages; RCO2 interpolated,RCO2,0,linear regime; nodes 570-350,21,0.00894784,5.07456,0.889096,2.00624
+fixed_r,"measured ages, RCO2 interpolated",RCO2,0,eight interior transition nodes,8,0.201506,50.6896,16.7305,38.723
+fixed_r,nominal nodes,-,0,"linear regime, nodes 570-350",23,0.0029966,1.42146,0.298898,0.69943
+fixed_r,"measured ages, RCO2 interpolated",RCO2,0,"linear regime, nodes 570-350",21,0.00894784,5.07456,0.889096,2.00624
 blend_inverse,nominal nodes,-,0,all 58,58,0.072945,12.239,,
 blend_inverse,nominal nodes,-,0,10-560,56,0.0704809,12.3915,,
 blend_inverse,nominal nodes,-,-10,10-560,56,0.267091,70.6039,,
@@ -28,6 +28,6 @@ blend_inverse,measured ages,f_B,-10,10-560,55,0.274958,72.2244,,
 blend_inverse,measured ages,RCO2,10,10-560,55,0.213282,62.5156,,
 blend_inverse,measured ages,f_B,10,10-560,55,0.216002,63.8028,,
 blend_inverse,nominal nodes,-,0,eight interior transition nodes,8,0.0670603,18.5164,6.40446,14.118
-blend_inverse,measured ages; RCO2 interpolated,RCO2,0,eight interior transition nodes,8,0.0766738,20.9942,7.13745,17.1665
-blend_inverse,nominal nodes,-,0,linear regime; nodes 570-350,23,0.0029966,1.42146,0.298898,0.69943
-blend_inverse,measured ages; RCO2 interpolated,RCO2,0,linear regime; nodes 570-350,21,0.00894784,5.07456,0.889096,2.00624
+blend_inverse,"measured ages, RCO2 interpolated",RCO2,0,eight interior transition nodes,8,0.0766738,20.9942,7.13745,17.1665
+blend_inverse,nominal nodes,-,0,"linear regime, nodes 570-350",23,0.0029966,1.42146,0.298898,0.69943
+blend_inverse,"measured ages, RCO2 interpolated",RCO2,0,"linear regime, nodes 570-350",21,0.00894784,5.07456,0.889096,2.00624

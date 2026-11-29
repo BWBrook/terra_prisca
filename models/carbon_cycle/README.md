@@ -10,9 +10,11 @@ paper at a time, starting with GEOCARB I.
 
 Status: **in progress on branch `model/geocarb`.** Built so far:
 - the faithful core, the table-only identities and the conservation tests;
-- traces of Figs 2, 3, 4 and 20 and of Berner (1990) Fig. 5, with Codex's
-  blind trace beside them;
-- the three declared scores for every reading, with signed residuals.
+- traces of Figs 2, 3, 4, 18 and 20 and of Berner (1990) Fig. 5, with Codex's
+  blind traces beside them;
+- four scores for every reading, with signed residuals: Table 3 (score 1),
+  Table 3 against Fig. 20 (score 2), Fig. 20 (score 3) and Fig. 18's organic
+  burial (score 4, with its paired tectonic difference).
 
 The proposal, Codex's reviews (GC-R1 to R51) and the dispositions are on board
 thread 199 (messages 3904, 3907, 3924 and the replies to GC-R33–R51).
@@ -68,8 +70,10 @@ Poppler; the files must match `calibration.json`'s page numbers:
 
 ```
 mkdir -p local/digitise/b91 local/digitise/b90
-for p in 7 8 12 33; do pdfimages -f $p -l $p -png berner1991.pdf local/digitise/b91/p$p; done
-pdfimages -f 5 -l 5 -png berner1990.pdf local/digitise/b90/p5
+for p in 7 8 12 31 33; do
+  pdfimages -f $p -l $p -png local/sources/geocarb/berner1991.pdf local/digitise/b91/p$p
+done
+pdfimages -f 5 -l 5 -png local/sources/geocarb/berner1990.pdf local/digitise/b90/p5
 ```
 
 ### The model as published
@@ -173,8 +177,11 @@ figures sits beside them as `codex_*.csv` (R8c), and my first frozen trace
   corners sit at 600.5–600.9 Ma and 1.1–2.4 Ma; they are recorded as a check,
   not used.
 - **Value axis.** Each axis is fitted to every detected tick. The iso-value
-  direction comes from the dashed line each figure draws at exactly 1.0,
-  because the frame lines bend by up to 11 px near their corners. I adopted
+  direction comes from the dashed line Figs 2, 3, 4 and 20 and the 1990
+  figure draw at 1 (the present-day ratio, and δ_o = 1.0‰ on Fig. 2), which
+  also serves as a y = 1 tick. Fig. 18's dashed line has no stated value and
+  sets the direction only. The frame lines bend by up to 11 px near their
+  corners, so they are not used for direction. I adopted
   that line after comparing my first trace with Codex's.
 - **Markers.** Open circles are found by ring templates and f_A's stars by a
   filled-core test. One marker per 10-Myr node is chosen by a Viterbi chain
@@ -209,9 +216,12 @@ figures sits beside them as `codex_*.csv` (R8c), and my first frozen trace
   - fig3_f_A: -1.11 / 1.33 / 1.56 Myr, 10 of 58 within 1 px;
   - fig3_f_D: -1.83 / 1.92 / 2.16 Myr, 7 of 58 within 1 px;
   - fig4_f_G: -2.11 / 2.16 / 2.47 Myr, 5 of 58 within 1 px;
-  - fig18_F_bg_standard: -1.34 / 1.55 / 1.96 Myr, 18 of 58 within 1 px;
+  - fig18_F_bg_standard: -1.49 / 1.57 / 1.97 Myr, 18 of 58 within 1 px;
+  - fig18_F_bg_no_tectonics: -1.86 / 1.88 / 2.22 Myr, 14 of 55 within 1 px;
   - fig20_rco2: -0.64 / 0.89 / 1.02 Myr, 12 of 58 within 1 px;
   - b90fig5_rco2: -0.34 / 1.40 / 1.62 Myr, 7 of 58 within 1 px.
+  Codex's blind Fig. 18 reader, whose ages follow both frame edges locally,
+  finds −0.10 / 0.38 / 0.51 Myr for its 56 stars.
 
   The declared ±1 px grid test fails, so the primary forcings use the
   measured ages, and the nominal-node clock is a post-hoc alternative (R8e).
@@ -372,34 +382,74 @@ Fig. 18 draws Berner's organic-burial flux F_bg for the standard run (circles)
 and for a run with no tectonic change (stars), where f_A, f_D, f_G, f_C and
 f_R are all 1. The model's F_bg depends on the rocks and the isotopes but not
 on f_E or the CO₂ law, so this score tests the reservoir dynamics apart from
-those readings. Both curves were traced and committed (8606f73) before any
-model run was scored against them, and no parameter is chosen with them. That
-also means Fig. 18 is no longer blind for any later α fit (R1e).
+those readings.
 
-From [`fidelity/score4_fig18.csv`](fidelity/score4_fig18.csv): RMS vertical
-residual in native px (1 px = 0.0097 × 10¹⁸ mol/Myr), with RMS log ratio in
-brackets.
+**Traces.** I traced both curves and committed them (8606f73, kept in
+`digitised/first_freeze/`) before scoring any model run. Codex then traced
+the page blind (`codex_fig18_verbatim.csv` with its calibration; SHA-256 on
+thread 199, #3966–3967). Comparing the two led me to re-pick three markers:
+- the modern circle, on the right frame, which reads 5.24 (the blind reading
+  is 5.25). My first pick sat between the last two circles and read 5.47,
+  which I withdraw;
+- both symbols at the 140 Ma crossing.
 
-| Run | Standard curve | No-tectonics curve |
-|---|---|---|
-| Exact shot (standard start) | 90.5 px (0.391) | 79.9 px (0.250) |
-| Re-shot for that run | — | 74.7 px (0.248) |
-| Identity start | 58.1 px (0.261) | 54.3 px (0.193) |
-| Rocks frozen at Table 1 | 44.3 px (0.162) | 44.1 px (0.159) |
-| α_c 21.8‰, 30‰ or the ramp, identity start | 67.4–84.1 px | — |
+Every other matched ordinate across the two traces lies within 4 px. My stars
+at 430, 420 and 380 Ma are missing; the blind reader resolved them as partial
+overlaps. Neither trace resolves the stars at 350 and 0 Ma within the shared
+footprint. No parameter is selected with Fig. 18, so it is no longer blind for
+any later α fit (R1e).
 
-- **Frozen rocks fit best, then the identity start, then the exact shot,** for
-  both curves. Fig. 18 discriminates more sharply than Fig. 20: on the
-  standard curve the identity start misses by 72 px at 350 Ma and older,
-  where frozen rocks miss by 47 px.
-- **Both endpoints sit low.** At 570 Ma the model gives 4.32 against the
-  plotted 5.01, which is close to Table 1's present 5.0. Today it gives 4.48
-  against the plotted 5.47; the no-tectonics curve ends at 5.20.
-- **α_c 21.8‰ lifts the modern value to 5.16 but worsens the fit** over the
-  last 350 Myr (91 against 47 px from the identity start), so no declared α_c
-  history reproduces the curve.
-- **The dashed line at 5.21** carries no stated value, so it sets only the
-  iso-value direction. Fig. 18 has no second trace yet.
+From [`fidelity/score4_fig18.csv`](fidelity/score4_fig18.csv) and
+[`score4_pairs.csv`](fidelity/score4_pairs.csv): RMS vertical residual in
+native px (1 px = 0.0097 × 10¹⁸ mol/Myr), on measured ages inside 0–570 Ma
+(56 circles on either trace; 53 stars on mine and 56 on the blind trace).
+
+| Run (same initial rocks in each pair) | Standard curve | No-tectonics curve | Standard minus no tectonics |
+|---|---|---|---|
+| Exact shot | 90.3 / 91.0 px | 79.9 / 79.2 px | 44.1 / 44.7 px |
+| Identity start, rocks evolving | 57.0 / 57.8 px | 54.3 / 56.6 px | **11.7 / 13.2 px** |
+| Rocks frozen at Table 1 | **42.6 / 43.2 px** | **44.1 / 46.4 px** | 21.3 / 22.7 px |
+| Zero response (control) | — | — | 106.9 / 105.4 px |
+
+Each cell gives my trace / Codex's blind trace. The paired column uses
+53 / 55 shared markers. On the 43 pairs the blind reader marked clear, it is
+13.8 px for the identity start, 18.4 frozen, 49.3 for the exact shot and
+116.3 for zero response; on nominal ages, 15.2, 23.8, 45.9 and 106.8.
+
+- **The two observables favour different treatments.** Frozen rocks fit each
+  curve's absolute level best. Rocks evolving from Table 1 best reproduce the
+  change Berner plotted when he removed tectonic change. The exact shot is
+  worst on every measure. Neither observable determines Berner's actual stock
+  history. Codex notes (GC-R68) that integrating Eq. 8 along the plotted
+  standard burial from G(570) = 1250 gives G(0) ≈ 1328, with a minimum of
+  about 854 near 405 Ma. So a frozen-stock control can fit a burial flux that,
+  in the model, still moves the stock.
+- **Endpoints by run.** At 570 Ma the plotted standard circle reads 5.01,
+  Table 1's modern 5.0 to plotting precision. The model gives 4.32 for frozen
+  rocks and the identity start, and 3.46 for the exact shot. Today the plotted
+  circle reads 5.24. Every run gives 4.45–4.48, a deficit of about 0.77 for
+  frozen rocks.
+- **α_c on the same start.** From the identity start, α_c = 21.8‰ (R1b) lifts
+  the modern value from 4.45 to 5.14. Below 140 Ma, where the α histories
+  differ, it worsens the fit to 138 px against 47 px for the standard history
+  (137 against 45 on the blind trace). No declared α_c history reproduces the
+  curve.
+- **Table 3 and Fig. 18 conflict at 520 Ma** (GC-R67; `joint_balance.csv`).
+  Eqs 1 and 11 give F_bg = m C + h G − S f_B. With Table 1 rocks and the
+  printed f_B = 17.82, that requires burial of −0.94 (−0.78 on Codex's forcing
+  trace), where Fig. 18 plots +0.60. Letting the stocks evolve with
+  C + G = 6250, the two printed outputs imply G ≈ 1481 at 570 Ma and 1876 at
+  520 Ma. Integrating Eq. 8 along the plotted burial from 1481 reaches only
+  1266, and the 50 steps supply at most 130 units of burial toward the
+  required increase of 395. This joint-output incompatibility is conditional
+  on Table 1's coefficients and total, the standard forcings and linear
+  interpolation between markers. It locates an early mismatch independently
+  of the isotope history and the CO₂ conversion.
+- **The first no-tectonics step** (GC-R69). Berner's stars fall from 3.41 to
+  1.30 between 570 and 560 Ma, while every model start predicts almost no
+  change (2.24 to 2.25 for frozen rocks). This is a sharp test for any
+  proposed initial state. The standard curve's first point matching Table 1's
+  5.0 cannot by itself identify one.
 
 Not yet done: a second trace of Fig. 18; Ronov (1994) against Fig. 3; R6;
 R1e.

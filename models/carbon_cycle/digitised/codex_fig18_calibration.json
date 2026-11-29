@@ -1,0 +1,41 @@
+{
+  "identification": {
+    "source": "Berner (1991), Figure 18 on printed p. 369, physical PDF page 31",
+    "source_pdf_sha256": "07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8",
+    "extraction": "pdfimages -f 31 -l 31 -png",
+    "extracted_native_png_sha256": "21816543b0905d74c4fb793f3caf1599a5da6a53b523cdc22fc9e5dc09c52c2d",
+    "series": "An arrow labelled Standard points to the lower, open-marked branch near 190 Ma. The caption identifies the other asterisk-marked series as no change in tectonics with time."
+  },
+  "conventions": {
+    "coordinates": "Zero-based pixel centres in the extracted 1552 by 2314 raster, x increasing right and y increasing down. Coordinates rounded to nearest half pixel.",
+    "time": "Age in Ma before present, positive into the past; printed abscissa TIME (my) uses negative geological times. Measured ages may extend slightly past axis endpoints.",
+    "flux": "10^18 mol C per Myr, numerically equal to 10^12 mol C per year.",
+    "interpolation": "Linearly interpolate within each lookup table. Clamp boundary-fiducial values at their first or last knot. The final age conversion linearly extrapolates slightly beyond its endpoint ticks."
+  },
+  "calibration_data": {
+    "frame_left__y_x_px": [[995.0, 164.0], [1035.0, 164.0], [1110.0, 164.0], [1175.0, 164.0], [1245.0, 164.5], [1315.0, 165.0], [1390.0, 165.5], [1440.0, 166.0], [1480.0, 166.0], [1545.0, 167.0], [1615.0, 167.0], [1685.0, 168.0], [1755.0, 167.5], [1825.0, 168.0], [1895.0, 169.0], [1945.0, 169.0], [1998.0, 169.0]],
+    "frame_right__y_x_px": [[995.0, 1510.0], [1035.0, 1510.0], [1110.0, 1510.0], [1175.0, 1510.0], [1245.0, 1511.0], [1315.0, 1512.0], [1390.0, 1512.0], [1440.0, 1512.0], [1480.0, 1512.0], [1545.0, 1512.0], [1615.0, 1510.5], [1685.0, 1509.0], [1755.0, 1510.0], [1825.0, 1510.0], [1895.0, 1507.5], [1945.0, 1508.0], [1998.0, 1508.0]],
+    "frame_top__x_y_px": [[178.0, 982.0], [250.0, 981.0], [322.0, 980.5], [388.0, 980.5], [455.0, 980.5], [525.0, 980.5], [594.0, 980.5], [663.0, 980.0], [730.0, 980.0], [798.0, 980.0], [868.0, 979.5], [936.0, 979.5], [1004.0, 980.0], [1072.0, 980.5], [1140.0, 980.5], [1209.0, 981.0], [1278.0, 981.5], [1348.0, 981.5], [1415.0, 982.5], [1484.0, 983.0], [1501.0, 983.0]],
+    "horizontal_dashed_rule__x_y_px": [[178.0, 1481.0], [250.0, 1480.0], [322.0, 1480.0], [388.0, 1479.5], [455.0, 1479.0], [525.0, 1479.0], [594.0, 1478.0], [663.0, 1478.0], [730.0, 1477.5], [798.0, 1477.5], [868.0, 1477.0], [936.0, 1477.0], [1016.0, 1477.0], [1072.0, 1477.0], [1140.0, 1477.0], [1278.0, 1476.0], [1348.0, 1476.0], [1415.0, 1476.0], [1484.0, 1476.0]],
+    "frame_bottom__x_y_px": [[178.0, 2021.0], [250.0, 2019.5], [322.0, 2019.0], [388.0, 2018.5], [455.0, 2018.0], [525.0, 2017.5], [594.0, 2017.5], [663.0, 2017.0], [730.0, 2015.5], [798.0, 2015.0], [868.0, 2015.0], [936.0, 2015.0], [1004.0, 2014.5], [1072.0, 2013.0], [1140.0, 2013.0], [1209.0, 2013.0], [1278.0, 2012.5], [1348.0, 2012.0], [1415.0, 2011.5], [1484.0, 2011.5], [1501.0, 2011.5]],
+    "left_ticks__flux_y_px": [[0, 2021.0], [1, 1918.0], [2, 1815.0], [3, 1711.0], [4, 1607.0], [5, 1504.0], [6, 1401.0], [7, 1296.0], [8, 1192.0], [9, 1087.0], [10, 982.0]],
+    "bottom_ticks__age_Ma_x_px": [[600, 169.0], [500, 393.0], [400, 618.0], [300, 841.0], [200, 1064.0], [100, 1287.0], [0, 1508.0]]
+  },
+  "pixel_to_data": {
+    "age": "At y, interpolate left and right frame positions L and R. Let u=(x-L)/(R-L). For each bottom tick form u_i=(x_i-x_600)/(x_0-x_600). Interpolate its labelled age over u_i at u.",
+    "burial": "At x interpolate top T, dashed D and bottom B. Their left-edge ordinates T0,D0,B0 are the first y entries of their respective tables. If y<=D, set Y=T0+(y-T)*(D0-T0)/(D-T). Otherwise Y=D0+(y-D)*(B0-D0)/(B-D). Interpolate the left-axis labelled flux over its tick ordinates at Y.",
+    "axis_reading": "Fiducials use median centres of printed line strokes in neighbourhoods. The dashed horizontal rule supplies a middle geometry anchor with its ordinate set exclusively from the left ticks. The upper and lower frames and all 11 ordinate ticks determine the absolute vertical scale."
+  },
+  "mark_reading": {
+    "method": "All nominal ages were located visually in the scan. Local registration of rounded outlines and six-rayed asterisks refined the centres, accounting for connecting segments and colliding ink. Registration was checked on enlarged source patches.",
+    "flags": "Clear locations have a visual reading allowance of two vertical pixels. Partly covered marks and border or ruler overlaps have three. The assignments at 140 Ma have four. These are judgement ranges for reading the print, not sampling intervals.",
+    "unresolved": "At 350 and 0 Ma the asterisk centre cannot be separated reliably from the enclosing open mark and connecting ink. Primary coordinate, measured age and flux fields are empty. The footprint fields locate the common ink, with five pixels on either side of that ordinate in the flux interval. At 140 Ma the asterisk tip and the open branch permit approximate individual readings. Differences there are comparable to the reading allowance.",
+    "intervals": "approx_flux_min and approx_flux_max are calculated at the recorded x and y plus or minus the reading allowance. They describe uncertainty from positioning on this raster. Axis deformation and plotting error can add uncertainty."
+  },
+  "checks": {
+    "native_scan_geometry_px": [1552, 2314],
+    "max_abs_measured_minus_nominal_age_Ma": 1.4813,
+    "max_abs_flux_change_omitting_dashed_fiducial": 0.009369,
+    "visual_check": "Original figure and enlarged individual marker patches inspected with centre overlays for both series."
+  }
+}

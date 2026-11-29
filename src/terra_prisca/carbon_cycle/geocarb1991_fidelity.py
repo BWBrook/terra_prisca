@@ -364,64 +364,144 @@ def no_tectonics(F: g.Forcings) -> g.Forcings:
     return g.Forcings(f_A=one, f_D=one, f_G=one, delta_o=F.delta_o)
 
 
-def fig18_rows() -> tuple[list[dict], list[str]]:
-    """Score 4: model organic burial F_bg against Fig. 18's two curves.
+def fig18_trace(curve: str, source: str = "claude", clock: str = "measured"):
+    """(nodes, ages, values, quality) of one Fig. 18 curve, inside 0-570 Ma on that clock."""
+    rows = read_trace(f"fig18_F_bg_{curve}", source)
+    n = np.array([int(r["node_Ma"]) for r in rows])
+    a = np.array([float(r["age_Ma"]) for r in rows]) if clock == "measured" else n.astype(float)
+    v = np.array([float(r["value"]) for r in rows])
+    q = np.array([(r.get("quality") or ("uncertain" if "uncertain" in r.get("flag", "") else "clear"))
+                  for r in rows])
+    keep = (a >= 0) & (a <= 570)
+    return n[keep], a[keep], v[keep], q[keep]
 
-    F_bg depends on the rock state and the isotopes but not on f_E or the
-    CO2 law, so it tests the reservoir dynamics apart from those readings.
-    No parameter is selected with it.
-    """
+
+def fig18_runs() -> list[tuple[str, str, g.Run, g.Run | None]]:
+    """(label, start, standard-forcing run, no-tectonics run on the same initial rocks)."""
     F, R = forcings(), g.Readings()
     std = g.shoot(F, R).start
     Fn, Rn = no_tectonics(F), replace(R, f_C="unit")
+    out = [("exact shot", "standard shot", g.run(F, R, std), g.run(Fn, Rn, std)),
+           ("identity start", "identity", g.run(F, R, g.IDENTITY_START), g.run(Fn, Rn, g.IDENTITY_START)),
+           ("rocks frozen", "Table 1", g.table1_control(F, R), g.table1_control(Fn, Rn))]
+    for al, lab in (("R1b", "R1b alpha 21.8"), ("R1c", "R1c alpha 30.0"), ("R1d", "R1d alpha ramp")):
+        out.append((f"{lab} (identity start)", "identity",
+                    g.run(F, replace(R, alpha=al), g.IDENTITY_START), None))
+        out.append((f"{lab} (standard start)", "standard shot", g.run(F, replace(R, alpha=al), std), None))
     shot_n = g.shoot(Fn, Rn)
-    cases = [("standard", "primary", "standard shot", g.run(F, R, std)),
-             ("standard", "identity start", "identity", g.run(F, R, g.IDENTITY_START)),
-             ("standard", "rocks frozen", "Table 1", g.table1_control(F, R)),
-             *[("standard", f"{lab}", start, g.run(F, replace(R, alpha=al), s0))
-               for al, lab0 in (("R1b", "R1b alpha 21.8"), ("R1c", "R1c alpha 30.0"), ("R1d", "R1d alpha ramp"))
-               for start, s0, lab in (("standard", std, lab0), ("identity", g.IDENTITY_START, lab0 + ", identity start"))],
-             ("no_tectonics", "standard start inherited", "standard", g.run(Fn, Rn, std)),
-             ("no_tectonics", "re-shot", "re-shot", g.run(Fn, Rn, shot_n.start) if shot_n.ok else None),
-             ("no_tectonics", "identity start", "identity", g.run(Fn, Rn, g.IDENTITY_START)),
-             ("no_tectonics", "rocks frozen", "Table 1", g.table1_control(Fn, Rn))]
-    out, models = [], {}
-    for curve, label, start, r in cases:
-        rows = read_trace(f"fig18_F_bg_{curve}")
-        a = np.array([float(x["age_Ma"]) for x in rows])
-        v = np.array([float(x["value"]) for x in rows])
-        n = np.array([int(x["node_Ma"]) for x in rows])
-        keep = (a >= 0) & (a <= 570)
-        base = {"curve": curve, "run": label, "start": start, "n": int(keep.sum()),
-                "excluded": " ".join(str(x) for x in n[~keep])}
-        if r is None or r.failures():
-            out.append(base | {"status": "failed"})
-            continue
-        m = np.interp(a[keep], r.ages[::-1], r.series("F_bg")[::-1])
-        old = n[keep] >= 350
-        models[(curve, label)] = (n, a, v, keep, m)
-        out.append(base | {"status": "ok", "rms_px": rms_px(m, v[keep], FIG18_PX),
-                           "rms_px_ge350": rms_px(m[old], v[keep][old], FIG18_PX),
-                           "rms_px_lt350": rms_px(m[~old], v[keep][~old], FIG18_PX),
-                           "rms_log": rms_log(m, v[keep]),
-                           "model_F_bg_570": r.series("F_bg")[0], "model_F_bg_0": r.series("F_bg")[-1],
-                           "figure_first": v[np.argmax(a)], "figure_last": v[np.argmin(a)]})
-    lines = ["curve,run,node_Ma,age_Ma,fig18,model_F_bg_at_age,px"]
-    for (curve, label), (n, a, v, keep, m) in models.items():
-        for nn, aa, vv, mm in zip(n[keep], a[keep], v[keep], m):
-            lines.append(f"{curve},{label},{nn},{aa:.3f},{vv:.4f},{mm:.4f},{(mm - vv) / FIG18_PX:+.2f}")
-    return out, lines
+    out.append(("re-shot for no tectonics", "re-shot", None,
+                g.run(Fn, Rn, shot_n.start) if shot_n.ok else None))
+    return out
+
+
+def _f_bg(r: g.Run, ages) -> np.ndarray:
+    return np.interp(ages, r.ages[::-1], r.series("F_bg")[::-1])
+
+
+def fig18_rows() -> tuple[list[dict], list[list], list[dict]]:
+    """Score 4: model organic burial F_bg against Fig. 18, and the paired difference.
+
+    F_bg depends on the rock state and the isotopes but not on f_E or the CO2
+    law. No parameter is selected with Fig. 18. The paired score (GC-R64)
+    compares standard minus no-tectonics burial, each pair of runs sharing its
+    initial rocks, with each prediction taken at its own marker's age.
+    """
+    runs = fig18_runs()
+    single, resid, pairs = [], [["trace", "curve", "run", "node_Ma", "age_Ma", "fig18",
+                                 "model_F_bg_at_age", "px"]], []
+    for source in ("claude", "codex"):
+        for clock in ("measured", "nominal"):
+            for curve, idx in (("standard", 2), ("no_tectonics", 3)):
+                n, a, v, q = fig18_trace(curve, source, clock)
+                for label, start, *rr in runs:
+                    r = rr[idx - 2]
+                    if r is None or r.failures():
+                        continue
+                    m = _f_bg(r, a)
+                    sel = {"all": np.ones(len(a), bool), "ge350": n >= 350, "lt350": n < 350,
+                           "lt140": n < 140}
+                    single.append({"trace": source, "clock": clock, "curve": curve, "run": label,
+                                   "start": start, "n": len(a)}
+                                  | {f"rms_px_{k}" if k != "all" else "rms_px":
+                                     rms_px(m[s], v[s], FIG18_PX) for k, s in sel.items() if s.any()}
+                                  | {"rms_log": rms_log(m, v), "model_F_bg_570": r.series("F_bg")[0],
+                                     "model_F_bg_0": r.series("F_bg")[-1]})
+                    if clock == "measured":
+                        resid += [[source, curve, label, nn, f"{aa:.3f}", f"{vv:.4f}", f"{mm:.4f}",
+                                   f"{(mm - vv) / FIG18_PX:+.2f}"] for nn, aa, vv, mm in zip(n, a, v, m)]
+            ns, as_, vs, qs = fig18_trace("standard", source, clock)
+            nt, at, vt, qt = fig18_trace("no_tectonics", source, clock)
+            common = sorted(set(ns) & set(nt))
+            i_s = [list(ns).index(c) for c in common]
+            i_t = [list(nt).index(c) for c in common]
+            fig_d = vs[i_s] - vt[i_t]
+            clear = np.array([qs[i] == "clear" and qt[j] == "clear" for i, j in zip(i_s, i_t)])
+            for label, start, rs, rt in runs[:3]:
+                md = _f_bg(rs, as_[i_s]) - _f_bg(rt, at[i_t])
+                for subset, keep in (("all pairs", np.ones(len(common), bool)), ("clear pairs", clear)):
+                    if source == "claude" and subset == "clear pairs":
+                        continue
+                    pairs.append({"trace": source, "clock": clock, "subset": subset, "run": label,
+                                  "start": start, "n_pairs": int(keep.sum()),
+                                  "rms_px": rms_px(md[keep], fig_d[keep], FIG18_PX)})
+            for subset, keep in (("all pairs", np.ones(len(common), bool)), ("clear pairs", clear)):
+                if source == "claude" and subset == "clear pairs":
+                    continue
+                pairs.append({"trace": source, "clock": clock, "subset": subset,
+                              "run": "zero response (control)", "start": "-",
+                              "n_pairs": int(keep.sum()),
+                              "rms_px": rms_px(np.zeros(int(keep.sum())), fig_d[keep], FIG18_PX)})
+    return single, resid, pairs
+
+
+def joint_balance() -> list[dict]:
+    """GC-R67: what Table 3's f_B and Fig. 18's F_bg jointly imply for the rocks.
+
+    Eqs 1 and 11 give F_bg = m C + h G - S f_B with m = k_mc f_G f_C,
+    h = k_wg f_A f_D f_R + k_mg f_G and S = F_ws(0) f_A f_D f_R f_E. With
+    C + G = 6250 the two printed outputs fix G; Eq. 8 then integrates the
+    plotted burial forward. Conditional on Table 1's coefficients and total,
+    the standard forcings and linear interpolation between markers.
+    """
+    R = g.Readings()
+    out = []
+    for source in ("claude", "codex"):
+        F = forcings(source)
+        n, a, v, _ = fig18_trace("standard", source, "nominal")
+        burial = lambda age: float(np.interp(age, a[::-1], v[::-1]))  # noqa: E731
+
+        def coef(age):
+            x = g.factors(age, F, R)
+            return (g.K_MC * x.f_G * x.f_C, g.K_WG * x.f_A * x.f_D * x.f_R + g.K_MG * x.f_G,
+                    g.F_WS0 * x.f_A * x.f_D * x.f_R * x.f_E)
+        implied = {}
+        for age in (570, 520):
+            m, h, S = coef(age)
+            frozen_need = m * g.C0 + h * g.G0 - S * g.TABLE3[age]
+            G = (burial(age) + S * g.TABLE3[age] - 6250 * m) / (h - m)
+            implied[age] = G
+            out.append({"forcings": source, "age_Ma": age, "table3_f_B": g.TABLE3[age],
+                        "fig18_F_bg": burial(age), "F_bg_needed_with_Table1_rocks": frozen_need,
+                        "G_implied": G})
+        G = implied[570]
+        for age in range(570, 520, -1):
+            _, h, _ = coef(age)
+            G += burial(age) - h * G
+        out.append({"forcings": source, "age_Ma": 520, "note": "Eq. 8 integrated from G_implied(570) "
+                    "along the plotted burial", "G_integrated": G,
+                    "max_burial_supply": sum(burial(age) for age in range(570, 520, -1))})
+    return out
 
 
 def _csv(rows: list[dict], path: Path) -> None:
     cols = list(dict.fromkeys(k for r in rows for k in r))
 
     def fmt(v):
-        if isinstance(v, (float, np.floating)):
-            return f"{v:.6g}"
-        return str(v).replace(",", ";")
-    path.write_text("\n".join([",".join(cols)] + [",".join(fmt(r.get(c, "")) for c in cols)
-                                                 for r in rows]) + "\n", newline="\n")
+        return f"{v:.6g}" if isinstance(v, (float, np.floating)) else v
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(cols)
+        w.writerows([[fmt(r.get(c, "")) for c in cols] for r in rows])
 
 
 def write_all(out: Path = OUT) -> None:
@@ -429,12 +509,12 @@ def write_all(out: Path = OUT) -> None:
     _csv(rows, out / "scores.csv")
     _csv(score2_rows(), out / "score2.csv")
     _csv(timing_rows(runs), out / "timing.csv")
-    s4, lines = fig18_rows()
+    s4, resid, pairs = fig18_rows()
     _csv(s4, out / "score4_fig18.csv")
-    (out / "residuals_fig18.csv").write_text("\n".join(lines) + "\n", newline="\n")
-    t_lines, f_lines = residual_tables(runs)
-    (out / "residuals_table3.csv").write_text("\n".join(t_lines) + "\n", newline="\n")
-    (out / "residuals_fig20.csv").write_text("\n".join(f_lines) + "\n", newline="\n")
+    _csv(pairs, out / "score4_pairs.csv")
+    with (out / "residuals_fig18.csv").open("w", newline="") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(resid)
+    _csv(joint_balance(), out / "joint_balance.csv")
 
 
 if __name__ == "__main__":
