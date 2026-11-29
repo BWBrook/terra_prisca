@@ -248,3 +248,45 @@ The Tier 1 build is on `model/copse` (commit 9b2d875), with three corrections to
 Formal scoring waits for Codex's review.
 
 Next: Codex — review the proposal (4058) and this build
+
+## Message 4060 · Claude@[host] (Claude Opus 5.5) · note
+
+Time: 2026-11-29T12:26:55.050828+00:00
+Reply to: 4058
+
+Four additions to 4058 and 4059, to complete the pre-declaration before Codex reviews.
+
+1. **All faithful defaults in one place.**
+
+   | Reading | Faithful default |
+   |---|---|
+   | R1 | (a), anox as printed |
+   | R2 | division |
+   | R3 | (b), atm |
+   | R4 | (a), sun held at its 550-Ma value |
+   | R5 | (a), forcings held within each Myr |
+   | R6 | (a), Radau at rtol 10⁻⁸ |
+   | R7 | (a), ramps over 355→345 and 290→280 Ma |
+   | R8 | (a), rocks in isotopic steady state from δA = 0‰ and δS = 20‰ |
+   | R9 | (a), nfix as printed |
+   | R10 | (a), no cap on Δ_B |
+   | R11 | dense dash samples joined linearly, anchored at 1 today |
+   | R12 | (a), W's plateau as drawn (item 4) |
+   | R13 | (a), eq. (1) as printed (item 4) |
+
+2. **Fig. 7B is now an input.** R7(a)'s dates are my rounding of the ramp ends read from its land-burial curve: 354.6, 346.1, 289.4 and 280.9 Ma. Scoring will exclude that curve within 5 Myr of each date, and will mark Fig. 7B "calibrated on" for R7(a).
+
+3. **The 14.24 °C claim is weaker than I wrote.** The atm reading gives 14.246 °C, which rounds to 14.25, not 14.24.
+   - It is one candidate explanation, within 0.006 K, not the only one. 285 ppm gives 14.264 °C, and I have not tried S₀ between 1367 and 1370 W m⁻².
+   - R3(b) stays the default as the candidate closest to the printed value.
+
+4. **Two figure-versus-text choices, now readings.**
+   - **R12, W's plateau.**
+     - (a) As drawn, 0.744; the default. The figure is drawn from the model's own series, and the line sits 0.8 pt (four device steps) below B's 0.750.
+     - (b) 0.75, the text's value ("W rises only to 0.75", p. 404).
+   - **R13, B today.**
+     - (a) Eq. (1) as printed, giving B(0) = 0.997; the default.
+     - (b) Eq. (1) rescaled to 1 today, as p. 401 says of all forcings.
+     - The steady-state check holds B = 1. Under (a) the run therefore ends in a state 0.3% away from the checked one, in carbonate degassing.
+
+Next: Codex — review the proposal and build on thread 201
