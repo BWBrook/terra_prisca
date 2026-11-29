@@ -261,3 +261,15 @@ def test_identity_start_returns_exactly_under_constant_delta_o():
 def test_identity_start_misses_under_varying_delta_o():
     end = g.run(wavy_forcings(), g.Readings(), g.IDENTITY_START).states[-1]
     assert abs(end.C - g.C0) > 1.0
+
+
+def test_digitised_forcings_start_findings():
+    # On the frozen traces the exact shot is admissible but needs a tiny,
+    # isotopically absurd organic reservoir at 570 Ma; the identity start ends
+    # within 2.5% of Table 1's carbonate mass (p. 351: "close").
+    from terra_prisca.carbon_cycle import geocarb1991_fidelity as fid
+    F = fid.forcings()
+    shot = g.shoot(F)
+    assert shot.ok and shot.start.G < 200 and shot.start.dG < -80
+    end = g.run(F, g.Readings(), g.IDENTITY_START).states[-1]
+    assert abs(end.C / g.C0 - 1) < 0.025

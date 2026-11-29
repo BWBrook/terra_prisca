@@ -136,9 +136,8 @@ From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
   - Converted through the angiosperm law, the printed 0.97 is RCO₂ = 0.931
     today, not 1.
 - **Table 3 against Table 2.** Before 350 Ma the law is linear, so RCO₂ equals
-  Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, which
-  Codex reads as about 4.62 on Fig. 20 (GC-R8). Every marker will be scored
-  once Fig. 20 is digitised from tick geometry.
+  Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, against
+  4.64 on the digitised Fig. 20 (GC-R8; score 2 below).
 - **The two transition readings differ most at 340 Ma**, by 1.41 (3.93
   against 5.34), then at 110 Ma (1.13) and 120 Ma (0.92). At 120 and 110 Ma,
   mixing the laws at fixed RCO₂ gives 5.31 and 5.17 and blending the inverses
@@ -147,3 +146,86 @@ From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
 - **The Cretaceous "above 100" result for the BLAG law alone** cannot come
   from the printed grid. Table 3's largest Cretaceous f_B, 2.20, inverts to
   36.0 under the simplified law and 47.7 under the logarithmic one (GC-R17).
+
+### Digitised inputs
+
+[`digitise.py`](../../src/terra_prisca/carbon_cycle/digitise.py) traces Figs 2,
+3, 4 and 20 and Berner (1990) Fig. 5 from the native scans, which stay in
+`local/`. It writes the marker tables in [`digitised/`](digitised/), and
+Codex's blind trace of the same figures sits beside them as `codex_*.csv`
+(reading R8c).
+
+- **Markers.** Open circles are found by ring templates and f_A's stars by a
+  filled-core test. One marker per 10-Myr node is chosen by a Viterbi chain
+  that trades template score against vertical jumps. Six picks were re-made
+  after the overlay check, where the detector had taken the line junction
+  beside a V-shaped minimum. One hidden marker, f_A at 240 Ma, takes the
+  centre of the f_D circle that covers it.
+- **Axes.** Each axis is fitted to every detected tick. The iso-value
+  direction comes from the dashed line each figure draws at exactly 1.0,
+  because the frame lines bend by up to 11 px near their corners. Figs 20
+  and 1990-5 have no time ticks, so their frame corners carry −600 and 0.
+- **Second trace.** The difference from Codex's blind trace has a standard
+  deviation of 0.002–0.003 on Fig. 3, 0.0015 on Fig. 4 and 0.017 on Fig. 20.
+  On Fig. 2 it is 0.014‰ about an offset of +0.027‰ that grows to +0.05‰ at
+  the young end, a tilt difference of about 5 px.
+- **The time grid.** The markers form a regular comb, but they sit on average
+  1.2–2.2 Myr younger than the 10-Myr nodes (standard deviation about 1 Myr),
+  and only 5–24% lie within ±1 px of a node. The declared grid test therefore
+  fails. The primary forcings use the traced ages, and node ages are a
+  post-hoc alternative (R8e).
+- **Fig. 20 is Berner (1990) Fig. 5.** The two traces agree to 0.4 ± 0.8%
+  over 54 nodes, which is within digitisation error.
+
+### Score 2: Table 3 against Fig. 20, no model
+
+| Conversion | No shift | Table 10 Myr younger | Table 10 Myr older |
+|---|---|---|---|
+| Laws mixed at fixed RCO₂ (R3a) | 0.096 | 0.291 | 0.196 |
+| Inverses blended (R3b) | 0.071 | 0.267 | 0.226 |
+
+The values are RMS log ratios over 10–560 Ma. Before 350 Ma, where the law
+is linear, the table and the figure agree within 0.3–0.7%. Over 250–130 Ma,
+Table 3 converted runs 8–12% above Fig. 20. At 300 Ma the figure shows 0.93,
+above the 0.90 that either law allows for f_B = 0.90. Table 3 and the 1990
+curve therefore come from runs that agree before 350 Ma and differ after it.
+
+### Scores 1 and 3: the model on the digitised forcings
+
+All runs are in [`fidelity/scores.csv`](fidelity/scores.csv), produced by
+[`geocarb1991_fidelity.py`](../../src/terra_prisca/carbon_cycle/geocarb1991_fidelity.py).
+Score 1 is the RMS log ratio of model f_B to Table 3 at its 58 ages. Score 3
+compares model RCO₂ with the 58 markers of Fig. 20.
+
+| Run | Start | Score 1 | ≥ 350 Ma | < 350 Ma | Score 3 |
+|---|---|---|---|---|---|
+| Primary readings | standard shot | 0.382 | 0.509 | 0.266 | 0.552 |
+| Identity start (R2b) | Table 1 at 570 Ma | 0.187 | 0.195 | 0.181 | 0.346 |
+| Rocks frozen at Table 1 (control) | — | 0.159 | 0.102 | 0.187 | 0.343 |
+| α_c 30‰ (R1c) | re-shot | 0.228 | 0.303 | 0.160 | 0.319 |
+| α_c 21.8‰ or the ramp (R1b, R1d) | re-shot | failed: G < 0 | | | |
+| Trace variants (R8b–e) | re-shot | 0.372–0.391 | | | 0.539–0.564 |
+| Finite passes (R9b, R9c) | standard | 0.381–0.382 | | | 0.550–0.553 |
+| Forcing ratio, best scale (comparator) | — | 0.331 | | | |
+| Constant f_B at the Table 3 mean (null) | — | 1.141 | | | |
+
+- **The exact shot is the wrong start.** Landing exactly on Table 1 needs
+  C(570) = 6061, G(570) = 189 and δ_g(570) = −81‰, an isotopically absurd
+  organic reservoir. The run is admissible by the declared tests, yet it
+  scores worse than the forcing-ratio comparator. The identity start uses
+  the 570 Ma isotopes that Berner (1990) prints. It ends with C 2.2% low,
+  δ_c = 1.80‰ and δ_g = −22.61‰, which fits p. 351's "close to the
+  present-day values", and it halves the error. The evidence points to
+  Berner running from present-day rocks, not to the exact retrieval that p. 344
+  describes.
+- **Digitisation and the solver are not the issue.** The trace variants move
+  score 1 by ±0.01. Berner's single iteration (R9b) leaves Eq. 11 residuals
+  of up to 0.21 × 10¹⁸ mol/Myr, yet it leaves the score unchanged, which
+  bears out "repeated iteration was found to be unnecessary" (p. 344).
+- **Open: a systematic gap after 350 Ma.** Even with the rocks frozen, the
+  model sits 2–15% below Table 3 before 350 Ma and 15–24% below after it, and
+  the gap opens as f_E ramps up from 340 Ma. Neither the start, the traces
+  nor any declared reading accounts for it. Score 2 shows Table 3 and Fig. 20
+  already disagree by about 10% after 350 Ma, so Table 3 may come from a 1991
+  run whose inputs differ from those printed. The next tranche tests this with
+  labelled inverse diagnostics.
