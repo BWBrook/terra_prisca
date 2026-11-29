@@ -392,3 +392,18 @@ def test_r6_order_turns_with_alpha_after_140():
     def excess(c):
         return ck.burial_peaks(ck.r6_run(F, "identity", c, std, r1c)["run"])["P_over_K"] - 1
     assert 0.4 < brentq(excess, 0.4, 0.6) < 0.6
+
+
+def test_r6_search_reaches_a_failing_neighbour():
+    # GC-R106: on the blind trace at 26.5 permil the re-shot root passes up to
+    # 0.89 and fails at 0.90; P = K at 0.8575, inside the 0.85-0.90 interval.
+    from functools import cache
+
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    from terra_prisca.carbon_cycle import geocarb1991_fidelity as fid
+    F = fid.forcings(source="codex")
+    base = ck.r6_alpha_variants()["level 26.5"]
+    run = cache(lambda c: ck.r6_run(F, "re-shot", c, None, base))
+    root, edge = ck._r6_interval(run, 0.85, 0.90)
+    assert abs(root - 0.85748) < 1e-3 and run(root)["admissible"]
+    assert 0.89 <= edge < 0.90 and run(edge)["admissible"] and not run(0.90)["admissible"]

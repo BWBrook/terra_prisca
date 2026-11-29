@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import itertools
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -205,19 +206,67 @@ def _ranges(cs: list[float]) -> str:
     return ", ".join(f"{a:.2f}" if a == b else f"{a:.2f}-{b:.2f}" for a, b in out) or "none"
 
 
+def _r6_interval(run, c0: float, c1: float) -> tuple[float | None, float | None]:
+    """The root of P/K = 1 over the admissible part of one grid interval, and its edge.
+
+    When exactly one end passes, the edge is bisected to 1e-4 from that end and
+    the root is sought up to the last passing point found (GC-R106). The edge is
+    returned rounded to 0.001 toward the admissible side. Each returned root and
+    edge is checked to pass the declared checks.
+    """
+    ok0, ok1 = run(c0)["admissible"], run(c1)["admissible"]
+    if not (ok0 or ok1):
+        return None, None
+    lo, hi, edge = c0, c1, None
+    if ok0 != ok1:
+        good, bad = (c0, c1) if ok0 else (c1, c0)
+        while abs(good - bad) > 1e-4:
+            m = (good + bad) / 2
+            good, bad = (m, bad) if run(m)["admissible"] else (good, m)
+        edge = float(np.ceil(good * 1000) / 1000 if ok1 else np.floor(good * 1000) / 1000)
+        assert run(edge)["admissible"], (c0, c1, edge)
+        lo, hi = (c0, good) if ok0 else (good, c1)
+
+    def gap(c):
+        return burial_peaks(run(c)["run"])["P_over_K"] - 1
+    if lo == hi or gap(lo) * gap(hi) >= 0:
+        return None, edge
+    root = brentq(gap, lo, hi, xtol=1e-4)
+    assert run(root)["admissible"] and abs(gap(root)) < 1e-3, (c0, c1, root)
+    return root, edge
+
+
 def _r6_sweep(F: g.Forcings, start: str, standard: g.State, base: g.Readings = PRIMARY):
-    """One start over R6_GRID: the points, P/K at each, and the roots of
-    P/K = 1 bracketed by admissible neighbours."""
-    pts = {c: r6_run(F, start, c, standard, base) for c in R6_GRID}
+    """One start over R6_GRID: the points, P/K at each, the roots of P/K = 1 over
+    the admissible part of each grid interval, and the admissibility edges, keyed
+    by the grid interval they fall in."""
+    run = cache(lambda c: r6_run(F, start, c, standard, base))
+    pts = {c: run(c) for c in R6_GRID}
     pk = {c: burial_peaks(p["run"])["P_over_K"] if p["run"] is not None else None
           for c, p in pts.items()}
+    roots, edges = [], {}
+    for c0, c1 in itertools.pairwise(R6_GRID):
+        root, edge = _r6_interval(run, c0, c1)
+        if root is not None:
+            roots.append(root)
+        if edge is not None:
+            edges[c0, c1] = edge
+    return pts, pk, roots, edges
 
-    def ratio(c):
-        return burial_peaks(r6_run(F, start, c, standard, base)["run"])["P_over_K"]
-    roots = [brentq(lambda c: ratio(c) - 1, c0, c1, xtol=1e-4)
-             for c0, c1 in zip(R6_GRID, R6_GRID[1:])
-             if pts[c0]["admissible"] and pts[c1]["admissible"] and (pk[c0] - 1) * (pk[c1] - 1) < 0]
-    return pts, pk, roots
+
+def _spans(pts: dict, edges: dict) -> str:
+    """Runs of passing grid points widened to their admissibility edges; a run
+    reaching 0.05 or 1.50 stops at the sweep's limit."""
+    grid, runs = list(R6_GRID), []
+    for i, c in enumerate(grid):
+        if pts[c]["admissible"]:
+            if runs and runs[-1][1] == i - 1:
+                runs[-1][1] = i
+            else:
+                runs.append([i, i])
+    return ", ".join(f"{edges[grid[i - 1], grid[i]] if i else grid[i]:.3f}-"
+                     f"{edges[grid[j], grid[j + 1]] if j < len(grid) - 1 else grid[j]:.3f}"
+                     for i, j in runs) or "none"
 
 
 def r6_rows() -> tuple[list[dict], list[dict]]:
@@ -232,7 +281,7 @@ def r6_rows() -> tuple[list[dict], list[dict]]:
         F = fid.forcings(source=s)
         standard = g.shoot(F, g.Readings()).start
         for start in ("standard", "re-shot", "identity", "frozen"):
-            points, pk, roots = _r6_sweep(F, start, standard)
+            points, pk, roots, edges = _r6_sweep(F, start, standard)
             for c, pt in points.items():
                 row = {"trace": s, "start": start, "f_C_old": c, "exact_root": pt["exact_root"],
                        "admissible": pt["admissible"], "failures": pt["failures"],
@@ -240,35 +289,23 @@ def r6_rows() -> tuple[list[dict], list[dict]]:
                 if pt["run"] is not None:
                     row |= burial_peaks(pt["run"])
                 sweep.append(row)
-            pts = {c: (pk[c], points[c]["admissible"]) for c in R6_GRID}
+            good = [c for c in R6_GRID if points[c]["admissible"]]
+            bad = [c for c in R6_GRID if not points[c]["admissible"]]
 
-            def ok(c):
-                return r6_run(F, start, c, standard)["admissible"]
-
-            good = [c for c in R6_GRID if pts[c][1]]
-            bad = [c for c in R6_GRID if not pts[c][1]]
-
-            def boundary(b, a, up):
-                while abs(a - b) > 1e-4:
-                    m = (a + b) / 2
-                    a, b = (m, b) if ok(m) else (a, m)
-                edge = np.ceil(a * 1000) / 1000 if up else np.floor(a * 1000) / 1000
-                assert ok(edge)
-                return float(edge)
             below = [c for c in bad if good and c < min(good)]
             above = [c for c in bad if good and c > max(good)]
             fails = lambda cs: "; ".join(sorted({r["failures"] for r in sweep if r["trace"] == s  # noqa: E731
                                                  and r["start"] == start and r["f_C_old"] in cs}))
             summary.append({"trace": s, "start": start,
-                            "P_over_K_at_0.5": pts[0.5][0], "P_over_K_at_0.75": pts[0.75][0],
-                            "P_over_K_at_1.0": pts[1.0][0],
+                            "P_over_K_at_0.5": pk[0.5], "P_over_K_at_0.75": pk[0.75],
+                            "P_over_K_at_1.0": pk[1.0],
                             "C_star": "; ".join(f"{x:.4f}" for x in roots) or "none in 0.05-1.50",
                             "admissible_grid": _ranges(good),
                             "largest_failing_full_grid": max(bad) if bad else "none",
                             "largest_failing_to_1.0": max((c for c in bad if c <= 1.0), default="none"),
-                            "lower_boundary": boundary(max(below), min(good), True) if below else "",
+                            "lower_boundary": edges[max(below), min(good)] if below else "",
                             "failing_below": fails(below),
-                            "upper_boundary": boundary(min(above), max(good), False) if above else "",
+                            "upper_boundary": edges[max(good), min(above)] if above else "",
                             "failing_above": fails(above)})
     return sweep, summary
 
@@ -443,7 +480,9 @@ def r6_alpha_rows() -> list[dict]:
 
     A fixed start keeps its Permo-Carboniferous maximum, so only K moves; a
     re-shot start moves both. The 26.5 permil level was chosen on Fig. 18's
-    young markers, the curve that also carries Berner's K peak.
+    young markers, the curve that also carries Berner's K peak. Grid entries
+    (admissible_grid, largest_failing_*) are kept apart from the bisected
+    admissible spans and the roots, which are continuous (GC-R106).
     """
     rows = []
     for s in SOURCES:
@@ -451,7 +490,8 @@ def r6_alpha_rows() -> list[dict]:
         standard = g.shoot(F, g.Readings()).start
         for lab, base in r6_alpha_variants().items():
             for start in ("standard", "re-shot", "identity", "frozen"):
-                pts, pk, roots = _r6_sweep(F, start, standard, base)
+                pts, pk, roots, edges = _r6_sweep(F, start, standard, base)
+                bad = [c for c in R6_GRID if not pts[c]["admissible"]]
                 rows.append({"trace": s, "alpha": lab, "start": start,
                              "P_over_K_at_0.5": pk[0.5], "P_over_K_at_0.75": pk[0.75],
                              "P_over_K_at_1.0": pk[1.0],
@@ -459,6 +499,9 @@ def r6_alpha_rows() -> list[dict]:
                                                          if not pts[c]["admissible"]) or "none",
                              "C_star": "; ".join(f"{x:.4f}" for x in roots) or "none in 0.05-1.50",
                              "admissible_grid": _ranges([c for c in R6_GRID if pts[c]["admissible"]]),
+                             "largest_failing_full_grid": max(bad) if bad else "none",
+                             "largest_failing_to_1.0": max((c for c in bad if c <= 1.0), default="none"),
+                             "admissible_spans": _spans(pts, edges),
                              "start_G_at_0.75": pts[0.75]["start"].G,
                              "start_dG_at_0.75": pts[0.75]["start"].dG})
     return rows

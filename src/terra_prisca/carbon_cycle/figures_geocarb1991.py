@@ -6,9 +6,10 @@ Writes geocarb1991_summary.png and geocarb1991_summary.csv: RCO2 and organic
 burial F_bg at 1-Myr steps on my forcing traces, for the exact shot under the
 primary readings, the identity start, rocks frozen at Table 1, frozen rocks
 with delta_o held at 1.0 permil (Fig. 15's setting) and, for RCO2 only, the
-forcing-ratio control. The digitised Fig. 20 markers and Fig. 18 standard-curve
-markers are drawn as points at their measured ages; nothing is interpolated
-between them.
+forcing-ratio control. All 58 digitised Fig. 20 markers and all 58 Fig. 18
+standard-curve markers are drawn as points at their measured ages, including
+the three endpoints just outside the 0-570 Ma domain the scores use (GC-R112);
+nothing is interpolated between them.
 """
 
 from __future__ import annotations
@@ -52,11 +53,16 @@ def series(source: str = "claude") -> tuple[np.ndarray, dict]:
     return ages, {lab: out[lab] for lab in STYLE}
 
 
+def markers(name: str) -> tuple[np.ndarray, np.ndarray]:
+    rows = fid.read_trace(name, "claude")
+    return np.array([float(r["age_Ma"]) for r in rows]), np.array([float(r["value"]) for r in rows])
+
+
 def main(outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     ages, curves = series()
-    a20, v20, _, _ = fid.figure_markers("claude", "measured")
-    _, a18, v18, _ = fid.fig18_trace("standard", "claude", "measured")
+    a20, v20 = markers("fig20_rco2")
+    a18, v18 = markers("fig18_F_bg_standard")
 
     fig, (top, bot) = plt.subplots(2, 1, figsize=(7.4, 8.2), sharex=True)
     for lab, (rco2, fbg) in curves.items():
