@@ -1,11 +1,27 @@
-trace,series,n_mesozoic,n_permo_carboniferous,median_mesozoic,median_permo_carboniferous,ratio
-claude,plotted (Fig. 20),17,11,4.00397,1.44035,2.77986
-claude,"primary, standard shot",17,11,2.34878,0.825514,2.84523
-claude,identity start,17,11,2.88588,1.0256,2.81384
-claude,rocks frozen at Table 1,17,11,2.79808,1.00845,2.77463
-claude,forcing ratio (control),17,11,2.98219,2.87478,1.03737
-codex,plotted (Fig. 20),17,11,4.03,1.468,2.74523
-codex,"primary, standard shot",17,11,2.35317,0.871444,2.70031
-codex,identity start,17,11,2.82668,1.09557,2.58011
-codex,rocks frozen at Table 1,17,11,2.78415,1.07306,2.5946
-codex,forcing ratio (control),17,11,2.97945,2.96427,1.00512
+trace,series,delta_o_held,status,n_mesozoic,n_permo_carboniferous,median_mesozoic,median_permo_carboniferous,ratio,score1_rms_log,score3_px
+claude,plotted (Fig. 20),,,17,11,4.00397,1.44035,2.77986,,
+claude,"primary, standard shot",,ok,17,11,2.34878,0.825514,2.84523,0.380815,164.503
+claude,identity start,,ok,17,11,2.88588,1.0256,2.81384,0.186196,90.0325
+claude,rocks frozen at Table 1,,ok,17,11,2.79808,1.00845,2.77463,0.15856,63.7637
+claude,forcing ratio (control),,,17,11,2.98219,2.87478,1.03737,0.345602,145.133
+claude,"delta_o held at 1.0: standard start, inherited",1,ok,17,11,2.72238,2.33216,1.16732,0.479711,196.885
+claude,delta_o held at 1.0: re-shot,1,no exact root,17,11,,,,,
+claude,delta_o held at 1.0: identity start,1,ok,17,11,3.17131,3.03258,1.04575,0.328738,133.365
+claude,delta_o held at 1.0: rocks frozen,1,ok,17,11,3.56644,3.2005,1.11434,0.331066,129.277
+claude,"delta_o held at its mean: standard start, inherited",1.728,ok,17,11,2.34176,2.03591,1.15023,0.532194,215.424
+claude,delta_o held at its mean: re-shot,1.728,ok,17,11,2.52231,2.32436,1.08516,0.440295,190.589
+claude,delta_o held at its mean: identity start,1.728,ok,17,11,2.76613,2.71507,1.01881,0.359682,154.248
+claude,delta_o held at its mean: rocks frozen,1.728,ok,17,11,2.6056,2.62078,0.994206,0.36231,156.588
+codex,plotted (Fig. 20),,,17,11,4.03,1.468,2.74523,,
+codex,"primary, standard shot",,ok,17,11,2.35317,0.871444,2.70031,0.381856,166.097
+codex,identity start,,ok,17,11,2.82668,1.09557,2.58011,0.178739,88.6118
+codex,rocks frozen at Table 1,,ok,17,11,2.78415,1.07306,2.5946,0.153276,63.6141
+codex,forcing ratio (control),,,17,11,2.97945,2.96427,1.00512,0.345578,142.865
+codex,"delta_o held at 1.0: standard start, inherited",1,ok,17,11,2.69645,2.45301,1.09924,0.482632,197.184
+codex,delta_o held at 1.0: re-shot,1,no exact root,17,11,,,,,
+codex,delta_o held at 1.0: identity start,1,ok,17,11,3.16837,3.08902,1.02569,0.329939,131.067
+codex,delta_o held at 1.0: rocks frozen,1,ok,17,11,3.6567,3.26046,1.12153,0.333359,127.103
+codex,"delta_o held at its mean: standard start, inherited",1.75623,ok,17,11,2.3045,2.12805,1.08291,0.536371,216.378
+codex,delta_o held at its mean: re-shot,1.75623,ok,17,11,2.4815,2.42187,1.02462,0.446885,192.347
+codex,delta_o held at its mean: identity start,1.75623,ok,17,11,2.74899,2.84079,0.967686,0.360016,152.688
+codex,delta_o held at its mean: rocks frozen,1.75623,ok,17,11,2.5714,2.76443,0.930174,0.362629,155.321

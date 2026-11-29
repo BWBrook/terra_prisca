@@ -5,6 +5,10 @@
 - R6: the f_C lower bound behind Fig. 19, by the ordering of the model's
   Permo-Carboniferous and Cretaceous organic-burial maxima.
 - R1e: alpha_c over 140-0 Ma fitted to Table 3's young rows on shared starts.
+
+Post hoc, after review: the R6 sweep under each alpha_c history after 140 Ma
+(GC-G1, thread 200), and the declared isotope null of #3863, delta_o held
+constant, beside the period contrast (GC-G2).
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ from . import geocarb1991_fidelity as fid
 
 RONOV_TABLE = Path("models/carbon_cycle/transcribed/ronov1994_table1.csv")
 SOURCES = ("claude", "codex")
+PRIMARY = g.Readings()
 
 # Ronov's 1976 intervals as Berner & Canfield (1989, Table 1) print them, youngest
 # first, each with the 1994 epochs it holds.
@@ -169,13 +174,14 @@ def burial_peaks(r: g.Run) -> dict:
     return out
 
 
-def r6_run(F: g.Forcings, start: str, c: float, standard: g.State) -> dict:
+def r6_run(F: g.Forcings, start: str, c: float, standard: g.State,
+           base: g.Readings = PRIMARY) -> dict:
     """One sweep point: the run, whether an exact start exists, and its failures.
 
     A re-shot start can be an exact endpoint root that fails the declared
     checks (GC-R87), so numerical convergence and admissibility are kept apart.
     """
-    R = replace(g.Readings(), f_C_old=c)
+    R = replace(base, f_C_old=c)
     if start == "re-shot":
         shot = g.shoot(F, R)
         exact = shot.roots > 0
@@ -199,6 +205,21 @@ def _ranges(cs: list[float]) -> str:
     return ", ".join(f"{a:.2f}" if a == b else f"{a:.2f}-{b:.2f}" for a, b in out) or "none"
 
 
+def _r6_sweep(F: g.Forcings, start: str, standard: g.State, base: g.Readings = PRIMARY):
+    """One start over R6_GRID: the points, P/K at each, and the roots of
+    P/K = 1 bracketed by admissible neighbours."""
+    pts = {c: r6_run(F, start, c, standard, base) for c in R6_GRID}
+    pk = {c: burial_peaks(p["run"])["P_over_K"] if p["run"] is not None else None
+          for c, p in pts.items()}
+
+    def ratio(c):
+        return burial_peaks(r6_run(F, start, c, standard, base)["run"])["P_over_K"]
+    roots = [brentq(lambda c: ratio(c) - 1, c0, c1, xtol=1e-4)
+             for c0, c1 in zip(R6_GRID, R6_GRID[1:])
+             if pts[c0]["admissible"] and pts[c1]["admissible"] and (pk[c0] - 1) * (pk[c1] - 1) < 0]
+    return pts, pk, roots
+
+
 def r6_rows() -> tuple[list[dict], list[dict]]:
     """The declared f_C_old sweep (3994, item 2): burial-peak ordering and admissibility.
 
@@ -211,26 +232,19 @@ def r6_rows() -> tuple[list[dict], list[dict]]:
         F = fid.forcings(source=s)
         standard = g.shoot(F, g.Readings()).start
         for start in ("standard", "re-shot", "identity", "frozen"):
-            pts = {}
-            for c in R6_GRID:
-                pt = r6_run(F, start, c, standard)
+            points, pk, roots = _r6_sweep(F, start, standard)
+            for c, pt in points.items():
                 row = {"trace": s, "start": start, "f_C_old": c, "exact_root": pt["exact_root"],
                        "admissible": pt["admissible"], "failures": pt["failures"],
                        "start_G": pt["start"].G, "start_dG": pt["start"].dG}
                 if pt["run"] is not None:
                     row |= burial_peaks(pt["run"])
                 sweep.append(row)
-                pts[c] = (row.get("P_over_K"), pt["admissible"])
+            pts = {c: (pk[c], points[c]["admissible"]) for c in R6_GRID}
 
             def ok(c):
                 return r6_run(F, start, c, standard)["admissible"]
 
-            def ratio(c):
-                return burial_peaks(r6_run(F, start, c, standard)["run"])["P_over_K"]
-
-            roots = [brentq(lambda c: ratio(c) - 1, c0, c1, xtol=1e-4)
-                     for c0, c1 in zip(R6_GRID, R6_GRID[1:])
-                     if pts[c0][1] and pts[c1][1] and (pts[c0][0] - 1) * (pts[c1][0] - 1) < 0]
             good = [c for c in R6_GRID if pts[c][1]]
             bad = [c for c in R6_GRID if not pts[c][1]]
 
@@ -415,31 +429,95 @@ def max_f_B_130(F: g.Forcings, start: g.State) -> tuple[float, tuple]:
     return fb(best), tuple(float(round(v, 2)) for v in best)
 
 
+def r6_alpha_variants() -> dict[str, g.Readings]:
+    """alpha_c after 140 Ma: the declared readings, and Fig. 18's optimum level
+    (r1e_level_profile.csv) ramped from 25 permil over 140-120 Ma."""
+    return {"R1b": replace(g.Readings(), alpha="R1b"), "R1d": replace(g.Readings(), alpha="R1d"),
+            "R1a": g.Readings(), "level 26.5": r1e_readings((26.5,) * 7),
+            "R1c": replace(g.Readings(), alpha="R1c")}
+
+
+def r6_alpha_rows() -> list[dict]:
+    """Post hoc (GC-G1, thread 200): the R6 sweep repeated under each alpha_c
+    history after 140 Ma; the declared sweep holds R1a.
+
+    A fixed start keeps its Permo-Carboniferous maximum, so only K moves; a
+    re-shot start moves both. The 26.5 permil level was chosen on Fig. 18's
+    young markers, the curve that also carries Berner's K peak.
+    """
+    rows = []
+    for s in SOURCES:
+        F = fid.forcings(source=s)
+        standard = g.shoot(F, g.Readings()).start
+        for lab, base in r6_alpha_variants().items():
+            for start in ("standard", "re-shot", "identity", "frozen"):
+                pts, pk, roots = _r6_sweep(F, start, standard, base)
+                rows.append({"trace": s, "alpha": lab, "start": start,
+                             "P_over_K_at_0.5": pk[0.5], "P_over_K_at_0.75": pk[0.75],
+                             "P_over_K_at_1.0": pk[1.0],
+                             "inadmissible_at": " ".join(f"{c:g}" for c in (0.5, 0.75, 1.0)
+                                                         if not pts[c]["admissible"]) or "none",
+                             "C_star": "; ".join(f"{x:.4f}" for x in roots) or "none in 0.05-1.50",
+                             "admissible_grid": _ranges([c for c in R6_GRID if pts[c]["admissible"]]),
+                             "start_G_at_0.75": pts[0.75]["start"].G,
+                             "start_dG_at_0.75": pts[0.75]["start"].dG})
+    return rows
+
+
 PERIODS = {"Mesozoic": (66.0, 235.0), "Permo-Carboniferous": (235.0, 345.0)}  # Ronov 1976
+
+
+def held_delta_o(F: g.Forcings, value: float) -> g.Forcings:
+    return replace(F, delta_o=lambda a: value)
 
 
 def period_contrast() -> list[dict]:
     """Post hoc (GC-R97): median RCO2 at the measured Fig. 20 markers over the
     Mesozoic divided by the Permo-Carboniferous median, for the plotted curve,
-    three rock treatments and the forcing ratio converted by the same laws."""
+    three rock treatments and the forcing ratio converted by the same laws.
+
+    GC-G2 adds the isotope null declared in #3863 and dropped in #3904 as a
+    duplicate of Fig. 15: delta_o held at Fig. 15's 1.0 permil (p. 365), and,
+    as a sensitivity, at the trace's 570-0 Ma mean. Scores 1 (58 Table 3 rows)
+    and 3 (57 Fig. 20 markers, px) sit beside each ratio.
+    """
     R, rows = g.Readings(), []
     for s in SOURCES:
         F = fid.forcings(source=s)
         a, v, _, _ = fid.figure_markers(s, "measured")
         (m0, m1), (p0, p1) = PERIODS["Mesozoic"], PERIODS["Permo-Carboniferous"]
         meso, pc = (a >= m0) & (a <= m1), (a > p0) & (a <= p1)
-        fo = fid.forcing_only(F, R)(a)
-        series = {"plotted (Fig. 20)": v,
-                  "primary, standard shot": fid.rco2_at(g.run(F, R, g.shoot(F, R).start), a),
-                  "identity start": fid.rco2_at(g.run(F, R, g.IDENTITY_START), a),
-                  "rocks frozen at Table 1": fid.rco2_at(g.table1_control(F, R), a),
-                  "forcing ratio (control)": np.array([g.rco2(x, fb, R.mix, R.fert) for x, fb in zip(a, fo)])}
-        for lab, x in series.items():
-            rows.append({"trace": s, "series": lab, "n_mesozoic": int(meso.sum()),
-                         "n_permo_carboniferous": int(pc.sum()),
-                         "median_mesozoic": float(np.median(x[meso])),
-                         "median_permo_carboniferous": float(np.median(x[pc])),
-                         "ratio": float(np.median(x[meso]) / np.median(x[pc]))})
+        standard = g.shoot(F, R).start
+        fo = fid.forcing_only(F, R)
+
+        def run_cols(r: g.Run) -> tuple:
+            return fid.rco2_at(r, a), fid.table_fb(r), "ok" if r.admissible else "inadmissible"
+        series = {("plotted (Fig. 20)", ""): (v, None, ""),
+                  ("primary, standard shot", ""): run_cols(g.run(F, R, standard)),
+                  ("identity start", ""): run_cols(g.run(F, R, g.IDENTITY_START)),
+                  ("rocks frozen at Table 1", ""): run_cols(g.table1_control(F, R)),
+                  ("forcing ratio (control)", ""): (
+                      np.array([g.rco2(x, fb, R.mix, R.fert) for x, fb in zip(a, fo(a))]),
+                      fo(fid.T_AGES), "")}
+        mean = float(np.mean([F.delta_o(t) for t in range(g.START_AGE, -1, -1)]))
+        for held, tag in ((g.DELTA_O0, "delta_o held at 1.0"), (mean, "delta_o held at its mean")):
+            Fh = held_delta_o(F, held)
+            shot = g.shoot(Fh, R)
+            series |= {(f"{tag}: standard start, inherited", held): run_cols(g.run(Fh, R, standard)),
+                       (f"{tag}: re-shot", held): (run_cols(g.run(Fh, R, shot.start)) if shot.ok else
+                                                   (None, None, "; ".join(sorted(shot.failures)))),
+                       (f"{tag}: identity start", held): run_cols(g.run(Fh, R, g.IDENTITY_START)),
+                       (f"{tag}: rocks frozen", held): run_cols(g.table1_control(Fh, R))}
+        for (lab, held), (x, fb, status) in series.items():
+            row = {"trace": s, "series": lab, "delta_o_held": held, "status": status,
+                   "n_mesozoic": int(meso.sum()), "n_permo_carboniferous": int(pc.sum())}
+            if x is not None:
+                row |= {"median_mesozoic": float(np.median(x[meso])),
+                        "median_permo_carboniferous": float(np.median(x[pc])),
+                        "ratio": float(np.median(x[meso]) / np.median(x[pc])),
+                        "score1_rms_log": fid.rms_log(fb, fid.T_FB) if fb is not None else "",
+                        "score3_px": fid.rms_px(x, v) if fb is not None else ""}
+            rows.append(row)
     return rows
 
 
@@ -450,6 +528,7 @@ def write_all(out: Path = fid.OUT) -> None:
     sweep, r6s = r6_rows()
     fid._csv(sweep, out / "r6_sweep.csv")
     fid._csv(r6s, out / "r6_summary.csv")
+    fid._csv(r6_alpha_rows(), out / "r6_alpha.csv")
     fits, implied = r1e_rows()
     fid._csv(fits, out / "r1e_fits.csv")
     fid._csv(implied, out / "r1e_implied_alpha.csv")

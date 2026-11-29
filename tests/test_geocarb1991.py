@@ -357,11 +357,38 @@ def test_f_B_130_paths_step_the_model(standard):
         assert abs(fb(path) - ck._fb_at(g.run(f, rd, standard), [130])[0]) < 1e-12
 
 
-def test_period_contrast_comes_from_the_balance():
+def test_period_contrast_comes_from_the_isotope_record():
     # GC-R97: Mesozoic over Permo-Carboniferous median RCO2 at the Fig. 20 markers.
+    # GC-G2: holding delta_o at Fig. 15's 1.0 permil removes the contrast.
     from terra_prisca.carbon_cycle import geocarb1991_checks as ck
-    ratio = {(r["trace"], r["series"]): r["ratio"] for r in ck.period_contrast()}
+    rows = {(r["trace"], r["series"]): r for r in ck.period_contrast()}
     for trace in ("claude", "codex"):
-        assert ratio[(trace, "plotted (Fig. 20)")] > 2.5
-        assert ratio[(trace, "rocks frozen at Table 1")] > 2.5
-        assert ratio[(trace, "forcing ratio (control)")] < 1.1
+        assert rows[(trace, "plotted (Fig. 20)")]["ratio"] > 2.5
+        assert rows[(trace, "rocks frozen at Table 1")]["ratio"] > 2.5
+        assert rows[(trace, "forcing ratio (control)")]["ratio"] < 1.1
+        for start in ("standard start, inherited", "identity start", "rocks frozen"):
+            held = rows[(trace, f"delta_o held at 1.0: {start}")]
+            assert held["status"] == "ok" and 0.9 < held["ratio"] < 1.2
+        assert "ratio" not in rows[(trace, "delta_o held at 1.0: re-shot")]
+
+
+def test_r6_order_turns_with_alpha_after_140():
+    # GC-G1: at 30 permil after 140 Ma (R1c) every start has Berner's burial-peak
+    # order at f_C_old = 0.75, the re-shot root included, and the identity start
+    # crosses P = K inside 0.4-0.6, the band the declared rule reads as 0.5.
+    from dataclasses import replace
+
+    from scipy.optimize import brentq
+
+    from terra_prisca.carbon_cycle import geocarb1991_checks as ck
+    from terra_prisca.carbon_cycle import geocarb1991_fidelity as fid
+    F = fid.forcings()
+    std = g.shoot(F).start
+    r1c = replace(g.Readings(), alpha="R1c")
+    for start in ("standard", "re-shot", "identity", "frozen"):
+        pt = ck.r6_run(F, start, 0.75, std, r1c)
+        assert pt["admissible"] and ck.burial_peaks(pt["run"])["P_over_K"] > 1
+
+    def excess(c):
+        return ck.burial_peaks(ck.r6_run(F, "identity", c, std, r1c)["run"])["P_over_K"] - 1
+    assert 0.4 < brentq(excess, 0.4, 0.6) < 0.6
