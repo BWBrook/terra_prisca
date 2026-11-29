@@ -132,15 +132,38 @@ class Axes:
         }
 
 
+def reference_line(ink: np.ndarray, frame: Frame, box, axes: "Axes", value: float = 1.0,
+                   dash_px: int = 3, max_ink: int = 9):
+    """Fit the dashed line the plotter drew at ``value``: rows of dash centres along x.
+
+    Returns (intercept, slope) of y = c + s x and the number of dashes sampled.
+    """
+    x0, y0, x1, y1 = box
+    pts = []
+    for x in range(x0 + 30, x1 - 30, 4):
+        ys = np.arange(y0 + 5, y1 - 5)
+        _, vals = axes.to_data(np.full(len(ys), x), ys)
+        ye = int(ys[np.argmin(np.abs(vals - value))])
+        col = ink[ye - 14:ye + 15, x]
+        if not 0 < col.sum() <= max_ink:
+            continue
+        yc = np.nonzero(col)[0].mean() + ye - 14
+        if ink[int(round(yc)), x - dash_px:x + dash_px + 1].all() and not ink[ye - 14:ye + 15, x - 12].sum() > max_ink:
+            pts.append((x, yc))
+    c, s, _ = _robust_line(*zip(*pts))
+    return float(c), float(s), len(pts)
+
+
 def calibrate(frame: Frame, x_ticks: list[tuple[float, float]],
-              y_ticks: list[tuple[float, float]]) -> Axes:
+              y_ticks: list[tuple[float, float]], iso_value_slope: float | None = None) -> Axes:
     """Fit the axis maps from (pixel, labelled value) tick pairs.
 
     x ticks are positions along the bottom line (x pixel), y ticks along the
     left line (y pixel); each is converted to its sheared coordinate first.
     Ages are returned positive (Ma before present) from labels in -Ma.
     """
-    t, s = frame.left[1], frame.bottom[1]
+    t = frame.left[1]
+    s = frame.bottom[1] if iso_value_slope is None else iso_value_slope
     xp = np.array([p for p, _ in x_ticks])
     yb_line = frame.bottom[0] + s * xp
     u = xp - t * yb_line
@@ -269,11 +292,13 @@ class FigureSpec:
     exclude: list = field(default_factory=list)
     hidden: dict = field(default_factory=dict)  # (series, node) -> series whose marker covers it
     uncertain: dict = field(default_factory=dict)  # (series, node) -> reason from the overlay check
+    repick: dict = field(default_factory=dict)  # (series, node) -> approximate centre verified by eye
     tick_len: tuple = (8, 30)
     region_pad: int = 10
     ring_w: float = 3.0
     min_sep: float = 7.0
     frame_thick: int = 4
+    reference: float | None = 1.0  # value of the dashed reference line; None if absent
 
 
 FIGURES = {
@@ -284,10 +309,12 @@ FIGURES = {
                        [-400, -300, -200, -100], [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
                        {"f_D": "circle", "f_A": "star"},
                        exclude=[(840, 880, 1470, 970), (840, 1245, 940, 1310), (790, 1655, 890, 1725)],
-                       hidden={("f_A", 240): "f_D"}),
+                       hidden={("f_A", 240): "f_D"},
+                       uncertain={("f_A", 210): "star merged with the f_D circle"},
+                       repick={("f_D", 0): (1526.0, 1456.6)}),
     "fig4": FigureSpec("b91/p12-000.png", (165, 172, 1509, 1321),
                        [-500, -400, -300, -200, -100], [2.0, 1.8, 1.6, 1.4, 1.2, 0.8, 0.6, 0.4, 0.2],
-                       {"f_G": "circle"}),
+                       {"f_G": "circle"}, repick={("f_G", 280): (885.0, 763.7)}),
     "fig20": FigureSpec("b91/p33-000.png", (157, 934, 1503, 1978),
                         None, [18, 16, 14, 12, 10, 8, 6, 4, 2],
                         {"rco2": "circle"}, exclude=[(140, 1942, 1520, 2000)]),
@@ -295,7 +322,9 @@ FIGURES = {
                           None, [18, 16, 14, 12, 10, 8, 6, 4, 2, None],
                           {"rco2": "circle"}, exclude=[(500, 1790, 2460, 1850)],
                           uncertain={("rco2", n): "circles merged with the dashed envelope; "
-                                     "pick off-centre in the overlay" for n in (320, 310, 300, 290, 280)},
+                                     "pick off-centre in the overlay" for n in (310, 300, 290, 280)},
+                          repick={("rco2", 20): (2367.2, 1731.0), ("rco2", 140): (1989.5, 1619.0),
+                                  ("rco2", 320): (1415.8, 1731.3), ("rco2", 390): (1194.5, 1230.5)},
                           ring_r=10.0, ring_w=5.0, ring_min=190.0,
                           cand_min=150.0, tick_len=(10, 60), region_pad=15, min_sep=12.0,
                           frame_thick=8),
@@ -333,7 +362,17 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
                        length=spec.tick_len)
     if len(found) != len(spec.y_labels):
         raise RuntimeError(f"{key}: {len(found)} y ticks for {len(spec.y_labels)} labels")
-    axes = calibrate(frame, xt, [(f, v) for f, v in zip(found, spec.y_labels) if v is not None])
+    yt = [(f, v) for f, v in zip(found, spec.y_labels) if v is not None]
+    axes = calibrate(frame, xt, yt)
+    ref = None
+    if spec.reference is not None:
+        c, s_, n_ref = reference_line(ink, frame, spec.box, axes, spec.reference,
+                                      dash_px=spec.frame_thick - 1, max_ink=2 * spec.frame_thick + 1)
+        y_at_left = (c + s_ * frame.left[0]) / (1 - s_ * frame.left[1])
+        yt = sorted(yt + [(y_at_left, spec.reference)])
+        axes = calibrate(frame, xt, yt, iso_value_slope=s_)
+        ref = {"value": spec.reference, "intercept": c, "slope": s_, "dashes": n_ref,
+               "skew_deg": float(np.degrees(np.arctan(s_)))}
     p = spec.region_pad
     region = (x0 + p, y0 + p, x1 + 14, y1 - p)
     rings = [c for c in match(ink, ring(spec.ring_r, spec.ring_w), region, spec.min_sep, 0.3)
@@ -349,7 +388,8 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
         stars = [c for c in stars if all(np.hypot(c[0] - m[0], c[1] - m[1]) > 7 for m in mids)]
     out = {"figure": key, "scan": spec.scan, "frame": {
         "bottom": [float(v) for v in frame.bottom], "left": [float(v) for v in frame.left],
-        "right": [float(v) for v in frame.right]}, "axes": axes.record(), "series": {}}
+        "right": [float(v) for v in frame.right]}, "axes": axes.record(), "reference_line": ref,
+        "series": {}}
     px_per_myr = 1 / axes.record()["age_per_px"]
     for name, kind in spec.series.items():
         cands = rings if kind == "circle" else stars
@@ -384,6 +424,20 @@ def trace(key: str, spec: FigureSpec | None = None) -> dict:
             s["markers"].append(m)
             s["markers"].sort(key=lambda r_: -r_["node_Ma"])
             s["flags"][node] = f"hidden under the {cover} marker; its centre is used"
+    tmpl = ring(spec.ring_r, spec.ring_w)
+    for (name, node), (ax_, ay_) in spec.repick.items():
+        h = int(round(spec.min_sep * 0.6))
+        x, y, sc = max(match(ink, tmpl, (int(ax_) - 3 * h, int(ay_) - 3 * h, int(ax_) + 3 * h + 1,
+                                         int(ay_) + 3 * h + 1), 1, 0.0),
+                       key=lambda c: c[2] - 1e3 * (abs(c[0] - ax_) > h or abs(c[1] - ay_) > h))
+        a, v = axes.to_data(x, y)
+        s = out["series"][name]
+        s["markers"] = [m for m in s["markers"] if m["node_Ma"] != node] + [{
+            "node_Ma": node, "age_Ma": float(a), "value": float(v), "x_px": float(x),
+            "y_px": float(y), "score": float(sc), "dx_px": float((a - node) * px_per_myr)}]
+        s["markers"].sort(key=lambda r_: -r_["node_Ma"])
+        s["flags"][node] = ("re-picked: the detector chose the line junction beside the marker; "
+                            "centre verified on the overlay against the blind trace")
     for (name, node), why in spec.uncertain.items():
         s = out["series"][name]
         s["flags"][node] = "uncertain: " + why + ("; " + s["flags"][node] if node in s["flags"] else "")
