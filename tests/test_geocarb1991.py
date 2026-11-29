@@ -4,14 +4,27 @@ import pytest
 from terra_prisca.carbon_cycle import geocarb1991 as g
 
 
-def wavy_forcings():
+def wavy_forcings(delta_o=None):
     """Smooth non-trivial histories, so identities are tested away from unity."""
     return g.Forcings(
         f_A=lambda a: 1 - 0.2 * np.sin(a / 90),
         f_D=lambda a: 1 + 0.3 * np.sin(a / 70),
         f_G=lambda a: 1 + 0.25 * np.sin(a / 110),
-        delta_o=lambda a: 1 + 2.5 * np.sin(a / 60) ** 2,
+        delta_o=delta_o or (lambda a: 1 + 2.5 * np.sin(a / 60) ** 2),
     )
+
+
+@pytest.fixture(scope="module")
+def standard():
+    """The standard start, shot once under the primary readings (GC-R22)."""
+    shot = g.shoot(wavy_forcings())
+    assert shot.ok and shot.roots == 1
+    return shot.start
+
+
+@pytest.fixture(scope="module")
+def primary(standard):
+    return g.run(wavy_forcings(), g.Readings(), standard)
 
 
 def test_table1_present_fluxes_close():
@@ -22,12 +35,26 @@ def test_table1_present_fluxes_close():
     assert g.F_BC0 - g.K_WC * g.C0 == pytest.approx(6.65)
 
 
-def test_present_day_alpha_closure():
-    # Eq. 2 balances Table 1's burial fluxes only at alpha_c = 22.5 permil, and
-    # Table 3's 0.97 at 0 Ma is matched by the lower end of Arthur's range.
-    assert g.present_day_f_B(22.5) == pytest.approx(0.9922, abs=1e-4)
-    assert round(g.present_day_f_B(21.8), 2) == 0.97
-    assert g.present_day_f_B(25.0) == pytest.approx(1.070, abs=1e-3)
+def test_present_day_endpoints_and_their_assumptions():
+    # GC-R26. Unit factors and delta_o = +1: 22.5 permil balances the printed
+    # burial fluxes in eq. 2, where the coupled F_ws is 6.648, not 6.7.
+    x = g.Factors(1, 1, 1, 1, 1, 1.0, 1.0, 22.5)
+    fb = g.f_B_closed(g.IDENTITY_START, x)
+    assert fb == pytest.approx(0.99219, abs=1e-5)
+    assert g.fluxes(g.IDENTITY_START, x, fb).F_ws == pytest.approx(6.64768, abs=1e-5)
+    # Primary reading with Table 1 rocks: 25 permil and literal eq. 14.
+    fc = g.f_C_eq14(0.0)
+    fb = g.present_day_f_B(25.0, fc)
+    assert fb == pytest.approx(1.06702, abs=1e-5)
+    assert g.rco2(0, fb) == pytest.approx(1.17047, abs=1e-5)
+    assert g.present_day_f_B(25.0) == pytest.approx(1.0700, abs=1e-4)
+    # The printed Table 3 endpoint, converted through the angiosperm law.
+    assert g.rco2(0, g.TABLE3[0]) == pytest.approx(0.93062, abs=1e-5)
+    # alpha that returns the printed 0.970 under eq. 14, and the 21.8 endpoint.
+    from scipy.optimize import brentq
+    alpha = brentq(lambda al: g.present_day_f_B(al, fc) - 0.970, 15, 30)
+    assert alpha == pytest.approx(21.9598, abs=1e-4)
+    assert g.present_day_f_B(21.8, fc) == pytest.approx(0.96411, abs=1e-5)
 
 
 @pytest.mark.parametrize("age", [570, 420, 330, 200, 100, 40, 0])
@@ -49,45 +76,124 @@ def test_closed_form_satisfies_eqs_1_2_11(age):
     assert seed == pytest.approx(fb, rel=1e-10)
 
 
-def test_rock_invariants_conserved_every_step():
-    r = g.run(wavy_forcings(), g.with_readings(alpha="R1d"))
-    C, G, dC, dG = (r.series(k) for k in ("C", "G", "dC", "dG"))
+def test_primary_run_conserves_and_is_admissible(primary):
+    C, G, dC, dG = (primary.series(k) for k in ("C", "G", "dC", "dG"))
     assert np.max(np.abs(C + G - 6250.0)) < 1e-9
     assert np.max(np.abs(C * dC + G * dG + 21875.0)) < 1e-8
-    assert len(r.ages) == 571 and r.ages[0] == 570 and r.ages[-1] == 0
+    assert len(primary.ages) == 571 and primary.ages[0] == 570 and primary.ages[-1] == 0
+    assert primary.admissible
+    assert max(primary.residuals().values()) < 1e-12
 
 
-def test_fixed_reservoir_control_holds_rocks():
-    r = g.run(wavy_forcings(), fixed_reservoirs=True)
-    assert np.all(r.series("C") == g.C0) and np.all(r.series("dG") == g.DELTA_G0)
+def test_inadmissible_exact_shot_is_reported_not_hidden():
+    # GC-R21 regression: under R1d the exact terminal fit needs G(570) < 0.
+    shot = g.shoot(wavy_forcings(), g.with_readings(alpha="R1d"))
+    assert not shot.ok and shot.roots == 1
+    assert shot.start.G == pytest.approx(-84.559, abs=1e-3)
+    bad = shot.failures["G<=0"]
+    assert len(bad) == 19 and bad[0] == 570 and bad[-1] == 552
+    r = g.run(wavy_forcings(), g.with_readings(alpha="R1d"), shot.start)
+    assert not r.admissible and "G<=0" in r.failures()
 
 
-def test_shooting_hits_table1_today():
-    start = g.shoot(wavy_forcings())
-    end = g.run(wavy_forcings(), start=start).states[-1]
-    assert end.C == pytest.approx(g.C0, abs=1e-6)
-    assert end.dC == pytest.approx(g.DELTA_C0, abs=1e-8)
-    assert end.G == pytest.approx(g.G0, abs=1e-6)
-    assert end.dG == pytest.approx(g.DELTA_G0, abs=1e-8)
+def test_young_alpha_change_on_shared_start_leaves_older_trajectory(standard):
+    # GC-R22: alpha differs only below 140 Ma, so with one start everything
+    # through the 140 Ma node (and the state it advances to) is identical.
+    f = wavy_forcings()
+    a = g.run(f, g.Readings(), standard)
+    b = g.run(f, g.with_readings(alpha="R1c"), standard)
+    old = a.ages >= 140
+    np.testing.assert_array_equal(a.series("f_B")[old], b.series("f_B")[old])
+    for k in ("C", "G", "dC", "dG"):
+        np.testing.assert_array_equal(a.series(k)[: old.sum() + 1], b.series(k)[: old.sum() + 1])
+    assert np.any(a.series("f_B")[~old] != b.series("f_B")[~old])
+    # Re-shooting the same reading is a different experiment: it moves 520 Ma.
+    reshot = g.shoot(f, g.with_readings(alpha="R1c"))
+    c = g.run(f, g.with_readings(alpha="R1c"), reshot.start)
+    assert a.series("f_B")[50] == pytest.approx(1.14062, abs=1e-5)
+    assert c.series("f_B")[50] == pytest.approx(3.13514, abs=1e-5)
 
 
-def test_pre_plant_f_E_enters_only_with_f_B():
+def test_table1_control_holds_all_four_and_ties_at_present(primary):
+    # GC-R23: the control freezes Table 1 whatever start other runs use, and it
+    # meets the primary run (shot exactly to Table 1) at 0 Ma.
+    c = g.table1_control(wavy_forcings())
+    for k, v in (("C", g.C0), ("G", g.G0), ("dC", g.DELTA_C0), ("dG", g.DELTA_G0)):
+        assert np.all(c.series(k) == v)
+    assert c.series("f_B")[-1] == pytest.approx(primary.series("f_B")[-1], rel=1e-12)
+    assert c.series("f_B")[0] == pytest.approx(3.31386, abs=1e-5)
+
+
+@pytest.mark.parametrize("kw", [
+    {"alpha": "R1e"}, {"f_C": "eq41"}, {"solve": "newton"}, {"mix": "blend"},
+    {"forcing_point": "midpont"},
+    {"forcing_point": "midpoint", "solve": "lagged"},
+    {"forcing_point": "midpoint", "solve": "two_pass"},
+    {"first_seed": 1.0}, {"dt": 4}, {"dt": 11}, {"dt": 0}, {"dt": -1},
+])
+def test_unsupported_readings_raise(kw):
+    # GC-R24, R30, R31, R32: a mislabel or an undefined combination never runs.
+    with pytest.raises(ValueError):
+        g.with_readings(**kw)
+
+
+def test_finite_pass_controls_report_eq11_residuals(standard, primary):
+    # GC-R28: eqs 1 and 2 hold by construction; eq. 11 measures stopping early.
+    f = wavy_forcings()
+    lag = g.run(f, g.with_readings(solve="lagged"), standard).residuals()
+    two = g.run(f, g.with_readings(solve="two_pass"), standard).residuals()
+    assert primary.residuals()["eq11"] < 1e-12
+    assert lag["eq11"] == pytest.approx(0.04282, abs=1e-5)
+    assert two["eq11"] == pytest.approx(0.00532, abs=1e-5)
+    assert max(lag["eq1"], lag["eq2"], two["eq1"], two["eq2"]) < 1e-12
+
+
+def test_first_seed_effect_decays(standard):
+    # GC-R30, testing p. 351's "initial value assumed for f_B was found to be
+    # unimportant": a seed of 1 shifts f_B(570) by 0.088 after one pass; the
+    # difference falls below 1e-4 within ten steps and stays there.
+    f = wavy_forcings()
+    exact = g.run(f, g.with_readings(solve="lagged"), standard).series("f_B")
+    one = g.run(f, g.with_readings(solve="lagged", first_seed=1.0), standard).series("f_B")
+    assert one[0] == pytest.approx(1.66855, abs=1e-5)
+    d = np.abs(one - exact)
+    assert d[0] > 0.08 and np.max(d[10:]) < 1e-4
+    two = g.run(f, g.with_readings(solve="two_pass", first_seed=1.0), standard)
+    assert two.series("f_B")[0] == pytest.approx(1.56770, abs=1e-5)
+
+
+def test_midpoint_and_fine_step_variants(standard, primary):
+    # R7b and R7c run from the same start, conserve, and stay admissible.
+    f = wavy_forcings()
+    mid = g.run(f, g.with_readings(forcing_point="midpoint"), standard)
+    fine = g.run(f, g.with_readings(dt=0.1), standard)
+    assert len(fine.ages) == 5701 and abs(fine.ages[-1]) < 1e-9
+    for r in (mid, fine):
+        assert r.admissible
+        C, G, dC, dG = (r.series(k) for k in ("C", "G", "dC", "dG"))
+        assert np.max(np.abs(C + G - 6250.0)) < 1e-8
+        assert np.max(np.abs(C * dC + G * dG + 21875.0)) < 1e-7
+        assert r.series("f_B")[-1] != primary.series("f_B")[-1]
+        assert r.series("f_B")[-1] == pytest.approx(primary.series("f_B")[-1], rel=0.05)
+
+
+def test_pre_plant_f_E_enters_only_with_f_B(standard):
     # GC-R6: f_E multiplies f_B wherever it appears, so the rock trajectory is
     # unchanged and RCO2 before 350 Ma (linear law) scales as 1/f_E.
     f = wavy_forcings()
-    a = g.run(f, g.with_readings(pre_plant_f_E=0.15))
-    b = g.run(f, g.with_readings(pre_plant_f_E=0.30))
+    a = g.run(f, g.with_readings(pre_plant_f_E=0.15), standard)
+    b = g.run(f, g.with_readings(pre_plant_f_E=0.30), standard)
     np.testing.assert_allclose(a.series("C"), b.series("C"), rtol=1e-12)
     np.testing.assert_allclose(a.series("F_bg"), b.series("F_bg"), rtol=1e-12)
     old = a.ages >= 350
     np.testing.assert_allclose(b.rco2[old], a.rco2[old] / 2, rtol=1e-10)
 
 
-def test_fertilisation_exponent_changes_only_young_rco2():
+def test_fertilisation_exponent_changes_only_young_rco2(standard):
     # GC-R16: f_B is identical; RCO2 differs only once the angiosperm law enters.
     f = wavy_forcings()
-    a = g.run(f, g.with_readings(fert=0.4))
-    b = g.run(f, g.with_readings(fert=1.0))
+    a = g.run(f, g.with_readings(fert=0.4), standard)
+    b = g.run(f, g.with_readings(fert=1.0), standard)
     np.testing.assert_array_equal(a.series("f_B"), b.series("f_B"))
     old = a.ages >= 130
     np.testing.assert_allclose(a.rco2[old], b.rco2[old], rtol=1e-12)
@@ -114,9 +220,12 @@ def test_table3_rco2_identities():
         elif 130 <= a <= 300:
             assert r[a] == pytest.approx(fb ** 2)
     assert r[160] == pytest.approx(5.0625)
-    # GC-R7: the 340 Ma interior age under both mixing readings.
-    assert r[340] == pytest.approx(3.9294, abs=1e-4)
-    assert g.rco2(340, 3.54, "blend_inverse") == pytest.approx(5.3383, abs=1e-4)
+    # GC-R7, R27: the two mixing readings differ most at 340 Ma, then 110, 120.
+    b = g.table3_rco2("blend_inverse")
+    gaps = sorted(((abs(b[a] - r[a]), a) for a in g.TABLE3), reverse=True)
+    assert [a for _, a in gaps[:3]] == [340, 110, 120]
+    assert gaps[0][0] == pytest.approx(1.40889, abs=1e-5)
+    assert r[340] == pytest.approx(3.9294, abs=1e-4) and b[340] == pytest.approx(5.3383, abs=1e-4)
 
 
 def test_blag_only_inversion_of_cretaceous_grid():
@@ -130,17 +239,25 @@ def test_time_scale_has_23_printed_intervals_plus_quaternary():
     assert len(g.TIME_SCALE_RONOV1976) - 1 == 24
 
 
-def test_printed_570_isotopes_force_identity_masses():
-    # Berner (1990), Table 2 prints dC(570) = 1.5 and dG(570) = -23.5. With both
-    # invariants and an exact return to Table 1, C(570) must then be 5000, so
-    # those printed values and exact retrieval cannot both hold under forcing.
+def test_printed_570_isotopes_with_exact_retrieval_force_identity_masses():
+    # GC-R25: Berner (1990), Table 2 prints dC(570) = 1.5 and dG(570) = -23.5.
+    # With both invariants and an exact return to Table 1, C(570) must be 5000.
+    # Whether that start is compatible with the 1991 forcings is an empirical
+    # question about the forcing history, tested on the digitised inputs.
     C = (-21875.0 - 6250.0 * g.DELTA_G0) / (g.DELTA_C0 - g.DELTA_G0)
     assert C == pytest.approx(5000.0)
 
 
-def test_default_run_shoots_and_identity_misses():
-    f = wavy_forcings()
-    shot = g.run(f).states[-1]
-    ident = g.run(f, g.with_readings(start="identity")).states[-1]
-    assert shot.C == pytest.approx(g.C0, abs=1e-6)
-    assert abs(ident.C - g.C0) > 1.0
+def test_identity_start_returns_exactly_under_constant_delta_o():
+    # GC-R25: with delta_o = +1.5 and alpha = 25 throughout, carbonate burial
+    # carries the carbonate ratio and organic burial the organic one, so Table 1
+    # is a fixed point whatever the geographic forcing does to f_B.
+    r = g.run(wavy_forcings(lambda a: 1.5), g.Readings(), g.IDENTITY_START)
+    assert np.max(np.abs(r.series("C") - g.C0)) < 1e-9
+    assert np.max(np.abs(r.series("dG") - g.DELTA_G0)) < 1e-9
+    assert r.series("f_B").min() < 1.0 and r.series("f_B").max() > 5.7
+
+
+def test_identity_start_misses_under_varying_delta_o():
+    end = g.run(wavy_forcings(), g.Readings(), g.IDENTITY_START).states[-1]
+    assert abs(end.C - g.C0) > 1.0

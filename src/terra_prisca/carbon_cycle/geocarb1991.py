@@ -9,7 +9,9 @@ from the Table 2 relation between f_B and RCO2.
 Ages ``a`` are positive, in Myr before present. Masses are in 1e18 mol,
 fluxes in 1e18 mol/Myr, isotope ratios in permil. Readings that the source
 leaves open are named in ``Readings``; the defaults are the primary readings
-declared on board thread 199 (message 3904).
+declared on board thread 199 (messages 3904, 3907 and 3924). A run always starts
+from an explicit state: the standard start shot once under the primary
+readings, a start re-shot under the run's own readings, or Table 1 (GC-R22).
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ from dataclasses import dataclass, replace
 from typing import Callable
 
 import numpy as np
-from scipy.optimize import brentq
+from scipy.optimize import brentq, fsolve
 
 K_WC = 0.00267
 K_MC = 0.00133
@@ -164,18 +166,43 @@ def unit_forcings(delta_o: float = DELTA_O0) -> Forcings:
     return Forcings(one, one, one, lambda a: delta_o)
 
 
+CHOICES = {
+    "alpha": ("R1a", "R1b", "R1c", "R1d"),
+    "f_C": ("eq14", "table2"),
+    "solve": ("converged", "lagged", "two_pass"),
+    "mix": ("fixed_r", "blend_inverse"),
+    "forcing_point": ("start", "midpoint"),
+}
+
+
 @dataclass(frozen=True)
 class Readings:
-    alpha: str = "R1a"          # R1a 25 continued; R1b 21.8; R1c 30.0; R1d ramp 25->21.8
-    f_C: str = "eq14"           # R4a eq14; R4b table2
-    pre_plant_f_E: float = 0.15  # R5
+    alpha: str = "R1a"            # R1a 25 continued; R1b 21.8; R1c 30.0; R1d ramp 25->21.8
+    f_C: str = "eq14"             # R4a eq14; R4b table2
+    pre_plant_f_E: float = 0.15   # R5
     f_C_old: float = 0.75
-    solve: str = "converged"    # R9a converged; R9b lagged; R9c two_pass
-    mix: str = "fixed_r"        # R3a fixed_r; R3b blend_inverse
+    solve: str = "converged"      # R9a converged; R9b lagged; R9c two_pass
+    first_seed: float | None = None  # GC-R30: None starts the finite passes from the exact root
+    mix: str = "fixed_r"          # R3a fixed_r; R3b blend_inverse
     fert: float = 0.4
-    forcing_point: str = "start"  # R7a start of step; R7b midpoint
-    dt: float = 1.0               # R7c 0.1
-    start: str = "shoot"         # R2a shoot to Table 1 today (p. 344); R2b identity
+    forcing_point: str = "start"  # R7a start of step; R7b midpoint, converged solver only
+    dt: float = 1.0               # R7c 0.1; must divide 570 Myr
+
+    def __post_init__(self):
+        for name, allowed in CHOICES.items():
+            if getattr(self, name) not in allowed:
+                raise ValueError(f"{name}={getattr(self, name)!r} is not one of {allowed}")
+        if self.forcing_point == "midpoint" and self.solve != "converged":
+            raise ValueError("midpoint forcing is defined only with the converged solver")
+        if self.first_seed is not None and self.solve == "converged":
+            raise ValueError("first_seed applies only to the finite-pass solvers")
+        n = round(START_AGE / self.dt) if self.dt > 0 else 0
+        if n < 1 or abs(n * self.dt - START_AGE) > 1e-9:
+            raise ValueError(f"dt={self.dt} does not divide {START_AGE} Myr")
+
+    @property
+    def steps(self) -> int:
+        return round(START_AGE / self.dt)
 
 
 def alpha_c(a: float, reading: str = "R1a") -> float:
@@ -215,13 +242,15 @@ class Factors:
     alpha: float
 
 
+F_C_RULES = {"eq14": f_C_eq14, "table2": f_C_table2}
+
+
 def factors(a: float, forcings: Forcings, readings: Readings) -> Factors:
     fa = forcings.f_A(a)
-    fc = f_C_eq14 if readings.f_C == "eq14" else f_C_table2
     return Factors(
         f_A=fa, f_D=forcings.f_D(a), f_R=f_R(fa),
         f_E=f_E(a, readings.pre_plant_f_E), f_G=forcings.f_G(a),
-        f_C=fc(a, readings.f_C_old), delta_o=forcings.delta_o(a),
+        f_C=F_C_RULES[readings.f_C](a, readings.f_C_old), delta_o=forcings.delta_o(a),
         alpha=alpha_c(a, readings.alpha),
     )
 
@@ -292,82 +321,197 @@ def advance(s: State, fl: Fluxes, x: Factors, dt: float) -> State:
 class Run:
     ages: np.ndarray
     states: list[State]
+    factors: list[Factors]
     fluxes: list[Fluxes]
-    rco2: np.ndarray
+    rco2: np.ndarray | None
 
     def series(self, name: str) -> np.ndarray:
-        src = self.states if name in State.__dataclass_fields__ else self.fluxes
-        return np.array([getattr(o, name) for o in src])
+        for src in (self.states, self.fluxes, self.factors):
+            if name in type(src[0]).__dataclass_fields__:
+                return np.array([getattr(o, name) for o in src])
+        raise KeyError(name)
+
+    def residuals(self) -> dict[str, float]:
+        """GC-R28: the largest |residual| of eqs (1), (2) and (11) at the nodes."""
+        e1 = e2 = e11 = 0.0
+        for s, x, fl in zip(self.states, self.factors, self.fluxes):
+            e1 = max(e1, abs(fl.F_wc + fl.F_mc + fl.F_wg + fl.F_mg - fl.F_bc - fl.F_bg))
+            e2 = max(e2, abs(s.dC * (fl.F_wc + fl.F_mc) + s.dG * (fl.F_wg + fl.F_mg)
+                             - x.delta_o * fl.F_bc - (x.delta_o - x.alpha) * fl.F_bg))
+            e11 = max(e11, abs(fl.F_ws - (fl.F_bc - fl.F_wc)))
+        return {"eq1": e1, "eq2": e2, "eq11": e11}
+
+    def failures(self) -> dict[str, np.ndarray]:
+        """GC-R21: the ages failing each admissibility condition; empty if admissible."""
+        tests = {
+            "C<=0": self.series("C") <= 0,
+            "G<=0": self.series("G") <= 0,
+            "F_bc<0": self.series("F_bc") < 0,
+            "F_bg<0": self.series("F_bg") < 0,
+            "f_B<=0": ~(self.series("f_B") > 0),
+        }
+        if self.rco2 is not None:
+            tests["RCO2 not invertible"] = ~np.isfinite(self.rco2)
+        return {k: self.ages[v] for k, v in tests.items() if v.any()}
+
+    @property
+    def admissible(self) -> bool:
+        return not self.failures()
 
 
-def run(forcings: Forcings, readings: Readings = Readings(),
-        start: State | None = None, fixed_reservoirs: bool = False) -> Run:
-    """Step from 570 Ma to 0 Ma. ``fixed_reservoirs`` is the GC-R9 control.
+@dataclass(frozen=True)
+class FactorTable:
+    """The prescribed factors at every node (and step midpoint), which no state alters."""
 
-    With no explicit ``start``, R2a shoots to Table 1's present values and R2b
-    starts from them. The R9 lagged and two-pass controls advance the rocks on
-    the fluxes of their own (unconverged) f_B.
+    ages: np.ndarray
+    node: list[Factors]
+    mid: list[Factors] | None
+
+
+def factor_table(forcings: Forcings, readings: Readings) -> FactorTable:
+    ages = START_AGE - readings.dt * np.arange(readings.steps + 1)
+    node = [factors(a, forcings, readings) for a in ages]
+    mid = None
+    if readings.forcing_point == "midpoint":
+        mid = [factors(a - readings.dt / 2, forcings, readings) for a in ages[:-1]]
+    return FactorTable(ages, node, mid)
+
+
+def _rco2_or_nan(a: float, fb: float, readings: Readings) -> float:
+    if not fb > 0:
+        return np.nan
+    try:
+        return rco2(a, fb, readings.mix, readings.fert)
+    except ValueError:
+        return np.nan
+
+
+def _trajectory(table: FactorTable, readings: Readings, start: State,
+                advance_rocks: bool = True, with_rco2: bool = True) -> Run:
+    """Berner's loop (p. 344): solve f_B at each node, then advance the rocks.
+
+    The finite-pass controls (R9b, R9c) carry their own unconverged f_B into the
+    advance and seed the next node with it. At 570 Ma they start from the exact
+    root unless ``first_seed`` is given.
     """
-    if start is None:
-        if fixed_reservoirs or readings.start == "identity":
-            start = IDENTITY_START
-        elif readings.start == "shoot":
-            start = shoot(forcings, readings)
-        else:
-            raise ValueError(readings.start)
-    n = int(round(START_AGE / readings.dt))
-    ages = START_AGE - readings.dt * np.arange(n + 1)
-    s, seed = start, None
+    passes = {"converged": 0, "lagged": 1, "two_pass": 2}[readings.solve]
+    n = len(table.ages) - 1
+    s, seed = start, readings.first_seed
     states, fls, rs = [], [], []
-    for i, a in enumerate(ages):
-        x = factors(a, forcings, readings)
-        exact = f_B_closed(s, x)
-        if readings.solve == "converged" or seed is None:
-            fb = exact
-        elif readings.solve == "lagged":
-            fb = f_B_update(s, x, seed)
-        elif readings.solve == "two_pass":
-            fb = f_B_update(s, x, f_B_update(s, x, seed))
+    for i, (a, x) in enumerate(zip(table.ages, table.node)):
+        if passes == 0 or seed is None:
+            fb = f_B_closed(s, x)
         else:
-            raise ValueError(readings.solve)
+            fb = seed
+            for _ in range(passes):
+                fb = f_B_update(s, x, fb)
         fl = fluxes(s, x, fb)
         states.append(s)
         fls.append(fl)
-        rs.append(rco2(a, fb, readings.mix, readings.fert) if fb > 0 else np.nan)
+        if with_rco2:
+            rs.append(_rco2_or_nan(a, fb, readings))
         seed = fb
-        if i == n or fixed_reservoirs:
+        if i == n or not advance_rocks:
             continue
-        if readings.forcing_point == "midpoint":
-            xm = factors(a - readings.dt / 2, forcings, readings)
-            fl = fluxes(s, xm, f_B_closed(s, xm) if readings.solve == "converged" else fb)
-            x = xm
+        if table.mid is not None:
+            x = table.mid[i]
+            fl = fluxes(s, x, f_B_closed(s, x))
         s = advance(s, fl, x, readings.dt)
-    return Run(ages, states, fls, np.array(rs))
+    return Run(table.ages, states, list(table.node), fls,
+               np.array(rs) if with_rco2 else None)
+
+
+def run(forcings: Forcings, readings: Readings, start: State) -> Run:
+    """Step from 570 Ma to 0 Ma from an explicit start (GC-R22)."""
+    return _trajectory(factor_table(forcings, readings), readings, start)
+
+
+def table1_control(forcings: Forcings, readings: Readings = Readings()) -> Run:
+    """GC-R9 control: C, G, delta_c and delta_g held at Table 1 at every age (GC-R23)."""
+    return _trajectory(factor_table(forcings, readings), readings, IDENTITY_START,
+                       advance_rocks=False)
+
+
+SHOOT_SEEDS = ((5000.0, 1.5), (3000.0, 1.5), (5800.0, 1.5),
+               (5000.0, -3.0), (5000.0, 5.0), (2000.0, 0.0))
+SHOOT_TOL = (1e-6, 1e-8)  # |C(0) - C0| in 1e18 mol, |delta_c(0) - delta_c0| in permil
+
+
+@dataclass(frozen=True)
+class Shot:
+    """A 570 Ma start adjusted so the run ends on Table 1 (R2a; pp. 344, 351)."""
+
+    start: State
+    miss: tuple[float, float]
+    failures: dict
+    roots: int
+
+    @property
+    def ok(self) -> bool:
+        return (not self.failures and abs(self.miss[0]) <= SHOOT_TOL[0]
+                and abs(self.miss[1]) <= SHOOT_TOL[1])
 
 
 def shoot(forcings: Forcings, readings: Readings = Readings(),
-          target: State = IDENTITY_START) -> State:
-    """R2b: choose C(570) and delta_c(570) so the run ends on Table 1.
+          target: State = IDENTITY_START) -> Shot:
+    """Solve for C(570) and delta_c(570) so the run ends on ``target`` (GC-R21).
 
     C+G and C*dC+G*dG are conserved, so G and dG at 570 Ma follow from them.
+    Roots are sought from ``SHOOT_SEEDS``, stepping rocks and f_B only. A root
+    outside the search box, C(570) in (0, C+G) and delta_c(570) in [-10, 10]
+    permil, is kept and flagged. Of the exact roots, the admissible one nearest
+    Table 1 is returned; if none is admissible, the nearest root comes back
+    with its failures, and if there is no root the best attempt comes back
+    flagged "no exact root".
     """
     total = target.C + target.G
     iso = target.C * target.dC + target.G * target.dG
-    from scipy.optimize import fsolve
+    table = factor_table(forcings, readings)
 
     def start_of(p):
         C, dC = p
-        G = total - C
-        return State(C, G, dC, (iso - C * dC) / G)
+        return State(C, total - C, dC, (iso - C * dC) / (total - C))
 
-    def miss(p):
-        end = run(forcings, readings, start_of(p)).states[-1]
-        return [end.C - target.C, end.dC - target.dC]
+    def rocks(p):
+        return _trajectory(table, readings, start_of(p), with_rco2=False)
 
-    sol, info, ier, msg = fsolve(miss, [target.C, target.dC], full_output=True)
-    if ier != 1:
-        raise RuntimeError(msg)
-    return start_of(sol)
+    def residual(p):
+        e = rocks(p).states[-1]
+        return [(e.C - target.C) / target.C, e.dC - target.dC]
+
+    found, attempts = [], []
+    for p0 in SHOOT_SEEDS:
+        with np.errstate(all="ignore"):
+            sol, info, ier, _ = fsolve(residual, p0, full_output=True, xtol=1e-14)
+        if not (np.all(np.isfinite(sol)) and sol[0] != total):
+            continue
+        attempts.append((float(np.sum(np.square(info["fvec"]))), tuple(sol)))
+        with np.errstate(all="ignore"):
+            tr = rocks(sol)
+        e = tr.states[-1]
+        miss = (e.C - target.C, e.dC - target.dC)
+        if not (abs(miss[0]) <= SHOOT_TOL[0] and abs(miss[1]) <= SHOOT_TOL[1]):
+            continue
+        if any(abs(sol[0] - f[0][0]) < 1e-3 and abs(sol[1] - f[0][1]) < 1e-6 for f in found):
+            continue
+        fails = tr.failures()
+        if not (0 < sol[0] < total and -10 <= sol[1] <= 10):
+            fails["outside search box"] = np.array([START_AGE])
+        found.append((tuple(sol), miss, fails))
+    if not found:
+        if not attempts:
+            return Shot(start_of(SHOOT_SEEDS[0]), (np.nan, np.nan),
+                        {"no exact root": np.array([])}, 0)
+        best = start_of(min(attempts)[1])
+        e = rocks((best.C, best.dC)).states[-1]
+        return Shot(best, (e.C - target.C, e.dC - target.dC), {"no exact root": np.array([])}, 0)
+
+    def distance(f):
+        return ((f[0][0] - target.C) / target.C) ** 2 + (f[0][1] - target.dC) ** 2
+
+    admissible = [f for f in found if not f[2]]
+    p, miss, fails = min(admissible or found, key=distance)
+    return Shot(start_of(p), miss, fails, len(found))
 
 
 def forcing_ratio(a: float, forcings: Forcings, readings: Readings = Readings()) -> float:

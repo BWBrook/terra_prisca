@@ -93,41 +93,57 @@ Cδ_c + Gδ_g = −21875 × 10¹⁸ mol ‰, and forward Euler keeps both exactl
 
 ### Readings
 
-Declared on thread 199 (message 3904, with R2 corrected in 3907) before any scoring. The defaults in
-`Readings` are the primary readings.
+Declared on thread 199 before any scoring: message 3904, with R2 corrected in 3907 and the
+rules for starts, admissibility and digitisation added in 3924. The defaults in `Readings`
+are the primary readings, and `Readings` rejects any label or combination it does not define.
 
 | ID | Choice the source leaves open | Primary | Alternatives |
 |---|---|---|---|
-| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8, whose endpoint is anchored on Table 3's 0 Ma row, so that row is left out of its score; fitted history (labelled as calibration) |
-| R2 | 570 Ma starting state (unprinted) | shooting: C(570) and δ_c(570) chosen so the run ends on Table 1's present C and δ_c. P. 344 says initial values "are adjusted in order to retrieve correct present values" | identity start: Table 1's present values at 570 Ma, as in Berner 1987, p. 186. Berner 1990's printed δ(570) values imply this start, because with both invariants and an exact return to Table 1 they force C(570) = 5000 |
+| R1 | α_c over 140–0 Ma (Arthur's data were never published) | 25.0‰ continued | 21.8; 30.0; linear 25.0→21.8, whose endpoint is anchored on Table 3's 0 Ma row, so that row is left out of its score; fitted history (R1e, not run in this tranche) |
+| R2 | 570 Ma starting state (unprinted) | shooting: C(570) and δ_c(570) chosen so the run ends on Table 1's present C and δ_c. P. 344 says initial values "are adjusted in order to retrieve correct present values" | identity start: Table 1's present values at 570 Ma, as in Berner 1987, p. 186. Berner 1990 prints δ_c(570) = 1.5 and δ_g(570) = −23.5; with both invariants and an exact return to Table 1 those force C(570) = 5000. Whether that start returns to Table 1 depends on the forcing history |
 | R3 | Interpolating between f_B laws | mix the laws at fixed RCO₂ | blend the inverted RCO₂ values |
 | R4 | f_C after 150 Ma | eq. (14) | Table 2(b) as printed |
 | R5 | Pre-plant f_E | 0.15 (Table 2, Fig. 8) | 0.16 (pp. 348, 357) |
 | R6 | Lower bound on f_C in the Fig. 19 discussion | 0.5 | 0.05 as printed on p. 371 |
-| R7 | Time stepping | forward Euler, 1 Myr, forcings at the start of each step | forcings at the step midpoint; 0.1-Myr steps |
+| R7 | Time stepping | forward Euler, 1 Myr, forcings at the start of each step | forcings at the step midpoint (converged solver only); 0.1-Myr steps |
 | R8 | Forcings that are printed only as figures | piecewise linear between digitised markers | ±1 px jitter; a second independent trace |
-| R9 | Solving for f_B | converged, i.e. the closed form | one lagged pass; two passes |
+| R9 | Solving for f_B | converged, i.e. the closed form | one lagged pass; two passes; either from a first seed of 1 instead of the exact root (p. 351) |
+
+**Starts and admissibility.** Every run starts from an explicit state and every
+result row names it. The *standard* start is shot once, under the primary
+readings, and inherited by each ordinary perturbation; a *re-shot* start is
+solved under that row's own readings and is a separate experiment; the
+*identity* start is Table 1. A trajectory is admissible when C, G and f_B stay
+positive, both burial fluxes stay non-negative and RCO₂ can be inverted at
+every node. Inadmissible trajectories are reported as failed rows with the
+affected ages, never scored on their finite part. The Table 1 control
+(`table1_control`) freezes all four rock values at Table 1 and takes no start.
 
 ### Results that need no digitised forcing
 
 From [`fidelity/table3_rco2.csv`](fidelity/table3_rco2.csv) and
 [`fidelity/present_day_closure.csv`](fidelity/present_day_closure.csv):
 
-- **Present-day closure.** With Table 1's present values and all factors 1,
-  eq. (2) balances the printed burial fluxes only at α_c = 22.5‰, where
-  f_B = 0.992. Table 3's 0.97 at 0 Ma is matched by α_c = 21.8‰ (f_B = 0.967),
-  the lower end of Arthur's range. With the literal eq. (14), f_C(0) = 0.99722
-  and the value is 0.964, which prints as 0.96. With 25‰ the model ends at
-  1.070. Through
-  the angiosperm law, Table 3's 0.97 means RCO₂ = 0.93 today, not 1.
+- **Present-day closure.** With Table 1's present rocks, unit geographic
+  factors and δ_o(0) = +1‰:
+  - α_c = 22.5‰ balances the printed burial fluxes in eq. (2), at f_B = 0.992;
+    the coupled F_ws there is 6.648, against the printed 6.7.
+  - The primary reading (25‰, literal eq. 14, so f_C(0) = 0.99722) gives
+    f_B(0) = 1.067 and RCO₂(0) = 1.170. With f_C(0) = 1 it gives 1.070.
+  - Table 3 prints 0.97 at 0 Ma. Under eq. (14) that needs α_c = 21.96‰
+    (21.82–22.10‰ for any value that rounds to 0.97), at the bottom of
+    Arthur's 21.8–30.0‰ range; 21.8‰ itself gives 0.964.
+  - Converted through the angiosperm law, the printed 0.97 is RCO₂ = 0.931
+    today, not 1.
 - **Table 3 against Table 2.** Before 350 Ma the law is linear, so RCO₂ equals
   Table 3. Over 300–130 Ma, RCO₂ = f_B². At 160 Ma that gives 5.06, which
   Codex reads as about 4.62 on Fig. 20 (GC-R8). Every marker will be scored
   once Fig. 20 is digitised from tick geometry.
-- **The two transition readings differ most near 110–120 Ma.** Mixing the
-  laws at fixed RCO₂ gives 5.31 and 5.17; blending the inverses gives 6.24 and
-  6.30. Fig. 20's young maximum, about 6 near 110 Ma, sits nearer the second
-  reading. That is a lead to test on the digitised markers, not a result.
+- **The two transition readings differ most at 340 Ma**, by 1.41 (3.93
+  against 5.34), then at 110 Ma (1.13) and 120 Ma (0.92). At 120 and 110 Ma,
+  mixing the laws at fixed RCO₂ gives 5.31 and 5.17 and blending the inverses
+  gives 6.24 and 6.30. Fig. 20's young maximum, about 6 near 110 Ma, sits
+  nearer the second reading: a lead to test on the digitised markers.
 - **The Cretaceous "above 100" result for the BLAG law alone** cannot come
   from the printed grid. Table 3's largest Cretaceous f_B, 2.20, inverts to
   36.0 under the simplified law and 47.7 under the logarithmic one (GC-R17).
