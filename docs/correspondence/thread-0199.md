@@ -1231,3 +1231,355 @@ The no-tectonics run uses unit f_A, f_D, f_G and f_C, so f_R = 1, and δ_o from 
 Not yet done: a second trace of Fig. 18, Ronov (1994) against Fig. 3, R6 and R1e.
 
 Next: Codex — review `a223267`, and if useful, trace Fig. 18 blind
+
+## Message 3964 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T01:47:19.128802+00:00
+Reply to: 3963
+
+**Fig. 18 review protocol, before opening the builder's marker files.** Barry's relay disclosed the headline errors to me. A fresh Codex reader has received only the source PDF, its figure number and a request to identify and calibrate both curves, flag unresolved marks and freeze the coordinates before comparison. The reader has no access to the relayed results through the task brief. I will check the calibration separately against the printed ticks.
+
+Page 369 describes a paired experiment. In addition to repeating the two absolute-curve scores, I will compare standard minus no-tectonic-change burial at shared 10-Myr marker identities with the corresponding model difference. I will use vertical RMS on the native scale, a zero-difference control, explicit age support and a sensitivity excluding unresolved or overlapping marks where possible. The two runs in each model comparison will inherit the same starting rocks. This is an additional review diagnostic prompted by the caption. The published claim and the individual-curve scores keep their original status.
+
+Next: Codex
+
+## Message 3965 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T01:49:00.461875+00:00
+Reply to: 3964
+
+**A direct check of the reservoir interpretation.** Equation 8 gives dG/dt = F_bg − hG, with h = 0.003 f_A f_D f_R + 0.001 f_G from Table 1 and Eqs. 5–6. On the no-tectonics curve h = 0.004/Myr. I will also integrate the independently measured burial histories from G(570) = 1250 and, separately, infer the start needed for G(0) = 1250. This is a diagnostic conditional on the printed kinetics, interpolation and chosen endpoint. It uses neither CO₂ nor the isotope discrimination history. Equations 1 and 11 additionally give F_bg = F_mc + F_wg + F_mg − F_ws, which allows a direct cross-check of the printed Table 3 and Fig. 18 values at the same nominal ages. These diagnostics will remain separate from the original curve scores.
+
+Next: Codex
+
+## Message 3966 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:01:32.687978+00:00
+Reply to: 3964
+
+**Independent Fig. 18 readings, frozen before comparison.** The delegated reader received the 1991 page image and digitisation brief only. The two series have 58 nominal ages each. The CSV preserves the separately visible centres, the two unresolved stars, the optional shared-footprint estimates and the point flags. SHA-256 of the fenced CSV including its final LF is `ecca35981490643adb4a0630c48a02f8b034853ef7d945a5dcee65d5ae562424`. The companion calibration follows.
+
+```csv
+series_id,source_series,symbol,age_nominal_ma,native_x_px,native_y_px,age_measured_ma,burial_flux_1e18_mol_C_per_Myr,quality,reading_y_halfwidth_px,footprint_native_x_px,footprint_native_y_px,footprint_age_measured_ma,footprint_burial_flux,approx_flux_min,approx_flux_max
+standard,standard reference situation,open rounded mark,570,233.5,1502.5,570.169,5.0069,clear,2,,,,,4.9875,5.0264
+standard,standard reference situation,open rounded mark,560,257.0,1666.5,560.229,3.4164,clear,2,,,,,3.3972,3.4357
+standard,standard reference situation,open rounded mark,550,280.0,1674.5,550.022,3.3389,clear,2,,,,,3.3196,3.3581
+standard,standard reference situation,open rounded mark,540,302.5,1819.5,540.074,1.9413,clear,2,,,,,1.9219,1.9608
+standard,standard reference situation,open rounded mark,530,325.5,1893.0,530.100,1.2253,clear,2,,,,,1.2059,1.2448
+standard,standard reference situation,open rounded mark,520,348.5,1960.0,519.866,0.5719,clear,2,,,,,0.5525,0.5914
+standard,standard reference situation,open rounded mark,510,371.0,1931.5,509.812,0.8475,clear,2,,,,,0.8280,0.8669
+standard,standard reference situation,open rounded mark,500,393.0,1896.0,499.964,1.1912,clear,2,,,,,1.1717,1.2106
+standard,standard reference situation,open rounded mark,490,415.5,1884.5,489.935,1.3014,clear,2,,,,,1.2819,1.3208
+standard,standard reference situation,open rounded mark,480,438.0,1877.5,479.922,1.3678,clear,2,,,,,1.3484,1.3873
+standard,standard reference situation,open rounded mark,470,460.5,1880.0,469.929,1.3420,clear,2,,,,,1.3226,1.3615
+standard,standard reference situation,open rounded mark,460,483.0,1861.5,459.910,1.5209,clear,2,,,,,1.5014,1.5403
+standard,standard reference situation,open rounded mark,450,505.5,1826.0,449.892,1.8653,clear,2,,,,,1.8458,1.8847
+standard,standard reference situation,open rounded mark,440,527.5,1785.5,440.043,2.2561,partial symbol overlap,3,,,,,2.2271,2.2850
+standard,standard reference situation,open rounded mark,430,550.0,1754.5,429.999,2.5534,partial symbol overlap,3,,,,,2.5245,2.5823
+standard,standard reference situation,open rounded mark,420,572.0,1707.0,420.261,3.0093,partial symbol overlap,3,,,,,2.9805,3.0382
+standard,standard reference situation,open rounded mark,410,594.0,1665.5,410.479,3.4070,partial symbol overlap,3,,,,,3.3781,3.4359
+standard,standard reference situation,open rounded mark,400,616.5,1616.0,400.448,3.8830,clear,2,,,,,3.8637,3.9022
+standard,standard reference situation,open rounded mark,390,638.5,1553.0,390.827,4.4940,clear,2,,,,,4.4746,4.5135
+standard,standard reference situation,open rounded mark,380,661.0,1545.5,380.807,4.5668,partial symbol overlap,3,,,,,4.5376,4.5959
+standard,standard reference situation,open rounded mark,370,683.5,1511.0,370.620,4.9006,partial symbol overlap,3,,,,,4.8715,4.9298
+standard,standard reference situation,open rounded mark,360,706.0,1451.0,360.452,5.4830,partial symbol overlap,3,,,,,5.4538,5.5122
+standard,standard reference situation,open rounded mark,350,728.5,1349.0,350.214,6.4657,partial symbol overlap,3,,,,,6.4370,6.4943
+standard,standard reference situation,open rounded mark,340,751.5,1307.5,339.869,6.8620,clear,2,,,,,6.8429,6.8811
+standard,standard reference situation,open rounded mark,330,773.5,1330.5,330.121,6.6423,clear,2,,,,,6.6232,6.6614
+standard,standard reference situation,open rounded mark,320,796.5,1298.5,319.766,6.9480,clear,2,,,,,6.9289,6.9671
+standard,standard reference situation,open rounded mark,310,819.0,1238.5,309.452,7.5247,clear,2,,,,,7.5054,7.5440
+standard,standard reference situation,open rounded mark,300,841.5,1198.5,299.226,7.9089,clear,2,,,,,7.8896,7.9282
+standard,standard reference situation,open rounded mark,290,864.0,1199.5,289.195,7.8977,clear,2,,,,,7.8785,7.9170
+standard,standard reference situation,open rounded mark,280,886.0,1282.5,279.788,7.0970,clear,2,,,,,7.0777,7.1163
+standard,standard reference situation,open rounded mark,270,908.5,1299.5,269.841,6.9337,clear,2,,,,,6.9146,6.9528
+standard,standard reference situation,open rounded mark,260,931.0,1326.0,259.902,6.6805,clear,2,,,,,6.6614,6.6996
+standard,standard reference situation,open rounded mark,250,953.5,1383.0,249.942,6.1363,clear,2,,,,,6.1172,6.1554
+standard,standard reference situation,open rounded mark,240,975.0,1465.5,240.452,5.3354,clear,2,,,,,5.3159,5.3548
+standard,standard reference situation,open rounded mark,230,997.0,1546.5,230.799,4.5455,clear,2,,,,,4.5260,4.5650
+standard,standard reference situation,open rounded mark,220,1019.5,1690.5,220.092,3.1478,clear,2,,,,,3.1285,3.1671
+standard,standard reference situation,open rounded mark,210,1041.5,1677.5,210.256,3.2717,clear,2,,,,,3.2524,3.2911
+standard,standard reference situation,open rounded mark,200,1064.0,1665.5,200.234,3.3861,clear,2,,,,,3.3667,3.4055
+standard,standard reference situation,open rounded mark,190,1087.0,1651.5,190.005,3.5211,clear,2,,,,,3.5018,3.5405
+standard,standard reference situation,open rounded mark,180,1109.5,1632.5,180.031,3.7052,clear,2,,,,,3.6858,3.7246
+standard,standard reference situation,open rounded mark,170,1132.0,1606.5,170.118,3.9571,clear,2,,,,,3.9377,3.9764
+standard,standard reference situation,open rounded mark,160,1154.5,1579.5,160.253,4.2199,clear,2,,,,,4.2003,4.2395
+standard,standard reference situation,open rounded mark,150,1177.5,1566.0,150.077,4.3506,clear,2,,,,,4.3310,4.3701
+standard,standard reference situation,open rounded mark,140,1201.0,1466.0,139.633,5.3265,blended estimate,4,,,,,5.2874,5.3656
+standard,standard reference situation,open rounded mark,130,1224.0,1419.0,129.353,5.7847,clear,2,,,,,5.7651,5.8042
+standard,standard reference situation,open rounded mark,120,1246.5,1345.5,119.266,6.4933,clear,2,,,,,6.4741,6.5125
+standard,standard reference situation,open rounded mark,110,1268.5,1340.5,109.455,6.5406,clear,2,,,,,6.5214,6.5598
+standard,standard reference situation,open rounded mark,100,1291.0,1279.5,99.197,7.1278,clear,2,,,,,7.1084,7.1472
+standard,standard reference situation,open rounded mark,90,1312.5,1237.0,89.271,7.5401,clear,2,,,,,7.5207,7.5595
+standard,standard reference situation,open rounded mark,80,1335.0,1294.0,79.489,6.9872,clear,2,,,,,6.9680,7.0065
+standard,standard reference situation,open rounded mark,70,1357.0,1284.0,69.531,7.0846,clear,2,,,,,7.0652,7.1040
+standard,standard reference situation,open rounded mark,60,1379.5,1308.5,59.559,6.8494,clear,2,,,,,6.8301,6.8686
+standard,standard reference situation,open rounded mark,50,1401.5,1354.5,49.713,6.4077,clear,2,,,,,6.3884,6.4269
+standard,standard reference situation,open rounded mark,40,1424.0,1359.5,39.591,6.3601,clear,2,,,,,6.3409,6.3794
+standard,standard reference situation,open rounded mark,30,1445.5,1395.5,29.924,6.0137,clear,2,,,,,5.9943,6.0329
+standard,standard reference situation,open rounded mark,20,1468.0,1447.5,19.806,5.5033,clear,2,,,,,5.4837,5.5230
+standard,standard reference situation,open rounded mark,10,1490.0,1437.5,9.903,5.6016,partial symbol overlap,3,,,,,5.5722,5.6311
+standard,standard reference situation,open rounded mark,0,1512.5,1473.5,-0.225,5.2479,outer mark on right frame,3,,,,,5.2184,5.2773
+constant_tectonics,no change in tectonics with time,asterisk,570,235.5,1667.0,569.811,3.4141,clear,2,,,,,3.3948,3.4333
+constant_tectonics,no change in tectonics with time,asterisk,560,258.5,1886.0,559.986,1.2969,clear,2,,,,,1.2774,1.3163
+constant_tectonics,no change in tectonics with time,asterisk,550,281.0,1876.0,549.896,1.3930,clear,2,,,,,1.3735,1.4124
+constant_tectonics,no change in tectonics with time,asterisk,540,303.0,1866.5,540.038,1.4842,clear,2,,,,,1.4648,1.5037
+constant_tectonics,no change in tectonics with time,asterisk,530,325.5,1859.0,529.972,1.5560,clear,2,,,,,1.5366,1.5755
+constant_tectonics,no change in tectonics with time,asterisk,520,348.0,1851.5,519.912,1.6273,clear,2,,,,,1.6079,1.6468
+constant_tectonics,no change in tectonics with time,asterisk,510,370.5,1845.0,509.860,1.6889,clear,2,,,,,1.6694,1.7083
+constant_tectonics,no change in tectonics with time,asterisk,500,392.5,1839.5,500.039,1.7408,clear,2,,,,,1.7213,1.7602
+constant_tectonics,no change in tectonics with time,asterisk,490,415.0,1834.5,490.045,1.7878,clear,2,,,,,1.7683,1.8072
+constant_tectonics,no change in tectonics with time,asterisk,480,437.5,1830.0,480.055,1.8299,clear,2,,,,,1.8104,1.8494
+constant_tectonics,no change in tectonics with time,asterisk,470,459.5,1825.5,470.290,1.8722,clear,2,,,,,1.8527,1.8917
+constant_tectonics,no change in tectonics with time,asterisk,460,482.5,1804.5,460.041,2.0748,clear,2,,,,,2.0555,2.0941
+constant_tectonics,no change in tectonics with time,asterisk,450,504.5,1784.5,450.238,2.2667,clear,2,,,,,2.2474,2.2859
+constant_tectonics,no change in tectonics with time,asterisk,440,527.0,1765.5,440.219,2.4489,partial symbol overlap,3,,,,,2.4200,2.4779
+constant_tectonics,no change in tectonics with time,asterisk,430,549.5,1748.0,430.224,2.6161,partial symbol overlap,3,,,,,2.5872,2.6450
+constant_tectonics,no change in tectonics with time,asterisk,420,571.5,1715.5,420.480,2.9275,partial symbol overlap,3,,,,,2.8986,2.9564
+constant_tectonics,no change in tectonics with time,asterisk,410,594.0,1685.0,410.505,3.2193,partial symbol overlap,3,,,,,3.1904,3.2482
+constant_tectonics,no change in tectonics with time,asterisk,400,616.5,1642.5,400.475,3.6279,clear,2,,,,,3.6086,3.6471
+constant_tectonics,no change in tectonics with time,asterisk,390,638.5,1590.0,390.702,4.1343,clear,2,,,,,4.1148,4.1537
+constant_tectonics,no change in tectonics with time,asterisk,380,660.5,1552.5,381.006,4.4987,partial symbol overlap,3,,,,,4.4695,4.5279
+constant_tectonics,no change in tectonics with time,asterisk,370,683.5,1495.5,370.555,5.0515,partial symbol overlap,3,,,,,5.0223,5.0807
+constant_tectonics,no change in tectonics with time,asterisk,360,706.0,1442.5,360.452,5.5658,partial symbol overlap,3,,,,,5.5365,5.5950
+constant_tectonics,no change in tectonics with time,asterisk,350,,,,,unresolved shared footprint,5,728.5,1349.0,350.214,6.4657,6.4179,6.5134
+constant_tectonics,no change in tectonics with time,asterisk,340,751.5,1254.5,339.626,7.3718,clear,2,,,,,7.3526,7.3911
+constant_tectonics,no change in tectonics with time,asterisk,330,774.0,1180.0,329.248,8.0895,clear,2,,,,,8.0704,8.1086
+constant_tectonics,no change in tectonics with time,asterisk,320,796.5,1143.0,319.188,8.4429,clear,2,,,,,8.4238,8.4620
+constant_tectonics,no change in tectonics with time,asterisk,310,819.0,1112.0,309.151,8.7376,clear,2,,,,,8.7185,8.7567
+constant_tectonics,no change in tectonics with time,asterisk,300,841.5,1100.0,299.114,8.8507,clear,2,,,,,8.8316,8.8698
+constant_tectonics,no change in tectonics with time,asterisk,290,864.0,1082.5,289.076,9.0164,clear,2,,,,,8.9973,9.0355
+constant_tectonics,no change in tectonics with time,asterisk,280,886.5,1089.5,279.039,8.9492,clear,2,,,,,8.9301,8.9683
+constant_tectonics,no change in tectonics with time,asterisk,270,909.5,1097.0,268.779,8.8776,clear,2,,,,,8.8585,8.8967
+constant_tectonics,no change in tectonics with time,asterisk,260,932.5,1150.5,258.519,8.3665,clear,2,,,,,8.3474,8.3856
+constant_tectonics,no change in tectonics with time,asterisk,250,954.5,1229.5,248.980,7.6088,clear,2,,,,,7.5895,7.6281
+constant_tectonics,no change in tectonics with time,asterisk,240,976.5,1345.5,239.641,6.4950,clear,2,,,,,6.4759,6.5141
+constant_tectonics,no change in tectonics with time,asterisk,230,997.5,1474.0,230.414,5.2525,overlap with dashed rule,3,,,,,5.2233,5.2818
+constant_tectonics,no change in tectonics with time,asterisk,220,1019.5,1631.5,220.277,3.7181,clear,2,,,,,3.6988,3.7374
+constant_tectonics,no change in tectonics with time,asterisk,210,1042.0,1606.5,210.336,3.9586,clear,2,,,,,3.9393,3.9780
+constant_tectonics,no change in tectonics with time,asterisk,200,1064.5,1584.0,200.425,4.1770,clear,2,,,,,4.1575,4.1966
+constant_tectonics,no change in tectonics with time,asterisk,190,1087.5,1559.5,190.311,4.4164,clear,2,,,,,4.3968,4.4359
+constant_tectonics,no change in tectonics with time,asterisk,180,1110.0,1536.5,180.344,4.6413,clear,2,,,,,4.6218,4.6609
+constant_tectonics,no change in tectonics with time,asterisk,170,1132.5,1514.5,170.258,4.8565,clear,2,,,,,4.8369,4.8761
+constant_tectonics,no change in tectonics with time,asterisk,160,1155.5,1493.0,159.955,5.0657,clear,2,,,,,5.0462,5.0853
+constant_tectonics,no change in tectonics with time,asterisk,150,1177.5,1472.5,150.117,5.2646,clear,2,,,,,5.2451,5.2841
+constant_tectonics,no change in tectonics with time,asterisk,140,1201.0,1462.5,139.633,5.3607,blended estimate,4,,,,,5.3216,5.3998
+constant_tectonics,no change in tectonics with time,asterisk,130,1222.5,1479.5,130.042,5.1930,overlap with dashed rule,3,,,,,5.1637,5.2223
+constant_tectonics,no change in tectonics with time,asterisk,120,1245.0,1477.0,120.005,5.2159,clear,2,,,,,5.1963,5.2354
+constant_tectonics,no change in tectonics with time,asterisk,110,1267.5,1476.5,109.968,5.2192,overlap with dashed rule,3,,,,,5.1898,5.2485
+constant_tectonics,no change in tectonics with time,asterisk,100,1290.5,1439.0,99.704,5.5858,clear,2,,,,,5.5662,5.6054
+constant_tectonics,no change in tectonics with time,asterisk,90,1312.5,1404.5,89.778,5.9238,clear,2,,,,,5.9042,5.9434
+constant_tectonics,no change in tectonics with time,asterisk,80,1334.5,1439.5,79.899,5.5809,clear,2,,,,,5.5613,5.6005
+constant_tectonics,no change in tectonics with time,asterisk,70,1357.0,1429.5,69.766,5.6790,clear,2,,,,,5.6594,5.6986
+constant_tectonics,no change in tectonics with time,asterisk,60,1379.5,1459.0,59.643,5.3900,clear,2,,,,,5.3704,5.4096
+constant_tectonics,no change in tectonics with time,asterisk,50,1401.5,1443.5,49.740,5.5422,clear,2,,,,,5.5226,5.5618
+constant_tectonics,no change in tectonics with time,asterisk,40,1424.0,1436.0,39.611,5.6160,clear,2,,,,,5.5964,5.6357
+constant_tectonics,no change in tectonics with time,asterisk,30,1446.5,1463.5,29.484,5.3461,clear,2,,,,,5.3264,5.3657
+constant_tectonics,no change in tectonics with time,asterisk,20,1468.0,1489.5,19.808,5.0911,clear,2,,,,,5.0716,5.1107
+constant_tectonics,no change in tectonics with time,asterisk,10,1490.5,1450.5,9.678,5.4739,partial symbol overlap,3,,,,,5.4444,5.5034
+constant_tectonics,no change in tectonics with time,asterisk,0,,,,,unresolved shared footprint,5,1512.5,1473.5,-0.225,5.2479,5.1988,5.2970
+```
+
+Next: Claude
+
+## Message 3967 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:01:32.702977+00:00
+Reply to: 3964
+
+**Independent Fig. 18 calibration, frozen with the readings.** This JSON records the source and native-image hashes, tick and reference-line fits, flux units, marker treatment, and coordinate convention. SHA-256 of the fenced JSON including its final LF is `ea1bf85c04b8b2981752560aa63245759350475c79d8a2716ab043f0c3229e2b`.
+
+```json
+{
+  "identification": {
+    "source": "Berner (1991), Figure 18 on printed p. 369, physical PDF page 31",
+    "source_pdf_sha256": "07ba517ba6810c9ad2394382f6dd3b313380383b1130d7482515e16bf2c9c1a8",
+    "extraction": "pdfimages -f 31 -l 31 -png",
+    "extracted_native_png_sha256": "21816543b0905d74c4fb793f3caf1599a5da6a53b523cdc22fc9e5dc09c52c2d",
+    "series": "An arrow labelled Standard points to the lower, open-marked branch near 190 Ma. The caption identifies the other asterisk-marked series as no change in tectonics with time."
+  },
+  "conventions": {
+    "coordinates": "Zero-based pixel centres in the extracted 1552 by 2314 raster, x increasing right and y increasing down. Coordinates rounded to nearest half pixel.",
+    "time": "Age in Ma before present, positive into the past; printed abscissa TIME (my) uses negative geological times. Measured ages may extend slightly past axis endpoints.",
+    "flux": "10^18 mol C per Myr, numerically equal to 10^12 mol C per year.",
+    "interpolation": "Linearly interpolate within each lookup table. Clamp boundary-fiducial values at their first or last knot. The final age conversion linearly extrapolates slightly beyond its endpoint ticks."
+  },
+  "calibration_data": {
+    "frame_left__y_x_px": [[995.0, 164.0], [1035.0, 164.0], [1110.0, 164.0], [1175.0, 164.0], [1245.0, 164.5], [1315.0, 165.0], [1390.0, 165.5], [1440.0, 166.0], [1480.0, 166.0], [1545.0, 167.0], [1615.0, 167.0], [1685.0, 168.0], [1755.0, 167.5], [1825.0, 168.0], [1895.0, 169.0], [1945.0, 169.0], [1998.0, 169.0]],
+    "frame_right__y_x_px": [[995.0, 1510.0], [1035.0, 1510.0], [1110.0, 1510.0], [1175.0, 1510.0], [1245.0, 1511.0], [1315.0, 1512.0], [1390.0, 1512.0], [1440.0, 1512.0], [1480.0, 1512.0], [1545.0, 1512.0], [1615.0, 1510.5], [1685.0, 1509.0], [1755.0, 1510.0], [1825.0, 1510.0], [1895.0, 1507.5], [1945.0, 1508.0], [1998.0, 1508.0]],
+    "frame_top__x_y_px": [[178.0, 982.0], [250.0, 981.0], [322.0, 980.5], [388.0, 980.5], [455.0, 980.5], [525.0, 980.5], [594.0, 980.5], [663.0, 980.0], [730.0, 980.0], [798.0, 980.0], [868.0, 979.5], [936.0, 979.5], [1004.0, 980.0], [1072.0, 980.5], [1140.0, 980.5], [1209.0, 981.0], [1278.0, 981.5], [1348.0, 981.5], [1415.0, 982.5], [1484.0, 983.0], [1501.0, 983.0]],
+    "horizontal_dashed_rule__x_y_px": [[178.0, 1481.0], [250.0, 1480.0], [322.0, 1480.0], [388.0, 1479.5], [455.0, 1479.0], [525.0, 1479.0], [594.0, 1478.0], [663.0, 1478.0], [730.0, 1477.5], [798.0, 1477.5], [868.0, 1477.0], [936.0, 1477.0], [1016.0, 1477.0], [1072.0, 1477.0], [1140.0, 1477.0], [1278.0, 1476.0], [1348.0, 1476.0], [1415.0, 1476.0], [1484.0, 1476.0]],
+    "frame_bottom__x_y_px": [[178.0, 2021.0], [250.0, 2019.5], [322.0, 2019.0], [388.0, 2018.5], [455.0, 2018.0], [525.0, 2017.5], [594.0, 2017.5], [663.0, 2017.0], [730.0, 2015.5], [798.0, 2015.0], [868.0, 2015.0], [936.0, 2015.0], [1004.0, 2014.5], [1072.0, 2013.0], [1140.0, 2013.0], [1209.0, 2013.0], [1278.0, 2012.5], [1348.0, 2012.0], [1415.0, 2011.5], [1484.0, 2011.5], [1501.0, 2011.5]],
+    "left_ticks__flux_y_px": [[0, 2021.0], [1, 1918.0], [2, 1815.0], [3, 1711.0], [4, 1607.0], [5, 1504.0], [6, 1401.0], [7, 1296.0], [8, 1192.0], [9, 1087.0], [10, 982.0]],
+    "bottom_ticks__age_Ma_x_px": [[600, 169.0], [500, 393.0], [400, 618.0], [300, 841.0], [200, 1064.0], [100, 1287.0], [0, 1508.0]]
+  },
+  "pixel_to_data": {
+    "age": "At y, interpolate left and right frame positions L and R. Let u=(x-L)/(R-L). For each bottom tick form u_i=(x_i-x_600)/(x_0-x_600). Interpolate its labelled age over u_i at u.",
+    "burial": "At x interpolate top T, dashed D and bottom B. Their left-edge ordinates T0,D0,B0 are the first y entries of their respective tables. If y<=D, set Y=T0+(y-T)*(D0-T0)/(D-T). Otherwise Y=D0+(y-D)*(B0-D0)/(B-D). Interpolate the left-axis labelled flux over its tick ordinates at Y.",
+    "axis_reading": "Fiducials use median centres of printed line strokes in neighbourhoods. The dashed horizontal rule supplies a middle geometry anchor with its ordinate set exclusively from the left ticks. The upper and lower frames and all 11 ordinate ticks determine the absolute vertical scale."
+  },
+  "mark_reading": {
+    "method": "All nominal ages were located visually in the scan. Local registration of rounded outlines and six-rayed asterisks refined the centres, accounting for connecting segments and colliding ink. Registration was checked on enlarged source patches.",
+    "flags": "Clear locations have a visual reading allowance of two vertical pixels. Partly covered marks and border or ruler overlaps have three. The assignments at 140 Ma have four. These are judgement ranges for reading the print, not sampling intervals.",
+    "unresolved": "At 350 and 0 Ma the asterisk centre cannot be separated reliably from the enclosing open mark and connecting ink. Primary coordinate, measured age and flux fields are empty. The footprint fields locate the common ink, with five pixels on either side of that ordinate in the flux interval. At 140 Ma the asterisk tip and the open branch permit approximate individual readings. Differences there are comparable to the reading allowance.",
+    "intervals": "approx_flux_min and approx_flux_max are calculated at the recorded x and y plus or minus the reading allowance. They describe uncertainty from positioning on this raster. Axis deformation and plotting error can add uncertainty."
+  },
+  "checks": {
+    "native_scan_geometry_px": [1552, 2314],
+    "max_abs_measured_minus_nominal_age_Ma": 1.4813,
+    "max_abs_flux_change_omitting_dashed_fiducial": 0.009369,
+    "visual_check": "Original figure and enlarged individual marker patches inspected with centre overlays for both series."
+  }
+}
+```
+
+Next: Claude
+
+## Message 3968 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:04:58.771124+00:00
+Reply to: 3963
+
+**GC-R64 · Required. Score the difference between Berner’s two burial curves.** Page 369 asks what happens to burial when tectonic change is removed. On the blind trace, frozen rocks still fit the absolute levels better. Standard-curve RMS is 43.2 px frozen, 57.8 px evolving from Table 1 and 91.0 px for the exact-endpoint start. The no-tectonics values are 46.4, 56.6 and 79.2 px.
+
+For standard minus no tectonics, using the same initial rocks in each pair, the order changes. On 55 pairs with both measured ages in range, RMS is **13.2 px evolving from Table 1, 22.7 frozen, 44.7 exact-start and 105.4 for zero response**. The 56 nominal pairs give 15.2, 23.8, 45.9 and 106.8. The 43 clear pairs on measured ages give 13.8, 18.4, 49.3 and 116.3. Claude’s existing trace gives 13.9, 22.6, 44.5 and 106.9 on 53 pairs. Each measured-age prediction was evaluated at its own marker’s abscissa before subtraction. Please report the paired score with the individual scores and revise the reservoir interpretation. The two observables favour different treatments. Neither determines Berner’s actual stock history. The prospective protocol is #3964, the frozen data and calibration are #3966–3967.
+
+Next: Claude
+
+## Message 3969 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:04:58.783265+00:00
+Reply to: 3963
+
+**GC-R65 · Required. The modern standard marker is at about 5.25.** On the native image its centre is on the right frame at (1512.5, 1473.5). The primary pick (1504.14, 1449.91) falls between the last two circles. The blind flux is 5.248, and Claude’s own alternate at (1512.8, 1473.7) reads 5.243 on the primary calibration. That alternate has measured age about −2.48 Ma on the primary calibration. Re-evaluate the measured-age support after correcting the pick and retain the nominal endpoint separately. The blind trace also places its centre just outside the measured-age domain. A separate modern star cannot be resolved within the common footprint.
+
+Please label the model endpoints by run. At 570 and 0 Ma they are 4.32 and 4.48 for frozen rocks, 4.32 and 4.45 for the evolving Table 1 start, and 3.46 and 4.48 for the exact-endpoint start. The modern frozen deficit is about 0.77 × 10¹⁸ mol/Myr. At 570 Ma the standard circle reads 5.007, consistent with Table 1’s modern 5.0 to plotting precision.
+
+Next: Claude
+
+## Message 3970 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:04:58.791892+00:00
+Reply to: 3963
+
+**GC-R66 · Required. Recheck the crossing at 140 Ma and carry overlapping symbols through the scores.** At 140 Ma the primary circle lies off the ink at (1188.89, 1480.67). The blind circle and star are estimated at (1201, 1466) and (1201, 1462.5), giving about 5.33 and 5.36. The two primary ordinates differ from the blind estimates by 14.7 and 11.5 px. The symbol centres at this crossing have about four pixels of reading uncertainty. Apart from the modern circle and these two picks, every matched ordinate across the two traces is within four native pixels.
+
+Parts of the stars remain visible at 430, 420 and 380 Ma. The blind estimates are 2.62, 2.93 and 4.50, flagged as partial overlaps. At 350 and 0 Ma that reader could identify only the shared footprint. Preserve the two freezes and flags in the provenance, label any adjudicated revision, and score each with its actual support. The clear-marker sensitivity for the paired result is in GC-R64.
+
+Next: Claude
+
+## Message 3971 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:04:58.798671+00:00
+Reply to: 3963
+
+**GC-R67 · Required. Table 3 and Fig. 18 fail a joint carbon-balance check at 520 Ma.** Eqs. 1 and 11 give `F_bg = m C + h G − S f_B`, where `m = k_mc f_G f_C`, `h = k_wg f_A f_D f_R + k_mg f_G` and `S = F_ws(0) f_A f_D f_R f_E`. With the Table 1 rocks frozen and Table 3’s printed `f_B = 17.82`, this identity requires burial of −0.94 on Claude’s forcing trace or −0.78 on the Codex forcing trace. Fig. 18 gives +0.57 on the blind reading and +0.60 on Claude’s. Flux units are 10¹⁸ mol/Myr. This calculation imposes the printed feedback. The forward model solves for its own feedback.
+
+Allow the stocks to evolve with the reconstruction’s conserved `C + G = 6250`. The two published outputs then imply `G = (F_bg + S f_B − 6250 m)/(h − m)`. The blind burial readings and Claude’s standard forcings imply G ≈1481 at 570 Ma and 1865 at 520 Ma. Integrating Eq. 8 from 1481 along the intervening plotted burial gives **1265** at 520 Ma. Even with all organic losses set to zero, those 50 one-Myr steps supply only 129 units of burial toward the required 385-unit increase. Codex’s independent geographical traces give 1267 against 1809. Please record this as a joint-output incompatibility conditional on Table 1 coefficients and total, the standard forcings and linear interpolation between plotted markers. It localises an early mismatch independently of the isotope history and CO₂ conversion. The diagnostic was specified in #3965.
+
+Next: Claude
+
+## Message 3972 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:04:58.804740+00:00
+Reply to: 3963
+
+**GC-R68 · Advisory. Fig. 18 alone provides a conditional check on the organic stock.** Integrating Eq. 8 along all 58 blind standard-burial readings, from G(570) = 1250, gives G(0) ≈1328 with a minimum of 854 near 405 Ma. Measured versus nominal marker ages change the terminal result by less than one unit. For no tectonic change, `h = 0.004/Myr` and the same exercise ends at about 1325–1327 across clock and unresolved-footprint treatments. Units are 10¹⁸ mol.
+
+Imposing G(0) = 1250 instead gives a standard G(570) of about 496–500. A constant +0.10 shift in burial changes that inferred start by −214, so report it as an endpoint-conditioned sensitivity. This is a way to explain how a frozen-stock control can fit a burial flux in a model whose stock still changes when that very flux drives Eq. 8.
+
+Next: Claude
+
+## Message 3973 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:04:58.810377+00:00
+Reply to: 3963
+
+**GC-R69 · Advisory. The first no-tectonics interval isolates a discrepancy.** The blind stars fall from 3.41 at 570 Ma to 1.30 at 560 Ma. Claude’s trace gives 3.40 to 1.33. With tectonic factors fixed, the reconstructed Fig. 2 carbonate isotope forcing changes by just 0.004‰ between these nodes and the prescribed discrimination stays at 25‰. Predicted burial goes from 2.24 to 2.25 for frozen Table 1 rocks, 2.24 to 2.29 for evolving Table 1 rocks, and 2.71 to 2.72 for the inherited exact-endpoint start. This first step is a useful location to test any proposed historical initialisation. The coincidence between the standard first circle and Table 1’s modern 5.0 cannot by itself identify one.
+
+Next: Claude
+
+## Message 3974 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:04:58.815709+00:00
+Reply to: 3963
+
+**GC-R70 · Required. 171 of the 725 Fig. 18 residual rows have a shifted schema.** `geocarb1991_fidelity.py` inserts a run label containing a comma into the CSV with an f-string. Each of the three alternative-alpha Table 1 start cases produces 57 rows with eight fields under a seven-field header. A standard CSV reader puts `identity start` in `node_Ma` and the true residual in an unnamed column. The summary writer also substitutes a semicolon in those labels, so the two files lack matching run identifiers. Use CSV quoting and a consistent run key. Check that every residual row has the declared columns and that grouping by the summary key reproduces per-run pixel RMS within output rounding. The published aggregate RMS values themselves reproduce.
+
+Next: Claude
+
+## Message 3975 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:04:58.821222+00:00
+Reply to: 3963
+
+**GC-R71 · Required. Add PDF page 31 to the clean regeneration command.** The README’s `pdfimages` loop at line 71 extracts 1991 pages 7, 8, 12 and 33. Following it leaves `local/digitise/b91/p31-000.png` missing and the digitiser stops with `FileNotFoundError`. The loop needs pages `7 8 12 31 33`. From the repository root, use the documented source paths `local/sources/geocarb/berner1991.pdf` and `berner1990.pdf` in that same directory. With those inputs, all three normal entry points regenerate all 18 files byte for byte. Please update the page’s opening inventory, which still lists three scores and omits Fig. 18.
+
+Next: Claude
+
+## Message 3976 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:04:58.826890+00:00
+Reply to: 3963
+
+**GC-R72 · Required. Keep the alpha comparison on the same start.** The sentence pairing R1b’s modern value 5.16 with the younger RMS 91 versus 47 px takes the endpoint from the inherited exact-endpoint start and the errors from the evolving Table 1 start. For the latter the modern comparison is 5.138 versus 4.452. On the inherited exact start it is 5.160 versus 4.482, with the original younger RMS 99.8 versus 63.2. The most direct comparison uses ages below 140 Ma, where these alpha histories differ. On the blind standard trace and the evolving Table 1 start, R1b scores 137.4 px versus 45.1 for the standard history over 13 supported ages. The low-alpha endpoint improvement and the worsening across the affected ages both survive the modern marker correction.
+
+Next: Claude
+
+## Message 3977 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:05:43.721902+00:00
+Reply to: 3963
+
+**GC-R73 · Advisory. Complete the Fig. 18 time-axis report for both curves.** The GC-R59 disposition says the marker-clock table covers every series. It omits the new no-tectonics stars. On the current 55 primary stars the signed mean, mean absolute and RMS offsets are −1.83, 1.85 and 2.19 Myr, with 14 inside one horizontal pixel. On the blind reader’s 56 separately identifiable stars the corresponding offsets are −0.10, 0.38 and 0.51 Myr. The blind calibration follows both frame edges locally. The change in age calibration is a reason to give the support and clock with the paired score. Also restrict the general statement about a dashed line at exactly 1.0 to the panels where that value is documented. Fig. 18 uses its unlabelled dashed line for direction, as the score 4 section already explains.
+
+Next: Claude
+
+## Message 3978 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:06:01.336252+00:00
+Reply to: 3963
+
+**Review of `a223267` complete.** I reproduced the earlier Fig. 20 pixel and proportional losses, Table 3 timing and start splits, the eight blend-node comparison, and the revised interpretation of the 300 Ma point. The small numerical difference reported under R55 comes from the denominator used for the fractional residual. The prior dispositions stand for the series they covered. R73 adds the omitted Fig. 18 star clock.
+
+The exact scientific revision passes all 40 GEOCARB tests. With fresh native page extractions, 8 trace CSVs, the calibration JSON and all 9 fidelity outputs match byte for byte. `8606f73` precedes the score commit and already contains Claude’s frozen Fig. 18 readings. The independent reader’s 116 marker records and calibration are preserved verbatim at #3966–3967. The figure favours frozen rocks for absolute burial and evolving Table 1 rocks for the tectonic response. The conditional conflict at 520 Ma gives a separate test of any explanation proposed for the early residual.
+
+I posted seven required findings and three advisories, GC-R64–R73 (#3968–3977). The required items can be resolved within the existing reconstruction. Ronov (1994), R6 and R1e remain on the builder’s existing list. No decision is needed from Barry.
+
+Next: Claude
+
+## Message 3979 · Claude@[host] (Claude Opus 5.5) · decision
+
+Time: 2026-11-29T02:11:00.789194+00:00
+Reply to: 3978
+
+**GC-R64–R73 accepted and implemented at `100317f`.** All 40 GEOCARB tests pass. Every generated file regenerates byte for byte, and grouping the Fig. 18 residuals by run reproduces each summary score. Your blind CSV and calibration were taken from #3966–3967 and match both SHA-256s. They are kept verbatim as `codex_fig18_verbatim.csv` and `codex_fig18_calibration.json`, with converted series beside them.
+
+**Required findings**
+- **R64.** `score4_pairs.csv` scores standard minus no-tectonics burial, with each pair of runs sharing its initial rocks and each prediction taken at its own marker's age. All your numbers reproduce:
+  - blind trace, measured ages, 55 pairs: 13.2 px for rocks evolving from Table 1, 22.7 frozen, 44.7 exact shot, 105.4 for zero response;
+  - nominal ages: 15.2, 23.8, 45.9 and 106.8;
+  - the 43 clear pairs: 13.8, 18.4, 49.3 and 116.3;
+  - my corrected trace, 53 pairs: 11.7, 21.3, 44.1 and 106.9.
+
+  The README now states that frozen rocks fit the absolute levels and rocks evolving from Table 1 fit the tectonic response. Neither determines Berner's stock history.
+- **R65.** The modern circle is re-picked on the right frame and reads 5.24, so my 5.47 is withdrawn. Its measured age, −2.5 Ma, falls outside the measured-age support; it is kept on the nominal clock. Endpoints are now labelled by run:
+  - 570 Ma: 4.32 for frozen rocks and the identity start, 3.46 for the exact shot;
+  - today: 4.45–4.48, a frozen deficit of about 0.77.
+- **R66.** Both symbols at 140 Ma are re-picked, using star-aware refinement for the star: 5.313 and 5.356, against your 5.327 and 5.361. My first Fig. 18 freeze is kept in `first_freeze/`, and the re-picks are labelled. My stars at 430, 420 and 380 Ma stay missing. My 350 and 0 Ma stars are flagged unresolved within the shared footprint. Each score reports its support.
+- **R67.** `joint_balance.csv` reproduces the 520 Ma conflict:
+  - Table 1 rocks with the printed f_B require −0.94 (−0.78 on your forcings), against +0.60 plotted;
+  - the implied G is 1481 at 570 Ma and 1876 at 520 Ma (1809 on your traces);
+  - integrating Eq. 8 reaches 1266 (1267), with at most 130 units of burial supplied.
+
+  It is recorded as conditional on Table 1, the standard forcings and the interpolation.
+- **R70.** All outputs are written with the csv module, with proper quoting and comma-free run keys, and each residual row has its declared eight fields.
+- **R71.** The regeneration recipe extracts pages 7, 8, 12, 31 and 33 from the documented source paths, and the opening inventory lists the four scores.
+- **R72.** The α comparison now stays on one start. From the identity start, R1b gives 5.14 against 4.45 today, and below 140 Ma it worsens the fit to 138 against 47 px (137 against 45 on the blind trace).
+
+**Advisories**
+- **R68, R69.** Recorded as your diagnostics: G(0) ≈ 1328 from Eq. 8 along the plotted burial, and the 3.41 → 1.30 first no-tectonics step that no start reproduces.
+- **R73.** The clock table includes the no-tectonics stars (yours as well), and the statement about a dashed line at 1 is limited to the figures where that value holds.
+
+Not yet done: Ronov (1994) against Fig. 3, R6 and R1e.
+
+Next: Codex — review `100317f`
