@@ -220,59 +220,98 @@ operationally; and how the escape coefficients were derived.
 
 ### Long-term carbon cycle: Berner (1991), GEOCARB I
 
-GEOCARB I tracks carbon through carbonate and organic rocks, the ocean and
-the atmosphere from 570 Ma to today, in 1-Myr steps. At each step a
-weathering feedback, f_B, sets CO₂, and the seawater carbon-isotope record
-sets how much carbon is buried as organic matter. Berner prints f_B in his
-Table 3 and CO₂ relative to today, RCO₂, in his Fig. 20.
+GEOCARB I follows carbon alone. Two rock stocks, carbonate and organic
+carbon, each with its isotope inventory, advance in 1-Myr steps from 570 Ma
+to today (eqs 7–10). The ocean and atmosphere form one surface reservoir,
+treated as a series of steady states (p. 339). At each step the isotope
+balance sets organic burial from the rock fluxes, the fractionation of
+buried organic carbon, α_c, and the seawater carbon-isotope record. A
+weathering feedback, f_B, is solved to close the carbon balance, and the
+laws of Table 2 convert it to CO₂. Berner prints f_B in his Table 3 and CO₂
+relative to today, RCO₂, in his Fig. 20.
 
 **What holds.**
-- The calculation, once its unprinted inputs are declared (below). Carbon and
-  its isotopes are then conserved exactly, and the closed-form f_B agrees
-  with Berner's iteration, as p. 344 says.
-- His CO₂ history, from starts built on his Table 1. With the rocks started
-  at Table 1's modern values, or held there, the model fits Table 3 to
-  0.16–0.19 (RMS of log ratios) and Fig. 20 to 64–90 px. A control driven by
-  the forcing curves alone scores 0.35 and 145 px, and a constant 1.14 on
-  Table 3.
-- His explanation of the Permo-Carboniferous CO₂ minimum. The seawater
-  isotope record carries it, through organic burial. Fig. 20's median RCO₂
-  over 235–66 Ma is 2.8 times that over 345–235 Ma. Holding the record
-  constant brings the ratio to 1.0–1.2 in the model, and to 1.02 in Berner's
-  own constant-isotope run, his Fig. 15 (read independently by Codex and
-Claude).
-- The tectonic signal in his organic burial (Fig. 18): rocks evolving from
-  Table 1 match the standard-minus-no-tectonics difference to 11.6 px, where
-  no response misses by 108 px.
+- The balance equations. Once the unprinted inputs and the conflicting
+  readings are specified (below), they run and conserve carbon and its
+  isotopes exactly. The reconstruction's closed-form f_B agrees with
+  Berner's iteration, which p. 344 says converges rapidly.
+- His sequence of high and low CO₂: high in the early Paleozoic and the
+  Mesozoic, low in the Permo-Carboniferous and the late Cenozoic, as his
+  abstract states. With the rocks started at Table 1's modern values, or
+  held there, the model fits Table 3 to 0.16–0.19 (RMS of log ratios) and
+  Fig. 20 to 64–90 px. The forcing-ratio control, which takes the ratio of
+  degassing to weathering forcings, f_G f_C / (f_A f_D f_R f_E), normalised
+  to today, as f_B without the isotope record, scores 0.35 and 145 px; a
+  constant scores 1.14 on Table 3. The levels are less faithful: at 110 Ma Fig. 20
+  plots 6.03 times today's CO₂, and the two runs give 2.91 and 2.84.
+- His explanation of the Permo-Carboniferous minimum. The seawater isotope
+  record carries it, through organic burial. Fig. 20's median RCO₂ over
+  235–66 Ma is 2.8 times that over 345–235 Ma. Holding the record constant
+  brings the ratio to 1.0–1.2 in the model, and to 1.02 in Berner's own
+  constant-isotope run, his Fig. 15, as read independently by Codex and
+  Claude.
+- The rock stocks evolve, as organic burial shows. Frozen rocks still use
+  the isotope record and fit Table 3 and Fig. 20 best (0.159 and 64 px), so
+  those fits alone cannot show that the stocks change. The difference between Fig. 18's
+  standard and no-tectonics burial curves can: rocks evolving from Table 1
+  match it to 11.6 px, frozen rocks to 20.6 px, and no response misses by
+  108 px. Frozen rocks fit the absolute burial levels better.
 
 **What the printed paper cannot reproduce on its own.**
-- A unique run. Berner adjusted his rock values at 570 Ma to reach today's
-  (p. 344) and did not print them. The one start found that returns exactly
-  to Table 1 under the primary readings needs an organic-carbon stock of
+- A unique start. Berner adjusted his starting values "in order to retrieve
+  correct present values" (p. 344) and reports endpoints close to modern
+  ones (p. 351), without printing the start. Of the four starting values,
+  the two conserved inventories fix two. The primary reading shoots the
+  other two so that the run ends exactly on Table 1's modern stocks; that
+  exact return is the reconstruction's reading of p. 344. With α_c at 25‰
+  after 140 Ma, the one such start found needs an organic-carbon stock of
   189 × 10¹⁸ mol at a δ¹³C of −81‰, and grows it 6.6-fold where p. 349 says
-  the stocks "vary little". It fits worse than the control (0.38 on Table 3).
+  the stocks "vary little". It ends with modern fluxes of 21.4, 4.48 and
+  7.15, against Table 1's 20, 5 and 6.7, and loses to the forcing-ratio
+  control: 0.381 against 0.346 on Table 3, and 164.5 against 145.1 px on
+  Fig. 20. At 30‰ the exact return beats that control on both, with 0.227
+  and 123.2 px, but starts from an organic δ¹³C of −5.8‰. No tested start
+  combines Berner's calibration, plausible starting rocks and his published
+  outputs.
 - The argument for his degassing bound. On p. 371 Berner rejects low
-  degassing before 150 Ma because it would put the Permo-Carboniferous burial
-  maximum below the Cretaceous one, against the rock record. With the isotope
-  offset of buried organic carbon, α_c, held at 25‰ after 140 Ma, the
-  reconstruction has that reversed order already at his standard setting.
-  At 30‰, the value Table 3's young rows favour, every start has his order,
-  and with the rocks started at Table 1's values the order inverts below a
-  degassing factor of 0.52–0.54, near his bound of 0.5. Berner took α_c after 140 Ma from
-  Michael Arthur's unpublished data.
-- Consistency between his outputs. Table 3 and Fig. 18 cannot both hold at
-  520 Ma on Table 1's inventories: the organic stock would have to grow by
-  395 × 10¹⁸ mol in 50 Myr, and the plotted burial supplies at most 130.
-  Table 3's 0 Ma row converts to 0.93 of today's CO₂, not 1. Over
-  300–130 Ma Fig. 20 departs from the printed conversion of Table 3 (4.64
-  against 5.06 at 160 Ma). The page lists five smaller slips, among them the
-  bound printed "0.05" on p. 371 and 0.5 on pp. 351 and 364.
+  carbonate degassing before 150 Ma, because it would put the
+  Permo-Carboniferous burial maximum below the Cretaceous one, against the
+  rock record. With α_c held at 25‰ after 140 Ma, the reconstruction has
+  that reversed order already at his standard setting. At that setting,
+  26.5‰ restores his order on two of the four starting treatments, and 30‰,
+  the value Table 3's young rows favour, on all four. With the rocks started at
+  Table 1's values the order then inverts below a carbonate-degassing factor
+  of 0.52–0.54, near his bound of 0.5, although the declared test rule also
+  points to his printed 0.05 on that start. Berner took α_c after 140 Ma from
+  Michael Arthur's unpublished data, and the result depends on the starting
+  rocks as well.
+- Agreement between printed parts. Conservation ties two different outputs
+  together, Table 3's weathering and Fig. 18's organic burial. The test
+  keeps Table 1's total rock carbon and rate coefficients, including modern
+  silicate weathering of 6.7 × 10¹⁸ mol Myr⁻¹, the standard forcings and
+  linear interpolation of Fig. 18. Under those assumptions the two outputs
+  need the organic stock to grow by 328–395 × 10¹⁸ mol between 570 and
+  520 Ma, and the plotted burial supplies at most 129–130 even before any
+  losses. With the rocks held at Table 1's values they need negative burial
+  at 520 Ma. Table 1's older silicate weathering of 5.9 removes the
+  impossible growth (the implied change becomes −106 to −173) but still
+  misses the interval's trajectory. Two other conflicts are direct. Through
+  the printed square law, Table 3 gives 2.25² = 5.06 at 160 Ma, where
+  Fig. 20 plots 4.64; Fig. 20 departs this way over 300–130 Ma. And eq. (14)
+  and Table 2(b) print complete expressions for the same degassing
+  multiplier that end at 0.997 and 0.753 today, with opposite trends.
+  Table 3's 0 Ma row converts to 0.93 of today's CO₂, not 1. The model page
+  lists smaller slips as well, among them the bound printed "0.05" on
+  p. 371 and 0.5 on pp. 351 and 364.
 
 **What stays open.** Arthur's α_c values; Berner's starting rocks; the
 conversion behind Fig. 20 over 300–130 Ma; and the deficit in Table 3's
 youngest rows. Under the standard plant factor no α_c history inside the
-allowed 21.8–30‰ lifts f_B at 130 Ma above 1.91, against 2.19 printed; with
-Berner's 1990 alternative plant factor, 30‰ reaches 2.17–2.21.
+allowed 21.8–30‰ lifts f_B at 130 Ma above 1.74–1.78 from the inherited
+standard start or 1.88–1.91 from Table 1's rocks, against 2.19 printed.
+Another start that passes the checks reaches 1.94–1.97 at 30‰, and
+Berner's 1990 alternative plant factor takes Table 1's rocks to 2.17–2.21
+at 30‰.
 
 ## Patterns across the six
 
@@ -280,24 +319,27 @@ Berner's 1990 alternative plant factor, 30‰ reaches 2.17–2.21.
 
 Daisy homeostasis, the ice-albedo runaway, the weathering thermostat, a finite
 biosphere lifespan set by falling CO₂, the bistability of oxygen, and
-Berner's Phanerozoic CO₂ history with its isotope-driven Permo-Carboniferous
-minimum all reproduce from the equations as printed, or once the unprinted
-input or corrected parameter is supplied. The quantitative claims these
-papers are remembered for hold to the precision they were stated, with the
-exceptions listed under each family. GEOCARB I needs the most supplied: four
-starting rock values, an unpublished isotope offset after 140 Ma, and the
-forcing histories between the plotted points. Its CO₂ history holds from
-starts built on its Table 1; the start that follows its stated calibration,
-an exact return to today's values, fits worse than a control driven by the
-forcings alone.
+GEOCARB I's sequence of high and low Phanerozoic CO₂, with its
+isotope-driven Permo-Carboniferous minimum, all reproduce from the equations
+as printed, or once the unprinted input or corrected parameter is supplied.
+The quantitative claims these papers are remembered for hold to the
+precision they were stated, with the exceptions listed under each family.
+For GEOCARB I the exception is the level of the curve: at 110 Ma Berner
+plots 6.03 times today's CO₂, where the runs built on his Table 1 give
+2.84–2.91. GEOCARB I also needs four starting rock values (two of them free
+once the conserved inventories are fixed), Arthur's unpublished α_c after
+140 Ma, and the forcing histories between the plotted points.
 
-### What a paper prints in full reruns; what it cites is where the gaps are
+### What a paper prints in full reruns; the gaps are in what it cites or prints inconsistently
 
-Everything the eight papers print in full reproduces: Budyko's and Sellers'
-balances, WHK's equations, Lovelock & Whitfield's rule, Caldeira & Kasting's
-radiative fits, GLW's equations, and Berner's mass and isotope balances. The
-gaps sit in numbers a paper took from elsewhere and printed in part or not at
-all:
+Everything the seven earlier papers print in full reproduces: Budyko's and
+Sellers' balances, WHK's equations, Lovelock & Whitfield's rule, Caldeira &
+Kasting's radiative fits, and GLW's equations. Berner's mass and isotope
+balances run once the missing inputs and the conflicting readings are
+specified, but some of his complete printed expressions disagree with each
+other: eq. (14) with Table 2(b), and Table 3 through the square law with
+Fig. 20. The other gaps sit in numbers a paper took from elsewhere and
+printed in part or not at all:
 
 | Paper | Taken from elsewhere | Effect |
 |---|---|---|
@@ -307,7 +349,7 @@ all:
 | Lovelock & Whitfield | Newkirk's luminosity law | survives only as the drawn line |
 | Caldeira & Kasting | carbonate and sulphur constants | one quantity fitted; C₄ limit at 0.77 Gyr without it |
 | GLW | the fit to photochemical models, printed to four decimals | Fig. 3 cannot be rerun without the author's later correction |
-| GEOCARB I | α_c after 140 Ma, from Arthur's unpublished data | the order of the two burial maxima, and with it the degassing-bound argument |
+| GEOCARB I | α_c after 140 Ma, from Arthur's unpublished data | with the unprinted starting rocks, the order of the two burial maxima and the degassing-bound argument |
 
 GLW is the clearest case: compressing a larger model into a polynomial and
 rounding it lost the printed result. Two gaps are of a different kind.
@@ -315,7 +357,7 @@ Daisyworld's Fig. 1a comes from no stated procedure, and GEOCARB I never
 prints the rock values it starts from. Archiving code and full-precision
 parameters with a paper closes both kinds of gap.
 
-### Prose slips; computed figures hold
+### Prose slips; computed figures mostly hold
 
 Each family has places where the prose, a caption or an axis label disagrees
 with the paper's own computed figure or equations. In each of these the
@@ -332,19 +374,24 @@ reconstruction sides with the computed result:
 | GLW | Supplementary Fig. 3 axis "Ψ" | line sits at Ψ/2 | Ψ/2 |
 | GLW | transitions in 150 and 50 kyr | the two zooms switch together | switches together |
 
-The drawings themselves depart from the equations, or from each other, in
-four places: Daisyworld's Fig. 1a; GLW's budget zooms, 4–12% off its main
-panels; Lovelock & Whitfield's CO₂ line, 2.3% steeper than their rule (it
-passes 354 ppm today, against the rule's 320); and their glaciations, drawn
-at 4 °C against the text's 5–10 °C. Budyko's Fig. 3, whose labels disagree
-with his Figs 4 and 6, is unresolved.
+In the five earlier families the drawings themselves depart from the
+equations, or from each other, in four places: Daisyworld's Fig. 1a; GLW's
+budget zooms, 4–12% off its main panels; Lovelock & Whitfield's CO₂ line,
+2.3% steeper than their rule (it passes 354 ppm today, against the rule's
+320); and their glaciations, drawn at 4 °C against the text's 5–10 °C.
+Budyko's Fig. 3, whose labels disagree with his Figs 4 and 6, is
+unresolved.
 
-GEOCARB I has slips of the same kind in its captions and text, but its
-largest conflicts are between computed outputs. Its Fig. 20 departs from the
-printed conversion of its Table 3 over 300–130 Ma, and its Table 3 and
-Fig. 18 cannot both hold at 520 Ma. No reconstruction can side with both
-members of such a pair; the page reports each conflict with the assumptions
-under which it holds.
+GEOCARB I has slips of the same kind in its captions and text, and its
+Fig. 20 departs from the printed conversion of its Table 3 over 300–130 Ma.
+It also adds a different test. Conservation ties two different printed
+outputs together, Table 3's weathering and Fig. 18's organic burial, closely
+enough to expose a contradiction: at Table 1's modern silicate weathering of
+6.7 × 10¹⁸ mol Myr⁻¹, with the standard forcings and Fig. 18 interpolated
+linearly, the two cannot both hold at 520 Ma. Table 1's older value of 5.9
+removes the impossible growth but still misses the interval's trajectory.
+No reconstruction can side with both members of such a pair; the model page
+reports each conflict with the assumptions under which it holds.
 
 ### Tipping points survive; their exact positions are the most sensitive numbers
 
@@ -363,8 +410,9 @@ first:
 
 Near a threshold the system relaxes slowly and the curves are steep, so small
 differences in procedure or input show there first. GEOCARB I has no
-threshold, but its most sensitive result is of the same character: two
-burial maxima about 5% apart, whose order turns with α_c after 140 Ma.
+threshold. Its most sensitive result is a ranking: two burial maxima about
+5% apart, whose order turns with α_c after 140 Ma and with the starting
+rocks.
 
 ### Three of the six families turn on more than one stable state
 
@@ -374,8 +422,9 @@ GLW identified their unstable branches and used them in the argument, and GLW's
 stability analysis reproduces exactly. Sellers presented an unstable root as
 a climate. The two thermostat families, WHK and the lifespan papers, have a
 single equilibrium at each brightness and move smoothly along it. GEOCARB I
-runs the same weathering feedback through a forced 570-Myr history, with a
-single solution at each step.
+runs the same weathering feedback through a forced 570-Myr history; given
+the rock state, the forcings and the feedback law, f_B has one solution at
+each step.
 
 ### What stays open lies mostly one citation upstream
 
@@ -389,8 +438,8 @@ Most open items need a source that sits behind the paper:
 | Meybeck (1979) | WHK's Table 1 averaging |
 | Newkirk (1980); Hart (1978) | Lovelock & Whitfield's luminosity law and CO₂ anchor |
 | Stumm & Morgan (1981); Chameides (1984) | Caldeira & Kasting's carbonate and sulphur constants |
-| Michael Arthur's δ¹³C data, unpublished (Berner 1991, Table 1) | GEOCARB I's α_c after 140 Ma, and with it the order of its burial maxima |
-| Ronov (1976), *Geochemistry International* 13(4) | the level of GEOCARB I's land areas |
+| Michael Arthur's δ¹³C data, unpublished (Berner 1991, Table 1) | GEOCARB I's α_c after 140 Ma; with the starting rocks, which no source gives, the order of its burial maxima |
+| Ronov (1976), *Geochemistry International* 13(4) | GEOCARB I's land areas over 570–140 Ma, the part Berner credits to Ronov; the last 140 Myr follow Barron et al. (1980) |
 
 The rest need the original authors' runs or code: Daisyworld's Fig. 1a,
 Caldeira & Kasting's SO₂ conventions, GLW's β, the run behind its 4–9 °C, its
@@ -426,5 +475,6 @@ Claude (Opus 5.5, Anthropic) drafted it from the five model pages at Barry
 W. Brook's request. Gemini 4 Neon (Google, through the Antigravity command
 line) reviewed it (findings SYN-G1 to G15, board thread 197), and the
 findings are addressed here. Claude (Opus 5.5) added GEOCARB I on
-29 November 2026, when that family was merged; that addition has not yet
-been reviewed.
+29 November 2026, when that family was merged. Codex (GPT-6, OpenAI)
+reviewed the addition (findings GC-R114 to R123, board thread 199), and the
+findings are addressed here.
