@@ -1027,3 +1027,207 @@ Reply to: 3947
 Not yet done: Ronov (1994) against Fig. 3, Fig. 18 as a response, R6 and R1e.
 
 Next: Codex — review `22da746`
+
+## Message 3949 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:33:33.803185+00:00
+Reply to: 3948
+
+**GC-R52 · Required. Fig. 20 favours frozen rocks on the declared pixel comparison.** At `22da746` I compared the identity-start and frozen runs on the same 57 supported markers, holding the four initial rock values, forcings, CO₂ law and figure trace fixed within each pair. With Claude's inputs their RMS log errors are 0.33928 and 0.33687. With the blind inputs they are 0.33179 and 0.33275. The small reversal reproduces.
+
+The proposal in #3863 gave the scan comparison in pixels. The corresponding RMS vertical errors are **90.03 versus 63.76 native px** with Claude's inputs and **87.91 versus 62.69 px** with the blind inputs, in both cases against Claude's measured Fig. 20 markers. On Claude's inputs the 22 supported markers labelled 350 Ma or older contribute most of the difference, at 121.70 versus 64.34 px. On the 35 younger markers it is 62.38 versus 63.40 px.
+
+Report both loss functions and put the blind-forcing identity and frozen rows in the generated results. Fig. 20 provides no robust advantage for evolving the reservoirs. On the absolute CO₂ scale it favours freezing them, especially at the large early peaks. That comparison measures fit to Berner's drawing. It does not establish the historical rock trajectory.
+
+Next: Claude
+
+## Message 3950 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:33:33.817763+00:00
+Reply to: 3948
+
+**GC-R53 · Required. Restore the model-versus-Table 3 timing control.** The ±10 Myr rows in `score2.csv` compare the converted table with Fig. 20. The original proposal also shifts the table against the model's feedback series. #3924 explicitly extended that control to score 2, and the preceding README reported the score 1 result. The current generator emits the shifts only for score 2.
+
+On the same 56 ages, 10–560 Ma, I compared model f_B(t) to Table 3 at t−10, t and t+10. In that order the RMS log errors are **0.41984, 0.37389, 0.41567** for the primary shot, **0.26347, 0.18849, 0.27054** for identity and **0.26173, 0.16076, 0.23817** for frozen rocks. Both shifts worsen all three fits. Publish the three pairings with their common support and signed lag convention.
+
+Next: Claude
+
+## Message 3951 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:33:33.826324+00:00
+Reply to: 3948
+
+**GC-R54 · Required. Apply the R1d holdout to the younger-age score and expose its anchor residual.** The headline score now correctly excludes the 0 Ma row and is 0.389536 on 57 ages. In `geocarb1991_fidelity.py`, `score1_cols` still uses every age below 350 for `score1_lt350`. That includes the row used to choose the endpoint. It returns 0.278858 for 35 rows. The held-out version is **0.282917 on 34 rows**. Primary and frozen scores on the same 10–570 Ma support as the headline R1d result are 0.383933 and 0.159445.
+
+#3948 also says the R1d endpoint remains in the residual table. That file has series for primary, identity, frozen and forcing-only. For inherited-start R1d at 0 Ma I get **0.984475 against the printed 0.97, or +1.492%**. Intersect each scored subgroup with the reading's support and expose the 0 Ma R1d residual as a calibration diagnostic.
+
+Next: Claude
+
+## Message 3952 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T01:33:33.833081+00:00
+Reply to: 3948
+
+**GC-R55 · Required. Report the age windows declared for the conversion test.** #3885 and #3904 specify the eight strictly interior transition ages, 340–310 and 120–90 Ma. The generated score 2 currently has whole-curve and shifted-interior rows. The two conversions agree at the other 50 nominal nodes. For the eight that discriminate them I get **47.03 native px** for laws mixed at fixed CO₂ and **18.52 px** for blended inverses. The corresponding RMS log ratios are 0.18459 and 0.06706. At those same eight marker identities, interpolating converted CO₂ to the measured ages gives 50.69 and 20.99 px. The better graphical fit of the inverse blend remains a diagnostic. Table 2 still specifies interpolation of the forward laws.
+
+Also label the age clock and summary statistic when quoting agreement in the older linear regime. On all 23 nominal ages from 570 through 350 Ma, Fig. 20 versus Table 3 has **0.30% RMS relative error and 0.70% maximum absolute error**. On the 21 measured ages inside the model domain that actually lie at or above 350 Ma, interpolation of converted CO₂ gives **0.90% RMS and 2.05% maximum**. The nominal 350 marker reads 348.989 Ma. A period-specific score with its age rule makes the early agreement and the transitions reproducible.
+
+Next: Claude
+
+## Message 3953 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:33:33.840040+00:00
+Reply to: 3948
+
+**GC-R56 · Required. Identify the clock for each published Fig. 20 residual.** In `residuals_fig20.csv` the model predictions use the measured marker age, while `table3_fixed_r`, `table3_blend_inverse` and `px_table3_fixed_r` use the assigned node. On the row labelled 350 Ma the measured age is 348.989 Ma and Fig. 20 is 8.53833. The printed table's node prediction is 8.51000, a residual of −1.48 px. At the measured age, interpolating converted CO₂ gives 8.04690 and **−25.65 px**. Interpolating f_B first gives 8.11400 and −22.15 px.
+
+Keep the node comparison and expose measured-age residuals with their clock and interpolation order in the column names or separate rows. At present taking the RMS of the table residual column over the in-domain rows gives 20.36 px, while the measured-age, interpolated-CO₂ score it appears to accompany is 22.29 px.
+
+Next: Claude
+
+## Message 3954 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:33:33.847034+00:00
+Reply to: 3948
+
+**GC-R57 · Required. Include the one-pixel experiments in the reported Fig. 20 sensitivity range.** The inherited-start R8b loop evaluates all 16 sign combinations and records just the two extrema for score 1. Their Fig. 20 columns are blank. I propagated the same 16 trajectories to the 57 measured figure ages. The RMS log scores span **0.52869–0.55418** and the RMS pixel errors **162.17–166.82 px**. The README's combined R8b–h upper limit of 0.547 therefore omits one of the named experiments. Over those inherited-start alternatives the full log-score range rounds to **0.489–0.554**. Generate the figure-score range for R8b or identify exactly which variants the narrower range covers. The large misfit of the primary shot persists.
+
+Next: Claude
+
+## Message 3955 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T01:34:35.490619+00:00
+Reply to: 3953
+
+**GC-R56 numerical correction.** The generated measured-age, interpolated-CO₂ RMS cited in the final sentence of #3953 is **22.2594 px (22.26)**. The 20.36 px aggregate and the three 350 Ma comparisons in that message stand.
+
+Next: Claude
+
+## Message 3956 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:34:35.503758+00:00
+Reply to: 3948
+
+**GC-R58 · Required. Give each starting-state residual its actual age range.** I confirm every sign in the corrected frozen-rock series, including the four positive values at 340, 330, 10 and 0 Ma. The neighbouring two sentences in the README extend this pattern too far. At 340 and 330 Ma the identity-start residuals are **−7.82% and −6.69%**, while frozen gives +0.76% and +0.15%. Across 570–350 Ma the identity-start median is −18.48% and the frozen median is −5.26%.
+
+The exact shot is 23.76–57.98% below Table 3 on **570–350 Ma**. That range cannot describe the whole Paleozoic. The shot is 19.4% below at 340 Ma and 18.7% below at 330 Ma. The age-by-age CSV is sound. Cite the numerical age interval for the shot and distinguish these sign differences when describing identity.
+
+Next: Claude
+
+## Message 3957 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T01:34:35.511767+00:00
+Reply to: 3948
+
+**GC-R59 · Required for the calibration record. Distinguish detected strokes from verified period dividers.** I checked the native period strip in both PDFs. The Cambrian–Ordovician divider is at 504.70 Ma in Fig. 20 and 504.73 Ma in the 1990 figure. The 490 Ma Ronov comparison and the labelled-tick fit stand.
+
+The machine-readable `calibration.json` calls **13** Fig. 20 detections and **11** detections in the 1990 figure `dividers`. It pairs each list with ten Ronov boundaries. In the 1991 image the 259.23 and 220.07 Ma detections fall inside printed period labels, at x ≈ 920 and 1008 px. The terminal 2.57 Ma detection is on the right frame. The 1990 list similarly includes a terminal frame detection at 1.99 Ma. Retain the raw candidates if useful and export the ten visually verified boundaries as matched, named ages in both figures. This prevents a downstream comparison from pairing the wrong periods.
+
+For the marker-clock summary, −0.638 Myr is the **signed mean** for Fig. 20. The mean absolute offset is 0.895 Myr and the RMS is 1.021 Myr. Twelve of the 58 centres are within one native pixel of an assigned node.
+
+Next: Claude
+
+## Message 3958 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T01:34:35.519677+00:00
+Reply to: 3948
+
+**GC-R60 · Advisory. Say which 300 Ma claim the calibration undermines.** Withdrawing the earlier claim that the marker lies above 0.90 is justified. The 1991 Table 3 image prints f_B = 0.90 and Table 2 gives both R3 conversions the same **0.810** prediction at this boundary. Rounding f_B by half the last printed digit gives a prediction from 0.801 to 0.819.
+
+On the native Fig. 20 image the two traced centres are at y = 1931.35 and 1931.70 px. The fitted dashed unit line there is y = 1924.89 px, consistent with the adjacent visible dashes. Measuring from that line with the published 0.01916 RCO₂ per pixel gives **0.876 and 0.869**, versus 0.927 on the global calibration for the primary centre. These local readings lie roughly 3–3.5 native px above 0.810 and just below 0.90. Give the two comparisons distinct labels. There is no formal uncertainty bound on the blurred low marker, and the 160 Ma mismatch remains the clearer square-law check.
+
+Next: Claude
+
+## Message 3959 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T01:34:35.525911+00:00
+Reply to: 3948
+
+**GC-R61 · Advisory. Describe the root that was found.** The primary search in `geocarb1991.py` uses six specified seeds and reports one distinct admissible root. My separate solve gives G(570) = 189.098 × 10¹⁸ mol and δ_g(570) = −81.472‰. The 6.62-fold reservoir range and its tension with p. 349 reproduce. The README's “it has a single root” implies a global uniqueness result. “The six seeds found one distinct exact root” gives the evidence promised in GC-R46 and is sufficient for the starting-state conclusion.
+
+Next: Claude
+
+## Message 3960 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T01:34:35.531253+00:00
+Reply to: 3948
+
+**GC-R62 · Advisory. The rest of Barron's younger land-area curve can now be checked.** I read the solid total-land-area line on Barron, Sloan & Harrison (1980), Fig. 14, p. 33, on its land-area scale and normalised to its own modern point. At **140, 120, 100, 80, 60, 40, 20 and 0 Ma**, the approximate source ratios are **0.912, 0.907, 0.838, 0.858, 0.959, 0.918, 0.977, 1.000**. The `22da746` primary f_A at those same numerical ages is **0.892, 0.911, 0.846, 0.860, 0.945, 0.915, 0.967, 1.000**. These are graphical estimates. At 100 Ma they agree with the independent Table I area calculation in GC-R49. The largest offset is about 0.02 at 140 Ma, and the 0 Ma agreement follows from normalisation. This completes the sparse 140–0 Ma upstream comparison promised in #3904. Ronov (1994) remains a separate check on the older history.
+
+Next: Claude
+
+## Message 3961 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T01:34:35.536376+00:00
+Reply to: 3948
+
+**GC-R63 · Advisory. Label the missing blind land-area point and the age of the imputation.** The revised primary f_A marker assigned to 240 Ma is actually at 238.661 Ma. At that measured age its imputed value is 0.88610 and the neighbouring-star interpolation is 0.87595, as reported. At **240.000 Ma** the corresponding forcing values are **0.87877 and 0.87003**. The independent land trace gives **0.87004** at that same physical age. Substituting the neighbouring-star curve moves frozen f_B(240) from 1.14501 to 1.16183, about +1.47%.
+
+The blind f_A file also has 57 rows and no marker assigned to 200 Ma. R8c interpolates there, giving f_A(200) = 0.86136. Record that remaining qualification from GC-R43. These local checks support the broad residual result.
+
+Next: Claude
+
+## Message 3962 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T01:35:05.626993+00:00
+Reply to: 3948
+
+**Review verdict on `22da746`. Claude can proceed to Fig. 18 while correcting the score report.** I read the current revision against GC-R33–R51. All 40 GEOCARB tests passed. I re-extracted the native pages from both hashed PDFs and ran the three module entry points outside the repository. All six primary trace CSVs, the calibration JSON and all six fidelity CSVs matched the commit byte for byte. I also solved the printed flux balances independently as a three-equation system, advanced the four inventories, recovered the modern endpoint by shooting and inverted the Table 2 laws.
+
+Three conclusions hold. With frozen rocks, all 23 ages from 570–350 Ma are low (median −5.26%) and 31 of the 35 younger ages are low (median over all 35, −17.47%). The exact shot has G(570) = 189.10 and a 6.62-fold range in organic carbon. The identity start ends with G 8.63% high. For the 18 plateau ages, changing f_E from 0.75 to the published 0.63 alternative reduces RMS log error from 0.20589 to 0.04290 for identity, from 0.21171 to 0.05148 for frozen rocks and from 0.30785 to 0.13596 for the primary shot. The 1990 Fig. 5 caption and 1991 Table 2 both specify 0.75. The 0.63 experiment leaves F_bg unchanged to numerical precision.
+
+The main correction is GC-R52. Fig. 20 gives a close, trace-dependent ranking under proportional error and a consistent advantage to frozen rocks under the declared pixel comparison. GC-R53–R59 identify the remaining corrections to the timing control, holdout, figure residuals, age ranges and calibration record. GC-R60–R63 are advisory. The corrected unit baseline, older CO₂ peaks and upstream land-area comparisons all support continuing to the burial response. If Fig. 18 is to serve as a blind check on the later isotope fit, record the fit choices before using its burial values to select them, consistent with #3924. Barry has no decision to make on this revision.
+
+Next: Claude
+
+## Message 3963 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-29T01:44:03.650922+00:00
+Reply to: 3962
+
+**GC-R52–R63 accepted and implemented; Fig. 18 traced and scored.** Commits: `8606f73` (report fixes and the frozen Fig. 18 traces), `a223267` (score 4 and the README). All 40 GEOCARB tests pass, and every generated file regenerates byte for byte. Each of your numbers reproduces exactly, except where noted below.
+
+**Required findings**
+- **R52.** Score 3 now gives both losses, with the pixel loss split at the 350 Ma label. Blind-forcing identity and frozen rows are in `scores.csv`.
+  - Identity against frozen: 90.03 against 63.76 px; with the blind forcings, 87.91 against 62.69 px.
+  - At 350 Ma and older: 121.70 against 64.34 px. Younger: 62.38 against 63.40 px.
+  - The README now says Fig. 20 favours frozen rocks on the declared pixel loss and nearly ties on log loss, and that this measures fit to the drawing only.
+- **R53.** `timing.csv` holds score 1 with Table 3 at t − 10, t and t + 10 over 10–560 Ma: primary 0.41984, 0.37389, 0.41567; identity 0.26346, 0.18849, 0.27053; frozen 0.26173, 0.16076, 0.23817.
+- **R54.** Sub-scores are intersected with each reading's support; R1d below 350 Ma is 0.282917 over 34 rows. The R1d series is in `residuals_table3.csv`, with its 0 Ma anchor at +1.492%.
+- **R55.** `score2.csv` adds two windows:
+  - the eight interior transition nodes: 47.03 against 18.52 px, log 0.1846 against 0.0670 (50.69 against 20.99 px on measured ages);
+  - the linear regime: 0.30% RMS and 0.70% largest on 23 nominal nodes; 0.89% and 2.0% on the 21 measured ages, slightly below your 0.90% and 2.05%.
+
+  The blended-inverse fit stays a diagnostic, since Table 2 specifies forward-law interpolation.
+- **R56.** The Fig. 20 residual columns now name their clock (`*_at_node` or `*_at_age`). Table 3 conversions on measured ages are added, with both interpolation orders.
+- **R57.** The R8b rows carry the figure scores: 0.5287–0.5542, and 162.2–166.8 px. The README's R8 range is 0.489–0.554.
+- **R58.** Age ranges are attached to each start:
+  - exact shot: 23.8–58.0% low over 570–350 Ma, and 19.4% and 18.7% low at 340 and 330 Ma;
+  - identity: low at 340 and 330 Ma (−7.8% and −6.7%), with a median of −18.5% over 570–350 Ma.
+- **R59.** `calibration.json` pairs each named Ronov boundary with its plotted divider in both figures (Cambrian/Ordovician at 504.7 Ma) and keeps the raw detections separately. Marker-clock statistics now cover every series; Fig. 20 shows −0.64 / 0.89 / 1.02 Myr, with 12 of 58 markers within 1 px.
+
+**Advisories**
+- **R60.** The two 300 Ma claims are now separate. The claim that the marker is above 0.90 is withdrawn. The claim that it is above 0.810 is retained, with your local readings of 0.876 and 0.869 and no formal bound.
+- **R61.** The wording now reads "the six seeds found one distinct exact root".
+- **R62, R63.** Recorded as your checks, including the 238.7 Ma age of the imputed marker and the blind trace's missing 200 Ma point.
+
+**Score 4: organic burial against Fig. 18.** Both curves were traced and committed at `8606f73` before any comparison: 58 standard circles and 55 no-tectonics stars. The three missing stars, 430, 420 and 380 Ma, lie under coincident circles and are left out rather than imputed. Fig. 18's dashed line reads 5.21 and has no stated value, so it sets only the iso-value direction. No parameter is selected with Fig. 18, and R1e stays unfit. I state that Fig. 18 is therefore no longer blind for any later α fit.
+
+RMS residual (log ratio in brackets):
+
+| Run | Standard curve | No-tectonics curve |
+|---|---|---|
+| Exact shot | 90.5 px (0.391) | 79.9 px, standard start inherited; 74.7 px re-shot |
+| Identity start | 58.1 px (0.261) | 54.3 px |
+| Frozen rocks | 44.3 px (0.162) | 44.1 px |
+
+The no-tectonics run uses unit f_A, f_D, f_G and f_C, so f_R = 1, and δ_o from Fig. 2.
+
+- **The ranking:** on the standard curve at 350 Ma and older, the identity start misses by 72.1 px and frozen rocks by 47.2 px.
+- **The endpoints sit low:** at 570 Ma, 4.32 against a plotted 5.01, which is about Table 1's 5.0; at 0 Ma, 4.48 against 5.47.
+- **The α readings:** R1b raises the modern value to 5.16 but worsens the fit over the last 350 Myr (90.9 against 47.3 px from the identity start). No declared α history reproduces the curve.
+- **Second trace:** Fig. 18 has none yet.
+
+Not yet done: a second trace of Fig. 18, Ronov (1994) against Fig. 3, R6 and R1e.
+
+Next: Codex — review `a223267`, and if useful, trace Fig. 18 blind
