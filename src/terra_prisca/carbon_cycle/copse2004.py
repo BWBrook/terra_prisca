@@ -78,6 +78,8 @@ class Reading:
     isotopes: str = "steady"        # R8: "steady" or "sources"
     nfix: str = "printed"           # R9: "printed" squared at any sign, or "clipped"
     db_cap: bool = False            # R10: cap Delta_B at 33 permil
+    w_plateau: str = "drawn"        # R12: "drawn" (0.744 in Fig. 2) or "text" (0.75, p. 404)
+    b_today: str = "printed"        # R13: "printed" eq. (1), B(0) = 0.997, or "rescaled" to 1 today
     # Table 3 runs
     vci: bool = False               # run 2: eq. (33)
     oxidw_o2: bool = True           # run 3 sets False: eq. (22) and pyrw without sqrt(o)
@@ -93,7 +95,8 @@ class Reading:
     def __post_init__(self):
         allowed = {"anox": ("printed", "quotient"), "t_amend": ("offset", "atm", "s0", "greenhouse"),
                    "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
-                   "isotopes": ("steady", "sources"), "nfix": ("printed", "clipped")}
+                   "isotopes": ("steady", "sources"), "nfix": ("printed", "clipped"),
+                   "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled")}
         for k, ok in allowed.items():
             if getattr(self, k) not in ok:
                 raise ValueError(f"{k}={getattr(self, k)!r}; expected one of {ok}")
@@ -217,11 +220,15 @@ def cpland(age: float, r: Reading = FAITHFUL) -> float:
 
 
 R7_STEP = (359.2, 359.2 - 1e-9, 251.0 + 1e-9, 251.0)
+W_PLATEAU = 0.744  # Fig. 2, W from 300 to 110 Ma as drawn (R12)
 
 
 def forcings(age: float, r: Reading = FAITHFUL, sun_age: float | None = None) -> dict[str, float]:
     f = {k: forcing_value(k, age) for k in ("D", "U", "E", "W")}
-    f["B"] = b_forcing(age)
+    if r.w_plateau == "text":
+        w = f["W"]
+        f["W"] = w * 0.75 / W_PLATEAU if w <= W_PLATEAU else 0.75 + (w - W_PLATEAU) * 0.25 / (1.0 - W_PLATEAU)
+    f["B"] = b_forcing(age) / (b_forcing(0.0) if r.b_today == "rescaled" else 1.0)
     f["I"] = solar(age if sun_age is None else sun_age)
     f["CPland"] = cpland(age, r)
     for k, v in r.forcing_override:

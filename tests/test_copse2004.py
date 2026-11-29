@@ -124,3 +124,12 @@ def test_present_state_holds_under_present_forcing():
     sol = solve_ivp(lambda t, y: m.derivatives(y, f)[0], (0, 100.0), x0, method="Radau", rtol=1e-9, atol=1e-12)
     drift = np.abs(sol.y[:10, -1] - 1.0)
     assert drift.max() < 0.01, dict(zip(m.RESERVOIRS, drift.round(5)))
+
+
+def test_w_plateau_and_b_today_readings():
+    text = replace(m.FAITHFUL, w_plateau="text")
+    assert abs(m.forcings(200.0)["W"] - 0.744) < 0.003
+    assert abs(m.forcings(200.0, text)["W"] - 0.75 * m.forcings(200.0)["W"] / m.W_PLATEAU) < 1e-12
+    assert m.forcings(0.0, text)["W"] == 1.0 and m.forcings(500.0, text)["W"] == m.forcings(500.0)["W"]
+    rescaled = replace(m.FAITHFUL, b_today="rescaled")
+    assert abs(m.forcings(0.0, rescaled)["B"] - 1.0) < 1e-12 and m.forcings(400.0, rescaled)["B"] > 0.75
