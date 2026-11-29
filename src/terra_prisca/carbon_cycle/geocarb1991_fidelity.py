@@ -355,6 +355,64 @@ def residual_tables(runs: dict) -> tuple[list[str], list[str]]:
     return t_lines, f_lines
 
 
+FIG18_PX = per_px("fig18_F_bg_standard")
+
+
+def no_tectonics(F: g.Forcings) -> g.Forcings:
+    """Fig. 18's second run: f_A = f_D = f_G = 1 (so f_R = 1), delta_o from Fig. 2."""
+    one = lambda a: 1.0  # noqa: E731
+    return g.Forcings(f_A=one, f_D=one, f_G=one, delta_o=F.delta_o)
+
+
+def fig18_rows() -> tuple[list[dict], list[str]]:
+    """Score 4: model organic burial F_bg against Fig. 18's two curves.
+
+    F_bg depends on the rock state and the isotopes but not on f_E or the
+    CO2 law, so it tests the reservoir dynamics apart from those readings.
+    No parameter is selected with it.
+    """
+    F, R = forcings(), g.Readings()
+    std = g.shoot(F, R).start
+    Fn, Rn = no_tectonics(F), replace(R, f_C="unit")
+    shot_n = g.shoot(Fn, Rn)
+    cases = [("standard", "primary", "standard shot", g.run(F, R, std)),
+             ("standard", "identity start", "identity", g.run(F, R, g.IDENTITY_START)),
+             ("standard", "rocks frozen", "Table 1", g.table1_control(F, R)),
+             *[("standard", f"{lab}", start, g.run(F, replace(R, alpha=al), s0))
+               for al, lab0 in (("R1b", "R1b alpha 21.8"), ("R1c", "R1c alpha 30.0"), ("R1d", "R1d alpha ramp"))
+               for start, s0, lab in (("standard", std, lab0), ("identity", g.IDENTITY_START, lab0 + ", identity start"))],
+             ("no_tectonics", "standard start inherited", "standard", g.run(Fn, Rn, std)),
+             ("no_tectonics", "re-shot", "re-shot", g.run(Fn, Rn, shot_n.start) if shot_n.ok else None),
+             ("no_tectonics", "identity start", "identity", g.run(Fn, Rn, g.IDENTITY_START)),
+             ("no_tectonics", "rocks frozen", "Table 1", g.table1_control(Fn, Rn))]
+    out, models = [], {}
+    for curve, label, start, r in cases:
+        rows = read_trace(f"fig18_F_bg_{curve}")
+        a = np.array([float(x["age_Ma"]) for x in rows])
+        v = np.array([float(x["value"]) for x in rows])
+        n = np.array([int(x["node_Ma"]) for x in rows])
+        keep = (a >= 0) & (a <= 570)
+        base = {"curve": curve, "run": label, "start": start, "n": int(keep.sum()),
+                "excluded": " ".join(str(x) for x in n[~keep])}
+        if r is None or r.failures():
+            out.append(base | {"status": "failed"})
+            continue
+        m = np.interp(a[keep], r.ages[::-1], r.series("F_bg")[::-1])
+        old = n[keep] >= 350
+        models[(curve, label)] = (n, a, v, keep, m)
+        out.append(base | {"status": "ok", "rms_px": rms_px(m, v[keep], FIG18_PX),
+                           "rms_px_ge350": rms_px(m[old], v[keep][old], FIG18_PX),
+                           "rms_px_lt350": rms_px(m[~old], v[keep][~old], FIG18_PX),
+                           "rms_log": rms_log(m, v[keep]),
+                           "model_F_bg_570": r.series("F_bg")[0], "model_F_bg_0": r.series("F_bg")[-1],
+                           "figure_first": v[np.argmax(a)], "figure_last": v[np.argmin(a)]})
+    lines = ["curve,run,node_Ma,age_Ma,fig18,model_F_bg_at_age,px"]
+    for (curve, label), (n, a, v, keep, m) in models.items():
+        for nn, aa, vv, mm in zip(n[keep], a[keep], v[keep], m):
+            lines.append(f"{curve},{label},{nn},{aa:.3f},{vv:.4f},{mm:.4f},{(mm - vv) / FIG18_PX:+.2f}")
+    return out, lines
+
+
 def _csv(rows: list[dict], path: Path) -> None:
     cols = list(dict.fromkeys(k for r in rows for k in r))
 
@@ -371,6 +429,9 @@ def write_all(out: Path = OUT) -> None:
     _csv(rows, out / "scores.csv")
     _csv(score2_rows(), out / "score2.csv")
     _csv(timing_rows(runs), out / "timing.csv")
+    s4, lines = fig18_rows()
+    _csv(s4, out / "score4_fig18.csv")
+    (out / "residuals_fig18.csv").write_text("\n".join(lines) + "\n", newline="\n")
     t_lines, f_lines = residual_tables(runs)
     (out / "residuals_table3.csv").write_text("\n".join(t_lines) + "\n", newline="\n")
     (out / "residuals_fig20.csv").write_text("\n".join(f_lines) + "\n", newline="\n")
