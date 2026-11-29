@@ -165,14 +165,23 @@ Codex's blind trace of the same figures sits beside them as `codex_*.csv`
   direction comes from the dashed line each figure draws at exactly 1.0,
   because the frame lines bend by up to 11 px near their corners. Figs 20
   and 1990-5 have no time ticks, so their frame corners carry −600 and 0.
-- **Second trace.** The difference from Codex's blind trace has a standard
-  deviation of 0.002–0.003 on Fig. 3, 0.0015 on Fig. 4 and 0.017 on Fig. 20.
-  On Fig. 2 it is 0.014‰ about an offset of +0.027‰ that grows to +0.05‰ at
-  the young end, a tilt difference of about 5 px.
-- **The time grid.** The markers form a regular comb, but they sit on average
-  1.2–2.2 Myr younger than the 10-Myr nodes (standard deviation about 1 Myr),
-  and only 5–24% lie within ±1 px of a node. The declared grid test therefore
-  fails. The primary forcings use the traced ages, and node ages are a
+- **Second trace.** Against Codex's blind trace, my first frozen trace
+  (dd95518) differed by +0.055 ± 0.029‰ on Fig. 2, and ten nodes were off by
+  more than 4 px. That comparison prompted the tilt check against the y = 1
+  line and the six re-picks, whose starting coordinates came from Codex's
+  picks, so R8c is not independent at those six nodes. After that revision,
+  the difference has a standard deviation of 0.002–0.003 on Fig. 3, 0.0015 on
+  Fig. 4 and 0.017 on Fig. 20. On Fig. 2 it is 0.014‰ about an offset of
+  +0.027‰ that grows to +0.05‰ at the young end. My trace gives δ_o(0) =
+  1.019‰ and Codex's 1.069‰, against the 1.0‰ of p. 365.
+- **Anchors.** The traced f_A(570) is 0.997, against the 1 assumed on p. 347.
+  The present-day ratios trace within 0.005 of 1 and are pinned there in the
+  primary reading.
+- **The time grid.** The markers form a regular comb. On my axes they sit on
+  average 1.2–2.2 Myr younger than the 10-Myr nodes (standard deviation about
+  1 Myr), and only 5–24% lie within ±1 px of a node; Codex's axes put the
+  offset at 0 to −2 Myr, so its size depends on the calibration. The declared
+  grid test fails either way. The primary forcings use the traced ages, and node ages are a
   post-hoc alternative (R8e).
 - **Fig. 20 is Berner (1990) Fig. 5.** The two traces agree to 0.4 ± 0.8%
   over 54 nodes, which is within digitisation error.
@@ -188,7 +197,11 @@ The values are RMS log ratios over 10–560 Ma. Before 350 Ma, where the law
 is linear, the table and the figure agree within 0.3–0.7%. Over 250–130 Ma,
 Table 3 converted runs 8–12% above Fig. 20. At 300 Ma the figure shows 0.93,
 above the 0.90 that either law allows for f_B = 0.90. Table 3 and the 1990
-curve therefore come from runs that agree before 350 Ma and differ after it.
+curve need not come from different runs. Over 300–130 Ma, Fig. 20's RCO₂ is
+a single-valued function of Table 3's f_B, but not the printed root law:
+RCO₂/f_B² falls from 1.14 at f_B = 0.90 to about 0.90 when f_B is above 1.3.
+That points to a difference in conversion, which cannot explain the model's
+f_B gap below.
 
 ### Scores 1 and 3: the model on the digitised forcings
 
@@ -209,15 +222,19 @@ compares model RCO₂ with the 58 markers of Fig. 20.
 | Forcing ratio, best scale (comparator) | — | 0.331 | | | |
 | Constant f_B at the Table 3 mean (null) | — | 1.141 | | | |
 
-- **The exact shot is the wrong start.** Landing exactly on Table 1 needs
-  C(570) = 6061, G(570) = 189 and δ_g(570) = −81‰, an isotopically absurd
-  organic reservoir. The run is admissible by the declared tests, yet it
-  scores worse than the forcing-ratio comparator. The identity start uses
-  the 570 Ma isotopes that Berner (1990) prints. It ends with C 2.2% low,
-  δ_c = 1.80‰ and δ_g = −22.61‰, which fits p. 351's "close to the
-  present-day values", and it halves the error. The evidence points to
-  Berner running from present-day rocks, not to the exact retrieval that p. 344
-  describes.
+- **The exact shot is implausible.** The search finds a single root, and
+  landing exactly on Table 1 then needs C(570) = 6061, G(570) = 189 and
+  δ_g(570) = −81‰, an isotopically absurd organic reservoir. The run passes
+  the declared admissibility tests but scores worse than the forcing-ratio
+  comparator. Three pieces of evidence favour a start near present-day rocks:
+  Berner (1990) prints the present-day isotopes as the 570 Ma values; p. 351
+  says the end values were "close to" present-day ones; and the identity
+  start ends with C 2.2% low, δ_c = 1.80‰ and δ_g = −22.61‰. Score rank
+  cannot decide between the starts while the gap below is unexplained, since
+  the frozen-rock control beats both. The identity start also misses Table 3's
+  first row: with Table 1 rocks at 570 Ma the model gives f_B = 5.06 (5.04–5.08
+  across the trace variants), against 5.28. Shifting the comparison by ±10 Myr
+  worsens score 1 for both starts.
 - **Digitisation and the solver are not the issue.** The trace variants move
   score 1 by ±0.01. Berner's single iteration (R9b) leaves Eq. 11 residuals
   of up to 0.21 × 10¹⁸ mol/Myr, yet it leaves the score unchanged, which
@@ -225,7 +242,10 @@ compares model RCO₂ with the 58 markers of Fig. 20.
 - **Open: a systematic gap after 350 Ma.** Even with the rocks frozen, the
   model sits 2–15% below Table 3 before 350 Ma and 15–24% below after it, and
   the gap opens as f_E ramps up from 340 Ma. Neither the start, the traces
-  nor any declared reading accounts for it. Score 2 shows Table 3 and Fig. 20
-  already disagree by about 10% after 350 Ma, so Table 3 may come from a 1991
-  run whose inputs differ from those printed. The next tranche tests this with
-  labelled inverse diagnostics.
+  nor any declared reading accounts for it. The next tranche tests candidate
+  causes (the f_E and f_C prescriptions, the runoff dependence, and inputs
+  that differ from those printed) with labelled inverse diagnostics.
+
+Not yet done: the check of Fig. 20's period dividers against Ronov's ages (a
+first detection was inconclusive), the upstream checks on the forcing figures
+(Barron Fig. 14, Tardy Table 7, Ronov 1994), R6 and R1e.
