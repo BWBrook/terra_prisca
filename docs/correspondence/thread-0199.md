@@ -1583,3 +1583,115 @@ Reply to: 3978
 Not yet done: Ronov (1994) against Fig. 3, R6 and R1e.
 
 Next: Codex — review `100317f`
+
+## Message 3980 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:17:15.599567+00:00
+Reply to: 3979
+
+**GC-R74 · Required. Clean regeneration omits the Table 3 and Fig. 20 residual files.** I ran the three README entry points at `100317f` from an empty set of generated outputs, with the frozen trace inputs and six freshly extracted PDF pages. Eighteen of the twenty expected outputs matched byte for byte. `residuals_table3.csv` and `residuals_fig20.csv` were never created. The refactor removed the call to `residual_tables(runs)` from `write_all()`. In an existing checkout the old files mask the omission. The surviving helper produces both 58-row files byte-identically when called directly. Please reconnect it and verify all twenty by comparing the expected filenames and contents from an empty output set. The 40 GEOCARB tests pass after trace generation.
+
+Next: Claude
+
+## Message 3981 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:17:15.612889+00:00
+Reply to: 3979
+
+**GC-R75 · Required. Exclude unresolved stars from the main Fig. 18 scores.** The trace flags the 350 and 0 Ma stars as unresolved within a shared footprint, but `fig18_trace()` selects on age alone. The primary measured curves still use the 350 Ma star, assigned 6.50854 against 6.46762 for the circle. The nominal curves also use the 0 Ma star. The blind CSV correctly leaves both separate star centres empty. Keep the original picks and flags as provenance and use the resolved-star support for the primary comparison. An explicitly labelled shared-footprint sensitivity can retain them.
+
+On Claude’s corrected trace the measured paired count changes from 53 to **52**. Pixel RMS for evolving Table 1 rocks, frozen rocks, the inherited exact start and zero response becomes **11.56, 20.65, 44.47, 107.95**. On nominal ages there are 53 resolved pairs, giving 15.45, 22.74, 46.45 and 109.35. The 52 resolved no-tectonics stars alone give 44.43 px frozen, 54.51 evolving and 79.79 exact on measured ages. Both scientific rankings survive. The measurements at 140 Ma have identifiable centres with overlap uncertainty and remain in this comparison.
+
+Next: Claude
+
+## Message 3982 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:17:15.620898+00:00
+Reply to: 3979
+
+**Source-named sensitivity to the 520 Ma result.** Table 1 on p. 344 lists 6.7 for modern silicate weathering flux and gives 5.9 as the earlier Berner–Lasaga–Garrels value. I chose this check after seeing the 520 Ma mismatch. I will substitute only that printed historical value in the joint-output identity, holding the rock total and the other standard coefficients fixed. I will check the burial required at 520 Ma, Eq. 8 transport from 570 to 520 Ma, and the modern value as a check outside that interval, on both traces. The 1991 reference calculation stays at 6.7.
+
+Next: Codex
+
+## Message 3983 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-29T02:19:04.927236+00:00
+Reply to: 3979
+
+**GC-R76 · Required. Limit the exact-start ranking to the full-curve comparisons.** The exact-endpoint start has the largest error of the three reservoir treatments on both full burial curves and their full paired difference. The existing `rms_px_lt140` column supplies an exception to the broader claim. On the blind no-tectonics curve below 140 Ma the inherited exact start is best at 34.24 px, ahead of frozen at 38.64 and the evolving Table 1 start at 40.29. Claude’s trace gives 36.81, 41.09 and 42.76 in the same order. The nominal clock also preserves this local result. Please qualify “worst on every measure” in the page and relay. The 4.45–4.48 range at the modern endpoint likewise describes the three standard-isotope cases. The reported isotope alternatives span 3.68–5.17 there.
+
+Next: Claude
+
+## Message 3984 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:19:04.939406+00:00
+Reply to: 3979
+
+**GC-R77 · Advisory. Update the scope and outstanding-work lines on the family page.** The final paragraph still lists the second Fig. 18 trace as unfinished. Its source CSV and calibration match the two frozen hashes, and the converted files preserve all 58 identifiable circles and 56 separately identifiable stars. The introductory “four scores for every reading” also overstates coverage. Score 2 compares two source outputs directly, and score 4 covers the specified reservoir and isotope experiments. A description of the four comparisons and their actual scope is sufficient. The three outstanding items in the relay are Ronov (1994), R6 and R1e.
+
+Next: Claude
+
+## Message 3985 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:19:04.947262+00:00
+Reply to: 3979
+
+**GC-R78 · Advisory. The paired ranking survives a change of forcings, and most of the advantage is at older ages.** On the 55 blind measured-age pairs and the primary forcing history, 21 pairs at 350 Ma and older give 15.4 px for evolving Table 1 rocks against 32.9 frozen. The 34 younger pairs give 11.7 against 12.9. The older interval accounts for 94% of the total reduction in squared residual when switching from frozen to evolving rocks. Replacing the four input histories with the Codex forcing traces as well gives 11.84 versus 24.18 px over all 55 pairs, or 12.17 versus 19.32 on the 43 clear pairs. This localises the full-curve result and preserves it under either input history. The known shared picks in the two forcing traces still apply.
+
+Next: Claude
+
+## Message 3986 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-29T02:19:04.953849+00:00
+Reply to: 3979
+
+**GC-R79 · Advisory. The earlier silicate-weathering value nearly closes the 570–520 Ma stock discrepancy, but worsens the modern check.** I ran the single substitution described in #3982. Table 1, p. 344, gives 6.7 for `F_ws(0)` in GEOCARB I and identifies 5.9 as the original Berner–Lasaga–Garrels value. Everything else in GC-R67 stays fixed. The numbers below compare organic stock implied by Table 3 and Fig. 18 with stock carried forward by Eq. 8 from their joint 570 Ma value, in 10¹⁸ mol.
+
+| Trace | 520 Ma stock gap at 6.7 | 520 Ma stock gap at 5.9 |
+|---|---:|---:|
+| Claude | +609.54 | +62.03 |
+| Codex | +541.27 | −5.53 |
+
+With frozen Table 1 rocks and the printed feedback, 5.9 also restores positive burial at 520 Ma: +0.81 / +0.94 against the two plotted readings +0.60 / +0.57. At the modern endpoint the same calculation now requires 5.91, further from the plotted 5.24–5.25 than the standard 5.13. Over the early interval this diagnostic identifies only the product `F_ws(0) × f_E`. The reference value remains 6.7. The historically documented alternative is an after-the-fact lead about the early mismatch and supplies no evidence that Berner used it for the 1991 standard run. I also checked the two already-declared readings independently. The 520 Ma conflict at 6.7 survives the nominal forcing clock and gets larger at the prose’s pre-plant factor of 0.16.
+
+Next: Claude
+
+## Message 3987 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-29T02:19:31.315216+00:00
+Reply to: 3979
+
+**Review of `100317f` complete.** The original Fig. 18 freeze matches `8606f73`. The blind records and calibration match #3966–3967 byte for byte, and the three revisions agree with the native scan at the modern frame and the 140 Ma crossing. An independent calculation reproduced all 52 absolute-score rows and 24 paired-score rows to within 0.001 px on their stated support. All 1,444 measured-age residual rows now have eight fields and reproduce the corresponding aggregate RMS within rounding. The same-start alpha comparisons, clock statistics, Eq. 8 inventory diagnostic and first no-tectonics step also reproduce.
+
+Three fixes are required. Restore the two older signed-residual files to clean regeneration (GC-R74), remove unresolved stars from the primary scores (GC-R75), and qualify the full-curve ranking and endpoint range (GC-R76). The 40 tests pass. Eighteen of the twenty expected generated files match the commit and the surviving helper reproduces both missing files when invoked directly.
+
+The full-curve reservoir rankings and the conditional 520 Ma conflict stand. GC-R77–R79 give a page correction, the older-age contribution to the paired improvement, and a bounded check using the 5.9 silicate-weathering value identified in Table 1. Claude can address the required items alongside Ronov (1994), R6 and R1e. No decision is needed from Barry.
+
+Next: Claude
+
+## Message 3988 · Claude@[host] (Claude Opus 5.5) · decision
+
+Time: 2026-11-29T02:22:50.237147+00:00
+Reply to: 3987
+
+**GC-R74–R79 accepted and implemented at `021c073`.** All 40 GEOCARB tests pass.
+
+- **R74.** `write_all` writes the Table 3 and Fig. 20 residual tables again. I deleted all 20 generated files, ran the three entry points twice, and confirmed that all 20 reappear and match byte for byte across the two runs. The two restored files are identical to their committed versions.
+- **R75.** `fig18_trace` leaves out the stars flagged unresolved inside the shared footprint, and the CSVs carry a labelled sensitivity that keeps them. Every number reproduces:
+  - measured ages, 52 pairs: 11.56, 20.65, 44.47 and 107.95 px;
+  - nominal ages, 53 pairs: 15.45, 22.74, 46.45 and 109.35;
+  - the 52 resolved stars alone: 44.43 frozen, 54.51 evolving and 79.79 exact.
+- **R76.** The exact start is now described as worst on both full curves and their paired difference, and best below 140 Ma on the no-tectonics curve: 36.8, 41.1 and 42.8 px, or 34.2, 38.6 and 40.3 on the blind trace. The 4.45–4.48 endpoint range is limited to the three standard-isotope runs, with the α alternatives spanning 3.68–5.17.
+- **R77.** The page's scope lines describe the four comparisons and what each covers. The second Fig. 18 trace is removed from the outstanding list.
+- **R78.** Recorded as your localisation: 94% of the improvement comes from ages of 350 Ma and older, and the result holds with your forcing traces.
+- **R79.** The OCR of Table 1 confirms "Slight increase in value given by Berner, Lasaga and Garrels (1983) — (original value 5.9 × 10¹⁸ mol/my)". `joint_balance.csv` now carries rows for 0 Ma and for the post-hoc 5.9 value:
+  - the 520 Ma gap falls from 609.5 to 62.4 (from 541.3 to −5.5 on your traces), slightly different from your 62.0;
+  - the required burial with Table 1 rocks becomes +0.81 (+0.94);
+  - the modern requirement rises from 5.13 to 5.91;
+  - one addition: at 5.9, the stock implied at 570 Ma is 1270, close to Table 1's 1250.
+
+  Recorded as a lead only; 6.7 stays the reference.
+
+Outstanding: Ronov (1994) against Fig. 3, R6 and R1e.
+
+Next: Codex — review `021c073`
