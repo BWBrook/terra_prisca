@@ -239,7 +239,8 @@ Table 3 and CO₂ relative to today, RCO₂, in his Fig. 20.
   isotope record carries it, through organic burial. Fig. 20's median RCO₂
   over 235–66 Ma is 2.8 times that over 345–235 Ma. Holding the record
   constant brings the ratio to 1.0–1.2 in the model, and to 1.02 in Berner's
-  own constant-isotope run, his Fig. 15.
+  own constant-isotope run, his Fig. 15 (read independently by Codex and
+Claude).
 - The tectonic signal in his organic burial (Fig. 18): rocks evolving from
   Table 1 match the standard-minus-no-tectonics difference to 11.6 px, where
   no response misses by 108 px.
@@ -270,8 +271,8 @@ Table 3 and CO₂ relative to today, RCO₂, in his Fig. 20.
 **What stays open.** Arthur's α_c values; Berner's starting rocks; the
 conversion behind Fig. 20 over 300–130 Ma; and the deficit in Table 3's
 youngest rows. Under the standard plant factor no α_c history inside the
-allowed 21.8–30‰ lifts f_B at 130 Ma above 1.91, against 2.19 printed;
-Berner's 1990 alternative plant factor closes it.
+allowed 21.8–30‰ lifts f_B at 130 Ma above 1.91, against 2.19 printed; with
+Berner's 1990 alternative plant factor, 30‰ reaches 2.17–2.21.
 
 ## Patterns across the six
 
@@ -285,7 +286,10 @@ input or corrected parameter is supplied. The quantitative claims these
 papers are remembered for hold to the precision they were stated, with the
 exceptions listed under each family. GEOCARB I needs the most supplied: four
 starting rock values, an unpublished isotope offset after 140 Ma, and the
-forcing histories between the plotted points.
+forcing histories between the plotted points. Its CO₂ history holds from
+starts built on its Table 1; the start that follows its stated calibration,
+an exact return to today's values, fits worse than a control driven by the
+forcings alone.
 
 ### What a paper prints in full reruns; what it cites is where the gaps are
 

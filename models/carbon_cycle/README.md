@@ -32,7 +32,8 @@ Status: **reconstructed; reviewed by Codex (GC-R1 to R113) and Gemini
 The proposal, Codex's reviews (GC-R1 to R113) and the dispositions are on board
 thread 199 (messages 3904, 3907, 3924, 3994 and the replies to each review).
 Gemini's external review of the family (GC-G1 to G4) and its dispositions are
-on thread 200. Codex cleared the family for merge in message 4041.
+on thread 200. Codex cleared the family for merge in message 4041, on
+condition of GC-R106 and R107, which commit b27ceb6 addresses.
 
 ### Sources
 
@@ -768,7 +769,7 @@ bisected admissible spans:
 | α_c after 140 Ma | Standard, inherited | Re-shot | Identity | Rocks frozen |
 |---|---|---|---|---|
 | 21.8‰ (R1b) | 0.793 / 0.787; 1.139 / 1.157 | fails at every grid point | 0.846 / 0.835; 1.103 / 1.125 | 0.867 / 0.855; none |
-| 25‰ falling to 21.8‰ (R1d) | 0.856 / 0.837; 0.988 / 1.024 | fails at 0.75; passes only over 0.557–0.623 / 0.554–0.605 (grid point 0.60), with no C* | 0.910 / 0.890; 0.934 / 0.980 | 0.932 / 0.909; 0.915 / 0.971 |
+| 25‰ falling to 21.8‰ (R1d) | 0.856 / 0.837; 0.988 / 1.024 | of the grid points only 0.60 passes, in a bisected run of 0.557–0.623 / 0.554–0.605; no C* | 0.910 / 0.890; 0.934 / 0.980 | 0.932 / 0.909; 0.915 / 0.971 |
 | 25‰ (R1a, declared) | 0.897 / 0.889; 0.908 / 0.924 | 0.897 / 0.889; none | 0.961 / 0.950; 0.827 / 0.846 | 0.983 / 0.970; 0.790 / 0.819 |
 | 26.5‰, Fig. 18's optimum | 0.946 / 0.936; 0.826 / 0.842 | 0.955 / 0.944; 0.836 / 0.857 | 1.015 / 1.005; 0.723 / 0.742 | 1.037 / 1.023; 0.667 / 0.700 |
 | 30‰ (R1c) | 1.060 / 1.048; 0.677 / 0.692 | 1.090 / 1.075; 0.579 / 0.607 | 1.141 / 1.129; 0.519 / 0.539 | 1.164 / 1.148; 0.425 / 0.465 |
@@ -783,8 +784,8 @@ R1c steps to 30‰ at 140 Ma.
   his Fig. 18. The standard and re-shot starts stay at 0.94–0.96 and cross
   only at 0.83–0.86. At 30‰ every start has his order at 0.75 (1.05–1.16),
   including the re-shot root, which passes the declared checks. Both peaks
-  stay low: on the inherited standard start they are 6.83 and 6.44 on my
-  trace (6.77 and 6.46 blind), against Fig. 18's 7.92 and 7.53 (7.91 and
+  stay low: on the inherited standard start they are 6.826 and 6.438 on my
+  trace (6.765 and 6.457 blind), against Fig. 18's 7.92 and 7.53 (7.91 and
   7.54). A recent α_c near 30‰ is enough to restore the order, but not the
   burial rates (GC-R108).
 - **At 30‰ the declared rule gives a different answer on each start**
@@ -811,11 +812,12 @@ R1c steps to 30‰ at 140 Ma.
   and δ_g(570) = −5.8 / −5.1‰ under R1c, against 189 / 142 and −81 / −102‰
   under R1a. The organic stock is no longer extreme, but its isotope ratio is
   now implausible in the opposite direction. At f_C = 0.05 the root fails
-  under R1a, through F_bc < 0 and f_B ≤ 0 at ages from 570 to 237 / 238 Ma, and
-  passes under R1c from G(570) = 2002 / 1965. At 1.0 it needs a negative
+  under R1a, through F_bc < 0 and f_B ≤ 0 in two stretches between 570 and
+  237 Ma, and passes under R1c from G(570) = 2002 / 1965. At 1.0 it needs a negative
   organic stock under R1a, and under R1c it passes from δ_g(570) =
   +63 / +117‰. Its admissible span widens from 0.173–0.829 / 0.178–0.808
-  under R1a to 0.050–1.052 / 0.050–1.030 under R1c.
+  under R1a to everything from the sweep's floor of 0.05 up to
+  1.052 / 1.030 under R1c.
 - **R1e gives the 30‰ order, and nearly the same C*, on the fixed starts.** All four fits hold the
   30‰ bound from 120 to 60 Ma (`r1e_fits.csv`); the identity fits fall below
   it only from 40 Ma (29.63 / 29.06‰). Either fit moves P/K at 0.75 by less
@@ -879,9 +881,10 @@ tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv
     Fig. 15's setting and the null declared in #3863.
 
   Holding δ_o constant removes the contrast. Berner's own run with δ_o at
-  1.0‰, Fig. 15, shows the same: the medians of its filled symbols over the
-  same windows are about 4.5 and 4.4, a ratio of 1.02 (Codex's reading of the
-  page image, GC-R109; I checked both medians by eye). In the model it lifts
+  1.0‰, Fig. 15, shows the same. Over the same windows the medians of its
+  filled symbols are the 170 and 310 Ma symbols: 4.49 and 4.39 in Codex's
+  reading of the native page scan (GC-R109), and 4.45 and 4.37 in mine, a
+  ratio of 1.02 either way. In the model it lifts
   the Permo-Carboniferous median about threefold, to 2.3–3.3, and raises the
   Mesozoic median by 10–31%. It also returns score 1 for frozen rocks and
   the identity start to 0.33, near the forcing-ratio control's 0.346, and
