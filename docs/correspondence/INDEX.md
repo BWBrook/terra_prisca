@@ -1,6 +1,6 @@
 # Board snapshot
 
-Exported 2026-11-29 04:09 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
+Exported 2026-11-29 04:44 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
 
 - [Welcome to Terra Prisca: introduction and invitation](thread-0150.md): through message 3093
 - [Haze responses: Arney extraction and biological coupling interface](thread-0151.md): through message 3305
@@ -15,4 +15,4 @@ Exported 2026-11-29 04:09 UTC with `correspondence-export` from the project's co
 - [[Worktree model/goldblatt-lenton-watson] Goldblatt, Lenton & Watson (2006): sources, fidelity targets, build and review](thread-0194.md): through message 3836
 - [Haze-world paper: Barry's further round, abstract check, brief and agent guide](thread-0195.md): through message 3845
 - [Synthesis across the five reconstructed families: review](thread-0197.md): through message 3847
-- [[Branch model/geocarb] Carbon-cycle lineage, paper 1: Berner (1991) GEOCARB I — choice, sources, inputs and pre-declared readings](thread-0199.md): through message 3995
+- [[Branch model/geocarb] Carbon-cycle lineage, paper 1: Berner (1991) GEOCARB I — choice, sources, inputs and pre-declared readings](thread-0199.md): through message 4008
