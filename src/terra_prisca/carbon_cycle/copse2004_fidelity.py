@@ -32,6 +32,11 @@ before it. The comparison uses the paper alone; no later implementation has been
 * Physical domain. The only domain frozen is that no reservoir is exhausted (below 1e-6 of its present
   size); a run that leaves it stops and is scored only before.
 * Temperature anomalies are taken against the run's own value at 0 Ma (CP-R9).
+
+The cases are pinned to the defaults at the freeze (``FROZEN``, R1(a)'s printed product), so the frozen
+scores regenerate unchanged after the reconstruction default moved to R1(b) (CP-R24, CP-R40). The only
+change since the freeze is to the source pages of 13 printed checks (CP-R37). Post-freeze diagnostics
+are in ``copse2004_supplement``.
 """
 
 from __future__ import annotations
@@ -138,12 +143,12 @@ PRINTED = (
     Printed("1.3", "1", "O2", "max", PERMO_CARBONIFEROUS, 1.35, 1.45, "Permo-Carboniferous peak of pO2 ~1.4 PAL", 417),
     Printed("1.4", "1", "O2", "max", CRETACEOUS, 1.545, 1.555, "Cretaceous peak of pO2 ~1.55 PAL", 417),
     Printed("1.5", "1", "O2", "at", 0.0, 1.075, 1.085, "slightly overestimated at 1.08 PAL at present", 417),
-    Printed("1.6", "1", "CO2", "range", EARLY_PALEOZOIC, 13.5, 18.5, "pCO2 ~14 to 18 PAL in the Early Paleozoic", 419),
+    Printed("1.6", "1", "CO2", "range", EARLY_PALEOZOIC, 13.5, 18.5, "pCO2 ~14 to 18 PAL in the Early Paleozoic", 420),
     Printed("1.7", "1", "CO2", "min", PERMO_CARBONIFEROUS, 2.95, 3.05,
-            "a Permo-Carboniferous minimum of ~3.0 PAL", 419),
-    Printed("1.8", "1", "CO2", "argmin", PERMO_CARBONIFEROUS, 250.0, 350.0, "[minimum] at ~300 Ma", 419),
+            "a Permo-Carboniferous minimum of ~3.0 PAL", 420),
+    Printed("1.8", "1", "CO2", "argmin", PERMO_CARBONIFEROUS, 250.0, 350.0, "[minimum] at ~300 Ma", 420),
     Printed("1.9", "1", "CO2", "range", (300.0, 0.0), 0.5, 5.5,
-            "From then on pCO2 is regulated in the range 1 to 5 PAL", 419),
+            "From then on pCO2 is regulated in the range 1 to 5 PAL", 420),
     Printed("1.10", "1", "T", "below_present", PERMO_CARBONIFEROUS, -1.45, -1.35,
             "a Permo-Carboniferous trough with a minimum 1.4 C colder than present", 421),
     Printed("1.11", "1", "S", "max", EARLY_PALEOZOIC, -INF, 0.5,
@@ -151,9 +156,9 @@ PRINTED = (
     Printed("1.12", "1", "CAL", "max", PALEOZOIC, 1.5, 3.55, "a peak of 2 to 3.5 times present concentrations", 424),
     Printed("1.13", "1", "CAL", "argmax", PALEOZOIC, 350.0, 450.0, "[calcium peak] ca. 400 MaBP", 424),
     Printed("1.14", "1", "d34S", "drop", ((550.0, 400.0), (400.0, 200.0)), 15.0, 25.0,
-            "a significant drop of ~20 permil with the advent of land plants", 429),
+            "a significant drop of ~20 permil with the advent of land plants", 427),
     Printed("1.15", "1", "d34S", "argmin", ALL, EARLY_PERMIAN[1], EARLY_PERMIAN[0],
-            "The timing of the predicted minimum of d34S in the Early Permian", 429),
+            "The timing of the predicted minimum of d34S in the Early Permian", 427),
     Printed("2.1", "2", "O2", "range", EARLY_PALEOZOIC, 0.45, 0.65,
             "In the early Paleozoic, pO2 is increased to 0.5 to 0.6 PAL", 417),
     Printed("2.2", "2", "CAL", "max", PALEOZOIC, 1.5, 2.5, "The VCI feedback lowers the [Ca2+] peak to ~2 times present", 424),
@@ -165,12 +170,12 @@ PRINTED = (
     Printed("3.1", "3", "O2", "max", EARLY_PALEOZOIC, -INF, 0.05, "extremely low pO2 < 0.05 PAL in the early Paleozoic", 417),
     Printed("4.1", "4", "O2", "max", (145.5, 0.0), 1.5, 2.5,
             "high temperatures in the Cretaceous and Cenozoic ... pO2 levels, up to 2 PAL", 417),
-    Printed("6.1", "6", "O2", "max", PERMO_CARBONIFEROUS, 1.165, 1.175, "peaks of 1.17 PAL in the Permo-Carboniferous", 418),
-    Printed("6.2", "6", "O2", "max", CRETACEOUS, 1.265, 1.275, "and 1.27 PAL in the Cretaceous", 418),
-    Printed("6.3", "6", "O2", "at", 0.0, 0.95, 1.05, "pO2 returns to 1.0 PAL at present", 418),
-    Printed("7.1", "7", "O2", "max", PERMO_CARBONIFEROUS, 1.55, 1.65, "rising to ~1.6 PAL in the Permo-Carboniferous", 418),
-    Printed("7.2", "7", "O2", "max", CRETACEOUS, 1.845, 1.855, "and ~1.85 PAL in the Cretaceous", 418),
-    Printed("7.3", "7", "O2", "at", 0.0, 1.215, 1.225, "only dropping to 1.22 PAL at present", 418),
+    Printed("6.1", "6", "O2", "max", PERMO_CARBONIFEROUS, 1.165, 1.175, "peaks of 1.17 PAL in the Permo-Carboniferous", 419),
+    Printed("6.2", "6", "O2", "max", CRETACEOUS, 1.265, 1.275, "and 1.27 PAL in the Cretaceous", 419),
+    Printed("6.3", "6", "O2", "at", 0.0, 0.95, 1.05, "pO2 returns to 1.0 PAL at present", 419),
+    Printed("7.1", "7", "O2", "max", PERMO_CARBONIFEROUS, 1.55, 1.65, "rising to ~1.6 PAL in the Permo-Carboniferous", 419),
+    Printed("7.2", "7", "O2", "max", CRETACEOUS, 1.845, 1.855, "and ~1.85 PAL in the Cretaceous", 419),
+    Printed("7.3", "7", "O2", "at", 0.0, 1.215, 1.225, "only dropping to 1.22 PAL at present", 419),
     Printed("7.4", "7", "CO2", "min", PERMO_CARBONIFEROUS, 2.65, 2.75,
             "lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL", 421),
     Printed("7.5", "7", "T", "below_present", PERMO_CARBONIFEROUS, -2.5, -1.5,
@@ -180,13 +185,19 @@ PRINTED = (
     Printed("9.3", "9", "O2", "min", (251.0, 0.0), 1.1, INF, "and remains > 1.1 PAL to the present", 417),
     Printed("9.4", "9", "CO2", "min", PERMO_CARBONIFEROUS, 3.95, 4.05,
             "minimum Permo-Carboniferous pCO2 ~4.0 PAL", 421),
-    Printed("12.1", "12", "d34S", "amplitude", ALL, 8.5, 9.5, "the smallest amplitude of d34S variation of ~9 permil", 429),
+    Printed("12.1", "12", "d34S", "amplitude", ALL, 8.5, 9.5, "the smallest amplitude of d34S variation of ~9 permil", 427),
 )
+
+
+# The defaults at the freeze (fe6b273), R1(a)'s printed product. Every frozen case is built on this pinned
+# reading, so a case named here means what it meant when scored, whatever the reconstruction default
+# (R1(b), the quotient, since CP-R24). "run 1" is the product; "run 1 R1(b)" the quotient.
+FROZEN = replace(m.FAITHFUL, anox="printed")
 
 
 def cases() -> dict[str, tuple[str, m.Reading]]:
     """Every case scored: name -> (the run whose targets apply, reading)."""
-    F = m.FAITHFUL
+    F = FROZEN
     out = {"run 1": ("1", F)}
     for label, kw in (("R1(b)", {"anox": "quotient"}), ("R3(a)", {"t_amend": "offset"}),
                       ("R3(a')", {"t_amend": "offset_exact"}), ("R3(c)", {"t_amend": "s0"}),
@@ -196,18 +207,19 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
                       ("R10(b)", {"db_cap": True}), ("R12(b)", {"w_plateau": "text"}),
                       ("R13(b)", {"b_today": "rescaled"})):
         out[f"run 1 {label}"] = ("1", replace(F, name=f"run 1 {label}", **kw))
-    for name, r in m.controls().items():
+    for name, r in m.controls(F).items():
         out[f"null {name}"] = ("1", r)
-    for key, r in m.RUNS.items():
+    runs = {key: replace(r, anox=F.anox) for key, r in m.RUNS.items()}
+    for key, r in runs.items():
         if key == "1":
             continue
         out[f"run {key}"] = (key, r)
         out[f"run {key} R1(b)"] = (key, replace(r, name=f"{r.name} R1(b)", anox="quotient"))
-    out["run 2 R14(b)"] = ("2", replace(m.RUNS["2"], name="run 2 R14(b)", cp_law="printed"))
-    out["run 2+3 R14(b)"] = ("2+3", replace(m.RUNS["2+3"], name="runs 2+3 R14(b)", cp_law="printed"))
-    out["run 11 R15(b)"] = ("11", replace(m.RUNS["11"], name="run 11 R15(b)", j_o2_land=0.0))
+    out["run 2 R14(b)"] = ("2", replace(runs["2"], name="run 2 R14(b)", cp_law="printed"))
+    out["run 2+3 R14(b)"] = ("2+3", replace(runs["2+3"], name="runs 2+3 R14(b)", cp_law="printed"))
+    out["run 11 R15(b)"] = ("11", replace(runs["11"], name="run 11 R15(b)", j_o2_land=0.0))
     for key in ("4", "5"):
-        out[f"run {key} R16(b)"] = (key, replace(m.RUNS[key], name=f"run {key} R16(b)", o2_ppm="mixing"))
+        out[f"run {key} R16(b)"] = (key, replace(runs[key], name=f"run {key} R16(b)", o2_ppm="mixing"))
     return out
 
 

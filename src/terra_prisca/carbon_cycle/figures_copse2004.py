@@ -2,10 +2,11 @@
 
     uv run python -m terra_prisca.carbon_cycle.figures_copse2004 [outdir]
 
-Writes copse2004_summary.png and copse2004_summary.csv: the baseline (run 1) under the faithful
-readings and under R1(b), the quotient anoxia law, at each whole Ma, beside the curve the paper
-draws for it (Figs 3A, 5, 6A-C, 7B, 8A and 9, as extracted). Grey bands mark the R7(a) calibration
-mask on the burial panels.
+Writes copse2004_summary.png and copse2004_summary.csv: the baseline (run 1) under R1(b), the
+quotient anoxia law and the reconstruction default since CP-R24, and under R1(a), Table 5's printed
+product, at each whole Ma, beside the curve the paper draws for it (Figs 3A, 5, 6A-C, 7B, 8A and 9, as
+extracted). The other readings are the defaults. Grey bands mark the R7(a) calibration mask on the
+burial panels.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from . import copse2004_fidelity as fid
 from . import copse2004_vector as vec
 
 # Fixed categorical order (validated: dataviz palette, light surface), as in the GEOCARB I summary.
-MODEL = {"run 1, faithful readings": "#2a78d6", "run 1, R1(b) quotient anoxia": "#eb6834"}
+MODEL = {"run 1, R1(a) printed product": "#2a78d6", "run 1, R1(b) quotient (default)": "#eb6834"}
 INK, GRID, BAND = "#222222", "#dddddd", "#eeeeee"
 PANELS = (
     ("fig3a", "run 1", "O2", "a. O$_2$ (PAL), Fig. 3A"),
@@ -42,8 +43,8 @@ PANELS = (
 
 
 def runs() -> dict[str, dict]:
-    return {"run 1, faithful readings": m.run(m.FAITHFUL),
-            "run 1, R1(b) quotient anoxia": m.run(replace(m.FAITHFUL, anox="quotient"))}
+    return {"run 1, R1(a) printed product": m.run(replace(m.FAITHFUL, anox="printed")),
+            "run 1, R1(b) quotient (default)": m.run(replace(m.FAITHFUL, anox="quotient"))}
 
 
 def main(outdir: Path = Path("models/carbon_cycle/figures")) -> None:

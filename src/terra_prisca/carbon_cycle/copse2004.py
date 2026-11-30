@@ -16,7 +16,9 @@ thread 201 (message 4058):
   (p. 400).
 
 Interpretive choices are fields of ``Reading``; the defaults are the faithful
-reconstruction, and each departure from print is named there. The R-numbers
+reconstruction, and each departure from print is named there (R1's anoxic
+fraction is LW1's quotient, not Table 5's product, because only the quotient
+reproduces the published runs: CP-R24). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -78,9 +80,12 @@ class Reading:
     """
 
     name: str = "faithful"
-    # R1: (a) "printed" 1 - k1 o newp' (Table 5; "anti-correlated with both newp and atmospheric oxygen",
-    # p. 412); (b) "quotient" 1 - k1 o / newp' (LW1 eq. 2, LW2 Table 2 eq. 2, COPSE Fig. 1A's signs)
-    anox: str = "printed"
+    # R1: (a) "printed" 1 - k1 o newp', as Table 5 prints it and p. 412 describes it ("anti-correlated with
+    # both newp and atmospheric oxygen"); (b) "quotient" 1 - k1 o / newp' (LW1 eq. 2, LW2 Table 2 eq. 2,
+    # COPSE Fig. 1A's signs). The default is (b), a departure from print: it reproduces the published runs
+    # and (a) does not, and the paper's nitrogen budget on its own plotted states needs it (thread 201,
+    # CP-R24). (a) stays the literal reading; the frozen Tier 1 cases are pinned to it.
+    anox: str = "quotient"
     # R3: (a) "offset" +0.76 K, 15.0 less the printed 14.24 C, as declared; (a') "offset_exact", the offset
     # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse"
     t_amend: str = "atm"

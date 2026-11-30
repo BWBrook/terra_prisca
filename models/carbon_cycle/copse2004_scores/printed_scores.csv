@@ -4,361 +4,361 @@ run 1,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in
 run 1,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00554151
 run 1,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000386563
 run 1,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00260274
-run 1,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00660934,,,,
-run 1,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.696,agrees,0,,,,
+run 1,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00660934,,,,
+run 1,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.696,agrees,0,,,,
 run 1,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.361,agrees,0,-1.445,agrees,True,0.0848409
 run 1,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 run 1,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.7,agrees,0,24.55,agrees,True,0.149608
-run 1,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.7,agrees,0,24.55,agrees,True,0.149608
+run 1,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R1(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2265,differs,0.018514,0.2271,differs,True,-0.000601991
 run 1 R1(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7469 to 1.553,differs,0.00345247,0.7578 to 1.553,differs,True,
 run 1 R1(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.396,agrees,0,1.393,agrees,True,0.00237596
 run 1 R1(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.553,agrees,0,1.553,agrees,True,9.24656e-05
 run 1 R1(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.078,agrees,0,1.079,agrees,True,-0.00101562
-run 1 R1(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.29,agrees,0,,,,
-run 1 R1(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.028,agrees,0,,,,
-run 1 R1(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R1(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.683,agrees,0,,,,
+run 1 R1(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.29,agrees,0,,,,
+run 1 R1(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.028,agrees,0,,,,
+run 1 R1(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R1(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.683,agrees,0,,,,
 run 1 R1(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.412,agrees,0,-1.445,agrees,True,0.0338874
 run 1 R1(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4217,agrees,0,0.4247,agrees,True,-0.00302232
 run 1 R1(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.524,agrees,0,3.532,agrees,True,-0.00829682
 run 1 R1(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R1(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.74,agrees,0,24.55,agrees,True,0.188079
-run 1 R1(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R1(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.74,agrees,0,24.55,agrees,True,0.188079
+run 1 R1(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R3(a),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2267,differs,0.0182685,0.2271,differs,True,-0.000356562
 run 1 R3(a),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7623 to 1.555,differs,0.00498058,0.7578 to 1.553,differs,True,
 run 1 R3(a),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00615578
 run 1 R3(a),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.555,agrees,0,1.553,agrees,True,0.00162058
 run 1 R3(a),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.078,agrees,0,1.079,agrees,True,-0.00127172
-run 1 R3(a),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.47 to 17.41,agrees,0,,,,
-run 1 R3(a),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.082,differs,0.0315921,,,,
-run 1 R3(a),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R3(a),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.137 to 4.738,agrees,0,,,,
+run 1 R3(a),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.47 to 17.41,agrees,0,,,,
+run 1 R3(a),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.082,differs,0.0315921,,,,
+run 1 R3(a),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R3(a),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.137 to 4.738,agrees,0,,,,
 run 1 R3(a),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.362,agrees,0,-1.445,agrees,True,0.0831271
 run 1 R3(a),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4234,agrees,0,0.4247,agrees,True,-0.00128534
 run 1 R3(a),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0114323
 run 1 R3(a),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R3(a),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.68,agrees,0,24.55,agrees,True,0.126038
-run 1 R3(a),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R3(a),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.68,agrees,0,24.55,agrees,True,0.126038
+run 1 R3(a),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R3(a'),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2264,differs,0.0185558,0.2271,differs,True,-0.000643828
 run 1 R3(a'),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7616 to 1.554,differs,0.00416268,0.7578 to 1.553,differs,True,
 run 1 R3(a'),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00569609
 run 1 R3(a'),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000802677
 run 1 R3(a'),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.0024371
-run 1 R3(a'),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.41 to 17.35,agrees,0,,,,
-run 1 R3(a'),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.062,differs,0.0117405,,,,
-run 1 R3(a'),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R3(a'),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.71,agrees,0,,,,
+run 1 R3(a'),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.41 to 17.35,agrees,0,,,,
+run 1 R3(a'),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.062,differs,0.0117405,,,,
+run 1 R3(a'),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R3(a'),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.71,agrees,0,,,,
 run 1 R3(a'),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.364,agrees,0,-1.445,agrees,True,0.0816485
 run 1 R3(a'),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4232,agrees,0,0.4247,agrees,True,-0.00149499
 run 1 R3(a'),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.011364
 run 1 R3(a'),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R3(a'),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.69,agrees,0,24.55,agrees,True,0.138106
-run 1 R3(a'),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R3(a'),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.69,agrees,0,24.55,agrees,True,0.138106
+run 1 R3(a'),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R3(c),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2267,differs,0.0182737,0.2271,differs,True,-0.00036168
 run 1 R3(c),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7617 to 1.553,differs,0.00340201,0.7578 to 1.553,differs,True,
 run 1 R3(c),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.4,agrees,0,1.393,agrees,True,0.00642007
 run 1 R3(c),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.553,agrees,0,1.553,agrees,True,4.20146e-05
 run 1 R3(c),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00292046
-run 1 R3(c),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.44 to 17.36,agrees,0,,,,
-run 1 R3(c),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.093,differs,0.0433803,,,,
-run 1 R3(c),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R3(c),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.127 to 4.681,agrees,0,,,,
+run 1 R3(c),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.44 to 17.36,agrees,0,,,,
+run 1 R3(c),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.093,differs,0.0433803,,,,
+run 1 R3(c),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R3(c),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.127 to 4.681,agrees,0,,,,
 run 1 R3(c),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.392,agrees,0,-1.445,agrees,True,0.0536791
 run 1 R3(c),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4234,agrees,0,0.4247,agrees,True,-0.0012551
 run 1 R3(c),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0117772
 run 1 R3(c),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R3(c),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.68,agrees,0,24.55,agrees,True,0.125189
-run 1 R3(c),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R3(c),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.68,agrees,0,24.55,agrees,True,0.125189
+run 1 R3(c),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R3(d),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2267,differs,0.0183103,0.2271,differs,True,-0.000398293
 run 1 R3(d),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7617 to 1.553,differs,0.00340346,0.7578 to 1.553,differs,True,
 run 1 R3(d),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.4,agrees,0,1.393,agrees,True,0.0063697
 run 1 R3(d),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.553,agrees,0,1.553,agrees,True,4.34564e-05
 run 1 R3(d),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00291212
-run 1 R3(d),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.43 to 17.35,agrees,0,,,,
-run 1 R3(d),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.091,differs,0.0412743,,,,
-run 1 R3(d),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R3(d),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.127 to 4.681,agrees,0,,,,
+run 1 R3(d),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.43 to 17.35,agrees,0,,,,
+run 1 R3(d),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.091,differs,0.0412743,,,,
+run 1 R3(d),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R3(d),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.127 to 4.681,agrees,0,,,,
 run 1 R3(d),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.39,agrees,0,-1.445,agrees,True,0.0554094
 run 1 R3(d),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4234,agrees,0,0.4247,agrees,True,-0.00128339
 run 1 R3(d),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.011751
 run 1 R3(d),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R3(d),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.68,agrees,0,24.55,agrees,True,0.126726
-run 1 R3(d),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R3(d),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.68,agrees,0,24.55,agrees,True,0.126726
+run 1 R3(d),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R4(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2267,differs,0.0183204,0.2271,differs,True,-0.000408375
 run 1 R4(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.761 to 1.554,differs,0.00375256,0.7578 to 1.553,differs,True,
 run 1 R4(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00555522
 run 1 R4(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000392561
 run 1 R4(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.0025991
-run 1 R4(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R4(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00666258,,,,
-run 1 R4(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R4(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.696,agrees,0,,,,
+run 1 R4(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R4(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00666258,,,,
+run 1 R4(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R4(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.696,agrees,0,,,,
 run 1 R4(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.361,agrees,0,-1.445,agrees,True,0.0849027
 run 1 R4(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4263,agrees,0,0.4247,agrees,True,0.0015833
 run 1 R4(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.52,agrees,0,3.532,agrees,True,-0.0119415
 run 1 R4(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R4(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.54,agrees,0,24.55,agrees,True,-0.00822895
-run 1 R4(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R4(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.54,agrees,0,24.55,agrees,True,-0.00822895
+run 1 R4(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R5(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2264,differs,0.0186239,0.2271,differs,True,-0.000711905
 run 1 R5(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7772 to 1.554,differs,0.00385402,0.7578 to 1.553,differs,True,
 run 1 R5(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.398,agrees,0,1.393,agrees,True,0.00444795
 run 1 R5(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000494015
 run 1 R5(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.074,differs,0.000986146,1.079,agrees,True,-0.00548543
-run 1 R5(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.3,agrees,0,,,,
-run 1 R5(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00728012,,,,
-run 1 R5(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R5(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.119 to 4.692,agrees,0,,,,
+run 1 R5(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.3,agrees,0,,,,
+run 1 R5(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00728012,,,,
+run 1 R5(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R5(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.119 to 4.692,agrees,0,,,,
 run 1 R5(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.335,differs,0.0146791,-1.445,agrees,True,0.110129
 run 1 R5(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R5(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.517,agrees,0,3.532,agrees,True,-0.0156879
 run 1 R5(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R5(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.7,agrees,0,24.55,agrees,True,0.14587
-run 1 R5(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,301,differs,2,304,differs,True,-3
+run 1 R5(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.7,agrees,0,24.55,agrees,True,0.14587
+run 1 R5(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,301,differs,2,304,differs,True,-3
 run 1 R7(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188486,0.2271,differs,True,-0.000936606
 run 1 R7(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.9827 to 1.589,differs,0.0389086,0.7578 to 1.553,differs,True,
 run 1 R7(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.589,differs,0.138909,1.393,agrees,True,0.195619
 run 1 R7(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.559,differs,0.00434005,1.553,agrees,True,0.00598005
 run 1 R7(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.08,agrees,0,1.079,agrees,True,0.000752191
-run 1 R7(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R7(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.088,differs,0.0376052,,,,
-run 1 R7(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R7(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.134 to 4.725,agrees,0,,,,
+run 1 R7(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R7(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.088,differs,0.0376052,,,,
+run 1 R7(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R7(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.134 to 4.725,agrees,0,,,,
 run 1 R7(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.33,differs,0.0202385,-1.445,agrees,True,0.115689
 run 1 R7(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R7(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 run 1 R7(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R7(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.65,agrees,0,24.55,agrees,True,0.0946747
-run 1 R7(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,301,differs,2,304,differs,True,-3
+run 1 R7(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.65,agrees,0,24.55,agrees,True,0.0946747
+run 1 R7(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,301,differs,2,304,differs,True,-3
 run 1 R8(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188486,0.2271,differs,True,-0.000936606
 run 1 R8(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.761 to 1.554,differs,0.00374656,0.7578 to 1.553,differs,True,
 run 1 R8(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00554151
 run 1 R8(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000386563
 run 1 R8(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00260274
-run 1 R8(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R8(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00660934,,,,
-run 1 R8(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R8(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.696,agrees,0,,,,
+run 1 R8(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R8(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00660934,,,,
+run 1 R8(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R8(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.696,agrees,0,,,,
 run 1 R8(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.361,agrees,0,-1.445,agrees,True,0.0848409
 run 1 R8(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R8(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 run 1 R8(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R8(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.66,agrees,0,24.55,agrees,True,0.110778
-run 1 R8(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R8(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.66,agrees,0,24.55,agrees,True,0.110778
+run 1 R8(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R9(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188486,0.2271,differs,True,-0.000936606
 run 1 R9(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.761 to 1.554,differs,0.00374656,0.7578 to 1.553,differs,True,
 run 1 R9(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00554151
 run 1 R9(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000386563
 run 1 R9(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00260274
-run 1 R9(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R9(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00660934,,,,
-run 1 R9(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R9(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.696,agrees,0,,,,
+run 1 R9(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R9(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00660934,,,,
+run 1 R9(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R9(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.696,agrees,0,,,,
 run 1 R9(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.361,agrees,0,-1.445,agrees,True,0.0848409
 run 1 R9(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R9(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 run 1 R9(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R9(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.7,agrees,0,24.55,agrees,True,0.149608
-run 1 R9(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R9(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.7,agrees,0,24.55,agrees,True,0.149608
+run 1 R9(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R10(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188486,0.2271,differs,True,-0.000936606
 run 1 R10(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.761 to 1.554,differs,0.00374656,0.7578 to 1.553,differs,True,
 run 1 R10(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.399,agrees,0,1.393,agrees,True,0.00554151
 run 1 R10(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.000386563
 run 1 R10(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00260274
-run 1 R10(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R10(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.057,differs,0.00660934,,,,
-run 1 R10(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R10(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.129 to 4.696,agrees,0,,,,
+run 1 R10(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R10(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.057,differs,0.00660934,,,,
+run 1 R10(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R10(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.129 to 4.696,agrees,0,,,,
 run 1 R10(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.361,agrees,0,-1.445,agrees,True,0.0848409
 run 1 R10(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R10(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 run 1 R10(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R10(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.7,agrees,0,24.55,agrees,True,0.149608
-run 1 R10(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R10(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.7,agrees,0,24.55,agrees,True,0.149608
+run 1 R10(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R12(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188482,0.2271,differs,True,-0.000936243
 run 1 R12(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.761 to 1.554,differs,0.0036131,0.7578 to 1.553,differs,True,
 run 1 R12(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.398,agrees,0,1.393,agrees,True,0.0048716
 run 1 R12(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.554,agrees,0,1.553,agrees,True,0.0002531
 run 1 R12(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.077,agrees,0,1.079,agrees,True,-0.00265779
-run 1 R12(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-run 1 R12(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.044,agrees,0,,,,
-run 1 R12(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R12(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.128 to 4.685,agrees,0,,,,
+run 1 R12(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+run 1 R12(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.044,agrees,0,,,,
+run 1 R12(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R12(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.128 to 4.685,agrees,0,,,,
 run 1 R12(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.381,agrees,0,-1.445,agrees,True,0.0646729
 run 1 R12(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 run 1 R12(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0111847
 run 1 R12(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R12(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.69,agrees,0,24.55,agrees,True,0.140747
-run 1 R12(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R12(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.69,agrees,0,24.55,agrees,True,0.140747
+run 1 R12(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 run 1 R13(b),1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2271,differs,0.0179019,0.2271,differs,True,1.00904e-05
 run 1 R13(b),1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7639 to 1.557,differs,0.00679624,0.7578 to 1.553,differs,True,
 run 1 R13(b),1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.402,agrees,0,1.393,agrees,True,0.00871944
 run 1 R13(b),1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.557,differs,0.00179624,1.553,agrees,True,0.00343624
 run 1 R13(b),1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.08,agrees,0,1.079,agrees,True,9.09161e-05
-run 1 R13(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.38 to 17.31,agrees,0,,,,
-run 1 R13(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,3.071,differs,0.021134,,,,
-run 1 R13(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-run 1 R13(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.134 to 4.716,agrees,0,,,,
+run 1 R13(b),1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.38 to 17.31,agrees,0,,,,
+run 1 R13(b),1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,3.071,differs,0.021134,,,,
+run 1 R13(b),1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+run 1 R13(b),1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.134 to 4.716,agrees,0,,,,
 run 1 R13(b),1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-1.358,agrees,0,-1.445,agrees,True,0.0869659
 run 1 R13(b),1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4237,agrees,0,0.4247,agrees,True,-0.00100159
 run 1 R13(b),1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.518,agrees,0,3.532,agrees,True,-0.0142846
 run 1 R13(b),1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-run 1 R13(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.66,agrees,0,24.55,agrees,True,0.104548
-run 1 R13(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+run 1 R13(b),1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.66,agrees,0,24.55,agrees,True,0.104548
+run 1 R13(b),1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 null held550,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.1997,differs,0.0452911,0.2271,differs,True,-0.0273791
 null held550,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.131 to 0.1473,differs,0.369022,0.7578 to 1.553,differs,True,
 null held550,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,0.1485,differs,1.20153,1.393,agrees,True,-1.24482
 null held550,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,0.1343,differs,1.4107,1.553,agrees,True,-1.41906
 null held550,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,0.131,differs,0.944022,1.079,agrees,True,-0.948521
-null held550,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,14.86 to 15.86,agrees,0,,,,
-null held550,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,14.52,differs,11.4715,,,,
-null held550,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,251,agrees,0,,,,
-null held550,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,14.4 to 14.57,differs,9.06945,,,,
+null held550,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,14.86 to 15.86,agrees,0,,,,
+null held550,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,14.52,differs,11.4715,,,,
+null held550,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,251,agrees,0,,,,
+null held550,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,14.4 to 14.57,differs,9.06945,,,,
 null held550,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,0.06112,differs,1.41112,-1.445,agrees,True,1.50657
 null held550,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 null held550,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,4.503,differs,0.952578,3.532,agrees,True,0.970193
 null held550,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,251,differs,99,401,agrees,True,-150
-null held550,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,5.593,differs,9.40678,24.55,agrees,True,-18.9599
-null held550,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,0,differs,270.6,304,differs,True,-304
+null held550,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,5.593,differs,9.40678,24.55,agrees,True,-18.9599
+null held550,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,0,differs,270.6,304,differs,True,-304
 null unforced,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.9974,differs,0.742373,0.2271,differs,True,0.770285
 null unforced,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.9972 to 0.9972,agrees,0,0.7578 to 1.553,differs,True,
 null unforced,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,0.9972,differs,0.352756,1.393,agrees,True,-0.396046
 null unforced,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,0.9972,differs,0.547791,1.553,agrees,True,-0.556151
 null unforced,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,0.9972,differs,0.0777941,1.079,agrees,True,-0.0822934
-null unforced,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,0.9947 to 0.995,differs,12.5053,,,,
-null unforced,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,0.9946,differs,1.95539,,,,
-null unforced,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,251,agrees,0,,,,
-null unforced,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,0.9946 to 0.9946,agrees,0,,,,
+null unforced,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,0.9947 to 0.995,differs,12.5053,,,,
+null unforced,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,0.9946,differs,1.95539,,,,
+null unforced,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,251,agrees,0,,,,
+null unforced,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,0.9946 to 0.9946,agrees,0,,,,
 null unforced,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,7.577e-05,differs,1.35008,-1.445,agrees,True,1.44553
 null unforced,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.999,differs,0.499032,0.4247,agrees,True,0.574335
 null unforced,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,0.9998,differs,0.500211,3.532,agrees,True,-2.5326
 null unforced,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,251,differs,99,401,agrees,True,-150
-null unforced,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,0.004968,differs,14.995,24.55,agrees,True,-24.5482
-null unforced,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,0,differs,270.6,304,differs,True,-304
+null unforced,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,0.004968,differs,14.995,24.55,agrees,True,-24.5482
+null unforced,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,0,differs,270.6,304,differs,True,-304
 null no_land_biota,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2252,differs,0.0197837,0.2271,differs,True,-0.00187174
 null no_land_biota,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.1319 to 0.2565,differs,0.368069,0.7578 to 1.553,differs,True,
 null no_land_biota,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,0.1832,differs,1.16678,1.393,agrees,True,-1.21007
 null no_land_biota,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,0.2565,differs,1.28851,1.553,agrees,True,-1.29687
 null no_land_biota,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,0.1419,differs,0.933127,1.079,agrees,True,-0.937626
-null no_land_biota,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.4,agrees,0,,,,
-null no_land_biota,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,11.18,differs,8.12992,,,,
-null no_land_biota,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,304,agrees,0,,,,
-null no_land_biota,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,6.136 to 13.6,differs,8.10257,,,,
+null no_land_biota,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.4,agrees,0,,,,
+null no_land_biota,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,11.18,differs,8.12992,,,,
+null no_land_biota,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,304,agrees,0,,,,
+null no_land_biota,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,6.136 to 13.6,differs,8.10257,,,,
 null no_land_biota,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-2.625,differs,1.17458,-1.445,agrees,True,-1.17913
 null no_land_biota,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 null no_land_biota,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,4.166,differs,0.616188,3.532,agrees,True,0.633803
 null no_land_biota,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,251,differs,99,401,agrees,True,-150
-null no_land_biota,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,7.76,differs,7.23983,24.55,agrees,True,-16.793
-null no_land_biota,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,26,differs,244.6,304,differs,True,-278
+null no_land_biota,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,7.76,differs,7.23983,24.55,agrees,True,-16.793
+null no_land_biota,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,26,differs,244.6,304,differs,True,-278
 null cpland1,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2262,differs,0.0188486,0.2271,differs,True,-0.000936606
 null cpland1,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7049 to 1.545,agrees,0,0.7578 to 1.553,differs,True,
 null cpland1,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.15,differs,0.199954,1.393,agrees,True,-0.243244
 null cpland1,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.545,differs,0.000309002,1.553,agrees,True,-0.008669
 null cpland1,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.071,differs,0.00371149,1.079,agrees,True,-0.00821077
-null cpland1,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.35 to 17.28,agrees,0,,,,
-null cpland1,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,2.562,differs,0.388351,,,,
-null cpland1,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,302,agrees,0,,,,
-null cpland1,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.119 to 4.652,agrees,0,,,,
+null cpland1,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.35 to 17.28,agrees,0,,,,
+null cpland1,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,2.562,differs,0.388351,,,,
+null cpland1,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,302,agrees,0,,,,
+null cpland1,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.119 to 4.652,agrees,0,,,,
 null cpland1,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-2.154,differs,0.70433,-1.445,agrees,True,-0.70888
 null cpland1,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 null cpland1,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.521,agrees,0,3.532,agrees,True,-0.0112963
 null cpland1,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,401,agrees,0,401,agrees,True,0
-null cpland1,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,21.32,agrees,0,24.55,agrees,True,-3.23515
-null cpland1,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,280,agrees,0,304,differs,True,-24
+null cpland1,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,21.32,agrees,0,24.55,agrees,True,-3.23515
+null cpland1,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,280,agrees,0,304,differs,True,-24
 null present_D,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.1677,differs,0.0772953,0.2271,differs,True,-0.0593833
 null present_D,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.5176 to 1.246,agrees,0,0.7578 to 1.553,differs,True,
 null present_D,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.246,differs,0.104224,1.393,agrees,True,-0.147514
 null present_D,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.217,differs,0.327716,1.553,agrees,True,-0.336076
 null present_D,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.066,differs,0.00890645,1.079,agrees,True,-0.0134057
-null present_D,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,11.4 to 14.13,differs,2.09671,,,,
-null present_D,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,2.363,differs,0.586715,,,,
-null present_D,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,300,agrees,0,,,,
-null present_D,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.111 to 3.404,agrees,0,,,,
+null present_D,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,11.4 to 14.13,differs,2.09671,,,,
+null present_D,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,2.363,differs,0.586715,,,,
+null present_D,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,300,agrees,0,,,,
+null present_D,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.111 to 3.404,agrees,0,,,,
 null present_D,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-2.459,differs,1.00941,-1.445,agrees,True,-1.01396
 null present_D,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4073,agrees,0,0.4247,agrees,True,-0.0173913
 null present_D,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.237,agrees,0,3.532,agrees,True,-0.295087
 null present_D,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,393,agrees,0,401,agrees,True,-8
-null present_D,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,26.19,differs,1.19187,24.55,agrees,True,1.63871
-null present_D,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,298,agrees,0,304,differs,True,-6
+null present_D,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,26.19,differs,1.19187,24.55,agrees,True,1.63871
+null present_D,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,298,agrees,0,304,differs,True,-6
 null present_U,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2415,differs,0.00348425,0.2271,differs,True,0.0144277
 null present_U,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.6873 to 1.382,agrees,0,0.7578 to 1.553,differs,True,
 null present_U,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.257,differs,0.0930153,1.393,agrees,True,-0.136305
 null present_U,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.382,differs,0.16329,1.553,agrees,True,-0.17165
 null present_U,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.01,differs,0.0647465,1.079,agrees,True,-0.0692458
-null present_U,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.69 to 18.85,differs,0.35027,,,,
-null present_U,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,1.878,differs,1.07235,,,,
-null present_U,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,251,agrees,0,,,,
-null present_U,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.016 to 3.037,agrees,0,,,,
+null present_U,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.69 to 18.85,differs,0.35027,,,,
+null present_U,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,1.878,differs,1.07235,,,,
+null present_U,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,251,agrees,0,,,,
+null present_U,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.016 to 3.037,agrees,0,,,,
 null present_U,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-2.257,differs,0.806838,-1.445,agrees,True,-0.811388
 null present_U,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.4339,agrees,0,0.4247,agrees,True,0.00924426
 null present_U,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.446,agrees,0,3.532,agrees,True,-0.0861258
 null present_U,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,397,agrees,0,401,agrees,True,-4
-null present_U,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.69,agrees,0,24.55,agrees,True,0.135168
-null present_U,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,304,differs,5,304,differs,True,0
+null present_U,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.69,agrees,0,24.55,agrees,True,0.135168
+null present_U,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,304,differs,5,304,differs,True,0
 null present_E,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,1.158,differs,0.902789,0.2271,differs,True,0.930701
 null present_E,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,1.101 to 1.628,differs,0.0776419,0.7578 to 1.553,differs,True,
 null present_E,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.628,differs,0.177642,1.393,agrees,True,0.234352
 null present_E,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.596,differs,0.0411134,1.553,agrees,True,0.0427534
 null present_E,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.101,differs,0.0158261,1.079,agrees,True,0.0213268
-null present_E,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,13.26 to 15.29,differs,0.242958,,,,
-null present_E,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,4.034,differs,0.984218,,,,
-null present_E,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-null present_E,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.17 to 4.908,agrees,0,,,,
+null present_E,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,13.26 to 15.29,differs,0.242958,,,,
+null present_E,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,4.034,differs,0.984218,,,,
+null present_E,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+null present_E,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.17 to 4.908,agrees,0,,,,
 null present_E,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-0.0999,differs,1.2501,-1.445,agrees,True,1.34555
 null present_E,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,1.218,differs,0.717641,0.4247,agrees,True,0.792944
 null present_E,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,0.8256,differs,0.674429,3.532,agrees,True,-2.70681
 null present_E,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,512,differs,62,401,agrees,True,111
-null present_E,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,1.612,differs,13.3878,24.55,agrees,True,-22.941
-null present_E,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,288,agrees,0,304,differs,True,-16
+null present_E,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,1.612,differs,13.3878,24.55,agrees,True,-22.941
+null present_E,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,288,agrees,0,304,differs,True,-16
 null present_W,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.2295,differs,0.0155047,0.2271,differs,True,0.00240732
 null present_W,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.7323 to 1.547,agrees,0,0.7578 to 1.553,differs,True,
 null present_W,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.364,agrees,0,1.393,agrees,True,-0.029051
 null present_W,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.547,agrees,0,1.553,agrees,True,-0.00598153
 null present_W,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.074,differs,0.000890994,1.079,agrees,True,-0.00539027
-null present_W,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,15.11 to 17.14,agrees,0,,,,
-null present_W,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,2.517,differs,0.4326,,,,
-null present_W,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,304,agrees,0,,,,
-null present_W,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.124 to 4.32,agrees,0,,,,
+null present_W,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,15.11 to 17.14,agrees,0,,,,
+null present_W,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,2.517,differs,0.4326,,,,
+null present_W,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,304,agrees,0,,,,
+null present_W,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.124 to 4.32,agrees,0,,,,
 null present_W,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,-2.282,differs,0.831574,-1.445,agrees,True,-0.836124
 null present_W,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.423,agrees,0,0.4247,agrees,True,-0.00170821
 null present_W,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.565,differs,0.0146153,3.532,agrees,True,0.0322303
 null present_W,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,403,agrees,0,401,agrees,True,2
-null present_W,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,24.26,agrees,0,24.55,agrees,True,-0.292625
-null present_W,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,299,differs,0,304,differs,True,-5
+null present_W,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,24.26,agrees,0,24.55,agrees,True,-0.292625
+null present_W,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,299,differs,0,304,differs,True,-5
 null present_B,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.3419,differs,0.0868644,0.2271,differs,True,0.114776
 null present_B,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,1.072 to 1.719,differs,0.168965,0.7578 to 1.553,differs,True,
 null present_B,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.719,differs,0.268965,1.393,agrees,True,0.325675
 null present_B,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.648,differs,0.0933553,1.553,agrees,True,0.0949953
 null present_B,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.088,differs,0.00262273,1.079,agrees,True,0.00812345
-null present_B,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,18.52 to 20.85,differs,2.35156,,,,
-null present_B,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,4.904,differs,1.85435,,,,
-null present_B,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,303,agrees,0,,,,
-null present_B,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.147 to 6.433,differs,0.932841,,,,
+null present_B,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,18.52 to 20.85,differs,2.35156,,,,
+null present_B,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,4.904,differs,1.85435,,,,
+null present_B,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,303,agrees,0,,,,
+null present_B,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.147 to 6.433,differs,0.932841,,,,
 null present_B,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,1.051,differs,2.40094,-1.445,agrees,True,2.49639
 null present_B,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.5002,differs,0.000225906,0.4247,agrees,True,0.0755289
 null present_B,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.217,agrees,0,3.532,agrees,True,-0.315071
 null present_B,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,405,agrees,0,401,agrees,True,4
-null present_B,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,20.21,agrees,0,24.55,agrees,True,-4.34058
-null present_B,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,300,differs,1,304,differs,True,-4
+null present_B,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,20.21,agrees,0,24.55,agrees,True,-4.34058
+null present_B,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,300,differs,1,304,differs,True,-4
 null present_I,1.1,O2,mean,"[0.245, 0.255)",Early Paleozoic pO2 ~0.25 PAL,416,0.1584,differs,0.0866287,0.2271,differs,True,-0.0687167
 null present_I,1.2,O2,range,"[0.5, 1.55)","From ~350 MaBP onwards, oxygen is regulated in the range pO2 ~1 to 1.5 PAL",417,0.6172 to 1.499,agrees,0,0.7578 to 1.553,differs,True,
 null present_I,1.3,O2,max,"[1.35, 1.45)",Permo-Carboniferous peak of pO2 ~1.4 PAL,417,1.296,differs,0.0539679,1.393,agrees,True,-0.0972579
 null present_I,1.4,O2,max,"[1.545, 1.555)",Cretaceous peak of pO2 ~1.55 PAL,417,1.499,differs,0.0457866,1.553,agrees,True,-0.0541466
 null present_I,1.5,O2,at,"[1.075, 1.085)",slightly overestimated at 1.08 PAL at present,417,1.062,differs,0.0126901,1.079,agrees,True,-0.0171893
-null present_I,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,419,5.923 to 7.852,differs,7.57693,,,,
-null present_I,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,419,1.337,differs,1.61267,,,,
-null present_I,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,419,304,agrees,0,,,,
-null present_I,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,419,1.101 to 3.375,agrees,0,,,,
+null present_I,1.6,CO2,range,"[13.5, 18.5)",pCO2 ~14 to 18 PAL in the Early Paleozoic,420,5.923 to 7.852,differs,7.57693,,,,
+null present_I,1.7,CO2,min,"[2.95, 3.05)",a Permo-Carboniferous minimum of ~3.0 PAL,420,1.337,differs,1.61267,,,,
+null present_I,1.8,CO2,argmin,"[250, 350)",[minimum] at ~300 Ma,420,304,agrees,0,,,,
+null present_I,1.9,CO2,range,"[0.5, 5.5)",From then on pCO2 is regulated in the range 1 to 5 PAL,420,1.101 to 3.375,agrees,0,,,,
 null present_I,1.10,T,below_present,"[-1.45, -1.35)",a Permo-Carboniferous trough with a minimum 1.4 C colder than present,421,0.826,differs,2.17598,-1.445,agrees,True,2.27143
 null present_I,1.11,S,max,"[-inf, 0.5)",sulfate ... less than half of present ocean concentration in the Early Paleozoic,424,0.3533,agrees,0,0.4247,agrees,True,-0.0713482
 null present_I,1.12,CAL,max,"[1.5, 3.55)",a peak of 2 to 3.5 times present concentrations,424,3.559,differs,0.00895842,3.532,agrees,True,0.0265734
 null present_I,1.13,CAL,argmax,"[350, 450)",[calcium peak] ca. 400 MaBP,424,394,agrees,0,401,agrees,True,-7
-null present_I,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,429,28.36,differs,3.36145,24.55,agrees,True,3.80829
-null present_I,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,429,303,differs,4,304,differs,True,-1
+null present_I,1.14,d34S,drop,"[15, 25)",a significant drop of ~20 permil with the advent of land plants,427,28.36,differs,3.36145,24.55,agrees,True,3.80829
+null present_I,1.15,d34S,argmin,"[270.6, 299)",The timing of the predicted minimum of d34S in the Early Permian,427,303,differs,4,304,differs,True,-1
 run 2,2.1,O2,range,"[0.45, 0.65)","In the early Paleozoic, pO2 is increased to 0.5 to 0.6 PAL",417,0.4141 to 0.4507,differs,0.0359061,0.5099 to 0.5727,agrees,True,
 run 2,2.2,CAL,max,"[1.5, 2.5)",The VCI feedback lowers the [Ca2+] peak to ~2 times present,424,2.537,differs,0.0370861,2.26,agrees,True,0.277294
 run 2 R1(b),2.1,O2,range,"[0.45, 0.65)","In the early Paleozoic, pO2 is increased to 0.5 to 0.6 PAL",417,0.5085 to 0.5723,agrees,0,0.5099 to 0.5727,agrees,True,
@@ -373,20 +373,20 @@ run 2+3 R1(b),2+3.2,O2,above_baseline,"[0, inf)",the two peaks somewhat higher t
 run 2+3 R1(b),2+3.3,O2,above_baseline,"[0, inf)",the two peaks somewhat higher than the baseline (Cretaceous),417,0.08062,agrees,0,,,,
 run 4,4.1,O2,max,"[1.5, 2.5)","high temperatures in the Cretaceous and Cenozoic ... pO2 levels, up to 2 PAL",417,2.032,agrees,0,2.024,agrees,False,0.00797983
 run 4 R1(b),4.1,O2,max,"[1.5, 2.5)","high temperatures in the Cretaceous and Cenozoic ... pO2 levels, up to 2 PAL",417,2.028,agrees,0,2.024,agrees,False,0.00420057
-run 6,6.1,O2,max,"[1.165, 1.175)",peaks of 1.17 PAL in the Permo-Carboniferous,418,1.183,differs,0.00829872,1.174,agrees,False,0.00938872
-run 6,6.2,O2,max,"[1.265, 1.275)",and 1.27 PAL in the Cretaceous,418,1.267,agrees,0,1.271,agrees,True,-0.00309389
-run 6,6.3,O2,at,"[0.95, 1.05)",pO2 returns to 1.0 PAL at present,418,1.004,agrees,0,1.004,agrees,True,0.000354847
-run 6 R1(b),6.1,O2,max,"[1.165, 1.175)",peaks of 1.17 PAL in the Permo-Carboniferous,418,1.175,differs,0.0002806,1.174,agrees,False,0.0013706
-run 6 R1(b),6.2,O2,max,"[1.265, 1.275)",and 1.27 PAL in the Cretaceous,418,1.269,agrees,0,1.271,agrees,True,-0.00123183
-run 6 R1(b),6.3,O2,at,"[0.95, 1.05)",pO2 returns to 1.0 PAL at present,418,1.004,agrees,0,1.004,agrees,True,-0.000386499
-run 7,7.1,O2,max,"[1.55, 1.65)",rising to ~1.6 PAL in the Permo-Carboniferous,418,1.623,agrees,0,1.615,agrees,False,0.0082181
-run 7,7.2,O2,max,"[1.845, 1.855)",and ~1.85 PAL in the Cretaceous,418,1.84,differs,0.00457753,1.84,differs,True,0.000502475
-run 7,7.3,O2,at,"[1.215, 1.225)",only dropping to 1.22 PAL at present,418,1.218,agrees,0,1.219,agrees,True,-0.00158107
+run 6,6.1,O2,max,"[1.165, 1.175)",peaks of 1.17 PAL in the Permo-Carboniferous,419,1.183,differs,0.00829872,1.174,agrees,False,0.00938872
+run 6,6.2,O2,max,"[1.265, 1.275)",and 1.27 PAL in the Cretaceous,419,1.267,agrees,0,1.271,agrees,True,-0.00309389
+run 6,6.3,O2,at,"[0.95, 1.05)",pO2 returns to 1.0 PAL at present,419,1.004,agrees,0,1.004,agrees,True,0.000354847
+run 6 R1(b),6.1,O2,max,"[1.165, 1.175)",peaks of 1.17 PAL in the Permo-Carboniferous,419,1.175,differs,0.0002806,1.174,agrees,False,0.0013706
+run 6 R1(b),6.2,O2,max,"[1.265, 1.275)",and 1.27 PAL in the Cretaceous,419,1.269,agrees,0,1.271,agrees,True,-0.00123183
+run 6 R1(b),6.3,O2,at,"[0.95, 1.05)",pO2 returns to 1.0 PAL at present,419,1.004,agrees,0,1.004,agrees,True,-0.000386499
+run 7,7.1,O2,max,"[1.55, 1.65)",rising to ~1.6 PAL in the Permo-Carboniferous,419,1.623,agrees,0,1.615,agrees,False,0.0082181
+run 7,7.2,O2,max,"[1.845, 1.855)",and ~1.85 PAL in the Cretaceous,419,1.84,differs,0.00457753,1.84,differs,True,0.000502475
+run 7,7.3,O2,at,"[1.215, 1.225)",only dropping to 1.22 PAL at present,419,1.218,agrees,0,1.219,agrees,True,-0.00158107
 run 7,7.4,CO2,min,"[2.65, 2.75)",lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL,421,2.715,agrees,0,,,,
 run 7,7.5,T,below_present,"[-2.5, -1.5)",a lower Permo-Carboniferous minimum 2 C below present,421,-2.046,agrees,0,-2.213,agrees,True,0.16689
-run 7 R1(b),7.1,O2,max,"[1.55, 1.65)",rising to ~1.6 PAL in the Permo-Carboniferous,418,1.617,agrees,0,1.615,agrees,False,0.00269396
-run 7 R1(b),7.2,O2,max,"[1.845, 1.855)",and ~1.85 PAL in the Cretaceous,418,1.838,differs,0.00669778,1.84,differs,True,-0.00161778
-run 7 R1(b),7.3,O2,at,"[1.215, 1.225)",only dropping to 1.22 PAL at present,418,1.217,agrees,0,1.219,agrees,True,-0.00239896
+run 7 R1(b),7.1,O2,max,"[1.55, 1.65)",rising to ~1.6 PAL in the Permo-Carboniferous,419,1.617,agrees,0,1.615,agrees,False,0.00269396
+run 7 R1(b),7.2,O2,max,"[1.845, 1.855)",and ~1.85 PAL in the Cretaceous,419,1.838,differs,0.00669778,1.84,differs,True,-0.00161778
+run 7 R1(b),7.3,O2,at,"[1.215, 1.225)",only dropping to 1.22 PAL at present,419,1.217,agrees,0,1.219,agrees,True,-0.00239896
 run 7 R1(b),7.4,CO2,min,"[2.65, 2.75)",lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL,421,2.695,agrees,0,,,,
 run 7 R1(b),7.5,T,below_present,"[-2.5, -1.5)",a lower Permo-Carboniferous minimum 2 C below present,421,-2.08,agrees,0,-2.213,agrees,True,0.133441
 run 9,9.1,O2,max,"[-inf, 0.1)",Early Paleozoic pO2 < 0.1 PAL,417,0.08472,agrees,0,0.09682,agrees,True,-0.0121047
@@ -397,8 +397,8 @@ run 9 R1(b),9.1,O2,max,"[-inf, 0.1)",Early Paleozoic pO2 < 0.1 PAL,417,0.08323,a
 run 9 R1(b),9.2,O2,max,"[1.6, inf)",pO2 peaks at > 1.6 PAL in the Permo-Carboniferous,417,1.641,agrees,0,1.638,agrees,True,0.00268499
 run 9 R1(b),9.3,O2,min,"[1.1, inf)",and remains > 1.1 PAL to the present,417,1.098,differs,0.00220492,1.099,differs,True,-0.00168329
 run 9 R1(b),9.4,CO2,min,"[3.95, 4.05)",minimum Permo-Carboniferous pCO2 ~4.0 PAL,421,4.038,agrees,0,,,,
-run 12,12.1,d34S,amplitude,"[8.5, 9.5)",the smallest amplitude of d34S variation of ~9 permil,429,10.75,differs,1.25366,10.82,differs,True,-0.0649793
-run 12 R1(b),12.1,d34S,amplitude,"[8.5, 9.5)",the smallest amplitude of d34S variation of ~9 permil,429,10.81,differs,1.31055,10.82,differs,True,-0.00809024
+run 12,12.1,d34S,amplitude,"[8.5, 9.5)",the smallest amplitude of d34S variation of ~9 permil,427,10.75,differs,1.25366,10.82,differs,True,-0.0649793
+run 12 R1(b),12.1,d34S,amplitude,"[8.5, 9.5)",the smallest amplitude of d34S variation of ~9 permil,427,10.81,differs,1.31055,10.82,differs,True,-0.00809024
 run 2 R14(b),2.1,O2,range,"[0.45, 0.65)","In the early Paleozoic, pO2 is increased to 0.5 to 0.6 PAL",417,0.2227 to 0.339,differs,0.227324,0.5099 to 0.5727,agrees,True,
 run 2 R14(b),2.2,CAL,max,"[1.5, 2.5)",The VCI feedback lowers the [Ca2+] peak to ~2 times present,424,3.257,differs,0.756746,2.26,agrees,True,0.996954
 run 2+3 R14(b),2+3.1,O2,range,"[0.35, 0.55)",early Paleozoic pO2 of 0.4 to 0.5 PAL,417,,missing: the run stopped at 546.27 Ma,,,,,

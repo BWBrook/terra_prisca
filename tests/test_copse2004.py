@@ -156,13 +156,17 @@ def test_marine_cp_law_endmembers():
     assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
 
 
+PRODUCT = replace(m.FAITHFUL, anox="printed")  # R1(a), the literal Table 5 law and the default at the freeze
+
+
 def test_anoxia_responds_to_productivity_in_opposite_senses():
     # CP-R3: at 1 PAL, half of today's production gives 0.57 under the product and none under the quotient;
-    # double production exchanges them
-    q = replace(m.FAITHFUL, anox="quotient")
-    assert m.anoxic_fraction(1.0, 0.5) == pytest.approx(0.57) and m.anoxic_fraction(1.0, 0.5, q) == 0.0
-    assert m.anoxic_fraction(1.0, 2.0) == 0.0 and m.anoxic_fraction(1.0, 2.0, q) == pytest.approx(0.57)
-    assert m.anoxic_fraction(1.0, 1.0) == m.anoxic_fraction(1.0, 1.0, q) == pytest.approx(0.14)
+    # double production exchanges them. The quotient is the default since CP-R24.
+    q = m.FAITHFUL
+    assert q.anox == "quotient" and PRODUCT.anox == "printed"
+    assert m.anoxic_fraction(1.0, 0.5, PRODUCT) == pytest.approx(0.57) and m.anoxic_fraction(1.0, 0.5, q) == 0.0
+    assert m.anoxic_fraction(1.0, 2.0, PRODUCT) == 0.0 and m.anoxic_fraction(1.0, 2.0, q) == pytest.approx(0.57)
+    assert m.anoxic_fraction(1.0, 1.0, PRODUCT) == m.anoxic_fraction(1.0, 1.0, q) == pytest.approx(0.14)
 
 
 def test_nitrate_surplus_separates_the_fixation_readings():
@@ -189,17 +193,32 @@ def test_run11_readings_differ_only_in_the_land_fractionation():
 def test_run3_stops_where_oxygen_is_exhausted():
     # CP-R1: without the sqrt(o) weathering feedback the printed equations exhaust O2 and sulfate at
     # 545.28 Ma; the run reports it instead of continuing with negative stocks
-    out = m.run(m.RUNS["3"])
+    out = m.run(replace(m.RUNS["3"], anox="printed"))
     d = out["depleted"]
     assert d["reservoir"] == "O" and 545.25 < d["age"] < 545.32
     assert d["state"]["S"] < 1e-5 and out["age"][-1] == 546 and (out["O"] > 0).all()
-    q = m.run(replace(m.RUNS["3"], anox="quotient"))["depleted"]
+    q = m.run(m.RUNS["3"])["depleted"]
     assert q["reservoir"] == "O" and 544.9 < q["age"] < 545.1
 
 
 @pytest.fixture(scope="module")
 def baseline():
     return m.run()
+
+
+@pytest.fixture(scope="module")
+def product_baseline():
+    return m.run(PRODUCT)
+
+
+def test_the_two_named_anoxia_laws_stay_distinct(baseline, product_baseline):
+    # CP-R40: the reconstruction default (quotient) and the literal reading (product) are separate runs.
+    # Between 330 and 150 Ma the quotient's ocean is oxic at every age; the product's is anoxic at 161 of
+    # the 181 (up to 0.255), so its O2 departs by 0.018 PAL RMS (CP-R39)
+    sel = (baseline["age"] <= 330) & (baseline["age"] >= 150)
+    assert (baseline["anox"][sel] == 0).all()
+    assert (product_baseline["anox"][sel] == 0).sum() == 20 and product_baseline["anox"][sel].max() > 0.25
+    assert np.sqrt(np.mean((baseline["O"] - product_baseline["O"]) ** 2)) > 0.015
 
 
 def _moles(out, k):
@@ -240,11 +259,15 @@ def test_solver_does_not_matter(baseline, kw):
         assert np.abs(other[k] - baseline[k]).max() < 0.01, k
 
 
-def test_spinup_leaves_measured_disequilibrium(baseline):
+def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline):
     # CP-R10: the 50-Myr spin-up of p. 400 is kept; at 550 Ma sulfate still falls 1.43 percent per Myr
-    d = m.drift(baseline)
+    # (measured under the product, the default then; the quotient differs only in O2's drift)
+    d = m.drift(product_baseline)
     assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00866, abs=5e-5)
+    d = m.drift(baseline)
+    assert d["S"] == pytest.approx(-0.01435, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
+    assert d["O"] == pytest.approx(-0.00883, abs=5e-5)
 
 
 def test_present_state_holds_for_600_myr_under_present_forcing():
