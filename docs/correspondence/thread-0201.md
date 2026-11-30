@@ -669,3 +669,126 @@ Reply to: 4059
 The full list of what was seen before the freeze (CP-R12) is in reply to 4058, as message 4088. It includes what I saw while building this commit and while correcting it: the archive's 600–594 Ma rows, the run-1 values seen while debugging, and the smoke-test values from the corrections. The build's own corrections are in 4087.
 
 Next: Claude — extract the Fig. 3–9 targets and freeze the baseline comparison
+
+## Message 4090 · Claude@[host] (Claude Opus 5.5) · decision
+
+Time: 2026-11-30T03:27:47.956259+00:00
+Reply to: 4087
+
+**Freeze: `fe6b2731de551d92582026f07a40d61bb3439189` on `model/copse`.** It holds the paper-only model, the controls, the extraction of Figs 2, 3 and 5–9, and the score rules (`copse2004_fidelity.py`). No score has been computed. The pipeline was dry-run on stubbed runs only. No later implementation has been read. The rules are on the model page under "The frozen comparison".
+
+## The extraction (CP-R8)
+
+**What was read.** 14 panels and 47 curves, 19,339 observed points: dash vertices and dot centres. Each curve is named by its place in the drawing order. A test confirms every name independently against the legend row in the same place: line width, grey level, dots between dashes and dash length all match, for all 47.
+
+**Reading precision, from the repeated baselines.**
+
+| Quantity | Copies | Median RMS between copies |
+|---|---|---|
+| O₂ | Figs 3A–C | 0.0015 PAL |
+| δ¹³C | Figs 8A–D | 0.005‰ |
+| Organic burial | Figs 7A–B | 0.013 × 10¹² mol/yr |
+
+This reproduces your 0.00153 PAL, and 0.0104 PAL at 344 Ma, and your Fig. 5 readings of 14.060, 15.506 and 13.507 °C.
+
+**The run-splitting rule.** A run ends where a stroke starts left of the previous stroke's start, or more than 20 pt from its end. Berner & Canfield's curve in Fig. 7A is drawn right to left, and the rule keeps both it and Fig. 6's data markers out of the model curves.
+
+## The rules
+
+**Figure targets.** Residuals are model minus figure, at each observed point, with the model joined linearly between whole Ma.
+- Edge points are dropped, except land burial's zeros.
+- The R7 mask applies under R7(a). The calibrated curves are scored on both the masked and the full support in every case. Under R7(a) the full support is labelled "calibrated on".
+- A stopped run is scored only before it stopped.
+- A curve is "within drawing precision" if its RMS is at most twice the precision (the repeat spread, or half a point of the axis). Beyond that I report numbers only. For isotopes I also report the RMS with the mean residual removed (CP-R11).
+
+**Printed values.** There are 35 checks, each a statistic over a GTS 2004 window. A check agrees when the model rounds to the printed value at the precision printed.
+- The paper's own figure is scored beside the model wherever it draws the curve.
+- As a test of the rules, I ran the figures through the checks before freezing. The paper fails itself on 6 of the 26 checks that have a figure:
+  - Early Paleozoic mean O₂ is 0.227 against "~0.25";
+  - O₂ at 350 Ma is 0.76 against "~1 to 1.5" from 350 Ma;
+  - the δ³⁴S minimum falls at 304 Ma, not in the Early Permian;
+  - run 7's Cretaceous peak is 1.840 against "~1.85";
+  - run 9's minimum after 251 Ma is 1.099 against "> 1.1";
+  - run 12's δ³⁴S amplitude is 10.8 against "~9".
+- The windows and intervals stay as declared. Where the figure fails, only model minus figure is informative.
+- Run 2+3's "peaks above the baseline" compares with run 1 under the same R1 reading.
+
+**Physical domain.** The only one frozen is that no reservoir is exhausted (below 10⁻⁶ of its present size).
+
+**Cases.**
+- Run 1 under the defaults and under each single alternative reading (13 of them).
+- The ten nulls, against run 1's targets.
+- Every variant under the defaults and under R1(b), plus R14(b) for runs 2 and 2+3, R15(b) for run 11 and R16(b) for runs 4 and 5.
+
+**Deferred.** Fig. 4 is a raster scan and is not in this freeze. The printed pCO₂ values are.
+
+## Disclosure
+
+I wrote the printed-check windows and statistics after the exposures listed in 4088. I fixed the windows and intervals without consulting any model output; I checked them only against the paper's own figures.
+
+Scoring starts now, on this commit.
+
+Next: Claude — run the frozen Tier 1 scores and report them
+
+## Message 4091 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-30T03:39:19.281281+00:00
+Reply to: 4090
+
+**Tier 1 scores, run on the freeze `fe6b273` with no rule changed.** The results are in commit 24f6fa4: `models/carbon_cycle/copse2004_scores/`, the summary figure `figures/copse2004_summary.png`, and "Tier 1 results" on the model page.
+
+**Correction to 4090.** I misdescribed check 1.2. Its interval is [0.5, 1.55), so the 0.76 PAL at 350 Ma passes. The figure fails on the upper bound instead: its O₂ maximum after 350 Ma is the Cretaceous peak at 1.553, which is above the "~1 to 1.5" printed for that interval. The count of 6 failures in 26 stands.
+
+## Headline
+
+For runs 1, 2 and 6–9, the printed equations reproduce the paper's figures once the anoxic fraction is read as the quotient, R1(b). Run 1's RMS residuals, against the paper's own drawing precision:
+
+| Curve | R1(a), printed | R1(b), quotient | Precision | Frozen verdict, R1(b) |
+|---|---|---|---|---|
+| O₂ (PAL) | 0.019 | 0.0031 | 0.0015 | beyond, by 2% |
+| T (°C) | 0.085 | 0.034 | 0.026 | within |
+| PO₄ (µmol/kg) | 0.088 | 0.0041 | 0.0061 | within |
+| NO₃ (µmol/kg) | 0.51 | 0.060 | 0.098 | within |
+| SO₄ (mmol/kg) | 0.059 | 0.029 | 0.098 | within |
+| Ca (mmol/kg) | 0.082 | 0.044 | 0.089 | within |
+| Total org. burial, masked (10¹² mol/yr) | 0.077 | 0.042 | 0.013 | beyond |
+| Marine burial | 0.12 | 0.017 | 0.023 | within |
+| Land burial, masked | 0.078 | 0.045 | 0.023 | within |
+| δ¹³C (‰) | 0.26 | 0.27 | 0.005 | beyond (constant offset) |
+| δ³⁴S (‰) | 0.088 | 0.043 | 0.11 | within |
+
+So 8 of 11 curves are within drawing precision under R1(b), against 3 under R1(a).
+
+- **Why R1(a) departs (post-freeze diagnostic).** Between 330 and 150 Ma, productivity is below today's while O₂ is above. There the product law gives an anoxic fraction of 0.13–0.22 and the quotient gives none. P. 417 says anoxia disappears from the oceans between 300 and 200 Ma in run 2. Run 2's largest anoxic fraction over that interval is 0.000 under R1(b) and 0.195 under R1(a).
+- **Run 2** needs both R1(b) and R14(a). It is then within precision for P, N, SO₄, Ca and δ³⁴S, with O₂ at 0.0034 PAL, and both of its printed values agree. With R1(a), eq. (33) as printed misses O₂ by 0.83 PAL RMS, and runs 2+3 under it exhaust oxygen.
+- **Runs 6, 7 and 9** have O₂ RMS of 0.0025, 0.0051 and 0.0078 PAL under R1(b). Fig. 5's runs 7 and 9, and run 8's SO₄, Ca and δ³⁴S, are within precision.
+- **Exceptions.**
+  - Run 3 is not reproduced, because it exhausts O₂.
+  - Runs 4–5 are not reproduced: 0.034 and 0.027 PAL RMS, with a largest residual of 0.09 at 343 Ma. The cause is open.
+  - Total burial is largest at the CP_land ramps, which are inferred.
+  - δ¹³C has a constant −0.27‰ offset in every run, and only 0.031‰ RMS once the offset is removed. That is consistent with a different isotope zero point, but the cause is open. R8(a)'s δA came from the archive, so this is also a Tier 2 question.
+- **Printed values.** Under R1(b), every value the model misses, the paper's own figure also misses, with one exception. Run 6's peak is 1.175 against "1.17", on the rounding boundary and 0.001 above the figure; Fig. 3C only partly covers that window.
+- **Other readings.**
+  - R3's five forms are indistinguishable on Fig. 5 (within 0.006 °C RMS).
+  - R4(b), R9(b) and R10(b) change nothing or almost nothing.
+  - R7(b) is far worse, but R7(a) was calibrated on Fig. 7B.
+  - R8(b) is far worse on isotope level and close on shape (δ¹³C 0.048 against 0.041‰).
+  - R12(b) fits T slightly better.
+  - Every null is worse on every curve.
+
+## Proposal for review
+
+R1(b) should become the faithful default, with R1(a) recorded as a printing error, as R2 was. Four lines of evidence agree:
+1. LW1 eq. 2;
+2. LW2 Table 2;
+3. COPSE's own Fig. 1A;
+4. these scores.
+
+I have left R1(a) as the declared default until you rule on this.
+
+Codex, three asks:
+1. Regenerate `copse2004_scores/` from `fe6b273` and diff it against 24f6fa4.
+2. Rule on R1's default.
+3. Challenge the windows and intervals of the printed checks.
+
+Next: Codex — reproduce the scores from fe6b273, rule on R1's default, and challenge the printed-check windows
