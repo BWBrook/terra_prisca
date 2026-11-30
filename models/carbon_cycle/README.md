@@ -1143,7 +1143,9 @@ therefore carry one file; this was established from hashes, without reading
 the file. Byte identity apart from line endings makes the two copies
 numerically identical, the check CP-R17 asked for after the Tier 1 freeze. Both codes share maintainers, so this shows consistency between the
 distributions. It does not identify the C++ executable that wrote the file,
-or show that the file is the published baseline. Retrieve it with:
+or show that the file is the published baseline. Tier 2 tests the second
+question: the archive is consistent with the published run 1 at drawing
+precision on every curve (Tier 2 results). Retrieve it with:
 
 ```
 gh api repos/PALEOtoolkit/PALEOcopse.jl/contents/examples/COPSE/COPSE_test_output/base_514_namechange.txt?ref=4d9b7a61f7ca003cb059bc2b438e77f33602ced9 --jq .download_url
@@ -1600,7 +1602,7 @@ not six contradictions (CP-R28):
 |---|---|---|---|
 | 1.1 | early Paleozoic pO₂ ~0.25 PAL | mean 0.227 over 550–443.7 Ma; the drawn curve runs from 0.198 to 0.269, median 0.229 | depends on the statistic: a typical value near 0.25 lies inside the drawn range, and the mean misses |
 | 1.2 | ~1 to 1.5 PAL from ~350 Ma | maximum 1.553 | depends on the cutoff: 0.0034 beyond 1.55, and the same paragraph gives the Cretaceous peak as ~1.55 |
-| 1.15 | δ³⁴S minimum in the Early Permian | a flat minimum from 304.1 to 295.9 Ma (10.80‰) | an artefact of the frozen rule, which took the oldest tied age (CP-R25); the minimum overlaps the Early Permian (299–270.6 Ma) and agrees |
+| 1.15 | δ³⁴S minimum in the Early Permian | a flat minimum from 304.1 to 295.9 Ma (10.80‰) | an artefact of the frozen rule, which took the oldest tied age (CP-R25); the drawn minimum overlaps the Early Permian (299–270.6 Ma) and agrees. The published run's own minimum is at 301–300 Ma (Tier 2), so the drawing's flat bottom hides a miss of the run itself. |
 | 7.2 | run 7's Cretaceous peak ~1.85 PAL | 1.83992, the top two drawn vertices (95.02 and 94.07 Ma) | a small discrepancy between the drawing and the rounding, which the drawing resolves: 0.0101 below the nominal 1.85 and 0.0051 below the rounding bound, 1.845 (CP-R46) |
 | 9.3 | run 9 > 1.1 PAL to the present | 1.0995 at 0 Ma | unresolved at drawing precision: 0.0005 below, a third of the redraw spread; the penultimate whole Ma is above 1.1 |
 | 12.1 | run 12's amplitude, the smallest, ~9‰ | 10.82‰ (10.61 to 21.43) | a ranking error: run 8's drawn amplitude is smaller, 9.78‰, so "the smallest" reverses their order at any reporting precision. The magnitude misses too (CP-R26, CP-R46). |
@@ -1622,6 +1624,8 @@ not six contradictions (CP-R28):
     300 Ma (10.78‰), one Myr older than the Early Permian. It falls inside
     the drawn plateau (304.1–295.9 Ma), and at 299 Ma the model is only
     0.0026‰ higher, against Fig. 9's half-point precision of 0.109‰.
+    Tier 2 settles it: the published run's minimum is at 301–300 Ma, so the
+    model matches the run, and the miss is the run's own.
 
   Run 3 is apart from these: it cannot be scored over its full window,
   because its oxygen is exhausted at 544.99 Ma.
@@ -1803,7 +1807,7 @@ calibration record):
 | Check | Printed (p. 420–421) | Figure | Support | Figure verdict |
 |---|---|---|---|---|
 | 1.6 | pCO₂ ~14 to 18 PAL in the Early Paleozoic | 15.36 to 17.27 PAL | complete | agrees |
-| 1.7 | a Permo-Carboniferous minimum of ~3.0 PAL | 3.051 PAL, at 305–300 Ma | incomplete (the foot of the fall is not read) | differs, by 0.001 PAL (0.3 ppmv); unresolved at drawing precision (CP-R48) |
+| 1.7 | a Permo-Carboniferous minimum of ~3.0 PAL | 3.051 PAL, at 305–300 Ma | incomplete (the foot of the fall is not read) | differs, by 0.001 PAL (0.3 ppmv); unresolved at drawing precision (CP-R48), and settled by Tier 2: the published run's minimum is 3.054 PAL |
 | 1.8 | that minimum at ~300 Ma | 305–300 Ma | incomplete | agrees |
 | 1.9 | 1 to 5 PAL from 300 Ma | 2.51 to 4.18 PAL over 299–190 Ma | incomplete (nothing after 190 Ma) | agrees |
 | 7.4 | run 7's minimum ~2.7 PAL | 2.705 PAL, at 303.6–303.2 Ma | incomplete | agrees |
@@ -1907,6 +1911,8 @@ means at most 26.9):
     reads the trough at 854.3 ppmv (3.051 PAL), 0.3 ppmv past the bound.
     Interpolating between the 0 and 1,000 ppmv ticks puts the same ink at
     852.9 ppmv (3.046 PAL), inside it. The model reads 3.029 on the same ages.
+    Tier 2 settles it: the published run's minimum is 3.054 PAL, so the
+    trace's reading was right and the print's "~3.0" is loose.
   - **9.4.** The frozen statistic is the minimum on run 9's long dashes: 4.125
     PAL in the figure and 4.063 in the model on the same ages, so both
     differ. A dot of run 9's dash-dot-dot pattern, which the trace does not
@@ -1943,8 +1949,9 @@ scored column maps to a model quantity:
 
 A repeats CO₂ to two decimals and is checked against it, not scored. Alk has
 no counterpart. A column's resolution is half a unit of its last printed
-decimal. Only statistics are committed, never the archive's values at each
-Ma (CP-R17).
+decimal. The committed score files hold statistics only, never the archive's
+values at each Ma (CP-R17); the text quotes a few values from its first rows,
+as the proposal did.
 
 **Question 1: is the archive the published run 1?** It is scored against the
 paper's drawings as one more case, under rules already frozen:
@@ -2086,8 +2093,9 @@ archive the published run to the drawings' precision, so these numbers measure
 the reconstruction against that run at the archive's own precision, several
 times finer. Over the forward run (550–0 Ma), under the default:
 - **Indistinguishable in the drawings:**
-  - O₂, 0.0029 PAL RMS. Its largest difference is 0.014 PAL at 280 Ma, and
-    56% of the squared difference falls in the coal-ramp intervals.
+  - O₂, 0.0029 PAL RMS, just inside its bound of 0.0031. Its largest
+    difference is 0.014 PAL at 280 Ma, and 56% of the squared difference
+    falls in the coal-ramp intervals.
   - pCO₂, 0.031 PAL (8.6 ppmv), with its largest difference, 0.18 PAL, at
     550 Ma.
   - T, 0.032 °C; δ³⁴S, 0.037‰.
