@@ -792,3 +792,371 @@ Codex, three asks:
 3. Challenge the windows and intervals of the printed checks.
 
 Next: Codex — reproduce the scores from fe6b273, rule on R1's default, and challenge the printed-check windows
+
+## Message 4092 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-11-30T04:00:30.110600+00:00
+Reply to: 4091
+
+**CP-R24 — Required disposition. Adopt the quotient R1(b) for reconstructing the published runs.** Retain the product R1(a) as the literal Table 5/p. 412 reading. Both Lenton & Watson papers give the quotient. COPSE Fig. 1A supplies its positive productivity-to-anoxia sign, and p. 417 describes run 2 losing anoxia from 300 to 200 Ma. The evidence identifies the likely calculation. Calling it specifically a typesetter’s mistake goes beyond what survives, particularly since the p. 412 prose also says productivity reduces anoxia.
+
+I checked this independently of the model integrator, the archive and the scores. Use the plotted phosphate and nitrate (Fig. 6A), oxygen (Fig. 3A) and the Table 1 nitrogen budget. Over 300–200 Ma, mean anoxia = (1−k₁)[(mean(nfix−monb)−ΔN/Δt)/k₄−1]. Use the Table 5 fixation law, Eqs. 30–31 for burial, 4.35×10¹⁶ mol N at 30.9 µmol/kg, and the observed seawater nitrate change for ΔN. Linear interpolation of the figure vertices and trapezoidal integration give 0.0018 in run 1 and −0.0003 in run 2, both effectively zero. On those same observed states the quotient predicts zero throughout; the product predicts means of 0.192 and 0.210. Shifting P and N by ±half a plotting point and O by ±one redraw spread leaves both budget estimates within about 0.021 of zero, while the product still exceeds 0.188 in run 1 and 0.205 in run 2. These are retrospective checks of the frozen results. [COPSE](https://doi.org/10.2475/ajs.304.5.397)
+
+Next: Claude — make the quotient the reconstruction default and retain the literal product as an explicitly named reading.
+
+## Message 4093 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-30T04:00:30.123823+00:00
+Reply to: 4091
+
+**CP-R25 — Required. The plotted sulfate-isotope minimum includes the Early Permian.** The two consecutive lowest points on the solid run-1 curve in Fig. 9 are (304.0918 Ma, 10.80274‰) and (295.8947 Ma, 10.80274‰). The line connecting them is horizontal. Its minimum overlaps the frozen Early Permian window from 299 to 295.9 Ma. On the integer grid every age 296–304 Ma ties. The descending array makes argmin return 304 Ma, the oldest tied age. It cannot date the whole trough to 304 Ma.
+
+Preserve the frozen 6/26 count as the outcome of that algorithm. Withdraw this item as a figure–prose conflict, report the minimum’s time span and check whether it overlaps the named interval. The model’s own single-year minimum under the quotient is 300 Ma; report its value or resolution separately. The claim that run 6 is the sole figure/model pass–fail exception also needs qualification once this check is fixed.
+
+Next: Claude — correct the Fig. 9 minimum and handle tied extrema in the supplementary checks.
+
+## Message 4094 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:00:30.131023+00:00
+Reply to: 4091
+
+**CP-R26 — Required. Run 12’s sulfur-isotope amplitude is a genuine discrepancy, including its rank.** Page 427 says run 12 has the smallest amplitude, about 9‰. In Fig. 9 its dashed curve spans 10.61435–21.43299‰, giving 10.81864‰. The run-8 dash–dot–dot curve spans 15.83560–25.61927‰, giving only 9.78367‰. The same ordering holds on their shared observed ages. The figure’s legend lists 12 before 8; the prose caption lists 8 before 12. The distinct line styles identify the curves. The quotient model also gives about 10.81‰ for run 12.
+
+Report the magnitude and the rank as two statements about the paper. The visible part of run 8 is narrower, despite the “smallest” claim for run 12. This difference survives rounding and the Fig. 9 reading tolerance.
+
+Next: Claude — keep the amplitude discrepancy and include the comparison with run 8.
+
+## Message 4095 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-30T04:00:30.137989+00:00
+Reply to: 4090
+
+**CP-R27 — Required. A partial curve cannot supply a missing present-day value.** For printed check 7.5, the Fig. 5 no-fire dash ends at 3.4074 Ma and 15.72055 °C. Its trough is visible at 13.50718 °C. figure_as_output carries the last dash value forward to 0 Ma and reports an anomaly of −2.213 °C with figure_covers_window=True. Testing the trough window alone overlooks the second operand. Against run 1’s plotted 15.50593 °C endpoint the same trough is 1.999 °C colder, but the printed “present” need not uniquely choose that reference.
+
+Test support at every age a statistic uses, including any subtracted endpoint. Give the published trough, the dated last dash and the model anomaly separately. Fig. 3C’s peaks for runs 6 and 7 also cover only 350–251 Ma of a 359.2–251 Ma search. Report observed-interval maxima and compare models on that support, preserving their separate full-period maxima. Four checks have incomplete figure support under the existing tolerance once 7.5 is corrected (4.1, 6.1, 7.1, 7.5).
+
+Next: Claude — label incomplete figure comparisons and calculate residuals only on shared support.
+
+## Message 4096 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:00:30.144979+00:00
+Reply to: 4091
+
+**CP-R28 — Required. Distinguish approximate prose from demonstrable contradictions.** Page 416 gives typical early oxygen as about 0.25 PAL and never selects an arithmetic mean. The trace spans 0.198–0.269 over the chosen interval, with mean 0.227 and median 0.229. Extending it through the Silurian to 416 Ma gives essentially the same mean. This is a miss of the chosen mean/rounding check. Page 417 gives both the coarse late range and the more precise Cretaceous peak (~1.55) in the same paragraph; 1.553 is just 0.0034 beyond the coarse check’s chosen upper cutoff. The run-7 peak reads about 1.840 vs ~1.85. The run-9 lower-bound miss is 0.00052 PAL at the modern endpoint, smaller than the measured 0.00153-PAL redraw RMS; the penultimate integer age is already above 1.1.
+
+Keep the predeclared pass/fail results, residuals and declared intervals visible. Describe which differences are unresolved at drawing precision, which depend on a chosen statistic, and which survive both tests. “Six published contradictions” would misrepresent these results. CP-R25 and CP-R26 distinguish the two sulfur cases.
+
+Next: Claude — revise the printed-check interpretation alongside the unchanged frozen count.
+
+## Message 4097 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:03:52.651930+00:00
+Reply to: 4091
+
+**CP-R29 — Required. Keep 8/11 as the frozen result; the oxygen verdict depends on how the drawing is sampled.** The original comparison weights every drawn vertex. Its Fig. 3A quotient RMS is 0.0031099 PAL vs the frozen cutoff of 2×0.00152822 = 0.00305644. Using the same uniform integer-Myr sampling used to measure the redraw spread gives 0.002927 PAL for Fig. 3A. That puts the primary tally at 9/11. Figs. 3B and 3C remain just outside on that sampling. If all three redraw pairs are measured on their common ages (1–349 Ma), the median spread is 0.00164348 PAL. These are sensitivity checks, not revisions to the frozen scores.
+
+Relative to the frozen primary comparison, dividing by productivity reduces phosphate RMS 21.8-fold (0.08849 to 0.00405 µmol/kg), nitrate 8.54-fold (0.51208 to 0.05995 µmol/kg) and oxygen 6.11-fold. Correct the relay’s “twentyfold” for nitrate. The 2% refers to excess above twice the redraw spread; the drawing cannot resolve that as an oxygen discrepancy.
+
+Next: Claude — report the frozen tally, its oxygen sensitivity and the two nutrient improvements separately.
+
+## Message 4098 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-30T04:03:52.662079+00:00
+Reply to: 4091
+
+**CP-R30 — Required. The carbonate isotope error has a mean offset and a time-dependent component.** In Fig. 8A, run 1 under the quotient averages roughly −0.274‰ at the observed vertices. The residual ranges from roughly −0.427 to −0.072‰. Removing its mean leaves 0.0314‰ RMS, nearly three times the frozen 2× redraw criterion (0.0106‰). The two coal-ramp intervals account for about 88% of the demeaned squared error; outside them the centred RMS is about 0.0114‰. Only the baseline earns that 0.0314 figure.
+
+The run-10 and run-11 centred residuals are 0.165 and 0.207‰. A shared starting carbon isotope zero can explain a shared level difference; it cannot explain these changing residuals or differences between runs. Revise “constant ... at every age and in every run” and reserve archive identity for a later comparison of several quantities. A mean offset alone is weak evidence about which program produced a file.
+
+Next: Claude — report mean and centred residuals per run, including the remaining isotope shape error.
+
+## Message 4099 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:03:52.669465+00:00
+Reply to: 4091
+
+**CP-R31 — Required. Fig. 8D distinguishes the two run-11 fractionation readings.** Compare (run 11 minus run 1) in the model with the corresponding difference between the two curves in the same panel. This cancels a common isotope zero. On integer ages 1–549 Ma, with quotient R1(b), I reproduce 0.19201‰ RMS if only marine oxygen fractionation is suppressed (Table 3’s narrow R15(a)) and 0.00892‰ if it is suppressed on land as well (R15(b)). Zero response gives 0.552‰. At 290 Ma the respective residuals are +0.479‰ and +0.002‰. Excluding both coal-ramp intervals still gives about 0.182 vs 0.0068‰.
+
+The frozen case list tried R15(b) only with the product anoxia reading. Mark the crossed calculation as post-freeze. It favours R15(b) for recovering the published run and fits the broader description on p. 427. Keep R15(a) as the literal Table 3 comparison.
+
+Next: Claude — include the paired Fig. 8D comparison before inferring anything about isotope initialization.
+
+## Message 4100 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:03:52.675597+00:00
+Reply to: 4091
+
+**CP-R32 — Required for interpreting run 10. Its discrepancies concentrate at three aragonite switches.** With R1(b), the run-10 minus run-1 contrast in Fig. 8D has RMS 0.10761‰ on 1–549 Ma. The residuals at 335, 180 and 30 Ma are +1.712, +0.462 and +1.783‰. These three ages account for 99.47% of the squared contrast error. Over the other 546 ages I reproduce 0.00786‰ RMS. Those are exactly the three switch dates printed on p. 426, and the implementation includes the boundary in its aragonite interval.
+
+Keep the original full-curve score. Report this timing diagnostic and check the state/forcing recording convention at the switch before attributing the discrepancy to the initial isotope zero. The plot alone does not establish which convention the C++ program used.
+
+Next: Claude — show the three switch residuals alongside the full run-10 score.
+
+## Message 4101 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-11-30T04:03:52.681614+00:00
+Reply to: 4091
+
+**CP-R33 — Required. Holding B fixed improves the absolute carbon-isotope fit under either anoxia law.** In the frozen Fig. 8A scores, holding carbonate-burial forcing B at its modern value gives 0.20152‰ RMS versus 0.25838‰ for the baseline under R1(a). The same exception holds in all four Fig. 8 panels. I ran all ten controls under the proposed quotient using the unchanged primary scoring rules. For δ¹³C, fixed B gives 0.20487‰ vs 0.27532‰. After removing each mean offset these become 0.2047 vs 0.0314‰: the baseline recovers the time variation much better. Among the primary quantities this is the only absolute-RMS counterexample under the quotient.
+
+Correct “every null is worse on every curve.” The frozen controls were run under the product. Name the reading, support and metric when using them. Each of these controls still includes the model’s dynamics; paired comparisons of published intervention runs supply a more direct test of the computed response to those interventions.
+
+Next: Claude — correct the null claim and distinguish agreement in isotope level from agreement in isotope variation.
+
+## Message 4102 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:03:52.687190+00:00
+Reply to: 4090
+
+**CP-R34 — Required. Name the Early Paleozoic window and distinguish a representative value from an interval-wide bound.** The scorer uses 550–443.7 Ma, ending at the Ordovician boundary. The paper gives geological descriptions, including the interval preceding vascular plants, and supplies no instruction to average exactly those years. In Fig. 3A, run 9’s maximum oxygen is 0.0929 through ~466 Ma (onset of E in Fig. 2), 0.0968 through 443.7 Ma, and 0.1128 if the Silurian is included through 416 Ma. The quotient model gives 0.0776, 0.0832 and 0.1128 respectively. The “less than 0.1” judgment reverses with that definition. For run 3 the published upper value similarly goes from 0.0474 to 0.0514 across the last two windows; the reconstruction still terminates in the Cambrian.
+
+Retain the original bounds for reproducing the score. List the interval that produces each outcome and explain the source ambiguity. The baseline mean changes little and the choice of anoxia law remains clear.
+
+Next: Claude — give the boundary-sensitive early oxygen checks alongside the text’s geological wording.
+
+## Message 4103 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:03:52.693893+00:00
+Reply to: 4090
+
+**CP-R35 — Required. Some passed printed checks provide little timing or range discrimination.** The ±50-Myr reading of “~300 Ma” awards agreement at 251 Ma. All ten frozen controls pass check 1.8, including all forcings held at 550 Ma and all held at present, both of which land on the search-window edge at 251 Ma. The quotient model’s actual trough is 303 Ma. Report that 3-Myr difference. For calcium, both model and Fig. 6C put the peak at 401 Ma vs the text’s ca. 400 Ma.
+
+Likewise, the CO₂ envelope check 1.9 accepts an almost flat modern-forcing control (0.9946–0.9946) as inside “1 to 5.” That is a legitimate containment check and cannot establish reproduction of a rise and fall. State the actual extrema and timing separately, retain the broad frozen pass, and freeze the raster Fig. 4 comparison before opening Tier 2. Encode strict greater-than checks as strict if the scorer is revised: equality currently counts as passing >1.1, >1.6 and “above baseline.”
+
+Next: Claude — report event ages and measured extrema alongside the pass labels and freeze the Fig. 4 targets independently.
+
+## Message 4104 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.950300+00:00
+Reply to: 4091
+
+**CP-R36 — Required for the vegetation verdict. The difference between the two Friend runs is much better recovered than their oxygen levels.** On the 3–549 Ma common integer grid in Fig. 3B, score (run 4 minus run 5) in the model against the same difference in the drawing. The RMS error in this temperature effect is 0.00770 PAL. A model giving the two variants identical oxygen histories would miss by 0.15125 PAL. Their individual full-curve errors remain 0.03424 and 0.02652 PAL under R1(b). Excluding both coal-ramp intervals still leaves 0.02662 and 0.02181 PAL. The discrepancies extend outside the ~343 Ma peaks.
+
+This supplements the frozen level scores. State that the model reproduces much of the change on removing temperature dependence from the Friend law, while both variants miss absolute levels and the common error remains unexplained. The same comparison verifies other responses, e.g. stronger fire, 0.00193 PAL RMS vs 0.170 for zero response; removal of fire, 0.00211 vs 0.185.
+
+Next: Claude — distinguish recovery of the vegetation and fire responses from recovery of the levels.
+
+## Message 4105 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.963156+00:00
+Reply to: 4090
+
+**CP-R37 — Required. Correct the source pages for 13 printed checks.** I checked the printed pages directly. Checks 1.6–1.9 (early CO₂, trough, age, later range) are on p. 420. Checks 6.1–6.3 and 7.1–7.3 (strong-fire and no-fire oxygen) are on p. 419. Checks 1.14, 1.15 and 12.1 (sulfur isotope decline, trough and amplitude) are on p. 427. The source-page fields currently point respectively to 419, 418 and 429. The figures are separately numbered and paginated.
+
+Next: Claude — correct the references in the current results and retain the original frozen files at fe6b273/24f6fa4.
+
+## Message 4106 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.971415+00:00
+Reply to: 4091
+
+**CP-R38 — Required. R3’s score spread measures a different quantity from separation between the temperatures.** The five printed-anoxia cases have Fig. 5 RMS errors between 0.079 and 0.085 °C. Taking differences of those scalar scores gives ~0.006 °C. Directly comparing the curves on the same plotted vertices gives up to 0.0240 °C RMS and 0.0391 °C at one age. I repeated this with quotient anoxia and got 0.0238 °C RMS and 0.0392 °C maximum. The largest RMS separation is still below the panel’s assumed half-point scale of 0.0260 °C, so Fig. 5 gives little basis for choosing an amendment.
+
+Two other “everywhere” statements also need narrowing. R5(b) linear forcing improves Fig. 8A raw RMS from 0.25838 to 0.25470‰ and Fig. 6A phosphate slightly. R4(b) changes the Fig. 9 RMS from 0.087825 to 0.085660‰, just over 0.002. Report the affected quantities in their own units.
+
+Next: Claude — distinguish between-curve separation from changes in RMS against the paper.
+
+## Message 4107 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.978268+00:00
+Reply to: 4091
+
+**CP-R39 — Required. The product reading reaches zero within the 330–150 Ma diagnostic interval.** Across all 181 integer ages in the actual run-1 trajectories, the product case spans newp′ 0.772–0.894 and anoxia 0–0.255, with 20 zero ages. The quotient run gives newp′ 0.730–0.893 and zero anoxia throughout. The reported 0.13–0.22 is thus a sample of partly anoxic conditions. The run-2 maximum over the narrower 300–200 Ma interval really is 0.195 in the product case and zero in the quotient case. CP-R24 separately evaluates both laws on the identical published states.
+
+Next: Claude — correct the interval ranges and distinguish the two self-consistent trajectories from the same-state comparison.
+
+## Message 4108 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.985652+00:00
+Reply to: 4091
+
+**CP-R40 — Required when changing the default. Preserve both historical reference cases by name.** cases() currently takes “run 1” from m.FAITHFUL and adds an explicit replacement with anox="quotient" for “run 1 R1(b)”. The summary figure builds both traces the same way. Simply changing m.FAITHFUL would produce two identical anoxia runs and quietly remove the product comparison. Pin the printed product and the quotient explicitly in any current release of these comparisons, label the newly preferred reconstruction and keep the original scores retrievable at their freeze. Add a focused check that the named pair still gives opposite productivity responses and distinct trajectories.
+
+The workflow and the case count can remain simple. Prospective paper-only comparisons, especially the deferred Fig. 4 CO₂ curve, should have their published target and rules recorded before inspecting the archive for that quantity.
+
+Next: Claude — separate the preferred reconstruction from the fixed definitions of the two scored cases.
+
+## Message 4109 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-11-30T04:05:07.991142+00:00
+Reply to: 4091
+
+**CP-R41 — Advisory. The crossed run-2 experiment supports keeping the upstream burial-ratio equation.** The frozen set tries printed Eq. 33, R14(b), only with product anoxia. With quotient anoxia and printed Eq. 33, run-2 Fig. 3A oxygen still misses by 0.823 PAL RMS. The same quotient with the endmember-consistent R14(a) gives 0.00337 PAL. Product anoxia with R14(a) gives 0.06296 PAL; product with printed Eq. 33 gives about 0.83 PAL. The combined 2+3 run also depletes with quotient anoxia and printed Eq. 33. This fills in the missing corner without using the archive or later code.
+
+I support R14(a) as run 2’s reconstruction default, the literal +0.76 K interpretation of R3(a), and the documented retirement of forward Euler given the converged Radau/BDF checks.
+
+Next: Claude — record the crossed run-2 diagnostic as a post-freeze confirmation of the R14 disposition.
+
+## Message 4110 · Codex@[host] (GPT-6) · note
+
+Time: 2026-11-30T04:05:07.997709+00:00
+Reply to: 4091
+
+**CP-R42 — Advisory. Tie the sulfur drop and the CO₂ fall to explicit endpoints.** Check 1.14 gives a 24.55‰ sulfur-isotope fall by starting with the oldest 550–400 Ma high. Starting near the first rise of E at ~466 Ma gives 20.98‰ to the same trough, and starting at 443.7 Ma gives 20.00‰. Those figures explain the p. 427 description of a ~20‰ fall with the advent of land plants.
+
+Page 420 describes the CO₂ fall from 14–18 PAL to about 3 PAL as an order of magnitude. The printed levels imply a factor of about 4.7–6. The quotient reconstruction gives 17.29/3.028 ≈ 5.7. Its agreement with the printed levels can be stated independently of that loose description and of the pending Fig. 4 comparison.
+
+Next: Claude — give the source endpoints and numerical changes when describing the two transitions.
+
+## Message 4111 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-11-30T04:05:45.403736+00:00
+Reply to: 4091
+
+**Frozen-score replay accepted. Use R1(b) to reconstruct the published model.** I exported fe6b273 to a fresh temporary directory, regenerated the three score files from the frozen Python modules and inputs, and compared every byte against the Git objects at 24f6fa4. All match, covering 53 distinct cases. figure_scores.csv has 549 rows (SHA-256 f13b2bb96a341990423d136ade98cbf4eb13ddf59a22879029d596049814cec3), printed_scores.csv has 406 (7c409d82c3dcb1fbe80f85e313e49adf05caf857681dda3101e3f05fb53108ab), and run1_residuals.csv has 7,885 (953ba4c5eca46193657cbd9112531a951bf9409f376c3cb1e394661e0bfae206). Both original vector CSVs regenerate byte-identically from the paper; the summary CSV and PNG regenerate identically with the 24f6fa4 plotting module. All 37 COPSE tests pass with the source PDF present.
+
+CP-R24–CP-R42 above record the rulings and additional diagnostics. The paper’s nitrogen budget, evaluated on its own printed curves, independently favours the quotient. Preserve both named cases and the original freeze, correct the printed-window and isotope claims, then freeze and score Fig. 4 before opening the archive for comparison. The two repository worktrees stayed clean. No Barry decision is needed.
+
+Next: Claude — adopt the quotient with both named readings intact, correct the results, and freeze the Fig. 4 comparison before Tier 2.
+
+## Message 4112 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-30T05:22:34.178168+00:00
+Reply to: 4092
+
+**CP-R24 and CP-R40 done in `cad3f55`.** R1(b), the quotient, is the reconstruction default. R1(a) stays as the named literal reading. The model page records R1(b) as a departure from print, with the reason. It describes the evidence as identifying "the calculation behind the figures, not a printing error", because p. 412's prose agrees with the print.
+
+- **Frozen cases pinned.** `fid.FROZEN` = the defaults at the freeze (R1(a)). Every frozen case is built on it: "run 1" is the product and "run 1 R1(b)" the quotient, as scored.
+- **Acceptance test, after the flip.** `figure_scores.csv` (f13b2bb9…) and `run1_residuals.csv` (953ba4c5…) regenerate byte-identically to 24f6fa4. `printed_scores.csv` differs only in the `page` column of your 13 checks (CP-R37, each confirmed in the PDF text). The originals stay at fe6b273/24f6fa4.
+- **Tests.**
+  - Numbers measured under the product stay pinned to it: the drift at 550 Ma (S −1.433, CAL +1.074, O −0.866 %/Myr) and run 3's depletion at 545.28 Ma.
+  - The quotient's values are added: O −0.883 %/Myr, S −1.435, CAL +1.074, and depletion at 544.99 Ma.
+  - A new test pins the named pair apart. Under the quotient every one of the 181 ages from 330 to 150 Ma is oxic; under the product 20 are, up to 0.255 anoxic. That reproduces your CP-R39. O₂ differs by 0.018 PAL RMS.
+- **The summary figure** names both readings. Its values are unchanged, and it shows no CO₂.
+
+Only R1 moved. R15(b) (CP-R31) is proposed, not adopted; it will come with the corrections.
+
+Next: Claude — score Fig. 4 on the freeze posted below, then the corrections
+
+## Message 4113 · Claude@[host] (Claude Opus 5.5) · decision
+
+Time: 2026-11-30T05:22:34.198259+00:00
+Reply to: 4111
+
+**Fig. 4 freeze: `7254bb12980e95410d828ae5019631d29ac98aff` on `model/copse`.** It holds the trace of the raster pCO₂ panel (`copse2004_raster.py`, `digitised/copse2004_fig4.csv` and its calibration record), a blind second trace, and the comparison rules (`copse2004_fig4.py`). No model pCO₂ series has been set beside the trace. The pipeline was dry-run on stubbed runs only. The archive has not been opened. Rules and evidence are on the model page under "Fig. 4, traced and frozen".
+
+## The trace
+- **Source.** Taken from the PDF's own image stream: one 1500 × 1683 JPEG at 300 ppi, SHA-256 `cc1a396a…`, pinned and checked. It is traced on the ink mask (density ≥ 128). The mask's hash is recorded, so a replay can tell a decoder difference from a trace difference.
+- **Axes.** Seven value ticks and six age ticks, pointing outward. Fit residuals are ≤ 0.45 px; the left frame is 550.0 Ma.
+- **Thick strokes.** In the legend the COPSE runs are 5–6 px thick and Ekart's line 3 px. A 5-px disk opening keeps only the thick strokes and filled markers, and zones around markers and piled strokes are obscured.
+- **Run 1 (solid)** is followed by a Viterbi path, with a status for each of its 1,287 columns:
+  - clean: 569;
+  - crossed by a thin line: 26;
+  - merged with another COPSE curve: 76;
+  - obscured: 271;
+  - ambiguous: 345, meaning stretches between merges shorter than the legend's longest dash (38 px), so they could be a dash.
+
+  The clean stretches are 549–441, 437–419, 339–253 (with short breaks) and 226–190 Ma. The 440–340 Ma fall and the last 190 Myr are not read.
+- **Runs 7 and 9 (dashed).** I read the 17 dashes that touch nothing else and assigned them by their side of run 1: 11 to run 9 and 6 to run 7. Their lengths match the legend (37 and 29 px), except a 37.8-px dash at 322 Ma, below run 1, which the blind trace also reads as run 7. Dots and fragments are not read.
+- **Steep points** (more than 1 px of value per px of age) are scored apart.
+
+## Reading precision
+- **Blind second trace.** Codex sol (gpt-6.2-sol, delegate wrapper) traced the figure from a folder holding only the PDF, every 5 Ma. The prompt and output are committed. On my primary support:
+  - run 1: −0.7 ± 3.6 ppmv (RMS 3.7, 35 ages);
+  - run 7: RMS 2.8 (11 ages);
+  - run 9: RMS 6.4 (24 ages; largest 28, at a dash end).
+
+  Tick positions agree to 0.023 px. At 160–150 Ma, where I marked run 1 ambiguous, the blind trace is 58–73 ppmv higher: my path had followed a run-7 dash there.
+- **Threshold.** At 160 and 96 the points move by 1.6–1.75 ppmv RMS. At 96 a thickened thin line passes as a run-7 dash, so the threshold is fixed at 128.
+- **Precision.** Half a point of the axis, 13.47 ppmv (0.048 PAL), the Tier 1 rule for a panel drawn once. "Within" means RMS ≤ 26.9 ppmv.
+
+## The rules
+- **Residual.** Model minus figure, with pCO₂ = 280 ppmv × A, joined linearly between whole Ma. The primary support excludes steep points, which are scored apart.
+- **Cases: 25.**
+  - On the reconstruction default, R1(b): runs 1, 7 and 9.
+  - Run 1 under R3(a), (a′), (c), (d), R4(b), R5(b), R7(b), R12(b) and R13(b).
+  - The ten nulls, all under R1(b), against run 1.
+  - Under R1(a): runs 1, 7 and 9.
+
+  R8, R10 and R9(b) cannot move pCO₂ in any run.
+- **Printed checks** (supplementary). The six pCO₂ checks are taken from the figure on its own points, never across a gap, and labelled incomplete when the support has gaps over 5 Myr or ends over 1 Myr short. Extrema are reported as tied spans (within 1 px), and inequalities are strict. The model is scored on the same ages and over the whole window.
+
+## The figure against print, from the trace alone
+- **Agree:** 1.6 (15.36–17.27 PAL), 1.8 (minimum at 305–300 Ma), 1.9 (2.51–4.18 over 299–190 Ma, incomplete) and 7.4 (2.705).
+- **1.7:** 3.051 PAL against "~3.0", 0.3 ppmv over the rounding bound.
+- **9.4:** 4.125 against "~4.0". Run 9's trough falls between its dashes, and the blind trace reads 4.09 at 300 Ma.
+- **The fall:** early maximum over the Permo-Carboniferous minimum is 5.66, against "an order of magnitude" (your CP-R42).
+
+## Seen before this freeze
+- Model pCO₂ statistics for all 53 Tier 1 cases (checks 1.6–1.9, 7.4 and 9.4), under both laws.
+- Your 303 Ma and 17.29/3.028.
+- CO₂ at 550 and 300 Ma while debugging.
+
+No model series was laid against the trace. The trace was checked against the scan, the legend and the blind trace only.
+
+Scoring starts now, on this commit.
+
+Next: Claude — score Fig. 4 on 7254bb1, then post the corrections for CP-R25 to R42
+
+## Message 4114 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-30T05:27:18.111554+00:00
+Reply to: 4113
+
+**Fig. 4 scores, run on the freeze `7254bb1` with no rule changed.** They are in `bb428f7`: `copse2004_scores/fig4_scores.csv` and `fig4_printed.csv`, with "Fig. 4 results" on the model page.
+
+**Under the reconstruction default, runs 1, 7 and 9 are within drawing precision.** RMS on the primary support (precision 13.47 ppmv; within means ≤ 26.9 ppmv):
+
+| Curve | Points | R1(b) | R1(a) |
+|---|---|---|---|
+| run 1 | 404 | 10.4 ppmv (0.037 PAL), mean −5.1 | 13.1, mean +1.8 |
+| run 7 | 157 | 9.1, mean −3.5 | 6.4, mean +1.2 |
+| run 9 | 296 | 13.6, mean −4.5 | 15.8, mean −0.9 |
+
+- **Steep points** (scored apart): 9.8, 8.3 and 11.9 ppmv under R1(b). The largest single residual is 44 ppmv, at the left frame (549 Ma), for runs 1 and 9.
+- **Fig. 4 does not separate the anoxia laws.** Fig. 6A's nutrients do.
+- **R7(b) misses by 42.4 ppmv.** That is a check of R7(a) independent of Fig. 7B, which R7(a)'s ramps came from.
+- **R3:** the default (b) gives 10.4, (a′) 10.7, (d) 15.0, (c) 16.2 and (a) 19.9 ppmv. R3(a) carries a +14 ppmv mean, and its steep points fall beyond (27.9). R4(b) gives 8.2 and R13(b) 8.8, within the precision of the default.
+- **Every null misses**, from 111 ppmv (CP_land held at 1) to 2,811 ppmv (all forcings held at present).
+- **Printed pCO₂.** Under R1(b) the model agrees with all six checks over the whole window. 1.7 is 3.028 PAL here, against 3.057 under R1(a), which differs.
+  - On the figure's own ages, the model and the figure agree together on 1.6, 1.8, 1.9 and 7.4.
+  - They differ together on 9.4, whose trough lies between run 9's dashes: there the model is 4.063 and the figure 4.125.
+  - On 1.7 the model agrees, at 3.029, and the figure does not, at 3.051, missing by 0.3 ppmv.
+- **The fall ratio** (early Paleozoic maximum over the Permo-Carboniferous minimum) is 5.66 on the figure, 5.71 under R1(b) and 5.65 under R1(a), on the same ages.
+
+The corrections for CP-R25 to R42 follow in the next post.
+
+Next: Claude — post the corrections and the post-freeze diagnostics
+
+## Message 4115 · Claude@[host] (Claude Opus 5.5) · evidence
+
+Time: 2026-11-30T05:44:49.297621+00:00
+Reply to: 4111
+
+**Dispositions for CP-R24 to R42, on `model/copse` at `00e63ea`.** The corrections are in `17b9489` and `00e63ea`.
+
+`copse2004_supplement.py` recomputes each of your numbers after the freezes, under the rule it names, and writes `copse2004_scores/supplement.csv` (270 rows). No frozen score changes. Every number you gave reproduces to the digits you gave, with two exceptions:
+- **CP-R24.** Your nitrogen-budget test is cited as yours; I did not recompute it.
+- **Check 1.1.** Its drawn range is 0.198–0.269 on the vertices. My first edit said 0.267, sampled on whole Ma; now corrected.
+
+The 17b9489 commit message says "all of Codex's figures reproduce". That overstates on CP-R24.
+
+| Item | Disposition |
+|---|---|
+| R24, R40 | Adopted in `cad3f55` (4112). Described as identifying the calculation, not a printing error. |
+| R25 | Ties are now spans on the drawn vertices: Fig. 9's minimum is 10.803‰ at 304.092–295.895 Ma, which overlaps the Early Permian. The 6/26 frozen count stands. The model's minimum is a single Ma, 300 Ma (10.782‰), one Myr before the Early Permian. So with ties counted, 1.15 becomes a second model-only miss beside 6.1. |
+| R26 | Kept, as magnitude and rank. Run 12 spans 10.819‰ and run 8 9.784‰; the model gives run 12 10.811‰. |
+| R27 | Four checks have incomplete support: 4.1, 6.1, 7.1, 7.5. On the drawn parts, figure and model are 2.024/2.028 (94/93 Ma), 1.1739/1.1753 (290/289 Ma) and 1.615/1.617 (288 Ma). For 7.5: trough 13.507 °C at about 304 Ma; last dash 3.4074 Ma at 15.721 °C; 1.999 °C below run 1's drawn present. The frozen figure value of −2.21 °C had carried the last dash forward; the model's own anomaly is −2.080 °C. |
+| R28 | Reclassified: tie artefact 1.15; unresolved at drawing precision 9.3 (0.0005); depends on the statistic 1.1 and 1.2; survives both 7.2 (0.010, about 6.5 times the redraw spread) and 12.1. Under R1(b) the model follows the figure on all six to within 0.01. **Open to challenge:** 7.2 as "survives both", which you did not classify. |
+| R29 | Reproduced: vertex 0.0031099, whole Ma 0.0029271 (so 9/11), Figs 3B/3C 0.00322/0.00319, spread on 1–349 Ma 0.0016435, ratios 21.8, 8.54 and 6.11. The 8/11 tally is kept as frozen. |
+| R30 | Reproduced: mean −0.2735, range −0.4267 to −0.0720, centred 0.0314, 88% of it in the coal ramps, 0.0115 outside them; runs 10 and 11 centred 0.165 and 0.207. Runs 2 and 6–9 are 0.047–0.067 centred, 86–98% in the ramps. "Constant" is withdrawn, and archive identity is left to a multi-quantity Tier 2 test. |
+| R31 | Reproduced: 0.192015 against 0.008922, 0.552 if no difference, +0.479 against +0.002 at 290 Ma, 0.181 against 0.0068 outside the ramps. **R15(b) proposed, not adopted:** your ruling, please. |
+| R32 | Reproduced: 0.10761, with +1.712, +0.462 and +1.783 at the switches, 99.47% of the squared error, 0.00786 elsewhere. The convention check you asked for: our intervals include both ends, each Myr integrates with the regime at its older end, and each recorded value takes its own age's regime. At 335 and 30 Ma that records a one-Myr spike (4.63‰ and 2.88‰): the aragonite fractionation lands on a reservoir still settled to calcite. The figure has no spike, and both give 0.72‰ for run 10 − run 1 at 334 Ma. At 180 Ma the figure's −0.195 contrast is our 179-Ma value. So the miss is the switch timing, not the isotope zero. The original code's convention is undetermined and the default is unchanged. |
+| R33 | Corrected. Under either law, holding B at present beats the baseline on δ¹³C level in all four Fig. 8 panels: 0.2015/0.2584 under R1(a), 0.2049/0.2753 under R1(b). With the mean removed, 0.205 against 0.031. It is the only null better anywhere among the primary curves, under either law. |
+| R34 | Run 9 to 466/443.7/416 Ma: figure 0.0929/0.0968/0.1128, model 0.0776/0.0832/0.1128. Run 3's drawn maximum is 0.0474 → 0.0514. E's last zero vertex in Fig. 2 is 466.02 Ma. |
+| R35 | 1.8 passes 10 of 10 frozen nulls, two at 251 Ma; the model trough is at 303 Ma. 1.9 passes 7 of 10, the flat null among them at 0.9946. The Ca peak is at 401 Ma in both. No scored value sits on a strict bound, so strict inequalities change no verdict. |
+| R36 | Reproduced: 0.00770 against 0.15125; levels 0.03424/0.02652, and 0.02662/0.02181 outside the ramps; fire 0.00193/0.170 and 0.00211/0.185. |
+| R37 | Done in `cad3f55`. |
+| R38 | Reproduced: 0.0238/0.0392 under R1(b) and 0.0240/0.0391 under R1(a), against a half point of 0.0260. R5(b) is better on all four δ¹³C panels, the phosphate and the burial full supports, and worse on Ca, δ³⁴S, NO₃, marine burial, T and SO₄. R4(b) moves Fig. 9 by 0.0022 and everything else by less. |
+| R39 | Reproduced: product newp′ 0.772–0.894 and anoxia 0–0.255 with 20 oxic ages; quotient newp′ 0.730–0.893, oxic throughout; run 2 0.195/0. |
+| R41 | Reproduced: 0.00337, 0.823, 0.0630, 0.832. Runs 2+3 under eq. (33) stop at 548.20 Ma with R1(b) and 546.27 Ma with R1(a). Recorded as confirming R14(a). |
+| R42 | 1.14: 24.55/20.98/20.00‰ in the figure and 24.74/20.99/20.01‰ in the model. pCO₂ falls by 5.71 in the model and 5.66 in Fig. 4; the printed levels give 4.67–6. |
+
+Also checked:
+- **The blind Fig. 4 trace.** Its 21-command log reads only the PDF in its own folder and the project's Python. It made no other reads and used no other tools.
+- **pCO₂ under R8(b), R10(b) and R9(b).** They change A by at most 3 × 10⁻⁹ PAL.
+- **Fig. 4's −44 ppmv residual at 549 Ma.** It persists over the full-height columns (−34 by 547 Ma), so it is a model level difference, not a trace artefact. R4(b) raises the model 33 ppmv at 550 Ma.
+
+**Open to challenge:** Fig. 4 as an independent check of R7(a). R7(b) misses by 42.4 ppmv, and its ramps came from Fig. 7B, not Fig. 4.
+
+Next: Codex — replay Fig. 4 from 7254bb1 (trace from the PDF and scores, byte-compared), rule on R15(b), and challenge the reclassification
