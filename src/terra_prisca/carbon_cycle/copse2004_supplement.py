@@ -37,7 +37,7 @@ from terra_prisca.carbon_cycle import copse2004_raster as ras
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 OUT = fid.OUT_DIR / "supplement.csv"
-Q = replace(m.FAITHFUL, spinup_sun="held")  # R1(b), the quotient, with R4(a), as computed (CP-R57)
+Q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady")  # R1(b) with R4(a) and R8(a), as computed (CP-R57)
 P = replace(Q, anox="printed")              # R1(a), the printed product
 LAWS = (("R1(b)", "quotient"), ("R1(a)", "printed"))
 STRICT = {"9.2", "9.3", "2+3.2", "2+3.3"}  # "> 1.6", "> 1.1", "somewhat higher": equality fails
@@ -53,7 +53,7 @@ def run(r: m.Reading) -> dict:
 
 
 def reading(key: str, anox: str = "quotient", **kw) -> m.Reading:
-    return replace(m.RUNS[key], anox=anox, **({"spinup_sun": "held"} | kw))
+    return replace(m.RUNS[key], anox=anox, **({"spinup_sun": "held", "isotopes": "steady"} | kw))
 
 
 def rms(x) -> float:
@@ -616,10 +616,11 @@ def fig4_review(figs: dict) -> list[dict]:
 def new_default(figs: dict) -> list[dict]:
     """CP-R56: run 1 under today's defaults, R1(b) with R4(b), on the frozen Tier 1 rule (11 primary curves)."""
     prec = fid.drawing_precision(figs)
-    o = run(m.RUNS["1"])
+    default = replace(m.RUNS["1"], spinup_sun="evolving", isotopes="steady")  # pinned by value
+    o = run(default)
     out = []
     for panel, curve, q, masked in PRIMARY:
-        s = fid.figure_score(o, m.RUNS["1"], panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q),
+        s = fid.figure_score(o, default, panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q),
                              masked)
         out.append(row("CP-R56", f"{panel} {curve}: RMS residual, frozen Tier 1 rule" + (" (masked)" if masked else ""),
                        "run 1, the default since CP-R56 (R1(b), R4(b))", s["rms"], q, s["status"]))
@@ -631,7 +632,8 @@ def tier3_seeds(figs: dict) -> list[dict]:
     frozen Tier 1 rule, beside R8(a); run 1 under today's defaults."""
     prec = fid.drawing_precision(figs)
     out = []
-    for lab, r in (("R8(a)", m.RUNS["1"]), ("R8(c)", replace(m.RUNS["1"], isotopes="code"))):
+    base = replace(m.RUNS["1"], spinup_sun="evolving")
+    for lab, r in (("R8(a)", replace(base, isotopes="steady")), ("R8(c)", replace(base, isotopes="code"))):
         o = run(r)
         case = f"run 1, today's defaults, {lab}"
         for panel in ("fig8a", "fig8b", "fig8c", "fig8d", "fig9"):

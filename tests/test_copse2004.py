@@ -178,6 +178,7 @@ def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
     for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
         for name, (_, r) in family.items():
             assert r.spinup_sun == ("evolving" if "R4(b)" in name else "held"), name
+            assert r.isotopes == ("sources" if "R8(b)" in name else "steady"), name
     assert fid.FROZEN.spinup_sun == "held"
 
 

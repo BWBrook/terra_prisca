@@ -2149,7 +2149,8 @@ The readings:
     production is normalised nitrate. The clipped quotient 1 − 0.86·O/N,
     computed from the archive's own O and N, matches its anoxic fraction to
     0.00026 RMS and lies within rounding at all 601 ages. The clipped product
-    misses by 0.135 RMS, outside rounding at 401 of the 551 forward ages.
+    misses by 0.135 RMS, outside rounding at 401 of the 551 forward ages
+    (`archive_diagnostics.csv`).
 - **R4, the spin-up Sun: R4(b) is now the default** (CP-R56).
   - **The spin-up.** Over 600–551 Ma, the held Sun misses the archive's pCO₂
     by 0.62 PAL RMS and its T by 0.35 °C. The evolving Sun misses by 0.062
@@ -2252,7 +2253,8 @@ question.
      reports for an age implies E at that age, to 0.0012 RMS on the 123 ages
      where E changes (Codex). Its land burial implies E from one Myr earlier.
    - **On the reconstruction's own states,** the same substitution halves the
-     land-burial difference, from 0.050 to 0.024.
+     land-burial difference, from 0.050 to 0.024. These statistics are in
+     `archive_diagnostics.csv`.
    - **Not a shift of all ages.** A one-Myr shift of every output age fails
      (Question 1).
    - **Prediction:** in the later code, land burial reads the plant-evolution
@@ -2296,9 +2298,12 @@ default. Under today's defaults (supplement and `archive_diagnostics.csv`):
   That is still beyond the precision, twice 0.0053‰. Fig. 9 is unchanged.
 - **What remains.** Of the remaining squared error, 92% lies in the two
   coal-ramp windows; outside them Fig. 8A's residual is 0.0091‰, within
-  twice the redraw spread. Once the seeds are right, the coal ramps carry
-  most of what separates the reconstruction from the published run: δ¹³C
-  here, 56% of O₂'s difference from the archive, and 44% of land burial's.
+  twice the redraw spread. The remaining 0.028‰ against the archive is about
+  what PALEOcopse's own test allows for its δ¹³C (a standard deviation of
+  0.03‰, below). Once the seeds are right, the coal ramps hold most of what
+  remains in δ¹³C, and 56% of O₂'s difference from the archive. Land
+  burial's difference lies mostly outside them (56%), and its timing is
+  prediction 2's question.
 
 **Prediction 2 is not in either later code.**
 - **One evaluation, one plant-evolution value.** Both compute vegetation and
@@ -2308,11 +2313,15 @@ default. Under today's defaults (supplement and `archive_diagnostics.csv`):
   - Daines's model does the same (`copse_model_bergman2004.m` and
     `copse_landbiota_bergman2004.m`).
 - **One forcing table.** Both interpolate EVO linearly in time from the same
-  table, labelled the 5_14 forcings (`copse_forcings.mat`).
+  file: `copse_forcings.mat` has the same git blob (`8f3450ab…`, 5,878 bytes)
+  in both, and Daines's code describes it as data "from Noam's COPSE run".
 - **So the later codes cannot carry the archive's one-Myr difference.**
-  PALEOcopse compares with the archive only in plots; its tests check
-  conservation. The difference belongs to the original executable's output,
-  or to its forcing table.
+  PALEOcopse's Bergman test compares with the archive numerically. It bounds
+  the standard deviation of the differences in carbonate δ¹³C (0.03‰),
+  δ³⁴S (0.04‰), relative pCO₂ (0.9%), relative O₂ (0.6%), relative P (0.6%)
+  and the anoxic fraction (0.002), and sets no bound on vegetation or land
+  burial. The difference belongs to the original executable's output, or to
+  its forcing table.
 - **A testable lead.** Suppose the original reported each step's fluxes from
   the step's last evaluation, with that step's held forcings, and reported
   vegetation after the forcing update. Then every flux that depends on E
@@ -2320,9 +2329,12 @@ default. Under today's defaults (supplement and `archive_diagnostics.csv`):
   tested on the archive's own states.
 
 **What the code says about the other readings:**
-- **R4.** Both run the Caldeira–Kasting Sun continuously from 600 Ma, holding
-  U, D, W and E at their first table values before the table begins. That is
-  R4(b), as adopted.
+- **R4.** Both evaluate the Caldeira–Kasting Sun at model time from 600 Ma,
+  which is R4(b), as adopted. Before the forcing table begins, both set U
+  and D to 1; Daines's code sets W and E to 0, and PALEOcopse holds them at
+  the table's first values. Where the table begins, and so whether the
+  later codes' spin-up forcings differ from the paper's 550-Ma values, is not
+  known until the table is read.
 - **R5.** Both interpolate the forcings linearly in time, R5(b), where the
   paper updates them every Myr. The archive does not favour R5(b) overall
   (Tier 2), so this choice is the later codes', not necessarily the
@@ -2332,8 +2344,10 @@ default. Under today's defaults (supplement and `archive_diagnostics.csv`):
     which is R3(d)'s form with a different constant. That gives 14.947 °C
     today at 280 ppm, where R3(d)'s 0.2075 K gives 15.0.
   - **Against the archive.** On the archive's own CO₂, with the Sun at each
-    row's age, the 0.194 K law misses its temperatures by 0.081 °C RMS.
-    R3(d) misses by 0.031 °C, the closest of the declared forms.
+    row's age, the 0.194 K law misses its temperatures by 0.081 °C RMS over
+    550–0 Ma. R3(d) misses by 0.031 °C, the closest of the declared forms
+    there; over the spin-up R3(a′) is closest, at 0.041 °C
+    (`archive_diagnostics.csv`).
   - None reaches the archive's printed precision, so R3 stays open.
 
 **Next at Tier 3.**
@@ -2385,7 +2399,8 @@ solar override, and the new readings R14–R16.
   default (code-informed, proposed).
 - Where the archive's one-Myr difference between vegetation and land burial
   comes from: the original's output timing, or its forcing table.
-- The coal ramps: their dates and shape, which now carry most of what remains.
+- The coal ramps' shape. Their four dates check out to the Myr against the
+  archive, under the one-Myr plant-evolution convention (CP-R64).
 - R3's temperature amendment, and W's plateau and its younger end (CP-R68,
   CP-R69), with the 5_14 forcing table.
 - How the original code assigned run 10's aragonite switches.

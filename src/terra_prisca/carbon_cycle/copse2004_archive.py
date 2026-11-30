@@ -216,7 +216,7 @@ def verdict(curves: list[dict]) -> dict[str, dict]:
 
 
 def cases() -> dict[str, m.Reading]:
-    q = replace(m.FAITHFUL, spinup_sun="held")  # the default at the freeze; R4(b) is "run 1 R4(b)" (CP-R57)
+    q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady")  # the default at the freeze (CP-R57)
     out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
@@ -315,6 +315,60 @@ def diagnostics(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
                      ("RMS outside the coal ramps", np.sqrt(np.mean(d[fwd & ~ramps] ** 2)))):
             rows.append({"item": "Tier 3 seeds", "quantity": f"d13C, reconstruction minus archive, 550-0 Ma: {q}",
                          "case": name, "value": float(v), "unit": "permil"})
+    rows += on_archive_states(cols, run)
+    return rows
+
+
+def on_archive_states(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
+    """Laws evaluated on the archive's own states, statistics only: the anoxic fraction (CP-R65), land burial with
+    plant evolution read at other ages (CP-R63), and the temperature laws at the archive's CO2 (Tier 3, R3)."""
+    age = cols["time_My_"]
+    fwd, spin = _window(age, FORWARD), _window(age, SPINUP)
+    half = 5e-4
+    rows = []
+
+    def add(item, quantity, case, value, unit=""):
+        rows.append({"item": item, "quantity": quantity, "case": case, "value": value, "unit": unit})
+
+    o2, n, p = cols["O2"], cols["N"], cols["P"]
+    add("CP-R65", "rows where nitrate limits production", "archive",
+        int(((n * m.N_CONC0 / 16) <= (p * m.P_CONC0)).sum()), "of 601")
+    for law, f, lo, hi in (
+            ("quotient", lambda o, x: 1 - m.K1 * o / x,
+             lambda: 1 - m.K1 * (o2 + half) / (n - half), lambda: 1 - m.K1 * (o2 - half) / (n + half)),
+            ("product", lambda o, x: 1 - m.K1 * o * x,
+             lambda: 1 - m.K1 * (o2 + half) * (n + half), lambda: 1 - m.K1 * (o2 - half) * (n - half))):
+        d = np.clip(f(o2, n), 0, 1) - cols["anox"]
+        ok = (np.clip(hi(), 0, 1) >= cols["anox"] - half) & (np.clip(lo(), 0, 1) <= cols["anox"] + half)
+        add("CP-R65", "anoxic fraction from the archive's O2 and N, RMS against its anox, 550-0 Ma", law,
+            float(np.sqrt(np.mean(d[fwd] ** 2))))
+        add("CP-R65", "rows within rounding of the archive's anox", law, int(ok.sum()), "of 601")
+    e = {a: m.forcings(float(a))["E"] for a in range(603)}
+    frozen = cases()["run 1"]
+    cp = np.array([m.cpland(a, frozen) for a in age])
+    for k, label in ((0, "at the row's age"), (1, "one Myr older"), (-1, "one Myr younger"), (2, "two Myr older")):
+        ea = np.array([e[int(a)] for a in age])
+        ek = np.array([e[max(int(a) + k, 0)] for a in age])
+        ratio = np.divide(ek, ea, out=np.zeros_like(ea), where=ea > 0)
+        d = 4.5 / 4.35 * cp * cols["phsw"] * cols["V"] * ratio - cols["locb"]
+        add("CP-R63", "land burial from the archive's states and rounded V, RMS, 550-0 Ma", f"E {label}",
+            float(np.sqrt(np.mean(d[fwd] ** 2))), "1e12 mol/yr")
+    out = run(frozen)
+    ea = np.array([e[int(a)] for a in out["age"]])
+    e1 = np.array([e[int(a) + 1] for a in out["age"]])
+    for label, v in (("as run", out["locb"]), ("E one Myr older, read out", out["locb"] * np.divide(
+            e1, ea, out=np.zeros_like(ea), where=ea > 0))):
+        add("CP-R63", "reconstruction's land burial minus the archive's, RMS, 550-0 Ma", f"run 1 ({label})",
+            float(np.sqrt(np.mean((v / 1e12 - cols["locb"])[fwd] ** 2))), "1e12 mol/yr")
+    sun = np.array([m.solar(float(a)) for a in age])
+    readings = {k: replace(frozen, t_amend=k) for k in ("offset", "offset_exact", "atm", "s0", "greenhouse")}
+    laws = [(f"R3 {k}", lambda s, a, k=k: m.temperature(s, a, readings[k])) for k in readings]
+    laws.append(("0.194 K inside the CK92 iteration (Daines's COPSE)", lambda s, a: m._ck_T(s, 280e-6 * a, 0.194)))
+    for label, law in laws:
+        d = np.array([law(s, a) for s, a in zip(sun, cols["CO2"])]) - 273.15 - cols["T"]
+        for window, sel in (("550-0 Ma", fwd), ("600-551 Ma", spin)):
+            add("Tier 3 R3", f"T at the archive's CO2 and each row's Sun, RMS against its T, {window}", label,
+                float(np.sqrt(np.mean(d[sel] ** 2))), "C")
     return rows
 
 
