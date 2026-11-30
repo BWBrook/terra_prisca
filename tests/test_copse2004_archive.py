@@ -29,7 +29,7 @@ def stub(out: dict) -> str:
 
 @pytest.fixture(scope="module")
 def baseline():
-    return m.run(m.FAITHFUL)
+    return m.run(arc.cases()["run 1"])  # the default at the freeze, R4(a) (CP-R57)
 
 
 def test_every_column_is_scored_or_named_unscored():
@@ -73,7 +73,7 @@ def test_the_frozen_rules_run_end_to_end_on_a_stub(baseline):
     verdicts = {c["quantity"]: c["status"] for c in curves if c["panel"] == "verdict"}
     assert verdicts["shape: O2, d13C and d34S centred"] == "inconsistent with the published run 1"
     assert len(printed) == 15 + 4 and all(r["case"].startswith("archive") for r in printed)
-    rows = arc.agreement(cols, decimals, figs, {"run 1": m.FAITHFUL}, run=lambda r: baseline)
+    rows = arc.agreement(cols, decimals, figs, {"run 1": arc.cases()["run 1"]}, run=lambda r: baseline)
     assert {r["column"] for r in rows} == set(arc.COLUMNS) and len(rows) == 2 * len(arc.COLUMNS)
     for r in rows:  # a run against itself written to the archive's decimals differs only by rounding
         assert r["max_abs"] <= r["resolution"] * 1.0001 + 1e-12, (r["column"], r["window"])

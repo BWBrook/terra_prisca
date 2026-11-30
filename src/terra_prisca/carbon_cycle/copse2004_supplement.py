@@ -30,14 +30,15 @@ from pathlib import Path
 import numpy as np
 
 from terra_prisca.carbon_cycle import copse2004 as m
+from terra_prisca.carbon_cycle import copse2004_archive as arc
 from terra_prisca.carbon_cycle import copse2004_fidelity as fid
 from terra_prisca.carbon_cycle import copse2004_fig4 as f4
 from terra_prisca.carbon_cycle import copse2004_raster as ras
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 OUT = fid.OUT_DIR / "supplement.csv"
-Q = m.FAITHFUL                            # R1(b), the quotient: the default
-P = replace(m.FAITHFUL, anox="printed")  # R1(a), the printed product
+Q = replace(m.FAITHFUL, spinup_sun="held")  # R1(b), the quotient, with R4(a), as computed (CP-R57)
+P = replace(Q, anox="printed")              # R1(a), the printed product
 LAWS = (("R1(b)", "quotient"), ("R1(a)", "printed"))
 STRICT = {"9.2", "9.3", "2+3.2", "2+3.3"}  # "> 1.6", "> 1.1", "somewhat higher": equality fails
 PRIMARY = (("fig3a", "run 1", "O2", False), ("fig5", "run 1", "T", False), ("fig6a", "P run 1", "PO4", False),
@@ -52,7 +53,7 @@ def run(r: m.Reading) -> dict:
 
 
 def reading(key: str, anox: str = "quotient", **kw) -> m.Reading:
-    return replace(m.RUNS[key], anox=anox, **kw)
+    return replace(m.RUNS[key], anox=anox, **({"spinup_sun": "held"} | kw))
 
 
 def rms(x) -> float:
@@ -323,7 +324,7 @@ def printed_revisited(figs: dict, scores: list[dict]) -> list[dict]:
         miss = [t for t in needed(p) if not (a[0] - 1.0 <= t <= a[-1] + 1.0)]
         support = "complete" if not miss else "incomplete: the figure lacks " + ", ".join(f"{t:g} Ma" for t in miss)
         out.append(row("CP-R27", f"check {p.id}: figure support ({name}, {a[0]:.1f}-{a[-1]:.1f} Ma)", "figure", support))
-        o = run(replace(m.RUNS[p.run], anox="quotient"))
+        o = run(reading(p.run))
         mv = fid.QUANTITY[p.quantity](o)[::-1]
         ma = o["age"][::-1]
         if o["depleted"] is not None:
@@ -612,13 +613,26 @@ def fig4_review(figs: dict) -> list[dict]:
     return out
 
 
+def new_default(figs: dict) -> list[dict]:
+    """CP-R56: run 1 under today's defaults, R1(b) with R4(b), on the frozen Tier 1 rule (11 primary curves)."""
+    prec = fid.drawing_precision(figs)
+    o = run(m.RUNS["1"])
+    out = []
+    for panel, curve, q, masked in PRIMARY:
+        s = fid.figure_score(o, m.RUNS["1"], panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q),
+                             masked)
+        out.append(row("CP-R56", f"{panel} {curve}: RMS residual, frozen Tier 1 rule" + (" (masked)" if masked else ""),
+                       "run 1, the default since CP-R56 (R1(b), R4(b))", s["rms"], q, s["status"]))
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
     scores = frozen_scores()
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
-            + fig4_review(figs))
+            + fig4_review(figs) + new_default(figs))
 
 
 def write(path: Path = OUT) -> Path:

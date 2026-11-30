@@ -327,3 +327,14 @@ CP-R52,"fig4 (run 9 - run 1): RMS if the model gave no response, blind ages",bli
 CP-R53,check 1.9: the model's range over 300-0 Ma,run 1 R1(b),1.129 to 4.683,PAL,
 CP-R53,fig4 run 1: the blind trace at 110 Ma (clean),blind trace,4.625,PAL,1295 ppmv
 CP-R53,fig4 run 1: the blind trace at 15 Ma (merged),blind trace,1.53571,PAL,430 ppmv +/- 55
+CP-R56,"fig3a run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.00306128,O2,beyond drawing precision
+CP-R56,"fig5 run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0342719,T,within drawing precision
+CP-R56,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.00403483,PO4,within drawing precision
+CP-R56,"fig6a N run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0596135,NO3,within drawing precision
+CP-R56,"fig6b run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0233647,SO4,within drawing precision
+CP-R56,"fig6c run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0421657,Ca,within drawing precision
+CP-R56,"fig7b total: RMS residual, frozen Tier 1 rule (masked)","run 1, the default since CP-R56 (R1(b), R4(b))",0.0423865,Corg,beyond drawing precision
+CP-R56,"fig7b marine: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0169086,Corg_marine,within drawing precision
+CP-R56,"fig7b land: RMS residual, frozen Tier 1 rule (masked)","run 1, the default since CP-R56 (R1(b), R4(b))",0.0451831,Corg_land,within drawing precision
+CP-R56,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.275512,d13C,beyond drawing precision
+CP-R56,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0371311,d34S,within drawing precision

@@ -16,9 +16,11 @@ thread 201 (message 4058):
   (p. 400).
 
 Interpretive choices are fields of ``Reading``; the defaults are the faithful
-reconstruction, and each departure from print is named there (R1's anoxic
+reconstruction, and each departure from print is named there. R1's anoxic
 fraction is LW1's quotient, not Table 5's product, because only the quotient
-reproduces the published runs: CP-R24). The R-numbers
+reproduces the published runs (CP-R24); run 11 removes the O2 term on land as
+well (R15(b), CP-R44); and the Sun brightens through the spin-up (R4(b)), as the
+archived baseline output shows (CP-R56). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -89,7 +91,9 @@ class Reading:
     # R3: (a) "offset" +0.76 K, 15.0 less the printed 14.24 C, as declared; (a') "offset_exact", the offset
     # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse"
     t_amend: str = "atm"
-    spinup_sun: str = "held"        # R4: (a) "held" at 550 Ma; (b) "evolving"
+    # R4: (a) "held" at 550 Ma, the literal reading of p. 400; (b) "evolving" from 600 Ma, the default since
+    # CP-R56: archive-informed (Tier 2), the frozen Tier 1, Fig. 4 and Tier 2 cases are pinned to (a)
+    spinup_sun: str = "evolving"
     # R5: (a) "held", each Myr at the value of its older end; (b) "linear" between whole Ma
     forcing_steps: str = "held"
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).

@@ -43,7 +43,8 @@ the rows for 600-594 Ma were seen at the proposal (message 4058).
   also the share of the squared difference in R7's coal-ramp intervals (360-340 and 295-275 Ma) and in
   the first ten Myr (550-541 Ma). Where a Tier 1 figure (or Fig. 4) draws the quantity, the
   difference is called indistinguishable in the drawings if its RMS is at most twice that figure's
-  frozen precision, and distinguishable otherwise. Cases: run 1 under the default, R1(b); under R1(a);
+  frozen precision, and distinguishable otherwise. Cases: run 1 under the default at the freeze, R1(b)
+  with R4(a) (pinned since R4(b) became the default, CP-R57); under R1(a);
   and under each single alternative that changes run 1 (R3(a), R3(a'), R3(c), R3(d), R4(b), R5(b),
   R7(b), R8(b), R12(b), R13(b)), each under R1(b). The isotope levels of every case but R8(b) are
   seeded from the archive (R8(a)): only their shape, and R8(b), compare independently.
@@ -215,7 +216,7 @@ def verdict(curves: list[dict]) -> dict[str, dict]:
 
 
 def cases() -> dict[str, m.Reading]:
-    q = m.FAITHFUL
+    q = replace(m.FAITHFUL, spinup_sun="held")  # the default at the freeze; R4(b) is "run 1 R4(b)" (CP-R57)
     out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
@@ -287,7 +288,7 @@ def diagnostics(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
     checks 1.7 and 1.15. Statistics only."""
     age = cols["time_My_"]
     rows = []
-    for name, reading in (("run 1", m.FAITHFUL), ("run 1 R4(b)", cases()["run 1 R4(b)"])):
+    for name, reading in (("run 1", cases()["run 1"]), ("run 1 R4(b)", cases()["run 1 R4(b)"])):
         d = in_archive_units(run(reading), "d13C") - cols["d13C"]
         for window in D13C_WINDOWS:
             sel = _window(age, window)

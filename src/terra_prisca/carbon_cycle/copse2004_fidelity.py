@@ -33,9 +33,9 @@ before it. The comparison uses the paper alone; no later implementation has been
   size); a run that leaves it stops and is scored only before.
 * Temperature anomalies are taken against the run's own value at 0 Ma (CP-R9).
 
-The cases are pinned to the defaults at the freeze (``FROZEN``, R1(a)'s printed product; run 11 under
-R15(a)), so the frozen scores regenerate unchanged after the reconstruction defaults moved to R1(b)
-(CP-R24, CP-R40) and, for run 11, to R15(b) (CP-R44). The only
+The cases are pinned to the defaults at the freeze (``FROZEN``: R1(a)'s printed product, R4(a)'s held
+spin-up Sun, and run 11 under R15(a)), so the frozen scores regenerate unchanged after the reconstruction
+defaults moved to R1(b) (CP-R24, CP-R40), R4(b) (CP-R56) and, for run 11, R15(b) (CP-R44). The only
 change since the freeze is to the source pages of 13 printed checks (CP-R37). Post-freeze diagnostics
 are in ``copse2004_supplement``.
 """
@@ -193,7 +193,7 @@ PRINTED = (
 # The defaults at the freeze (fe6b273), R1(a)'s printed product. Every frozen case is built on this pinned
 # reading, so a case named here means what it meant when scored, whatever the reconstruction default
 # (R1(b), the quotient, since CP-R24). "run 1" is the product; "run 1 R1(b)" the quotient.
-FROZEN = replace(m.FAITHFUL, anox="printed")
+FROZEN = replace(m.FAITHFUL, anox="printed", spinup_sun="held")
 
 
 def cases() -> dict[str, tuple[str, m.Reading]]:
@@ -210,7 +210,7 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
         out[f"run 1 {label}"] = ("1", replace(F, name=f"run 1 {label}", **kw))
     for name, r in m.controls(F).items():
         out[f"null {name}"] = ("1", r)
-    runs = {key: replace(r, anox=F.anox) for key, r in m.RUNS.items()}
+    runs = {key: replace(r, anox=F.anox, spinup_sun=F.spinup_sun) for key, r in m.RUNS.items()}
     runs["11"] = replace(runs["11"], j_o2_marine=0.0, j_o2_land=m.J_O2)  # R15(a), the default at the freeze
     for key, r in runs.items():
         if key == "1":
@@ -357,7 +357,7 @@ def score(selected: dict[str, tuple[str, m.Reading]] | None = None) -> tuple[lis
     baselines: dict[str, dict] = {}  # run 1 under each anoxia reading, for "above the baseline"
     for name, (run, reading) in selected.items():
         out = m.run(reading)
-        if run == "1" and reading == replace(m.FAITHFUL, name=reading.name, anox=reading.anox):
+        if run == "1" and reading == replace(FROZEN, name=reading.name, anox=reading.anox):
             baselines.setdefault(reading.anox, out)
         for panel, curve, target_run, q in FIGURE_TARGETS:
             if target_run != run:

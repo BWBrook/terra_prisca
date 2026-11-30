@@ -16,7 +16,8 @@ thread 201, the Fig. 4 freeze). Model pCO2 statistics were already known from Ti
   is half a point of the axis, 13.47 ppmv. A curve is within drawing precision when its RMS residual
   is at most twice that. The reading precision is reported, not used: the blind second trace
   (Codex) and the threshold sweep.
-* Cases: on the reconstruction default, R1(b): runs 1, 7 and 9; run 1 under each other single
+* Cases: on the reconstruction default at the freeze, R1(b) with R4(a)'s held spin-up Sun (pinned since
+  R4(b) became the default, CP-R57): runs 1, 7 and 9; run 1 under each other single
   reading that can move pCO2 (R3(a), R3(a'), R3(c), R3(d), R4(b), R5(b), R7(b), R12(b), R13(b));
   and the ten nulls, against run 1's targets. Under R1(a), the printed product: runs 1, 7 and 9.
   R8 and R10 act only on the isotopes and R9(b) acts in no run (Tier 1), so they are not cases.
@@ -52,11 +53,11 @@ CHECKS = {"1.6": "run 1", "1.7": "run 1", "1.8": "run 1", "1.9": "run 1", "7.4":
 
 def cases() -> dict[str, tuple[str, m.Reading]]:
     """name -> (the curve whose targets apply, reading)."""
-    D = m.FAITHFUL
+    D = replace(m.FAITHFUL, spinup_sun="held")  # the default at the freeze; R4(b) became the default later (CP-R56)
     assert D.anox == "quotient"
     out = {}
     for key in ("1", "7", "9"):
-        out[f"run {key} R1(b)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(b)"))
+        out[f"run {key} R1(b)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(b)", spinup_sun="held"))
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
                       ("R4(b)", {"spinup_sun": "evolving"}), ("R5(b)", {"forcing_steps": "linear"}),
@@ -66,7 +67,8 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
     for name, r in m.controls(D).items():
         out[f"null {name} R1(b)"] = ("run 1", r)
     for key in ("1", "7", "9"):
-        out[f"run {key} R1(a)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(a)", anox="printed"))
+        out[f"run {key} R1(a)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(a)", anox="printed",
+                                                         spinup_sun="held"))
     return out
 
 

@@ -43,8 +43,9 @@ PANELS = (
 
 
 def runs() -> dict[str, dict]:
-    return {"run 1, R1(a) printed product": m.run(replace(m.FAITHFUL, anox="printed")),
-            "run 1, R1(b) quotient (default)": m.run(replace(m.FAITHFUL, anox="quotient"))}
+    held = replace(m.FAITHFUL, spinup_sun="held")  # Tier 1's cases, with the Sun held through the spin-up
+    return {"run 1, R1(a) printed product": m.run(replace(held, anox="printed")),
+            "run 1, R1(b) quotient (default)": m.run(replace(held, anox="quotient"))}
 
 
 def main(outdir: Path = Path("models/carbon_cycle/figures")) -> None:

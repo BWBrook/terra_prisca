@@ -157,7 +157,19 @@ def test_marine_cp_law_endmembers():
     assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
 
 
-PRODUCT = replace(m.FAITHFUL, anox="printed")  # R1(a), the literal Table 5 law and the default at the freeze
+PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held")  # R1(a) and R4(a), the defaults at the freeze
+HELD = replace(m.FAITHFUL, spinup_sun="held")  # the quotient with the spin-up Sun held, the default before CP-R56
+
+
+def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
+    # CP-R56: R4(b) is the reconstruction default for every run; CP-R57: every frozen family keeps R4(a)
+    from terra_prisca.carbon_cycle import copse2004_archive as arc
+    from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+    assert m.FAITHFUL.spinup_sun == "evolving" and {r.spinup_sun for r in m.RUNS.values()} == {"evolving"}
+    for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
+        for name, (_, r) in family.items():
+            assert r.spinup_sun == ("evolving" if "R4(b)" in name else "held"), name
+    assert fid.FROZEN.spinup_sun == "held"
 
 
 def test_anoxia_responds_to_productivity_in_opposite_senses():
@@ -198,13 +210,16 @@ def test_run11_readings_differ_only_in_the_land_fractionation():
 
 def test_run3_stops_where_oxygen_is_exhausted():
     # CP-R1: without the sqrt(o) weathering feedback the printed equations exhaust O2 and sulfate at
-    # 545.28 Ma; the run reports it instead of continuing with negative stocks
-    out = m.run(replace(m.RUNS["3"], anox="printed"))
+    # 545.28 Ma (with the Sun held, the default then); the run reports it instead of continuing with
+    # negative stocks
+    out = m.run(replace(m.RUNS["3"], anox="printed", spinup_sun="held"))
     d = out["depleted"]
     assert d["reservoir"] == "O" and 545.25 < d["age"] < 545.32
     assert d["state"]["S"] < 1e-5 and out["age"][-1] == 546 and (out["O"] > 0).all()
-    q = m.run(m.RUNS["3"])["depleted"]
+    q = m.run(replace(m.RUNS["3"], spinup_sun="held"))["depleted"]
     assert q["reservoir"] == "O" and 544.9 < q["age"] < 545.1
+    q = m.run(m.RUNS["3"])["depleted"]  # the default since CP-R56, R1(b) with R4(b)
+    assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
 
 
 @pytest.fixture(scope="module")
@@ -215,6 +230,11 @@ def baseline():
 @pytest.fixture(scope="module")
 def product_baseline():
     return m.run(PRODUCT)
+
+
+@pytest.fixture(scope="module")
+def held_baseline():
+    return m.run(HELD)
 
 
 def test_the_two_named_anoxia_laws_stay_distinct(baseline, product_baseline):
@@ -265,15 +285,19 @@ def test_solver_does_not_matter(baseline, kw):
         assert np.abs(other[k] - baseline[k]).max() < 0.01, k
 
 
-def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline):
+def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline, held_baseline):
     # CP-R10: the 50-Myr spin-up of p. 400 is kept; at 550 Ma sulfate still falls 1.43 percent per Myr
-    # (measured under the product, the default then; the quotient differs only in O2's drift)
+    # (measured under the product with the Sun held, the defaults then; the quotient differs only in O2's
+    # drift). The evolving Sun of R4(b), the default since CP-R56, leaves nearly the same drift.
     d = m.drift(product_baseline)
     assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00866, abs=5e-5)
-    d = m.drift(baseline)
+    d = m.drift(held_baseline)
     assert d["S"] == pytest.approx(-0.01435, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00883, abs=5e-5)
+    d = m.drift(baseline)
+    assert d["S"] == pytest.approx(-0.01424, abs=5e-5) and d["CAL"] == pytest.approx(0.01057, abs=5e-5)
+    assert d["O"] == pytest.approx(-0.00896, abs=5e-5)
 
 
 def test_present_state_holds_for_600_myr_under_present_forcing():
