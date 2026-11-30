@@ -2357,7 +2357,7 @@ it.**
   - Daines's code sets W and E to 0;
   - PALEOcopse holds W and E at the table's first values.
 
-  Where the table begins is part of the check below.
+  The table begins at 600 Ma, so neither extrapolation acts (results below).
 - **R5.** Both interpolate the forcings linearly in time, R5(b), where the
   paper updates them every Myr. The archive does not favour R5(b) overall
   (Tier 2).
@@ -2468,6 +2468,76 @@ last ages, and the age spacing.
 - Codex's diagnostics with Fig. 2's W (CP-R69, CP-R74);
 - nothing of the table's contents.
 
+### Tier 3: the forcing table, results
+
+The table was fetched after the freeze (`0f78294`, board message 4168). It
+matches git blob `8f3450ab…`, with SHA-256 `7756eaba…16b3`, and stays in
+`local/sources/copse/`. The rules ran unchanged:
+[`copse2004_scores/forcing_table.csv`](copse2004_scores/forcing_table.csv).
+
+**Layout.** 552 rows, from 600 to 0 Ma: one at 600 Ma, then every Myr from
+550 Ma. Its 600-Ma and 550-Ma rows are equal (U 1.048, D 1.2, W 0, E 0). The
+spin-up therefore holds the earliest-Cambrian forcings, as p. 400 says and as
+the reconstruction does, and the later codes' extrapolation before the table
+never acts.
+
+**Question 1: the table against Fig. 2 (R11).**
+- **Close agreement.** The table differs from our Fig. 2 extraction by an RMS
+  of 0.0025 (U), 0.0030 (D), 0.0038 (W) and 0.0006 (E). The largest single
+  differences are 0.017 in U, at 246 Ma, and 0.006 in W, at 300 Ma.
+- **No shift in time.** Fig. 2 read at the same age fits best for both E and
+  W; one Myr either way is worse. The drawing and the table share their
+  timing.
+
+**Question 2: W's plateau is the printed 0.750.**
+- **The value.** Every W over 300–116 Ma is 0.75000, so R12's text value (b)
+  is the table's, and Fig. 2 draws it 0.006 low.
+- **Its end.** The plateau holds through 115 Ma, a Myr past the drawn end at
+  116.0 Ma. The archived weathering fluxes found the same (CP-R69).
+
+**Question 3: one, not both, of two one-Myr delays.**
+- **The declared verdict is "neither delay identified".** With the table's W
+  and E, silicate weathering over 466–350 Ma misses by:
+  - (i) recorded V, W at the row: 0.048 × 10¹² mol/yr RMS, 32 of 117 rows
+    outside rounding;
+  - (ii) V implied by land burial, i.e. E one Myr older: 0.020, no row
+    outside;
+  - (iii) W one Myr older: 0.026, 3 rows outside;
+  - (iv) both: 0.058, 28 rows outside.
+
+  The declared rule needs both pairs to favour one delay, and they do not:
+  adding either delay to the other makes things worse.
+- **The control holds.** The climate control, free of W, E, U and CO₂,
+  favours each row's own temperature (0.0038, against 0.031 one Myr either
+  way).
+- **The data want exactly one delay.** One of the two one-Myr shifts is
+  needed, not both. Land burial has no W in it and needs the E delay
+  (CP-R63), so the simplest account is one vegetation term, from E one Myr
+  older, behind both land burial and weathering. The reported V would then
+  be the only quantity at the row's own E. That is an inference beyond the
+  declared verdict.
+
+**Question 4: R11(c), the table's forcings, against the archive.** Today's
+defaults with the table's U, D, W and E in place of Fig. 2's come closer to
+the archive over 550–0 Ma on every column compared:
+
+| Column | Today's default | R11(c) |
+|---|---|---|
+| O₂ (PAL) | 0.0029 | 0.0028 |
+| CO₂ (PAL) | 0.027 | 0.022 |
+| T (°C) | 0.032 | 0.023 |
+| PO₄ (normalised) | 0.0018 | 0.0012 |
+| NO₃ (normalised) | 0.0018 | 0.0010 |
+| δ¹³C (‰) | 0.028 | 0.027 |
+| δ³⁴S (‰) | 0.026 | 0.022 |
+| silicate weathering (10¹² mol/yr) | 0.038 | 0.033 |
+| marine burial | 0.014 | 0.0084 |
+| land burial | 0.050 | 0.048 |
+
+Over the spin-up R11(c) is no better (CO₂ 0.064 against 0.062 PAL). R11(c)
+is a named reading. It needs the table in `local/`, so making it the
+default is a question of distributing the table (MIT, through PALEOcopse.jl).
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the
@@ -2515,7 +2585,11 @@ pinned: R1(b) (CP-R24), R15(b) for run 11 (CP-R44), R4(b) (CP-R56), R8(c)
   recovered.
 - How the archive's vegetation and land burial came to differ by one Myr of
   plant evolution: not one evaluation with a common E (CP-R73).
-- W's plateau and its younger end, E's absolute timing, and R11(c): the
-  frozen forcing-table check.
+- Whether R11(c), the 5_14 forcing table, becomes the default: it brings
+  every forward column closer to the archive, and its W plateau is the
+  printed 0.750 (R12(b)'s level). Making it the default means distributing
+  the table (MIT, through PALEOcopse.jl).
+- Which one-Myr delay the original's fluxes carry, in vegetation (E) or in W.
+  The declared test identifies neither; land burial points to E.
 - How the original code assigned run 10's aragonite switches.
 - The upstream checks of U and D.
