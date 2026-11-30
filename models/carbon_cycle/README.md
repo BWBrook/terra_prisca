@@ -4,7 +4,7 @@ Rock weathering, burial and degassing set atmospheric CO₂ over hundreds of
 millions of years. Berner's GEOCARB models first turned this cycle into a
 quantitative Phanerozoic CO₂ history. COPSE and SCION later coupled it to
 oxygen, nutrients and climate. This page reconstructs the lineage one faithful
-paper at a time, starting with GEOCARB I.
+paper at a time: GEOCARB I, then COPSE.
 
 ## GEOCARB I (Berner 1991)
 
@@ -1065,3 +1065,289 @@ figures are deferred to a later tranche (GC-R104).
     unprinted (GC-R19);
   - the organic-weathering variant on p. 371, with f_E and f_B in the organic
     term.
+
+## COPSE (Bergman, Lenton & Watson 2004)
+
+Status: **Tier 1 build, corrected after Codex's review (CP-R1 to CP-R23);
+nothing scored yet** (board thread 201, branch `model/copse`). The build has:
+- the model from the paper alone: Tables 1 and 3–6, eqs (1)–(55), the Fig. 2
+  forcings, and Caldeira & Kasting (1992) for climate and the Sun;
+- all twelve runs of Table 3, and runs 2 and 3 combined, which p. 417
+  describes but does not plot;
+- the declared nulls and controls;
+- 28 tests that score nothing. They cover the printed exact values, the
+  present steady state, conservation, solver independence and the forcing
+  extraction, and they pin the behaviour that separates each pair of readings.
+
+Scoring waits for the freeze described under "Before scoring".
+
+COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
+sulfur and an evolving land biota. It predicts δ¹³C and δ³⁴S, so the isotope
+record that GEOCARB I took as an input becomes a test. The ten reservoirs are
+ocean P, N, sulfate and Ca; atmosphere–ocean O₂ and CO₂; and crustal organic
+carbon, carbonate, pyrite and gypsum. Runs start at 600 Ma from the present
+reservoir sizes, spend 50 Myr on the 550-Ma forcings, then run to the present
+with the forcings updated every Myr (p. 400).
+
+### Sources
+
+The PDFs stay in `local/sources/copse/` and its `upstream/` folder, and are
+not redistributed. The citations were checked against Crossref.
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `bergman_lenton_watson2004.pdf` | Bergman, N. M., Lenton, T. M. & Watson, A. J. (2004). COPSE: A new model of biogeochemical cycling over Phanerozoic time. *Am. J. Sci.* 304, 397–437. [doi:10.2475/ajs.304.5.397](https://doi.org/10.2475/ajs.304.5.397). Crossref lists only Bergman; the scan and the publisher's page give all three. | `6bcef2529918a2cea51e8aa8528446fd71a7150f14d0a99b7df688c4cdfd3352` |
+| `lenton_watson2000a.pdf` | Lenton, T. M. & Watson, A. J. (2000). Redfield revisited 1. *Global Biogeochem. Cycles* 14, 225–248. [doi:10.1029/1999GB900065](https://doi.org/10.1029/1999GB900065) (LW1) | `c10a6114a20fb6c0af9e0af1cfaec93111ab0d07a37623be5d4afab2e4f2ef34` |
+| `lenton_watson2000b.pdf` | Lenton, T. M. & Watson, A. J. (2000). Redfield revisited 2. *Global Biogeochem. Cycles* 14, 249–268. [doi:10.1029/1999GB900076](https://doi.org/10.1029/1999GB900076) (LW2) | `338b48a6fd6afa964f4c5fed6bd8b4a5c11680ed77585aa27a6e12d8a1d25f5d` |
+| `lenton2001.pdf` | Lenton, T. M. (2001). The role of land plants, phosphorus weathering and fire in the rise and regulation of atmospheric oxygen. *Glob. Change Biol.* 7, 613–629. [doi:10.1046/j.1354-1013.2001.00429.x](https://doi.org/10.1046/j.1354-1013.2001.00429.x) | `4a90cada513a9a6b3f4c50e07258ae025eb52d3210022687c718cd33d397ab59` |
+| `kump_garrels1986.pdf` | Kump, L. R. & Garrels, R. M. (1986). *Am. J. Sci.* 286, 337–360. [doi:10.2475/ajs.286.5.337](https://doi.org/10.2475/ajs.286.5.337) | `1a9201b5983f7c3583e1794fce1fb582d8b161c31f8b8d78074986e5036c643a` |
+| `petsch_berner1998.pdf` | Petsch, S. T. & Berner, R. A. (1998). *Am. J. Sci.* 298, 246–262. [doi:10.2475/ajs.298.3.246](https://doi.org/10.2475/ajs.298.3.246) | `feffcc7057fe9dfd828ed8797ef9f96f3bb2435adbc7c20c40463b5bc45cfb13` |
+| `engebretson_etal1992.pdf` | Engebretson, D. C., Kelley, K. P., Cashman, H. J. & Richards, M. A. (1992). 180 million years of subduction. *GSA Today* 2(5), 93–95 and 100. No DOI. | `07acfc9f32dca6187f8b42f4d6bd504e1e596924bc94c01b5fe23578a248d4a0` |
+| `mcarthur_etal2001.pdf` | McArthur, J. M., Howarth, R. J. & Bailey, T. R. (2001). *J. Geol.* 109, 155–170. [doi:10.1086/319243](https://doi.org/10.1086/319243). UCL Discovery's deposit, which UCL records as the version of record. | `2f49c64f703205726323a9026c33b35d19eaec4e94c363d34c8307dda5fcf290` |
+| `burke_etal1982.pdf` | Burke, W. H. et al. (1982). Variation of seawater ⁸⁷Sr/⁸⁶Sr throughout Phanerozoic time. *Geology* 10, 516–519. [doi:10.1130/0091-7613(1982)10<516:VOSSTP>2.0.CO;2](https://doi.org/10.1130/0091-7613(1982)10%3C516:VOSSTP%3E2.0.CO;2) | `24ce85b74f2bc08fc6fb74136862cfde6ebfbebcb156662911c5c7408b70fe75` |
+| `lenton_daines_mills2018.pdf` | Lenton, T. M., Daines, S. J. & Mills, B. J. W. (2018). COPSE reloaded. *Earth-Sci. Rev.* 178, 1–28. [doi:10.1016/j.earscirev.2017.12.004](https://doi.org/10.1016/j.earscirev.2017.12.004). Tier 3: held, not yet read. | `71572499882ab52f8e1fb5b520dd065ec749e757917c5a2c6fce66903d17cec7` |
+
+Barry supplied LW1, LW2, Lenton (2001), Burke et al. (1982) and COPSE
+reloaded; the others came from the open AJS and *GSA Today* archives and from
+UCL Discovery. McArthur et al.'s LOWESS look-up table (V3:10/99), from which
+COPSE's uplift forcing descends, was available only on request and is not in
+hand. Berner's GEOCARB II, which turns that strontium curve into U, is held
+with the GEOCARB sources.
+
+What the upstream sources settle:
+- **Fire (CP-R19).** LW2's Table 5 has V = 20/(F + 19), the strong-fire law
+  of run 6, with ignition F = 586.2·O′ − 122.1, as COPSE's eq. (7) has.
+  COPSE then weakens the feedback to k_fire = 100 in the baseline.
+- **Sulfur (CP-R19).** Kump & Garrels (1986), Fig. 6, an "average
+  Phanerozoic configuration", is the source of COPSE's sulfur constants:
+  pyrite weathering 0.53 and gypsum weathering 1.0 × 10¹² mol S/yr (k₂₁, k₂₂),
+  and reservoirs of 180 (pyrite), 200 (gypsum) and 40 (sulfate) × 10¹⁸ mol.
+- **The anoxic fraction and nitrogen fixation** (R1, R9, below).
+- **The marine C:P law** (R14, below).
+
+### The original model's output (Tier 2)
+
+`local/sources/copse/base_514_namechange.txt` ships as the "Bergman (2004)"
+comparison output with two public COPSE codes. It stays in `local/`, pinned
+here by its upstream locations (CP-R17):
+
+| Distribution | Revision | Path | Size | Git blob |
+|---|---|---|---|---|
+| PALEOcopse.jl (MIT, © 2022 Lenton, Mills & Daines) | `4d9b7a61f7ca003cb059bc2b438e77f33602ced9` | `examples/COPSE/COPSE_test_output/base_514_namechange.txt` | 115,583 bytes | `4023b64186ab0ba87832d5b94d06c46167c54c0e` |
+| S. J. Daines, COPSE (MATLAB; no project-wide licence found) | `7cd08f4e0b9262d701f5189a42110eab76325cf9` | `examples/copse/COPSE_test_output/base_514_namechange.txt` | 114,981 bytes | `5c7340dc12de84e73f4a044061343d0199afa43c` |
+
+The local copy (SHA-256 `1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56ec9b62da4`)
+is byte for byte the Julia blob, with CRLF line endings. With its 602 carriage
+returns removed it is byte for byte the MATLAB blob. The two distributions
+therefore carry one file; this was established from hashes, without reading
+the file. Both codes share maintainers, so this shows consistency between the
+distributions. It does not identify the C++ executable that wrote the file,
+or show that the file is the published baseline. Retrieve it with:
+
+```
+gh api repos/PALEOtoolkit/PALEOcopse.jl/contents/examples/COPSE/COPSE_test_output/base_514_namechange.txt?ref=4d9b7a61f7ca003cb059bc2b438e77f33602ced9 --jq .download_url
+```
+
+### Code
+
+[`src/terra_prisca/carbon_cycle/copse2004.py`](../../src/terra_prisca/carbon_cycle/copse2004.py)
+holds the model, the readings, the runs and the controls.
+[`copse2004_vector.py`](../../src/terra_prisca/carbon_cycle/copse2004_vector.py)
+reads the vector figures from the scan. The tests are in
+[`tests/test_copse2004.py`](../../tests/test_copse2004.py).
+
+```
+uv run python -m terra_prisca.carbon_cycle.copse2004_vector   # Fig. 2 -> digitised/ (needs the scan)
+uv run python -m terra_prisca.carbon_cycle.copse2004          # the baseline at a few ages
+```
+
+`copse2004.run(reading)` integrates 600 → 0 Ma and returns every reservoir,
+flux and isotope ratio at each whole Ma. A run in which a reservoir falls to
+10⁻⁶ of its present size stops there. `out["depleted"]` then gives the age,
+the reservoir and the last state, and every later age is missing from the
+run (CP-R1).
+
+### Inputs: printed, read from figures, or inferred
+
+| Input | Status (CP-R23) |
+|---|---|
+| Reservoirs, constants, flux laws | **printed**: Tables 1, 4, 5 and 6, eqs (1)–(55) |
+| Eqs (31)–(32) | **printed with a slip**. They multiply marine organic burial by CN_sea and CP_sea; only division closes today's P and N budgets, as LW1's Table 3 (eqs 7 and 9) has it. This is a printing correction, not a reading. |
+| Eq. (33), run 2's C:P law | **printed, endmembers reversed** against its own prose (R14) |
+| B(t) | **formula**, eq. (1); B(0) = 0.997 (R13) |
+| E(t), W(t) | **partly printed**: zero before land plants, 1 today, W = 0.75 between, linear between stages (p. 404). The dates of the stages, and W's plateau as drawn (0.744, R12), come from Fig. 2. |
+| D(t), U(t) | **figure**: the histories come from Fig. 2. Their ranges (Table 2), sources and methods (p. 401) are printed. |
+| CP_land | **partly printed**: the factor of two is printed (p. 411); its dates and shape are inferred from Fig. 7B (R7) |
+| I(t) | **formula by citation**, CK92 |
+| T | **formula by citation**, CK92; the amendment from CK92's 14.24 °C to 15.0 °C is **absent** (R3) |
+| Spin-up | **printed** (p. 400); the Sun's treatment during it is not (R4) |
+| Starting isotopes | **absent** (R8) |
+| Integration | **absent** beyond the 1-Myr forcing updates (R5, R6) |
+| Friend constants | **printed**, Table 6; the gas constant's value and the conversion of o to ppm are **absent** (R16) |
+| newp | Table 5 labels its 225.96 "mol kg⁻¹ yr⁻¹". LW1 (eq. 1, Table 2) defines new production as a concentration, and 117·min(30.9/16, 2.2) = 225.96 µmol C/kg (CP-R20). The model uses only newp′ = newp/225.96, so the units do not enter. |
+
+### Readings
+
+The faithful default comes first. R1–R13 were declared in messages 4058–4060;
+R14–R16 answer the review.
+
+| Reading | Faithful default | Alternatives and evidence |
+|---|---|---|
+| R1, the anoxic fraction | (a) 1 − k₁·o·newp′, as Table 5 prints, and as p. 412 says ("anti-correlated with both newp and atmospheric oxygen") | (b) 1 − k₁·o/newp′, the form of LW1's eq. (2) (p. 228) and LW2's Table 2, and the sign of the newp → anox arrow in COPSE's own Fig. 1A. The two respond oppositely to production: at 1 PAL, half of today's production gives 0.57 under (a) and 0 under (b), and double production exchanges them. Both are run, and each inference will name the reading it rests on. (b)'s source support stands apart from the archive rows, which also fit (b). |
+| R2, eqs (31)–(32) | division | a printing correction (above) |
+| R3, the amendment to 15.0 °C | (b) 280 ppm as a fraction of 1 atm (14.246 °C), then +0.754 K | (a) +0.76 K, 15.0 less the printed 14.24, as declared; on our CK92 it gives 14.953 °C today. (a′) the exact offset, +0.807 K. (c) S₀ raised. (d) the greenhouse term shifted. |
+| R4, the Sun during spin-up | (a) held at 550 Ma ("constant forcings representing the earliest Cambrian") | (b) evolving from 600 Ma |
+| R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age | (b) linear between whole Ma |
+| R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
+| R7, the land C:P doubling | (a) ramps over 355 → 345 and 290 → 280 Ma, read from Fig. 7B | (b) a step over GTS 2004's 359.2–251.0 Ma. (a) is calibrated on Fig. 7B; see the mask below. |
+| R8, the starting isotopes | (a) the rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰; the baseline's construction, used as the common seed of every run, run 10 included (CP-R22) | (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
+| R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's basic law (eq. 5) and LW2's are linear in the deficit (CP-R4); (b) keeps COPSE's exponent and adds LW1's domain. At Table 1's phosphate and twice its nitrate, (a) gives 38.3 times today's fixation and (b) gives none. No run or control enters nitrate surplus (the smallest nutrient excess in any of them is 0.707 of today's), so (b) cannot change any result here. |
+| R10, Δ_B's limit | (a) none | (b) a cap at 33‰ |
+| R11, U, D, E and W | Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below) | |
+| R12, W's plateau | (a) as drawn, 0.744 | (b) the text's 0.75 (p. 404) |
+| R13, B today | (a) eq. (1) as printed, B(0) = 0.997 | (b) rescaled to 1 today (p. 401) |
+| R14, run 2's C:P law | (a) C:P = 1/[(1 − anox)/217 + anox/4340], LW1's eq. (19) (p. 240). It gives 217 under oxic water, 4340 under anoxic water and 250.3 today, as the prose of p. 412 assigns them. | (b) eq. (33) as printed, k_oxic·k_anoxic/[(1 − anox)·k_oxic + anox·k_anoxic]: 4340 oxic, 1186 today, 217 anoxic. At today's stocks it buries a fifth of today's organic P, adding 4.58 ocean P inventories per Myr. |
+| R15, run 11 | (a) J = 0 in eq. (46), the marine fractionation, as Table 3 says | (b) also in eq. (49), the land plant term, as the results text reads (p. 427). Mass histories are run 1's under both. At 2 PAL the land δ¹³C differs by 5‰. |
+| R16, o″ in the Friend law | (a) 210,000·o, scaled like a″ = 280·a | (b) 10⁶·o/(o + k₁₆), eq. (6)'s mixing ratio. They agree at 1 PAL. |
+
+Two further unprinted details of the Friend law: R = 8.314 J mol⁻¹ K⁻¹, and
+V′npp is held at zero below the CO₂ compensation point. The law reproduces
+the printed losses: cooling from 20 to 15 °C costs 27.9% of V at today's CO₂
+and O₂ (printed, 28%), and 42% at ten times today's CO₂ (printed, "more than
+40 percent at high pCO₂").
+
+### Runs and controls
+
+`RUNS` holds Table 3's runs 1–12 and the combination of runs 2 and 3. Run 2
+uses R14(a); run 11 uses R15(a).
+
+**Run 3 exhausts oxygen (CP-R1).** Without the √o dependence of oxidative
+weathering, oxygen falls to 10⁻⁶ PAL at 545.28 Ma, 4.7 Myr into the forward
+run; sulfate is then at 2.7 × 10⁻⁶ of today's. Pyrite burial, which varies as
+1/o, has drained the sulfate. Under R1(b) the same happens at 544.99 Ma. The
+run therefore has no results after 545 Ma. The paper's "extremely low pO₂ <
+0.05 PAL in the early Paleozoic" (p. 417) is not a target the run meets,
+because an exhausted ocean–atmosphere would meet it trivially. Every other
+run, every reading tried, and every control completes.
+
+**Controls** (`copse2004.controls`), each a forcing held fixed for the whole
+run:
+- all forcings held at their 550-Ma values, insolation included;
+- all forcings held at their present values. Over 600 Myr no reservoir moves
+  by more than 2 × 10⁻⁵ of its size under R13(b). Under R13(a), B(0) = 0.997
+  is not the checked steady state, and the reservoirs settle up to 0.5% away
+  (atmospheric CO₂);
+- each of D, U, E, W, B and I held at its present value in turn. For I that
+  is 1368 W m⁻²: insolation enters the climate in its own units (CP-R6);
+- no land biota, E = W = 0;
+- CP_land = 1 throughout, with E, W and fire still acting. This isolates
+  what the imposed doubling adds to the Permo-Carboniferous peaks of coal
+  burial and oxygen (CP-R7).
+
+A held forcing is applied after the within-step selection, so it is the value
+the integrator uses at every intermediate age (CP-R6; the build before review
+let the evolving spin-up Sun and the linear interpolation overwrite a held
+insolation).
+
+**The spin-up leaves the model in motion (CP-R10).** The 50-Myr spin-up of
+p. 400 is kept. At 550 Ma the baseline's reservoirs are still changing, per
+Myr: sulfate −1.43%, calcium +1.07%, oxygen −0.87%, pyrite +0.22%, CO₂
+−0.13%, gypsum −0.12%, nitrate −0.10%, organic carbon −0.09%, phosphate
+−0.06% and carbonate +0.02%. Codex continued the 550-Ma forcings for another
+50 Myr as a diagnostic: oxygen fell from 0.266 to 0.194 PAL, sulfate from
+0.423 to 0.247 of today's, and calcium rose from 1.49 to 2.28. Early Paleozoic
+results are therefore transients from the start, not steady states.
+
+### Fig. 2, read by drawing order (CP-R5)
+
+SigmaPlot draws each curve as one left-to-right sweep in its own line style:
+U (long dashes), D (dots), E (solid), W (medium dashes), then B (dash-dot).
+The extractor splits the subpaths inside the frame wherever the pen returns
+to the left edge, and names each sweep by its style alone. The first build
+assigned points by their distance from eq. (1) and then reported that same
+distance as a check on B. With the new extraction:
+- two dots at 19.06 and 23.54 Ma belong to B, not D, which raises D's
+  interpolated value at 19 Ma by 0.0127;
+- U's last dash, from 1.17 to 0.054 Ma, belongs to U, not W, which raises W
+  near 2 Ma by 0.008;
+- B, now classified independently, lies within 0.0021 of eq. (1);
+- D, U, E and W all end at 0.054 Ma at 1.0005, and B at 1.17 Ma at 0.9972.
+
+[`digitised/copse2004_fig2_forcings.csv`](digitised/copse2004_fig2_forcings.csv)
+holds the observed vertices only. The model adds the modern anchor, every
+forcing equal to 1 at 0 Ma (p. 401), and holds E and W to Table 2's 0–1. The
+extracted ranges match Table 2: D 0.981–1.724 (printed 0.98–1.73) and U
+0.528–1.167 (printed 0.53–1.17).
+
+### Before scoring: what the freeze fixes
+
+Each run's comparison is fixed in a commit before any score is computed, and
+before any Tier 3 source is opened for that run (CP-R12). The commit holds
+the paper-only implementation, the controls, the figure extractions and these
+rules, and its hash goes on the board. The baseline is frozen first; runs
+2–12 follow, each before its later implementations are read.
+
+- **Precision from the figures themselves (CP-R8).** Each panel is scored in
+  its own units, against its own axis calibration, over the ages its curve
+  covers, interpolated linearly. The 0.21-pt device grid is a coordinate step,
+  not a precision. The baseline O₂ curve is drawn in both Fig. 3A and Fig. 3B;
+  the two copies, each calibrated on its own axes, differ by 0.0015 PAL RMS and
+  by up to 0.010 PAL (at 344 Ma). That spread is the reading precision, and the
+  repeated baseline counts once in any combined score. Sampling density is
+  stated per curve: D's dots are a median 2.05 Myr apart, at most 4.66 Myr.
+- **Panel specifics (CP-R8).** Fig. 4 (pCO₂) is a raster scan and is scored
+  in pixels. Fig. 6A has separate P and N axes. Fig. 8's model curve is the
+  δ¹³C of newly buried marine carbonate. Fig. 9's curve is scored only where
+  it lies inside the axes.
+- **The calibration mask (CP-R7).** Under R7(a), Fig. 7B's land burial
+  supplied the ramp dates. It is excluded within 5 Myr of 355, 345, 290 and
+  280 Ma, and so is Fig. 7A's total organic burial, which repeats it in part
+  (land burial is total less marine). Outside the mask both are scored as
+  conditional on R7(a). R7(b) and the CP_land = 1 control are independent of
+  the calibration.
+- **Temperature anomalies (CP-R9).** Fig. 5 is scored in absolute
+  temperature. The printed anomalies refer to each curve's own plotted
+  endpoint: "1.4 K below present" is the baseline minimum (14.06 °C as
+  plotted) against the baseline at 0 Ma (15.51 °C as plotted), not against
+  the 15.0 °C calibration at 1 PAL CO₂.
+- **Isotopes (CP-R11).** Adding a common h to the three starting carbon δ
+  values shifts every computed carbon δ by h and leaves all masses unchanged;
+  sulfur has its own free offset. Isotopes are scored two ways: absolute
+  error conditional on the stated starting values, and a shape score that
+  removes one common offset per element. The archive's starting levels,
+  already seen, cannot validate their own choice.
+- **Upstream checks of the forcings (CP-R16).** U descends from the
+  strontium curve through GEOCARB II's eq. (16) and its basalt-exchange ratio
+  (eqs 14–15). A direct overlay of COPSE's U on McArthur et al.'s Fig. 1 checks
+  only the pattern; a quantitative check applies that transform and states
+  the splice with Burke et al. before 509 Ma. D is checked against the upper
+  subduction-rate curve of Engebretson et al.'s Fig. 5 over 0–150 Ma, and
+  against Gaffin (1987) before that.
+- **The archive (CP-R12, R17).** Its provenance is tested on a second output
+  family, sulfate or carbonate δ¹³C, as well as on oxygen and the printed
+  values. Agreement with the archive is reported apart from agreement with
+  the paper's figures.
+
+### Seen before the freeze
+
+The comparisons above are not blind to the following (CP-R12):
+1. The archive's header and its rows for 600–594 Ma. They informed R8(a)'s
+   δA = 0‰ and δS = 20‰ and the disclosure under R1. Its 4.76 °C at 600 Ma was
+   compared with four R3 × R4 combinations (message 4059).
+2. The faithful run, now run 1, while debugging: O₂ at eight ages from 550 to
+   0 Ma, CO₂ at 550 and 300 Ma, and today's temperature.
+3. While smoke-testing these corrections: O₂ in runs 2, 2+3, 4 and 5 at 550,
+   450, 350, 300, 250, 100 and 0 Ma, and the completion of every run.
+4. Codex's review, which quotes Fig. 5's plotted temperatures, the spread of
+   the repeated baseline in Fig. 3, and Fig. 2's sampling.
+
+Nothing has been tuned. Every default is the one declared, apart from the
+corrections the review required: R3(a)'s constant, the Fig. 2 extraction, the
+solar override, and the new readings R14–R16.
+
+### What stays open
+
+- The figure extractions for Figs 3–9 and the freeze.
+- The scores: Tier 1 against the printed numbers and the figures, then the
+  archive, then the Tier 3 code-informed readings.
+- The upstream checks of U and D.

@@ -122,7 +122,7 @@ FIG2 = Panel("fig2", 9, (115.40, 427.99, 430.07, 655.34), (500, 400, 300, 200, 1
 
 
 def b_formula(age):
-    """Eq. (1)."""
+    """Eq. (1), Berner's (1991) eq. (14)."""
     age = np.asarray(age, float)
     return np.where(age >= 150.0, 0.75, 0.75 + 0.25 * (1.0 - np.exp(-0.03 * (150.0 - age))))
 
@@ -131,66 +131,64 @@ def _to_data(cal: dict, pts: np.ndarray) -> np.ndarray:
     return np.column_stack([cal["ax"] + cal["bx"] * pts[:, 0], cal["ay"] + cal["by"] * pts[:, 1]])
 
 
+DRAWING_ORDER = ("U", "D", "E", "W", "B")
+
+
+def fig2_runs(paths: list[dict]) -> list[list[np.ndarray]]:
+    """Stroked subpaths inside Fig. 2's frame in drawing order, split where the pen returns to the left edge.
+
+    SigmaPlot draws each curve as one left-to-right sweep (550 Ma to the present) in its own line
+    style, so a subpath that starts at the left edge after the previous one ended well to the right
+    begins the next curve.
+    """
+    x0 = FIG2.frame[0]
+    runs: list[list[np.ndarray]] = []
+    prev = None
+    for s in FIG2.inside(paths):
+        if prev is None or (s[0, 0] < x0 + 1.0 and prev > x0 + 50.0):
+            runs.append([])
+        runs[-1].append(s)
+        prev = s[:, 0].max()
+    return runs
+
+
+def run_style(run: list[np.ndarray]) -> str:
+    """The forcing a run belongs to, from its line style alone (Fig. 2's legend).
+
+    E is the only solid curve; D is dotted; U has long dashes (9-15 pt) and W medium ones (4.5-9 pt);
+    B is dash-dot, the only curve that mixes dashes and dots.
+    """
+    L = np.array([length(s) for s in run])
+    dots = L < 0.5
+    if L.max() > 15.0:
+        return "E"
+    if dots.all():
+        return "D"
+    if dots.any():
+        return "B"
+    return "U" if np.median(L) > 9.0 else "W"
+
+
 def fig2_curves(paths: list[dict] | None = None) -> dict[str, np.ndarray]:
     """Fig. 2's five forcings as arrays of (age Ma, value), sorted by age, oldest first.
 
-    Classes by dash geometry: E is the only solid curve; D is dotted (dots of
-    zero length in dense chains, 1.06 pt apart); U has long dashes (9-15 pt);
-    W has medium dashes (4.5-9 pt); B is dash-dot, medium dashes with single
-    dots between them, and sits on eq. (1). Short pieces (0.5-4.5 pt) are
-    dash remnants at turns and are assigned to the nearest dashed curve.
+    Membership comes from the drawing order and line style (``fig2_runs``, ``run_style``), never from
+    the values, so eq. (1) remains an independent check on B. A dash contributes its vertices and a dot
+    its centre. These are the observed points only; the modern anchor (all forcings 1 today, p. 401)
+    is added by the model, not here.
     """
     paths = page_paths(FIG2.page) if paths is None else paths
     cal = FIG2.calibration(paths)
-    subs = FIG2.inside(paths)
-    dots, medium, long_, short, solid = [], [], [], [], []
-    for s in subs:
-        L = length(s)
-        if L < 0.5:
-            dots.append(s.mean(axis=0))
-        elif L < 4.5:
-            short.append(s)
-        elif L < 9.0:
-            medium.append(s)
-        elif L < 15.0:
-            long_.append(s)
-        else:
-            solid.append(s)
-    dots = np.array(dots)
-    # D's dots form a chain 2.2-2.9 pt apart; B's come in pairs 2.6 pt apart, one pair
-    # per dash-dot-dot period of ~27 Myr, on eq. (1). A dot is D's if it has two
-    # neighbours within 3.6 pt or lies off eq. (1).
-    d2 = np.sort(np.hypot(dots[:, None, 0] - dots[None, :, 0], dots[:, None, 1] - dots[None, :, 1]), axis=1)
-    dd = _to_data(cal, dots)
-    on_b = np.abs(dd[:, 1] - b_formula(dd[:, 0])) < 0.004
-    in_d = (d2[:, 2] < 3.6) | ~on_b
-    D = dd[in_d]
-    b_dots = dd[~in_d]
-    E = _to_data(cal, np.vstack(solid))
-    # Any dash lying on eq. (1) within 0.004 is B's. W's plateau is drawn at 0.744,
-    # 0.8 pt below B's 0.750, so the two never share a dash.
-    B_pts, W_pts, U_pts = [b_dots], [], []
-    for group, home in ((medium, W_pts), (long_, U_pts)):
-        for s in group:
-            d = _to_data(cal, s)
-            (B_pts if np.all(np.abs(d[:, 1] - b_formula(d[:, 0])) < 0.004) else home).append(d)
-    for s in short:
-        d = _to_data(cal, s)
-        if np.all(np.abs(d[:, 1] - b_formula(d[:, 0])) < 0.004):
-            B_pts.append(d)
-            continue
-        du = np.mean(np.abs(d[:, 1] - series(np.vstack(U_pts), d[:, 0])))
-        dw = np.mean(np.abs(d[:, 1] - series(np.vstack(W_pts), d[:, 0])))
-        (U_pts if du < dw else W_pts).append(d)
-    out = {"D": D, "U": np.vstack(U_pts), "E": E, "W": np.vstack(W_pts), "B": np.vstack(B_pts)}
-    return {k: v[np.argsort(-v[:, 0], kind="stable")] for k, v in out.items()}
-
-
-def series(points: np.ndarray, ages) -> np.ndarray:
-    """Linear interpolation through extracted (age, value) points; duplicate ages are averaged."""
-    a, inv = np.unique(np.round(points[:, 0], 6), return_inverse=True)
-    v = np.bincount(inv, weights=points[:, 1]) / np.bincount(inv)
-    return np.interp(np.asarray(ages, float), a, v)
+    runs = fig2_runs(paths)
+    styles = tuple(run_style(r) for r in runs)
+    if sorted(styles) != sorted(DRAWING_ORDER):
+        raise ValueError(f"Fig. 2: expected one run per forcing, found styles {styles}")
+    out = {}
+    for k, run in zip(styles, runs):
+        pts = np.vstack([s.mean(axis=0, keepdims=True) if length(s) < 0.5 else s for s in run])
+        d = _to_data(cal, pts)
+        out[k] = d[np.argsort(-d[:, 0], kind="stable")]
+    return out
 
 
 def write_fig2(path: Path = OUT / "copse2004_fig2_forcings.csv") -> Path:

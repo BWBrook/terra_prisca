@@ -16,8 +16,12 @@ thread 201 (message 4058):
   (p. 400).
 
 Interpretive choices are fields of ``Reading``; the defaults are the faithful
-reconstruction, and each departure from print is named there. Fluxes are in
-mol/yr; reservoirs are integrated normalised to Table 1, with time in Myr.
+reconstruction, and each departure from print is named there. The R-numbers
+are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
+reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
+integrated normalised to Table 1, with time in Myr. A run stops where a
+reservoir is exhausted and says so (``run``), rather than continuing with
+negative stocks.
 """
 
 from __future__ import annotations
@@ -58,45 +62,69 @@ PHI = 0.01614
 DB0, DP0, J_O2, DS0 = 33.0, 19.0, 5.0, 35.0
 ARAGONITE_SEAS = ((335.0, 180.0), (30.0, 0.0))  # run 10, Ma
 START, SPINUP_END = 600, 550
+DEPLETED = 1e-6  # a reservoir below this fraction of its present size counts as exhausted
+
+# Appendix 2 and Table 6: the Friend feedback (runs 4-5); (c, Ea in J/mol) for eq. (55)
+FRIEND = {"Kc": (39.63, 84200.0), "Ko": (19.11, 15200.0), "Vcmax": (33.30, 82000.0), "Vomax": (17.60, 44000.0)}
+R_GAS = 8.314  # J mol-1 K-1; "the universal gas constant", value not printed
+O2_PPM0 = 210000.0  # o'' today: 21 percent, as eq. (6) gives at o = 1
 
 
 @dataclass(frozen=True)
 class Reading:
     """One reading of the model; the defaults are the faithful reconstruction.
 
-    The R-numbers refer to board message 4058.
+    The R-numbers refer to board thread 201 (messages 4058-4060 and the reply to Codex's review).
     """
 
     name: str = "faithful"
-    anox: str = "printed"           # R1: "printed" 1 - k1 o newp' (Table 5 and p. 412); "quotient" 1 - k1 o / newp'
-    t_amend: str = "atm"            # R3: "offset", "atm", "s0" or "greenhouse"
-    spinup_sun: str = "held"        # R4: "held" at 550 Ma or "evolving"
-    forcing_steps: str = "held"     # R5: "held" within each Myr or "linear"
+    # R1: (a) "printed" 1 - k1 o newp' (Table 5; "anti-correlated with both newp and atmospheric oxygen",
+    # p. 412); (b) "quotient" 1 - k1 o / newp' (LW1 eq. 2, LW2 Table 2 eq. 2, COPSE Fig. 1A's signs)
+    anox: str = "printed"
+    # R3: (a) "offset" +0.76 K, 15.0 less the printed 14.24 C, as declared; (a') "offset_exact", the offset
+    # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse"
+    t_amend: str = "atm"
+    spinup_sun: str = "held"        # R4: (a) "held" at 550 Ma; (b) "evolving"
+    # R5: (a) "held", each Myr at the value of its older end; (b) "linear" between whole Ma
+    forcing_steps: str = "held"
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).
     # (a) ramps read from Fig. 7B's land burial; (b) a step over GTS 2004's Carboniferous-Permian.
     cpland_ages: tuple[float, float, float, float] = (355.0, 345.0, 290.0, 280.0)
-    isotopes: str = "steady"        # R8: "steady" or "sources"
-    nfix: str = "printed"           # R9: "printed" squared at any sign, or "clipped"
+    isotopes: str = "steady"        # R8: (a) "steady", the baseline's construction, used by every run; (b) "sources"
+    # R9: (a) "printed" squared at any sign; (b) "cutoff", the square switched off in nitrate surplus
+    # (LW1 Table 1, F1: fixation only while NO3/16 < PO4)
+    nfix: str = "printed"
     db_cap: bool = False            # R10: cap Delta_B at 33 permil
-    w_plateau: str = "drawn"        # R12: "drawn" (0.744 in Fig. 2) or "text" (0.75, p. 404)
-    b_today: str = "printed"        # R13: "printed" eq. (1), B(0) = 0.997, or "rescaled" to 1 today
+    w_plateau: str = "drawn"        # R12: (a) "drawn" (0.744 in Fig. 2); (b) "text" (0.75, p. 404)
+    b_today: str = "printed"        # R13: (a) "printed" eq. (1), B(0) = 0.997; (b) "rescaled" to 1 today
+    # R14, run 2: (a) "lw2000" 1 / ((1 - anox)/217 + anox/4340), LW1 eq. (19), with the endmembers the prose of
+    # p. 412 assigns and its C:P of about 250 today; (b) "printed" eq. (33), which reverses them
+    cp_law: str = "lw2000"
+    o2_ppm: str = "linear"          # R16, runs 4-5: o'' = (a) "linear" 210,000 o; (b) "mixing" 1e6 o/(o + k16)
     # Table 3 runs
-    vci: bool = False               # run 2: eq. (33)
+    vci: bool = False               # run 2: eq. (33) under R14
     oxidw_o2: bool = True           # run 3 sets False: eq. (22) and pyrw without sqrt(o)
+    vegetation: str = "oct"         # runs 4-5: "friend", eqs (52)-(55)
+    friend_T: bool = True           # run 5 sets False: T0 (15 C) in eq. (55)
     fire: bool = True               # run 7 sets False: eq. (9)
     kfire: float = KFIRE            # run 6: 20
     pyrite_o2: bool = True          # run 8 sets False: eq. (34)
     sulfur: bool = True             # run 9 sets False
     aragonite: bool = False         # run 10: eq. (44) in aragonite seas
-    j_o2: float = J_O2              # run 11: 0
+    # R15, run 11: (a) J = 0 in the marine fractionation, eq. (46), as Table 3 says; (b) also in the land
+    # term, eq. (49), as the results text reads (p. 427)
+    j_o2_marine: float = J_O2
+    j_o2_land: float = J_O2
     ds_o2: bool = False             # run 12: eq. (51)
     forcing_override: tuple = field(default=())  # ((name, value), ...) holds a forcing constant
 
     def __post_init__(self):
-        allowed = {"anox": ("printed", "quotient"), "t_amend": ("offset", "atm", "s0", "greenhouse"),
+        allowed = {"anox": ("printed", "quotient"), "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse"),
                    "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
-                   "isotopes": ("steady", "sources"), "nfix": ("printed", "clipped"),
-                   "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled")}
+                   "isotopes": ("steady", "sources"), "nfix": ("printed", "cutoff"),
+                   "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled"),
+                   "cp_law": ("lw2000", "printed"), "o2_ppm": ("linear", "mixing"),
+                   "vegetation": ("oct", "friend")}
         for k, ok in allowed.items():
             if getattr(self, k) not in ok:
                 raise ValueError(f"{k}={getattr(self, k)!r}; expected one of {ok}")
@@ -104,16 +132,19 @@ class Reading:
 
 FAITHFUL = Reading()
 RUNS = {
-    1: FAITHFUL,
-    2: replace(FAITHFUL, name="run 2", vci=True),
-    3: replace(FAITHFUL, name="run 3", oxidw_o2=False),
-    6: replace(FAITHFUL, name="run 6", kfire=20.0),
-    7: replace(FAITHFUL, name="run 7", fire=False),
-    8: replace(FAITHFUL, name="run 8", pyrite_o2=False),
-    9: replace(FAITHFUL, name="run 9", sulfur=False),
-    10: replace(FAITHFUL, name="run 10", aragonite=True),
-    11: replace(FAITHFUL, name="run 11", j_o2=0.0),
-    12: replace(FAITHFUL, name="run 12", ds_o2=True),
+    "1": FAITHFUL,
+    "2": replace(FAITHFUL, name="run 2", vci=True),
+    "3": replace(FAITHFUL, name="run 3", oxidw_o2=False),
+    "2+3": replace(FAITHFUL, name="runs 2+3", vci=True, oxidw_o2=False),  # p. 417, "not shown"
+    "4": replace(FAITHFUL, name="run 4", vegetation="friend"),
+    "5": replace(FAITHFUL, name="run 5", vegetation="friend", friend_T=False),
+    "6": replace(FAITHFUL, name="run 6", kfire=20.0),
+    "7": replace(FAITHFUL, name="run 7", fire=False),
+    "8": replace(FAITHFUL, name="run 8", pyrite_o2=False),
+    "9": replace(FAITHFUL, name="run 9", sulfur=False),
+    "10": replace(FAITHFUL, name="run 10", aragonite=True),
+    "11": replace(FAITHFUL, name="run 11", j_o2_marine=0.0),
+    "12": replace(FAITHFUL, name="run 12", ds_o2=True),
 }
 
 
@@ -148,15 +179,18 @@ def _ck_T(s: float, p_bar: float, gh: float = 0.0, guess: float = 288.0) -> floa
 
 
 ATM = 1.01325  # bar per atm
+OFFSET_PRINTED = 15.0 - 14.24  # R3(a): 15.0 C less CK92's printed 14.24 C (p. 405)
 
 
 @cache
 def _amendment(kind: str) -> float:
-    """The constant that brings today's CK92 temperature to 15.0 C under each R3 reading."""
+    """The constant of each R3 reading; all but (a) bring today's temperature to exactly 15.0 C."""
     from scipy.optimize import brentq
     target = T0_C + 273.15
     p = PCO2_PAL * 1e-6
     if kind == "offset":
+        return OFFSET_PRINTED
+    if kind == "offset_exact":
         return target - _ck_T(ck1992.S0, p)
     if kind == "atm":
         return target - _ck_T(ck1992.S0, p * ATM)
@@ -171,7 +205,7 @@ def temperature(s: float, a: float, r: Reading = FAITHFUL, guess: float = 288.0)
     """Global mean surface temperature (K) for insolation s and normalised CO2 a."""
     p = PCO2_PAL * 1e-6 * a
     k = _amendment(r.t_amend)
-    if r.t_amend == "offset":
+    if r.t_amend in ("offset", "offset_exact"):
         return _ck_T(s, p, guess=guess - k) + k
     if r.t_amend == "atm":
         return _ck_T(s, p * ATM, guess=guess - k) + k
@@ -182,14 +216,23 @@ def temperature(s: float, a: float, r: Reading = FAITHFUL, guess: float = 288.0)
 
 # --- forcings ---
 
+MODERN_ANCHOR = (0.0, 1.0)  # p. 401: every forcing is normalised to 1 at the present
+
+
 @cache
 def _fig2() -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Fig. 2's extracted points, anchored at 1 today (p. 401) and with E and W held to 0-1 (Table 2)."""
+    """Fig. 2's observed points (the CSV) plus the modern anchor, with E and W held to 0-1 (Table 2).
+
+    The curves' last observed points lie at 0.054 Ma (value 1.0005), so the anchor adds the
+    normalisation without overriding an observation.
+    """
     pts = vec.read_fig2()
     out = {}
     for k in ("D", "U", "E", "W"):
         p = pts[k]
-        p = np.vstack([p[p[:, 0] > 0.5], [[0.0, 1.0]]])
+        if p[:, 0].min() <= MODERN_ANCHOR[0]:
+            raise ValueError(f"Fig. 2 {k}: an observed point at or after the modern anchor")
+        p = np.vstack([p, [MODERN_ANCHOR]])
         a, inv = np.unique(np.round(p[:, 0], 6), return_inverse=True)
         v = np.bincount(inv, weights=p[:, 1]) / np.bincount(inv)
         if k in ("E", "W"):
@@ -231,9 +274,30 @@ def forcings(age: float, r: Reading = FAITHFUL, sun_age: float | None = None) ->
     f["B"] = b_forcing(age) / (b_forcing(0.0) if r.b_today == "rescaled" else 1.0)
     f["I"] = solar(age if sun_age is None else sun_age)
     f["CPland"] = cpland(age, r)
-    for k, v in r.forcing_override:
-        f[k] = v
+    f.update(r.forcing_override)
     return f
+
+
+def controls(r: Reading = FAITHFUL) -> dict[str, Reading]:
+    """The nulls of message 4058 (section 3) and CP-R7, each a forcing override on reading r.
+
+    "Held at present" means the reading's own value today: 1 for D, U, E, W and CP_land, B(0) for B
+    (0.997 under R13(a)), and I(0) = 1368 W m-2 for insolation, which enters the climate in its own units.
+    """
+    f550 = forcings(SPINUP_END, r, sun_age=SPINUP_END)
+    f0 = forcings(0.0, r)
+    base = r.forcing_override
+
+    def held(label, items):
+        return replace(r, name=f"{r.name}: {label}", forcing_override=base + tuple(items))
+
+    out = {"held550": held("all forcings held at 550 Ma", f550.items()),
+           "unforced": held("all forcings held at present", f0.items()),
+           "no_land_biota": held("E = W = 0", (("E", 0.0), ("W", 0.0))),
+           "cpland1": held("CP_land = 1", (("CPland", 1.0),))}
+    for k in ("D", "U", "E", "W", "B", "I"):
+        out[f"present_{k}"] = held(f"{k} held at present", ((k, f0[k]),))
+    return out
 
 
 # --- fluxes ---
@@ -261,17 +325,64 @@ def initial_state(r: Reading = FAITHFUL) -> np.ndarray:
     return np.concatenate([x, iso])
 
 
+def anoxic_fraction(o: float, newp_n: float, r: Reading = FAITHFUL) -> float:
+    """Table 5's anox under reading R1, held to 0-1."""
+    if r.anox == "printed":
+        anox = 1.0 - K1 * o * newp_n
+    else:
+        anox = 1.0 - K1 * o / newp_n if newp_n > 0 else 0.0
+    return min(max(anox, 0.0), 1.0)
+
+
+def nutrient_excess(p: float, n: float) -> float:
+    """(P - N/16) / (P0 - N0/16) of Table 5's nfix: negative in nitrate surplus."""
+    return (p * P_CONC0 - n * N_CONC0 / 16.0) / (P_CONC0 - N_CONC0 / 16.0)
+
+
+def nitrogen_fixation(p: float, n: float, r: Reading = FAITHFUL) -> float:
+    """Table 5's nfix (mol N/yr) under reading R9."""
+    e = nutrient_excess(p, n)
+    return K3 * (max(e, 0.0) if r.nfix == "cutoff" else e) ** 2
+
+
+def cp_sea(anox: float, r: Reading = FAITHFUL) -> float:
+    """Marine organic C:P burial ratio: constant in the baseline, eq. (33) under reading R14 when r.vci."""
+    if not r.vci:
+        return CP_SEA0
+    if r.cp_law == "lw2000":
+        return 1.0 / ((1.0 - anox) / K_OXIC + anox / K_ANOXIC)
+    return K_OXIC * K_ANOXIC / ((1.0 - anox) * K_OXIC + anox * K_ANOXIC)
+
+
+def _friend_raw(Tk: float, a: float, o: float, r: Reading) -> float:
+    """Eqs (52), (54) and (55): V'npp at temperature Tk (K), normalised CO2 a and O2 o."""
+    k = {name: math.exp(c - ea / (R_GAS * Tk)) for name, (c, ea) in FRIEND.items()}
+    a2 = PCO2_PAL * a
+    o2 = O2_PPM0 * o if r.o2_ppm == "linear" else 1e6 * o / (o + K16)
+    gamma = k["Kc"] / (2.0 * k["Ko"]) * k["Vomax"] / k["Vcmax"] * o2
+    return max(k["Vcmax"] * (a2 - gamma) / (a2 + k["Kc"] * (1.0 + o2 / k["Ko"])), 0.0)
+
+
+def friend_npp(Tk: float, a: float, o: float, r: Reading = FAITHFUL) -> float:
+    """Eq. (53) without E: k_normal V'npp, which is 1 at present O2, CO2 and temperature (15 C)."""
+    t0 = T0_C + 273.15
+    return _friend_raw(Tk if r.friend_T else t0, a, o, r) / _friend_raw(t0, 1.0, 1.0, r)
+
+
 def fluxes(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0, T_guess: float = 288.0) -> dict:
     """All fluxes (mol/yr) and diagnostics for normalised state x."""
     p, n, o, a, g, c, s, pyr, gyp, cal = x[:10]
     T = temperature(f["I"], a, r, T_guess)
     Tc = T - 273.15
-    # land biota, eqs (2)-(9)
-    pco2 = PCO2_PAL * a
-    v_T = max(1.0 - ((Tc - 25.0) / 25.0) ** 2, 0.0)
-    v_C = max((pco2 - P_MIN) / (P_HALF + pco2 - P_MIN), 0.0)
-    v_O = max(1.5 - 0.5 * o, 0.0)
-    vnpp = 2.0 * f["E"] * v_O * v_T * v_C
+    # land biota, eqs (2)-(9), or the Friend feedback, eqs (52)-(55)
+    if r.vegetation == "friend":
+        vnpp = friend_npp(T, a, o, r) * f["E"]
+    else:
+        pco2 = PCO2_PAL * a
+        v_T = max(1.0 - ((Tc - 25.0) / 25.0) ** 2, 0.0)
+        v_C = max((pco2 - P_MIN) / (P_HALF + pco2 - P_MIN), 0.0)
+        v_O = max(1.5 - 0.5 * o, 0.0)
+        vnpp = 2.0 * f["E"] * v_O * v_T * v_C
     o_mix = o / (o + K16)
     ignit = max(586.2 * o_mix - 122.102, 0.0)
     V = vnpp * r.kfire / (r.kfire - 1.0 + ignit) if r.fire else vnpp
@@ -297,19 +408,15 @@ def fluxes(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0, T_gu
     psea = (1.0 - K11 * V) * phosw
     locb = K5 * f["CPland"] * pland / (K11 * K10)
     # ocean, Table 5 and eqs (30)-(33)
-    newp = 117.0 * min(n * N_CONC0 / 16.0, p * P_CONC0)
+    newp = 117.0 * min(n * N_CONC0 / 16.0, p * P_CONC0)  # umol C/kg (LW1 eq. 1); Table 5 prints mol/kg/yr
     newp_n = newp / NEWP0
-    if r.anox == "printed":
-        anox = 1.0 - K1 * o * newp_n
-    else:
-        anox = 1.0 - K1 * o / newp_n if newp_n > 0 else 0.0
-    anox = min(max(anox, 0.0), 1.0)
+    anox = anoxic_fraction(o, newp_n, r)
     mocb = K2 * newp_n ** 2
-    cp_sea = K_OXIC * K_ANOXIC / ((1.0 - anox) * K_OXIC + anox * K_ANOXIC) if r.vci else CP_SEA0
-    mopb = mocb / cp_sea
+    cp = cp_sea(anox, r)
+    mopb = mocb / cp
     monb = mocb / CN_SEA
-    excess = (p * P_CONC0 - n * N_CONC0 / 16.0) / (P_CONC0 - N_CONC0 / 16.0)
-    nfix = K3 * (max(excess, 0.0) if r.nfix == "clipped" else excess) ** 2
+    excess = nutrient_excess(p, n)
+    nfix = nitrogen_fixation(p, n, r)
     denit = K4 * (1.0 + anox / (1.0 - K1))
     fepb = K6 * (1.0 - anox) / K1
     capb = K7 * newp_n ** 2
@@ -320,7 +427,7 @@ def fluxes(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0, T_gu
             "mccb": mccb, "ccdeg": ccdeg, "ocdeg": ocdeg, "oxidw": oxidw, "gypw": gypw, "pyrw": pyrw,
             "phosw": phosw, "pland": pland, "psea": psea, "locb": locb, "mocb": mocb, "mopb": mopb,
             "monb": monb, "nfix": nfix, "denit": denit, "fepb": fepb, "capb": capb, "mpsb": mpsb,
-            "mgsb": mgsb, "cp_sea": cp_sea, "age": age}
+            "mgsb": mgsb, "cp_sea": cp, "excess": excess, "age": age}
 
 
 def isotope_terms(x: np.ndarray, F: dict, r: Reading = FAITHFUL) -> dict:
@@ -335,12 +442,11 @@ def isotope_terms(x: np.ndarray, F: dict, r: Reading = FAITHFUL) -> dict:
     d_a = dA + (PHI - 1.0) * eq
     arag = r.aragonite and any(young <= F["age"] <= old for old, young in ARAGONITE_SEAS)
     d_mccb = d_o + (16.90 if arag else 15.10) - 4232.0 / Tk
-    e_o2 = r.j_o2 * (o - 1.0)
-    DB = DB0 - 9.0 / math.sqrt(a) + e_o2
+    DB = DB0 - 9.0 / math.sqrt(a) + r.j_o2_marine * (o - 1.0)
     if r.db_cap:
         DB = min(DB, DB0)
     d_mocb = d_mccb - DB
-    d_locb = d_a - (DP0 + e_o2)
+    d_locb = d_a - (DP0 + r.j_o2_land * (o - 1.0))
     DS = DS0 * o if r.ds_o2 else DS0
     return {"dA": dA, "dG": dG, "dC": dC, "dS": dS, "dPYR": dPYR, "dGYP": dGYP, "d_o": d_o, "d_a": d_a,
             "d_mccb": d_mccb, "d_mocb": d_mocb, "d_locb": d_locb, "DB": DB, "d_mpsb": dS - DS}
@@ -373,27 +479,41 @@ def derivatives(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0,
 
 
 def _segment_forcings(age_hi: int, r: Reading, spinup: bool):
-    """Forcings for the Myr from age_hi to age_hi - 1: a function of age (Ma)."""
+    """Forcings for the Myr from age_hi to age_hi - 1: a function of age (Ma).
+
+    Under R5(a) the whole Myr takes the forcings of its older end, age_hi. Overrides apply last,
+    after the within-step selection, so a held forcing is what the integrator actually uses (CP-R6).
+    """
     if spinup:
         base = forcings(SPINUP_END, r, sun_age=SPINUP_END)
-        if r.spinup_sun == "evolving":
-            return lambda age: {**base, "I": solar(age)}
-        return lambda age: base
-    if r.forcing_steps == "held":
+        fn = (lambda age: {**base, "I": solar(age)}) if r.spinup_sun == "evolving" else (lambda age: base)
+    elif r.forcing_steps == "held":
         f = forcings(age_hi, r)
-        return lambda age: f
-    f_hi, f_lo = forcings(age_hi, r), forcings(age_hi - 1, r)
-    def interp(age):
-        w = age_hi - age
-        out = {k: (1 - w) * f_hi[k] + w * f_lo[k] for k in f_hi if k != "I"}
-        out["I"] = solar(age)
-        return out
-    return interp
+        fn = lambda age: f
+    else:
+        f_hi, f_lo = forcings(age_hi, r), forcings(age_hi - 1, r)
+
+        def fn(age):
+            w = age_hi - age
+            out = {k: (1 - w) * f_hi[k] + w * f_lo[k] for k in f_hi if k != "I"}
+            out["I"] = solar(age)
+            return out
+    if not r.forcing_override:
+        return fn
+    held = dict(r.forcing_override)
+    return lambda age: {**fn(age), **held}
 
 
 def run(r: Reading = FAITHFUL, rtol: float = 1e-8, atol: float = 1e-11, method: str = "Radau") -> dict:
-    """Integrate 600 -> 0 Ma; returns the state, fluxes and isotopes at each whole Ma."""
+    """Integrate 600 -> 0 Ma; returns the state, fluxes and isotopes at each whole Ma.
+
+    ``out["depleted"]`` is None for a completed run. If a reservoir that started positive falls to
+    DEPLETED of its present size, the run stops there (CP-R1): the arrays end at the last whole Ma
+    before it, and ``out["depleted"]`` gives the age, the reservoir and the state at that point.
+    Every later age is missing from the run, not scored.
+    """
     x = initial_state(r)
+    live = [i for i in range(10) if x[i] > 0]
     ages = np.arange(START, -1, -1)
     rows = []
     T_last = [288.0]
@@ -403,6 +523,11 @@ def run(r: Reading = FAITHFUL, rtol: float = 1e-8, atol: float = 1e-11, method: 
         T_last[0] = F["T"]
         rows.append({"age": age, **{k: x[i] for i, k in enumerate(RESERVOIRS)}, **F, **q})
 
+    def exhausted(tau, y):
+        return min(y[i] for i in live) - DEPLETED
+    exhausted.terminal, exhausted.direction = True, -1
+
+    depleted = None
     for age_hi in ages[:-1]:
         fseg = _segment_forcings(int(age_hi), r, spinup=age_hi > SPINUP_END)
         record(float(age_hi), x, fseg(float(age_hi)))
@@ -411,13 +536,36 @@ def run(r: Reading = FAITHFUL, rtol: float = 1e-8, atol: float = 1e-11, method: 
             age = age_hi - tau
             return derivatives(y, fseg(age), r, age, T_last[0])[0]
 
-        sol = solve_ivp(rhs, (0.0, 1.0), x, method=method, rtol=rtol, atol=atol)
+        sol = solve_ivp(rhs, (0.0, 1.0), x, method=method, rtol=rtol, atol=atol, events=exhausted)
         if not sol.success:
             raise RuntimeError(f"{r.name}: integration failed at {age_hi} Ma: {sol.message}")
+        if sol.status == 1:
+            y = sol.y_events[0][0]
+            i = min(live, key=lambda j: y[j])
+            depleted = {"age": float(age_hi - sol.t_events[0][0]), "reservoir": RESERVOIRS[i],
+                        "state": {k: float(y[j]) for j, k in enumerate(RESERVOIRS)}}
+            break
         x = sol.y[:, -1]
-    record(0.0, x, _segment_forcings(1, r, spinup=False)(0.0) if r.forcing_steps == "linear" else forcings(0.0, r))
+    else:
+        f0 = _segment_forcings(1, r, spinup=False)(0.0) if r.forcing_steps == "linear" else forcings(0.0, r)
+        record(0.0, x, f0)
     keys = rows[0].keys()
-    return {k: np.array([row[k] for row in rows]) for k in keys}
+    out = {k: np.array([row[k] for row in rows]) for k in keys}
+    out["depleted"] = depleted
+    return out
+
+
+def drift(out: dict, r: Reading = FAITHFUL, age: int = SPINUP_END) -> dict[str, float]:
+    """Relative rate of change (per Myr) of each reservoir at a recorded whole-Ma age (CP-R10).
+
+    At 550 Ma this measures how far the 50-Myr spin-up is from a steady state on the 550-Ma forcings.
+    """
+    i = int(np.where(out["age"] == age)[0][0])
+    x = np.array([out[k][i] for k in RESERVOIRS])
+    iso = np.array([x[RESERVOIRS.index(k)] * out[f"d{k}"][i] for k in ISOTOPES])
+    f = _segment_forcings(age, r, spinup=age > SPINUP_END)(float(age))
+    d, _, _ = derivatives(np.concatenate([x, iso]), f, r, float(age), float(out["T"][i]))
+    return {k: float(d[j] / x[j]) for j, k in enumerate(RESERVOIRS) if x[j] > 0}
 
 
 def steady_state_residuals(r: Reading = FAITHFUL) -> dict[str, float]:

@@ -25,10 +25,18 @@ def test_atm_reading_reproduces_printed_14_24():
     assert abs(m._ck_T(ck1992.S0, 280e-6 * m.ATM) - 273.15 - 14.246) < 1e-3
 
 
-@pytest.mark.parametrize("kind", ["offset", "atm", "s0", "greenhouse"])
-def test_each_amendment_gives_15C_today(kind):
+@pytest.mark.parametrize("kind", ["offset_exact", "atm", "s0", "greenhouse"])
+def test_each_reanchored_amendment_gives_15C_today(kind):
     r = replace(m.FAITHFUL, t_amend=kind)
     assert abs(m.temperature(ck1992.S0, 1.0, r) - 288.15) < 1e-9
+
+
+def test_declared_offset_is_the_printed_0_76_K():
+    # R3(a) as declared in 4058 adds 15.0 - 14.24 K; on our CK92 that leaves today 0.047 K short of 15 C
+    r = replace(m.FAITHFUL, t_amend="offset")
+    assert abs(m._amendment("offset") - 0.76) < 1e-12
+    assert abs(m.temperature(ck1992.S0, 1.0, r) - 273.15 - 14.9527) < 1e-4
+    assert abs(m._amendment("offset_exact") - 0.8073) < 1e-4 and abs(m._amendment("atm") - 0.7542) < 1e-4
 
 
 def test_solar_rise_over_550_myr_is_printed_4_4_percent():
@@ -37,10 +45,11 @@ def test_solar_rise_over_550_myr_is_printed_4_4_percent():
 
 def test_present_state_is_steady():
     # Tables 1, 4 and 5 close once eqs (31)-(32) divide (R2); what remains is the rounding of
-    # k16 = 3.762 (ignit = 0.9975 at o = 1) and k11 = 0.10345.
-    res = m.steady_state_residuals()
-    assert max(abs(v) for v in res.values()) < 2e-3
-    assert max(abs(res[k]) for k in m.RESERVOIRS) < 2e-4
+    # k16 = 3.762 (ignit = 0.9975 at o = 1) and k11 = 0.10345. The Friend law is normalised to 1 today.
+    for r in (m.FAITHFUL, m.RUNS["4"], m.RUNS["5"]):
+        res = m.steady_state_residuals(r)
+        assert max(abs(v) for v in res.values()) < 2e-3
+        assert max(abs(res[k]) for k in m.RESERVOIRS) < 2e-4
 
 
 def test_printed_exact_values():
@@ -54,6 +63,20 @@ def test_printed_exact_values():
     for pal, db in ((3, 27.8), (5, 29.0), (20, 31.0)):              # p. 415
         assert abs(m.DB0 - 9 / math.sqrt(pal) - db) < 0.05
     assert abs(m.NEWP0 - 225.96) < 0.005                            # Table 5
+
+
+def test_friend_feedback_printed_losses():
+    # p. 418: cooling from 20 to 15 C costs 28 percent of V at present O2 and CO2, and more than 40 percent
+    # at high CO2 (Appendix 2, Table 6); run 5 fixes eq. (55) at 15 C, so V no longer sees T
+    r = m.RUNS["4"]
+    loss = lambda a: 1 - m.friend_npp(288.15, a, 1.0, r) / m.friend_npp(293.15, a, 1.0, r)
+    assert abs(loss(1.0) - 0.28) < 0.005 and 0.40 < loss(10.0) < 0.45
+    assert abs(m.friend_npp(288.15, 1.0, 1.0, r) - 1.0) < 1e-12
+    r5 = m.RUNS["5"]
+    assert m.friend_npp(300.0, 2.0, 1.3, r5) == m.friend_npp(280.0, 2.0, 1.3, r5)
+    mixing = replace(r, o2_ppm="mixing")
+    assert abs(m.friend_npp(288.15, 1.0, 1.0, mixing) - 1.0) < 1e-12
+    assert m.friend_npp(288.15, 1.0, 2.0, mixing) > m.friend_npp(288.15, 1.0, 2.0, r)  # R16 differs off present
 
 
 def test_forcings_are_one_today_and_b_is_eq1():
@@ -72,17 +95,106 @@ def test_cpland_readings():
 
 
 @pytest.mark.skipif(not HAVE_PDF, reason="AJS scan not in local/")
-def test_fig2_extraction_matches_table2_and_eq1():
+def test_fig2_extraction_by_drawing_order():
     paths = vec.page_paths(vec.FIG2.page)
     cal = vec.FIG2.calibration(paths)
     assert np.abs(cal["x_resid"]).max() < 0.2 and np.abs(cal["y_resid"]).max() < 0.001
+    runs = vec.fig2_runs(paths)
+    assert tuple(vec.run_style(r) for r in runs) == vec.DRAWING_ORDER
     c = vec.fig2_curves(paths)
     assert abs(c["D"][:, 1].min() - 0.98) < 0.005 and abs(c["D"][:, 1].max() - 1.73) < 0.01   # Table 2
     assert abs(c["U"][:, 1].min() - 0.53) < 0.005 and abs(c["U"][:, 1].max() - 1.17) < 0.005
-    assert np.abs(c["B"][:, 1] - vec.b_formula(c["B"][:, 0])).max() < 0.004
+    # eq. (1) played no part in the classification, so it is now an independent check on B
+    assert np.abs(c["B"][:, 1] - vec.b_formula(c["B"][:, 0])).max() < 0.0025
+
+    def has(k, age, value=None):
+        hit = np.abs(c[k][:, 0] - age) < 0.002
+        return hit.any() if value is None else (hit & (np.abs(c[k][:, 1] - value) < 0.0002)).any()
+    # CP-R5's disputed vertices: B's dots at 19.065 and 23.538 Ma, U's last dash from 1.171 to 0.054 Ma
+    assert has("B", 19.0646) and has("B", 23.5378) and not has("D", 19.0646) and not has("D", 23.5378)
+    assert has("U", 1.1714) and has("U", 0.0544, 1.0005) and not has("W", 1.1714)
+    assert has("D", 0.0544, 1.0005) and c["B"][-1, 0] == pytest.approx(1.1714, abs=1e-3)
+    assert c["B"][-1, 1] == pytest.approx(0.99724, abs=2e-5)
     stored = vec.read_fig2()
     for k in "DUEWB":
         assert np.allclose(stored[k], c[k], atol=1e-4)
+
+
+def test_forcings_keep_observations_and_anchor_separate():
+    pts = vec.read_fig2()
+    for k in "DUEW":
+        assert pts[k][:, 0].min() > 0.05                     # observed points stop at 0.054 Ma
+        a, v = m._fig2()[k]
+        assert a[0] == 0.0 and v[0] == 1.0                    # the anchor, p. 401
+        assert abs(m.forcing_value(k, 0.0544) - min(pts[k][-1, 1], 1.0 if k in "EW" else 9.0)) < 1e-9
+
+
+def test_overrides_reach_the_integrator():
+    # CP-R6: a held insolation must survive the evolving spin-up sun and linear interpolation
+    for kw, age_hi, age, spinup in (({"spinup_sun": "evolving"}, 551, 550.5, True),
+                                    ({"forcing_steps": "linear"}, 500, 499.5, False)):
+        r = replace(m.FAITHFUL, **kw, forcing_override=(("I", ck1992.S0),))
+        assert m._segment_forcings(age_hi, r, spinup)(age)["I"] == ck1992.S0
+    c = m.controls()
+    assert dict(c["present_I"].forcing_override)["I"] == ck1992.S0
+    assert dict(c["held550"].forcing_override)["I"] == m.solar(550)
+    assert m._segment_forcings(300, c["cpland1"], False)(299.5)["CPland"] == 1.0
+
+
+def test_marine_cp_law_endmembers():
+    # CP-R2: LW1 eq. (19) and the prose of p. 412 put 217 under oxic and 4340 under anoxic water, and
+    # about 250 today (anox 0.14); eq. (33) as printed reverses the endmembers
+    lw, printed = m.RUNS["2"], replace(m.RUNS["2"], cp_law="printed")
+    assert m.cp_sea(0.0, lw) == pytest.approx(217.0) and m.cp_sea(1.0, lw) == pytest.approx(4340.0)
+    assert m.cp_sea(0.14, lw) == pytest.approx(250.288, abs=1e-3)
+    assert m.cp_sea(0.0, printed) == pytest.approx(4340.0) and m.cp_sea(1.0, printed) == pytest.approx(217.0)
+    assert m.cp_sea(0.14, printed) == pytest.approx(1185.79, abs=1e-2)
+    assert m.cp_sea(0.9, m.FAITHFUL) == 250.0
+    # at present stocks the printed law buries a fifth of the organic P, adding 4.58 ocean P stocks per Myr;
+    # LW1's law leaves only the gap between 250.288 and Table 4's 250
+    assert abs(m.steady_state_residuals(lw)["P"]) < 0.01
+    assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
+
+
+def test_anoxia_responds_to_productivity_in_opposite_senses():
+    # CP-R3: at 1 PAL, half of today's production gives 0.57 under the product and none under the quotient;
+    # double production exchanges them
+    q = replace(m.FAITHFUL, anox="quotient")
+    assert m.anoxic_fraction(1.0, 0.5) == pytest.approx(0.57) and m.anoxic_fraction(1.0, 0.5, q) == 0.0
+    assert m.anoxic_fraction(1.0, 2.0) == 0.0 and m.anoxic_fraction(1.0, 2.0, q) == pytest.approx(0.57)
+    assert m.anoxic_fraction(1.0, 1.0) == m.anoxic_fraction(1.0, 1.0, q) == pytest.approx(0.14)
+
+
+def test_nitrate_surplus_separates_the_fixation_readings():
+    # CP-R4: at Table 1 phosphate and twice its nitrate, the printed square gives 38.27 times today's
+    # fixation and LW1's switch gives none
+    cutoff = replace(m.FAITHFUL, nfix="cutoff")
+    assert m.nitrogen_fixation(1.0, 2.0) / m.K3 == pytest.approx(38.27, abs=0.01)
+    assert m.nitrogen_fixation(1.0, 2.0, cutoff) == 0.0
+    assert m.nitrogen_fixation(1.0, 1.0) == m.nitrogen_fixation(1.0, 1.0, cutoff) == pytest.approx(m.K3)
+
+
+def test_run11_readings_differ_only_in_the_land_fractionation():
+    # CP-R15: Table 3 sets J = 0 in eq. (46) only; the p. 427 text also removes it from eq. (49)
+    marine, both = m.RUNS["11"], replace(m.RUNS["11"], j_o2_land=0.0)
+    x = m.initial_state()
+    x[2] = 2.0
+    f = m.forcings(0.0)
+    F = m.fluxes(x, f)
+    qa, qb, q1 = (m.isotope_terms(x, F, r) for r in (marine, both, m.FAITHFUL))
+    assert qa["d_mocb"] == qb["d_mocb"] == pytest.approx(q1["d_mocb"] + 5.0)
+    assert qa["d_locb"] == q1["d_locb"] and qb["d_locb"] == pytest.approx(q1["d_locb"] + 5.0)
+
+
+def test_run3_stops_where_oxygen_is_exhausted():
+    # CP-R1: without the sqrt(o) weathering feedback the printed equations exhaust O2 and sulfate at
+    # 545.28 Ma; the run reports it instead of continuing with negative stocks
+    out = m.run(m.RUNS["3"])
+    d = out["depleted"]
+    assert d["reservoir"] == "O" and 545.25 < d["age"] < 545.32
+    assert d["state"]["S"] < 1e-5 and out["age"][-1] == 546 and (out["O"] > 0).all()
+    q = m.run(replace(m.RUNS["3"], anox="quotient"))["depleted"]
+    assert q["reservoir"] == "O" and 544.9 < q["age"] < 545.1
 
 
 @pytest.fixture(scope="module")
@@ -92,6 +204,11 @@ def baseline():
 
 def _moles(out, k):
     return out[k] * m.SIZES[m.RESERVOIRS.index(k)]
+
+
+def test_baseline_completes_without_nitrate_surplus(baseline):
+    assert baseline["depleted"] is None and baseline["age"][-1] == 0
+    assert baseline["excess"].min() > 0.5   # R9's cutoff never acts on the baseline
 
 
 def test_mass_and_redox_conservation(baseline):
@@ -110,20 +227,35 @@ def test_mass_and_redox_conservation(baseline):
         assert np.abs(v - v[0]).max() / scale[k] < 1e-6, k
 
 
-def test_solver_tolerance_does_not_matter(baseline):
-    loose = m.run(rtol=1e-6, atol=1e-9)
-    for k in ("O", "A", "P", "S", "CAL"):
-        assert np.abs(loose[k] / baseline[k] - 1).max() < 1e-3, k
-    assert np.abs(loose["d_mccb"] - baseline["d_mccb"]).max() < 0.01
+OBSERVABLES = ("T", "d_mccb", "dS", "anox", "V")
 
 
-def test_present_state_holds_under_present_forcing():
+@pytest.mark.parametrize("kw", [{"rtol": 1e-6, "atol": 1e-9}, {"method": "BDF"}])
+def test_solver_does_not_matter(baseline, kw):
+    # R6: a looser tolerance, or a second stiff method, moves no stock or observable materially
+    other = m.run(**kw)
+    for k in m.RESERVOIRS:
+        assert np.abs(other[k] / baseline[k] - 1).max() < 1e-3, k
+    for k in OBSERVABLES:
+        assert np.abs(other[k] - baseline[k]).max() < 0.01, k
+
+
+def test_spinup_leaves_measured_disequilibrium(baseline):
+    # CP-R10: the 50-Myr spin-up of p. 400 is kept; at 550 Ma sulfate still falls 1.43 percent per Myr
+    d = m.drift(baseline)
+    assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
+    assert d["O"] == pytest.approx(-0.00866, abs=5e-5)
+
+
+def test_present_state_holds_for_600_myr_under_present_forcing():
     f = m.forcings(0.0)
     f.update({"D": 1.0, "U": 1.0, "E": 1.0, "W": 1.0, "B": 1.0, "I": ck1992.S0, "CPland": 1.0})
     x0 = m.initial_state()
     sol = solve_ivp(lambda t, y: m.derivatives(y, f)[0], (0, 100.0), x0, method="Radau", rtol=1e-9, atol=1e-12)
     drift = np.abs(sol.y[:10, -1] - 1.0)
     assert drift.max() < 0.01, dict(zip(m.RESERVOIRS, drift.round(5)))
+    out = m.run(m.controls(replace(m.FAITHFUL, b_today="rescaled"))["unforced"])
+    assert max(np.abs(out[k] - 1.0).max() for k in m.RESERVOIRS) < 1e-4
 
 
 def test_w_plateau_and_b_today_readings():
