@@ -1155,14 +1155,25 @@ holds the model, the readings, the runs and the controls.
 [`copse2004_vector.py`](../../src/terra_prisca/carbon_cycle/copse2004_vector.py)
 reads the vector figures from the scan.
 [`copse2004_fidelity.py`](../../src/terra_prisca/carbon_cycle/copse2004_fidelity.py)
-holds the frozen score rules. The tests are in
-[`tests/test_copse2004.py`](../../tests/test_copse2004.py) and
-[`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py).
+holds the frozen Tier 1 score rules.
+[`copse2004_raster.py`](../../src/terra_prisca/carbon_cycle/copse2004_raster.py)
+traces Fig. 4, the one raster figure, and
+[`copse2004_fig4.py`](../../src/terra_prisca/carbon_cycle/copse2004_fig4.py)
+holds its frozen rules.
+[`copse2004_supplement.py`](../../src/terra_prisca/carbon_cycle/copse2004_supplement.py)
+computes the diagnostics added after the freezes, in answer to the review.
+The tests are in
+[`tests/test_copse2004.py`](../../tests/test_copse2004.py),
+[`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py) and
+[`tests/test_copse2004_fig4.py`](../../tests/test_copse2004_fig4.py).
 
 ```
-uv run python -m terra_prisca.carbon_cycle.copse2004_vector    # Figs 2, 3, 5-9 -> digitised/ (needs the scan)
-uv run python -m terra_prisca.carbon_cycle.copse2004           # the baseline at a few ages
-uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity  # every case -> copse2004_scores/
+uv run python -m terra_prisca.carbon_cycle.copse2004_vector      # Figs 2, 3, 5-9 -> digitised/ (needs the scan)
+uv run python -m terra_prisca.carbon_cycle.copse2004_raster      # Fig. 4 -> digitised/ (needs the scan)
+uv run python -m terra_prisca.carbon_cycle.copse2004             # the baseline at a few ages
+uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity    # Tier 1 cases -> copse2004_scores/
+uv run python -m terra_prisca.carbon_cycle.copse2004_fig4        # Fig. 4 cases -> copse2004_scores/fig4_*
+uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
 ```
 
 `copse2004.run(reading)` integrates 600 → 0 Ma and returns every reservoir,
@@ -1423,12 +1434,18 @@ beside the paper's own drawing of it.
 
 ![COPSE run 1 against the paper's figures](figures/copse2004_summary.png)
 
-**For runs 1, 2 and 6–9, the printed equations reproduce the paper's figures
-once the anoxic fraction is read as a quotient.** The exceptions are run 3
-(not reproduced), runs 4 and 5 (not reproduced, cause open), total organic
-burial, and the level of δ¹³C. Under R1(b), 1 − k₁·o/newp′, run 1 is within
-drawing precision for 8 of these 11 curves. Under R1(a), as printed, it is
-within for 3:
+**For runs 1, 2 and 6–9, the model reproduces the paper's figures once the
+anoxic fraction is read as a quotient, R1(b).** R1(b) has since become the
+reconstruction default (CP-R24, `cad3f55`). The frozen cases keep their
+names, so here "run 1" is R1(a) and "run 1 R1(b)" the quotient. The
+exceptions are:
+- run 3, which is not reproduced;
+- the levels of runs 4 and 5;
+- total organic burial;
+- δ¹³C.
+
+Under R1(b), run 1 is within drawing precision for 8 of these 11 curves; under
+R1(a), for 3:
 
 | Curve | R1(a), as printed | R1(b), quotient | Drawing precision | Frozen verdict under R1(b) |
 |---|---|---|---|---|
@@ -1444,69 +1461,190 @@ within for 3:
 | δ¹³C, Fig. 8A (‰) | 0.26 | 0.27 | 0.005 | beyond |
 | δ³⁴S, Fig. 9 (‰) | 0.088 | 0.043 | 0.11 | within (also under R1(a)) |
 
-The table gives RMS residuals. The precision is the spread between the
-paper's own copies, or half a point of the axis. The three O₂ copies give the
-same verdict.
+The table gives RMS residuals at every drawn vertex, the frozen rule. The
+precision is the spread between the paper's own copies, or half a point of
+the axis. The diagnostics below were computed after the freeze, in answer to
+the review (CP-R24 to CP-R42). They are in
+[`copse2004_scores/supplement.csv`](copse2004_scores/supplement.csv), and they
+change no frozen score.
 
-- **O₂ under R1(b)** misses the precision by 2%. Its mean residual is
-  0.0001 PAL. Its largest, 0.016 PAL, falls at 281 Ma, the end of R7(a)'s
-  inferred ramp.
-- **Under R1(a)**, phosphate, nitrate and O₂ depart from the paper between
-  about 330 and 150 Ma. A diagnostic run after the freeze shows why.
-  Productivity there is below today's (newp′ 0.77–0.87) while O₂ is above.
-  The product law then gives an anoxic fraction of 0.13–0.22; the quotient
-  gives none. P. 417 says that in run 2, "higher pO₂ levels result in anoxia
-  disappearing from the oceans ... between 300 to 200 MaBP". Run 2's largest
-  anoxic fraction over 300–200 Ma is 0.000 under R1(b) and 0.195 under R1(a).
+- **O₂ under R1(b)** (CP-R29).
+  - **The verdict depends on the sampling.** On the frozen rule the O₂ RMS
+    misses twice the redraw spread by 2% (0.00311 against 0.00306 PAL).
+    Sampled at every whole Ma, as the redraw spread itself is, Fig. 3A gives
+    0.00293 PAL, which is within, and the tally becomes 9 of 11. Figs 3B and
+    3C stay just beyond (0.00322 and 0.00319).
+  - **The spread itself moves.** Measured on the ages all three copies share
+    (1–349 Ma), the redraw spread is 0.00164 PAL. The drawing cannot resolve
+    a 2% excess.
+  - **The residuals.** The mean residual is 0.0001 PAL. The largest, 0.016
+    PAL, falls at 281 Ma, the end of R7(a)'s inferred ramp.
+- **What the quotient gains.** In the frozen scores it improves phosphate
+  21.8-fold (0.0885 to 0.0041 µmol/kg), nitrate 8.5-fold (0.512 to
+  0.060 µmol/kg) and O₂ 6.1-fold.
+- **Why the product departs** (CP-R39).
+  - **Over 330–150 Ma** (181 whole Ma), the product's own trajectory has newp′
+    0.772–0.894 and an anoxic fraction of 0–0.255, oxic at 20 of the ages.
+    The quotient's has newp′ 0.730–0.893 and no anoxia at any age.
+  - **The paper says so.** P. 417 says that in run 2 "higher pO₂ levels
+    result in anoxia disappearing from the oceans ... between 300 to 200
+    MaBP". Run 2's largest anoxic fraction over 300–200 Ma is 0 under R1(b)
+    and 0.195 under R1(a).
+  - **Codex's test on the paper's own curves** (CP-R24) is independent of
+    this model. Fig. 6A's nutrients, Fig. 3A's O₂ and the Table 1 nitrogen
+    budget imply a mean anoxic fraction of 0.002 (run 1) and −0.0003 (run 2)
+    over 300–200 Ma. On those same states the quotient predicts none, and
+    the product 0.19 and 0.21.
 - **Total organic burial** is largest near the CP_land ramps, whose dates and
   shape are inferred (R7).
-- **δ¹³C** carries a constant offset of −0.27‰ (model below paper) at every
-  age and in every run. With that removed, the residual is 0.031‰ under R1(b)
-  and 0.041‰ under R1(a). This is consistent with a different isotope zero
-  point (CP-R11), but the cause is open: any plotted quantity that differs by
-  a constant would fit as well. R8(a)'s δA = 0‰ came from the archive, so the
-  offset also bears on whether the archive is the published run, a Tier 2
-  question. δ³⁴S shows no such offset.
+- **δ¹³C** (CP-R30).
+  - **Run 1.** Under R1(b) its Fig. 8A residual averages −0.274‰ and ranges
+    from −0.427 to −0.072‰. With the mean removed, 0.031‰ remains, three
+    times twice the redraw spread (0.0106‰). Of that squared error, 88% falls
+    in the two coal-ramp intervals (within 5 Myr of the CP_land ramps);
+    outside them 0.0115‰ remains.
+  - **The other runs.** Runs 2 and 6–9 behave alike: 0.047–0.067‰ with the
+    mean removed, 86–98% of it in the ramps. Runs 10 and 11 keep larger
+    time-varying residuals: 0.165 and 0.207‰ with the mean removed.
+  - **So the offset is not constant.** A shared isotope zero point could
+    explain a common level, not these. Whether the archive is the published
+    run will be tested on several quantities, not on a mean offset (Tier 2).
+    δ³⁴S shows no such offset.
 
 The quotient is the form of LW1 (eq. 2) and LW2 (Table 2), and the sign of
-COPSE's own Fig. 1A. These scores add a fourth line of evidence: the curves
-the paper publishes match it and not the printed product. Table 5's product, and p. 412's
-"anti-correlated with both newp and atmospheric oxygen", then look like a
-printing error, as eqs 31–32 are (R2). R1(a) stays the declared default until
-the review has weighed that; every inference below is stated under each
-reading.
+COPSE's own Fig. 1A. It is also the form the paper's own curves need. Table 5
+and the prose of p. 412 both describe the product, so the evidence identifies
+the calculation behind the published figures, not a printing error (CP-R24).
+R1(b) is the reconstruction default; R1(a) is kept as the literal reading.
 
-**The variant runs** tell the same story under R1(b):
-- **Run 2** needs both R1(b) and R14(a), LW1's C:P law. With both, it is
-  within drawing precision for phosphate, nitrate, sulfate, calcium and
-  δ³⁴S, with O₂ at 0.0034 PAL RMS, and both printed values agree. Eq. (33) as
-  printed (R14(b), scored with R1(a)) misses O₂ by 0.83 PAL RMS, and runs 2+3
-  under it exhaust oxygen.
-- **Runs 6, 7, 8 and 9** lie within or close to drawing precision: O₂ RMS
-  0.0025, 0.0051 and 0.0078 PAL for runs 6, 7 and 9. Fig. 5's runs 7 and 9
-  are within precision, and so are run 8's sulfate, calcium and δ³⁴S.
-- **Runs 4 and 5**, the Friend law, are not reproduced. They miss by 0.034
-  and 0.027 PAL RMS under R1(b), and their largest residual, 0.09 PAL, falls
-  at 343 Ma, on the rise. R16(b) is worse. The cause is open.
+**The variant runs**, under R1(b):
+- **Run 2** needs both R1(b) and R14(a), LW1's C:P law.
+  - **With both**, it is within drawing precision for phosphate, nitrate,
+    sulfate, calcium and δ³⁴S, with O₂ at 0.0034 PAL RMS, and both its printed
+    values agree.
+  - **Crossing the two readings** (CP-R41). O₂ misses by 0.823 PAL with R1(b)
+    and eq. (33) as printed, by 0.063 PAL with R1(a) and R14(a), and by 0.832
+    PAL with R1(a) and eq. (33). Runs 2+3 exhaust oxygen under eq. (33)
+    with either law: at 548.2 Ma under R1(b) and 546.3 Ma under R1(a). This
+    confirms R14(a).
+- **Runs 6, 7, 8 and 9** lie within or close to drawing precision.
+  - **Levels.** O₂ RMS is 0.0025, 0.0051 and 0.0078 PAL for runs 6, 7 and 9.
+    Fig. 5's runs 7 and 9 are within precision, and so are run 8's sulfate,
+    calcium and δ³⁴S.
+  - **The fire experiments' responses** are recovered almost exactly
+    (CP-R36). The change from run 1 to run 6 in Fig. 3C is matched to 0.0019
+    PAL RMS, where no response would miss by 0.170. The change to run 7 is
+    matched to 0.0021 PAL, against 0.185.
+- **Runs 4 and 5**, the Friend law: their difference is recovered, their
+  levels are not (CP-R36).
+  - **The difference.** The change from run 4 to run 5, which removes the
+    temperature dependence, is matched to 0.0077 PAL RMS, where identical
+    histories would miss by 0.151.
+  - **The levels.** They miss by 0.034 and 0.027 PAL RMS, and by 0.027 and
+    0.022 outside the coal ramps, so the error reaches beyond the 343-Ma
+    peaks.
+  - **The common error is unexplained.** R16(b) is worse.
+- **Run 10** (CP-R32). Its difference from run 1 in Fig. 8D misses by 0.108‰
+  RMS. Of that squared error, 99.5% sits at the three aragonite switches
+  printed on p. 426: +1.71‰ at 335 Ma, +0.46‰ at 180 Ma and +1.78‰ at 30 Ma.
+  At the other 546 ages the miss is 0.008‰. This points to how the switch is
+  recorded at its own age, not to the isotope zero point. The paper alone
+  does not say which convention the original code used.
+- **Run 11** (CP-R31). Fig. 8D's run 11 minus run 1, which cancels any shared
+  isotope zero, separates R15's readings.
+  - **R15(a)**, J = 0 in the marine term only (Table 3): 0.192‰ RMS.
+  - **R15(b)**, J = 0 on land as well (the text of p. 427): 0.0089‰ RMS.
+  - **No response at all** would miss by 0.552‰.
+  - **At 290 Ma** the two readings miss by +0.479 and +0.002‰.
+
+  R15(b) is proposed as the reconstruction of the published run, with R15(a)
+  kept as the literal Table 3 reading. The frozen case list tried R15(b) only
+  under R1(a).
 - **Run 3** is not reproduced (above): it is scored only before 545.3 Ma.
 
-**Printed values.** Under R1(b), run 1 agrees with 12 of its 15 printed
-values, and the paper's own figure misses the other three as well. Across
-all the runs under R1(b), every printed value the model misses is one the
-paper's figure also misses, except one: run 6's Permo-Carboniferous peak,
-1.175 PAL against "1.17", on the rounding boundary and 0.001 above the figure.
-Fig. 3C covers only 350–251 Ma of that window. Under R1(a), run 1 also misses the Permo-Carboniferous CO₂
-minimum (3.057 against "~3.0"), and run 2 misses both its values.
+**Printed values.** The frozen count stands: under the frozen rules the
+paper's own figures fail 6 of the 26 printed checks that have one. They are
+not six contradictions (CP-R28):
 
-**The other readings**, each tried alone on run 1 under R1(a):
-- **R3**, the amendment to 15 °C: its five forms differ on Fig. 5 by at most
-  0.006 °C RMS (0.079–0.085), well inside the drawing precision. Fig. 5
-  cannot choose between them.
+| Check | Printed | Figure | What the difference is |
+|---|---|---|---|
+| 1.1 | early Paleozoic pO₂ ~0.25 PAL | mean 0.227 over 550–443.7 Ma; the curve runs from 0.198 to 0.267, median 0.229 | depends on the statistic: a typical value near 0.25 lies inside the drawn range, and the mean misses |
+| 1.2 | ~1 to 1.5 PAL from ~350 Ma | maximum 1.553 | depends on the cutoff: 0.0034 beyond 1.55, and the same paragraph gives the Cretaceous peak as ~1.55 |
+| 1.15 | δ³⁴S minimum in the Early Permian | a flat minimum from 304.1 to 295.9 Ma (10.80‰) | an artefact of the frozen rule, which took the oldest tied age (CP-R25); the minimum overlaps the Early Permian (299–270.6 Ma) and agrees |
+| 7.2 | run 7's Cretaceous peak ~1.85 PAL | 1.840 | survives both tests, but small: 0.010 below the printed value, about 6.5 times the redraw spread |
+| 9.3 | run 9 > 1.1 PAL to the present | 1.0995 at 0 Ma | unresolved at drawing precision: 0.0005 below, a third of the redraw spread; the penultimate whole Ma is above 1.1 |
+| 12.1 | run 12's amplitude, the smallest, ~9‰ | 10.82‰ (10.61 to 21.43) | survives both tests, in magnitude and in rank: run 8's drawn amplitude is smaller still, 9.78‰ (CP-R26) |
+
+- **The model follows the figure.** Under R1(b) it is within 0.01 of the
+  figure on each of these, in the check's units: 1.1 0.2265 against 0.2271,
+  1.2 1.553 against 1.553, 7.2 1.838 against 1.840, 9.3 1.098 against 1.0995,
+  12.1 10.81 against 10.82‰.
+- **Two checks the model misses and the figure passes.**
+  - **6.1**, run 6's Permo-Carboniferous peak, 1.1753 PAL against "1.17": the
+    model is 0.0003 past the rounding bound, unresolved at drawing precision.
+    The figure's peak is 1.1739, but Fig. 3C covers only 350–251 Ma of the
+    359.2–251 Ma window. The model's peak is at 289 Ma either way.
+  - **1.15**, once ties count: the model's minimum is a single whole Ma,
+    300 Ma (10.78‰), one Myr older than the Early Permian. The figure's flat
+    minimum spans the boundary.
+- **Incomplete figure support** (CP-R27). Four comparisons are incomplete,
+  because the figure does not reach every age the statistic uses:
+  - **4.1:** run 4 ends at 2.3 Ma; on the drawn part, the figure's peak is
+    2.024 PAL at 94 Ma and the model's 2.028 at 93 Ma.
+  - **6.1 and 7.1:** Fig. 3C starts at 350 Ma. On the drawn interval run 7's
+    peak is 1.615 in the figure and 1.617 in the model, both at 288 Ma.
+  - **7.5:** Fig. 5's run 7 ends at 3.41 Ma, at 15.72 °C, and its published
+    trough is 13.51 °C at about 304 Ma. The frozen figure statistic, −2.21 °C,
+    carried that last dash forward to the present. Against run 1's drawn
+    present (15.51 °C) the trough is 2.00 °C colder. The model's own anomaly
+    is −2.08 °C, inside "2 °C below present".
+- **Windows** (CP-R34). The frozen early Paleozoic window ends at 443.7 Ma,
+  the end of the Ordovician. The text's "Early Paleozoic" and "before vascular
+  plants" admit other ends.
+  - **Run 9's "< 0.1 PAL"** reverses with the window. To 466 Ma, where Fig.
+    2's E begins to rise, the figure's maximum is 0.093 and the model's 0.078.
+    To 443.7 Ma they are 0.097 and 0.083; to 416 Ma, 0.113 and 0.113.
+  - **Run 3's drawn maximum** goes from 0.047 to 0.051 PAL across the last two
+    windows.
+  - **Run 1's mean** barely moves (0.227 to 0.226), and the choice of anoxia
+    law does not depend on the window.
+- **Discrimination** (CP-R35). Some passed checks discriminate little.
+  - **1.8**, "~300 Ma", read as 250–350: every frozen null passes it,
+    holding everything at 550 Ma and at present only at the window's edge,
+    251 Ma. The model's trough is at 303 Ma under either law.
+  - **1.9**, "1 to 5 PAL": seven nulls pass, the nearly flat
+    present-forcing null among them at 0.995 PAL.
+  - **1.13:** calcium peaks at 401 Ma in both model and figure ("ca. 400").
+  - **Strictness.** The frozen rule counted equality as passing "> 1.1",
+    "> 1.6" and "above the baseline". No scored value sits on a bound, so
+    strict inequalities change no verdict.
+- **The two falls** (CP-R42).
+  - **δ³⁴S (check 1.14).** The fall is 24.6‰ from the 550–400 Ma high to the
+    trough, 21.0‰ from E's rise at 466 Ma, and 20.0‰ from 443.7 Ma. The
+    last two match p. 427's "~20 permil with the advent of land plants".
+  - **pCO₂**, which p. 420 says falls by an order of magnitude, falls by a
+    factor of 5.71 in the model (17.29/3.028) and 5.66 in Fig. 4. The
+    printed levels imply 4.7 to 6.
+
+**The other readings**, each tried alone on run 1 under R1(a) in the frozen
+scores:
+- **R3**, the amendment to 15 °C: its five forms' scores against Fig. 5 differ
+  by only 0.006 °C RMS (0.079–0.085). That is a difference of scores, not of
+  curves (CP-R38): the curves themselves lie up to 0.024 °C RMS and 0.039 °C
+  at one vertex apart (the same under R1(b)). That is still below half a point
+  of Fig. 5's axis, 0.026 °C. Fig. 5 cannot choose among them; Fig. 4
+  separates them a little (Fig. 4 results).
 - **R9(b) and R10(b)** change nothing: no run is in nitrate surplus, and Δ_B
-  never reaches 33‰ in run 1. **R4(b)** moves no score by more than 0.002.
-- **R5(b)**, forcings linear within each Myr, is slightly worse everywhere.
+  never reaches 33‰ in run 1. **R4(b)** changes Fig. 9's δ³⁴S RMS by 0.0022‰
+  (0.0878 to 0.0857), and the rest by less.
+- **R5(b)**, forcings linear within each Myr, is slightly better on δ¹³C in
+  all four Fig. 8 panels (Fig. 8A 0.2584 to 0.2547‰), on Fig. 6A's phosphate
+  (0.08849 to 0.08840) and on the burial curves' full supports. It is slightly
+  worse on calcium, δ³⁴S, nitrate, marine burial, temperature and sulfate,
+  by at most 0.052 mmol/kg (calcium).
 - **R7(b)**, the GTS step for CP_land, is far worse (O₂ RMS 0.10 PAL, sulfate
-  0.86 mmol/kg). R7(a) is preferred, but it was calibrated on Fig. 7B.
+  0.86 mmol/kg). R7(a) is preferred, but it was calibrated on Fig. 7B; Fig. 4
+  confirms it independently.
 - **R8(b)**, the source isotopes, is far worse on the isotopes' level (δ¹³C
   0.95‰, δ³⁴S 1.08‰ RMS). On shape the two are close: δ¹³C 0.048 against
   0.041‰, and δ³⁴S 0.115 against 0.087‰, with each curve's mean offset
@@ -1514,11 +1652,17 @@ minimum (3.057 against "~3.0"), and run 2 misses both its values.
 - **R12(b)**, W's plateau at the text's 0.75, fits Fig. 5 slightly better
   (0.074 °C) and the rest about equally. **R13(b)**, B rescaled, is slightly
   worse.
-- **The nulls** are worse than run 1 on every curve in the table. Holding W
-  at its present value costs least (O₂ 0.027 PAL and sulfate 0.48 mmol/kg
-  RMS); the other nulls are 16 to 350 times worse on sulfate. The fit comes
-  from the forcings and the model together, not from the curves' general
-  shapes.
+- **The nulls** (CP-R33). One null beats the baseline anywhere.
+  - **Holding B at its present value** beats it on the absolute level of
+    δ¹³C, in all four Fig. 8 panels: in Fig. 8A, 0.2015 against 0.2584‰
+    under R1(a), and 0.2049 against 0.2753‰ under R1(b).
+  - **On every other primary curve**, under either law, every null is worse.
+  - **With each curve's mean removed**, the baseline is far closer (0.031
+    against 0.205‰ under R1(b)). The baseline recovers δ¹³C's variation; the
+    held-B null only sits at a level nearer the drawing.
+  - **Elsewhere, holding W at present costs least** (O₂ 0.027 PAL and
+    sulfate 0.48 mmol/kg RMS under R1(a)). The other nulls are 16 to 350
+    times worse on sulfate.
 
 ### Fig. 4, traced and frozen
 
@@ -1711,9 +1855,11 @@ solar override, and the new readings R14–R16.
 
 ### What stays open
 
-- Whether R1(b) replaces R1(a) as the faithful default, as R2 corrected eqs
-  31–32 (for the review).
-- Why the published run 3 survives, why the Friend runs differ near 343 Ma,
-  and where δ¹³C's constant offset comes from.
+- Why the published run 3 survives.
+- Why the Friend runs miss in level though their response to temperature is
+  recovered.
+- Where δ¹³C's mean offset, and its excess at the coal ramps, come from.
+- How run 10's aragonite switches are recorded at their own ages.
+- Whether R15(b) becomes run 11's reconstruction default (proposed, CP-R31).
 - The archive (Tier 2), then the Tier 3 code-informed readings.
-- Fig. 4, and the upstream checks of U and D.
+- The upstream checks of U and D.
