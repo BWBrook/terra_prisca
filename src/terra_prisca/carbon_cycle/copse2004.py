@@ -19,8 +19,10 @@ Interpretive choices are fields of ``Reading``; the defaults are the faithful
 reconstruction, and each departure from print is named there. R1's anoxic
 fraction is LW1's quotient, not Table 5's product, because only the quotient
 reproduces the published runs (CP-R24); run 11 removes the O2 term on land as
-well (R15(b), CP-R44); and the Sun brightens through the spin-up (R4(b)), as the
-archived baseline output shows (CP-R56). The R-numbers
+well (R15(b), CP-R44); the Sun brightens through the spin-up (R4(b)), as the
+archived baseline output shows (CP-R56); the rocks start from the isotope values
+both later implementations use (R8(c), CP-R70); and nitrogen fixation's deficit
+is in moles (R9's units, CP-R82). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -89,7 +91,9 @@ class Reading:
     # CP-R24). (a) stays the literal reading; the frozen Tier 1 cases are pinned to it.
     anox: str = "quotient"
     # R3: (a) "offset" +0.76 K, 15.0 less the printed 14.24 C, as declared; (a') "offset_exact", the offset
-    # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse"
+    # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse";
+    # (e) "code", the later codes' 0.194 K inside the iteration with 280 ppm read as 280 x 1.013e-6 bar (Tier 3,
+    # CP-R77: it reproduces all 601 archived temperatures at the archive's CO2; the 1.013 is inferred, not coded)
     t_amend: str = "atm"
     # R4: (a) "held" at 550 Ma, the literal reading of p. 400; (b) "evolving" from 600 Ma, the default since
     # CP-R56: archive-informed (Tier 2), the frozen Tier 1, Fig. 4 and Tier 2 cases are pinned to (a)
@@ -99,12 +103,17 @@ class Reading:
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).
     # (a) ramps read from Fig. 7B's land burial; (b) a step over GTS 2004's Carboniferous-Permian.
     cpland_ages: tuple[float, float, float, float] = (355.0, 345.0, 290.0, 280.0)
-    # R8: (a) "steady", the baseline's construction, used by every run; (b) "sources"; (c) "code", the seeds both
-    # later implementations take "from COPSE 5_14 code" (Tier 3: PALEOcopse.jl 4d9b7a6, Daines COPSE 7cd08f4)
-    isotopes: str = "steady"
+    # R8: (a) "steady", rocks in isotopic steady state with present burial; (b) "sources"; (c) "code", the seeds
+    # both later implementations initialise (PALEOcopse.jl 4d9b7a6, Daines COPSE 7cd08f4; Daines attributes them
+    # to COPSE 5_14), the default since CP-R70. The frozen cases pin (a).
+    isotopes: str = "code"
     # R9: (a) "printed" squared at any sign; (b) "cutoff", the square switched off in nitrate surplus
     # (LW1 Table 1, F1: fixation only while NO3/16 < PO4)
     nfix: str = "printed"
+    # R9's deficit (P - N/16)/(P0 - N0/16): "stocks", P and N as moles (p. 400 defines them so; both later codes
+    # compute it so), the default since CP-R82; or "concentrations", Table 1's 2.2 and 30.9 umol/kg, as the frozen
+    # cases have it. Production uses concentrations under both.
+    nfix_units: str = "stocks"
     db_cap: bool = False            # R10: cap Delta_B at 33 permil
     w_plateau: str = "drawn"        # R12: (a) "drawn" (0.744 in Fig. 2); (b) "text" (0.75, p. 404)
     b_today: str = "printed"        # R13: (a) "printed" eq. (1), B(0) = 0.997; (b) "rescaled" to 1 today
@@ -115,6 +124,11 @@ class Reading:
     # Table 3 runs
     vci: bool = False               # run 2: eq. (33) under R14
     oxidw_o2: bool = True           # run 3 sets False: eq. (22) and pyrw without sqrt(o)
+    # R17, run 3's low-O2 rules in the later code (Tier 3, CP-R78): (a) oxw_halfsat, Daines's run-3 weathering
+    # o/(o + halfsat) in place of 1 when oxidw_o2 is False (his 1e-6); (b) ocdeg_taper, organic C degassing times
+    # min(1, 10 o) below 0.1 PAL, which Daines's code says COPSE 5_14 applies always
+    oxw_halfsat: float = 0.0
+    ocdeg_taper: bool = False
     vegetation: str = "oct"         # runs 4-5: "friend", eqs (52)-(55)
     friend_T: bool = True           # run 5 sets False: T0 (15 C) in eq. (55)
     fire: bool = True               # run 7 sets False: eq. (9)
@@ -129,11 +143,15 @@ class Reading:
     j_o2_land: float = J_O2
     ds_o2: bool = False             # run 12: eq. (51)
     forcing_override: tuple = field(default=())  # ((name, value), ...) holds a forcing constant
+    # R11(c), code-informed: ((age Ma, U, D, W, E), ...) in place of Fig. 2, joined linearly and held flat beyond
+    forcing_table: tuple = field(default=())
 
     def __post_init__(self):
-        allowed = {"anox": ("printed", "quotient"), "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse"),
+        allowed = {"anox": ("printed", "quotient"),
+                   "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse", "code"),
                    "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
                    "isotopes": ("steady", "sources", "code"), "nfix": ("printed", "cutoff"),
+                   "nfix_units": ("stocks", "concentrations"),
                    "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled"),
                    "cp_law": ("lw2000", "printed"), "o2_ppm": ("linear", "mixing"),
                    "vegetation": ("oct", "friend")}
@@ -192,11 +210,12 @@ def _ck_T(s: float, p_bar: float, gh: float = 0.0, guess: float = 288.0) -> floa
 
 ATM = 1.01325  # bar per atm
 OFFSET_PRINTED = 15.0 - 14.24  # R3(a): 15.0 C less CK92's printed 14.24 C (p. 405)
+CODE_TEMPCORRECT, CODE_BAR_PER_ATM = 0.194, 1.013  # R3(e): the later codes' K; the inferred, rounded conversion
 
 
 @cache
 def _amendment(kind: str) -> float:
-    """The constant of each R3 reading; all but (a) bring today's temperature to exactly 15.0 C."""
+    """The constant of each R3 reading; all but (a) and (e) bring today's temperature to exactly 15.0 C."""
     from scipy.optimize import brentq
     target = T0_C + 273.15
     p = PCO2_PAL * 1e-6
@@ -210,6 +229,8 @@ def _amendment(kind: str) -> float:
         return brentq(lambda k: _ck_T(ck1992.S0 * k, p) - target, 0.99, 1.02, xtol=1e-14)
     if kind == "greenhouse":
         return brentq(lambda g: _ck_T(ck1992.S0, p, g) - target, -5.0, 5.0, xtol=1e-12)
+    if kind == "code":
+        return CODE_TEMPCORRECT
     raise ValueError(kind)
 
 
@@ -223,6 +244,8 @@ def temperature(s: float, a: float, r: Reading = FAITHFUL, guess: float = 288.0)
         return _ck_T(s, p * ATM, guess=guess - k) + k
     if r.t_amend == "s0":
         return _ck_T(s * k, p, guess=guess)
+    if r.t_amend == "code":
+        return _ck_T(s, p * CODE_BAR_PER_ATM, k, guess=guess)
     return _ck_T(s, p, k, guess=guess)
 
 
@@ -279,7 +302,11 @@ W_PLATEAU = 0.744  # Fig. 2, W from 300 to 110 Ma as drawn (R12)
 
 
 def forcings(age: float, r: Reading = FAITHFUL, sun_age: float | None = None) -> dict[str, float]:
-    f = {k: forcing_value(k, age) for k in ("D", "U", "E", "W")}
+    if r.forcing_table:
+        t = np.array(r.forcing_table)[::-1]  # ascending age
+        f = {k: float(np.interp(age, t[:, 0], t[:, i])) for i, k in ((1, "U"), (2, "D"), (3, "W"), (4, "E"))}
+    else:
+        f = {k: forcing_value(k, age) for k in ("D", "U", "E", "W")}
     if r.w_plateau == "text":
         w = f["W"]
         f["W"] = w * 0.75 / W_PLATEAU if w <= W_PLATEAU else 0.75 + (w - W_PLATEAU) * 0.25 / (1.0 - W_PLATEAU)
@@ -348,14 +375,16 @@ def anoxic_fraction(o: float, newp_n: float, r: Reading = FAITHFUL) -> float:
     return min(max(anox, 0.0), 1.0)
 
 
-def nutrient_excess(p: float, n: float) -> float:
-    """(P - N/16) / (P0 - N0/16) of Table 5's nfix: negative in nitrate surplus."""
+def nutrient_excess(p: float, n: float, r: Reading = FAITHFUL) -> float:
+    """(P - N/16) / (P0 - N0/16) of Table 5's nfix, in the units of reading R9: negative in nitrate surplus."""
+    if r.nfix_units == "stocks":
+        return (p * P0 - n * N0 / 16.0) / (P0 - N0 / 16.0)
     return (p * P_CONC0 - n * N_CONC0 / 16.0) / (P_CONC0 - N_CONC0 / 16.0)
 
 
 def nitrogen_fixation(p: float, n: float, r: Reading = FAITHFUL) -> float:
     """Table 5's nfix (mol N/yr) under reading R9."""
-    e = nutrient_excess(p, n)
+    e = nutrient_excess(p, n, r)
     return K3 * (max(e, 0.0) if r.nfix == "cutoff" else e) ** 2
 
 
@@ -411,8 +440,8 @@ def fluxes(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0, T_gu
     carbw = K14 * f["U"] * g_T * co2_resp * bio
     mccb = silw + carbw
     ccdeg = K12 * f["D"] * f["B"] * c
-    ocdeg = K13 * f["D"] * g
-    root_o = math.sqrt(o) if r.oxidw_o2 else 1.0
+    ocdeg = K13 * f["D"] * g * (min(max(10.0 * o, 0.0), 1.0) if r.ocdeg_taper else 1.0)
+    root_o = math.sqrt(o) if r.oxidw_o2 else (o / (o + r.oxw_halfsat) if r.oxw_halfsat > 0 else 1.0)
     oxidw = K17 * f["U"] * g * root_o
     gypw = K22 * gyp * carbw / K14
     pyrw = K21 * f["U"] * pyr * root_o
@@ -429,7 +458,7 @@ def fluxes(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0, T_gu
     cp = cp_sea(anox, r)
     mopb = mocb / cp
     monb = mocb / CN_SEA
-    excess = nutrient_excess(p, n)
+    excess = nutrient_excess(p, n, r)
     nfix = nitrogen_fixation(p, n, r)
     denit = K4 * (1.0 + anox / (1.0 - K1))
     fepb = K6 * (1.0 - anox) / K1

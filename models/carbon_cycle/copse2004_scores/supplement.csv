@@ -378,3 +378,30 @@ Tier 3,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, 
 Tier 3,fig9 run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0356638,permil,
 Tier 3,fig9 run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.453797,,
 Tier 3,fig9 run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.0276024,permil,
+CP-R78,the run stops,"run 3, R1(b) R4(b) R8(c), printed",544.126,Ma,O exhausted
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 3, R1(b) R4(b) R8(c), R17(a) weathering o/(o + 1e-6)",5.04e-06 to 0.01631,PAL,
+CP-R78,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) weathering o/(o + 1e-6)",0.0750145,O2,beyond drawing precision
+CP-R78,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, R1(b) R4(b) R8(c), R17(a) weathering o/(o + 1e-6)",0.0326446,O2,
+CP-R78,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) weathering o/(o + 1e-6)",0.199451,d13C,beyond drawing precision
+CP-R78,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) weathering o/(o + 1e-6)",2.06831,d34S,beyond drawing precision
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 3, R1(b) R4(b) R8(c), R17(b) degassing taper",0.01593 to 0.03877,PAL,
+CP-R78,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(b) degassing taper",0.0657486,O2,beyond drawing precision
+CP-R78,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, R1(b) R4(b) R8(c), R17(b) degassing taper",0.00911607,O2,
+CP-R78,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(b) degassing taper",0.10089,d13C,beyond drawing precision
+CP-R78,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(b) degassing taper",4.4344,d34S,beyond drawing precision
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 3, R1(b) R4(b) R8(c), R17(a) and (b)",0.01594 to 0.03877,PAL,
+CP-R78,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) and (b)",0.0657479,O2,beyond drawing precision
+CP-R78,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, R1(b) R4(b) R8(c), R17(a) and (b)",0.00911085,O2,
+CP-R78,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) and (b)",0.100905,d13C,beyond drawing precision
+CP-R78,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, R1(b) R4(b) R8(c), R17(a) and (b)",4.4347,d34S,beyond drawing precision
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 9, R1(b) R4(b) R8(c), printed",0.05807 to 0.08323,PAL,
+CP-R78,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, R1(b) R4(b) R8(c), printed",0.00771727,O2,beyond drawing precision
+CP-R78,fig3a run 9: RMS residual over 550-443.7 Ma,"run 9, R1(b) R4(b) R8(c), printed",0.0193179,O2,
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 9, R1(b) R4(b) R8(c), R17(b) degassing taper",0.08205 to 0.0969,PAL,
+CP-R78,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, R1(b) R4(b) R8(c), R17(b) degassing taper",0.00442632,O2,beyond drawing precision
+CP-R78,fig3a run 9: RMS residual over 550-443.7 Ma,"run 9, R1(b) R4(b) R8(c), R17(b) degassing taper",0.000894554,O2,
+CP-R78,O2 over 550-443.7 Ma: least to greatest,"run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.1982 to 0.2689,PAL,
+CP-R78,"fig3a run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.00306108,O2,beyond drawing precision
+CP-R78,fig3a run 1: RMS residual over 550-443.7 Ma,"run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.000750865,O2,
+CP-R78,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.029902,d13C,beyond drawing precision
+CP-R78,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.0371309,d34S,within drawing precision

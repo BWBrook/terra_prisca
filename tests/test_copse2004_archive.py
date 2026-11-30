@@ -103,6 +103,6 @@ def test_diagnostics_run_on_a_stub(baseline):
     offsets = [r["value"] for r in rows if r["item"] == "d13C offset"]
     assert len(offsets) == 2 * len(arc.D13C_WINDOWS) and max(abs(v) for v in offsets) <= 0.0005
     assert {r["item"] for r in rows} == {"d13C offset", "check 1.15", "check 1.7", "Tier 3 seeds", "CP-R65", "CP-R63",
-                                         "Tier 3 R3"}
+                                         "Tier 3 R3", "CP-R73"}
     states = {(r["item"], r["quantity"], r["case"]): r["value"] for r in rows}
     assert states[("CP-R65", "rows within rounding of the archive's anox", "quotient")] == 601  # the stub's law

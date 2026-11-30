@@ -216,7 +216,7 @@ def verdict(curves: list[dict]) -> dict[str, dict]:
 
 
 def cases() -> dict[str, m.Reading]:
-    q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady")  # the default at the freeze (CP-R57)
+    q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations")  # as frozen
     out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
@@ -369,6 +369,38 @@ def on_archive_states(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
         for window, sel in (("550-0 Ma", fwd), ("600-551 Ma", spin)):
             add("Tier 3 R3", f"T at the archive's CO2 and each row's Sun, RMS against its T, {window}", label,
                 float(np.sqrt(np.mean(d[sel] ** 2))), "C")
+    # after CP-R77: R3(e), and every law, row by row within the joint rounding of CO2 and T
+    code = replace(frozen, t_amend="code")
+    laws.append(("R3 code (R3(e))", lambda s, a: m.temperature(s, a, code)))
+    for label, law in laws:
+        lo = np.array([law(s, a - half) for s, a in zip(sun, cols["CO2"])]) - 273.15
+        hi = np.array([law(s, a + half) for s, a in zip(sun, cols["CO2"])]) - 273.15
+        ok = (lo - 0.005 <= cols["T"]) & (cols["T"] <= hi + 0.005)
+        add("Tier 3 R3", "rows whose T a CO2 within rounding reaches, within T's rounding", label, int(ok.sum()),
+            "of 601")
+        if label.startswith("R3 code"):
+            d = np.array([law(s, a) for s, a in zip(sun, cols["CO2"])]) - 273.15 - cols["T"]
+            for window, sel in (("550-0 Ma", fwd), ("600-551 Ma", spin)):
+                add("Tier 3 R3", f"T at the archive's CO2 and each row's Sun, RMS against its T, {window}", label,
+                    float(np.sqrt(np.mean(d[sel] ** 2))), "C")
+    today = replace(m.FAITHFUL, anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks", t_amend="atm")  # the defaults at CP-R82, by value
+    for label, reading in (("R1(b) R4(b) R8(c), R3(b)", today), ("R1(b) R4(b) R8(c), R3(e)", replace(today, t_amend="code"))):
+        o = run(reading)
+        for c, unit in (("T", "C"), ("CO2", "PAL")):
+            d = in_archive_units(o, c) - cols[c]
+            add("Tier 3 R3", f"{c}, coupled run minus archive, RMS, 550-0 Ma", label,
+                float(np.sqrt(np.mean(d[fwd] ** 2))), unit)
+    # CP-R73: one evaluation of land burial makes E cancel: locb = (4.5/4.35) CPland' V phsw
+    pred = 4.5 / 4.35 * cp * cols["V"] * cols["phsw"]
+    tol = 4.5 / 4.35 * cp * (half * cols["phsw"] + 0.005 * cols["V"]) + 0.005
+    out_of = np.abs(pred - cols["locb"]) > tol
+    early = _window(age, (466.0, 356.0))
+    add("CP-R73", "rows excluding the same-evaluation burial identity, 550-0 Ma", "archive", int(out_of[fwd].sum()),
+        f"of {int(fwd.sum())}")
+    add("CP-R73", "rows excluding it, 466-356 Ma (CP_land at 1)", "archive", int(out_of[early].sum()),
+        f"of {int(early.sum())}")
+    add("CP-R73", "the identity's RMS, 466-356 Ma", "archive",
+        float(np.sqrt(np.mean((pred - cols["locb"])[early] ** 2))), "1e12 mol/yr")
     return rows
 
 

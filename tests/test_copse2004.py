@@ -45,12 +45,16 @@ def test_solar_rise_over_550_myr_is_printed_4_4_percent():
 
 
 def test_present_state_is_steady():
-    # Tables 1, 4 and 5 close once eqs (31)-(32) divide (R2); what remains is the rounding of
+    # Mass: Tables 1, 4 and 5 close once eqs (31)-(32) divide (R2); what remains is the rounding of
     # k16 = 3.762 (ignit = 0.9975 at o = 1) and k11 = 0.10345. The Friend law is normalised to 1 today.
+    # Isotopes (CP-R71): R8(a)'s seeds are in isotopic steady state with present burial; R8(c)'s, the default,
+    # are the historical run's starting values and are not, so dA moves at 1.8 permil/Myr there.
     for r in (m.FAITHFUL, m.RUNS["4"], m.RUNS["5"]):
         res = m.steady_state_residuals(r)
-        assert max(abs(v) for v in res.values()) < 2e-3
         assert max(abs(res[k]) for k in m.RESERVOIRS) < 2e-4
+        steady = m.steady_state_residuals(replace(r, isotopes="steady"))
+        assert max(abs(v) for v in steady.values()) < 2e-3
+    assert m.steady_state_residuals()["dA"] == pytest.approx(1.8005, abs=1e-3)
 
 
 def test_printed_exact_values():
@@ -165,9 +169,10 @@ def test_r8c_takes_the_seeds_of_the_later_codes():
     # Tier 3: both later implementations seed the rocks "from COPSE 5_14 code"; R8(c) is that, as a named reading
     d = m.present_isotopes(replace(m.FAITHFUL, isotopes="code"))
     assert d == {"A": 0.0, "C": 1.0, "G": -26.0, "S": 20.0, "GYP": 20.0, "PYR": -15.0}
-    steady = m.present_isotopes()
+    steady = m.present_isotopes(replace(m.FAITHFUL, isotopes="steady"))
     assert {k: steady[k] for k in ("A", "S", "GYP")} == {"A": 0.0, "S": 20.0, "GYP": 20.0}
-    assert steady["PYR"] == pytest.approx(-15.0) and m.FAITHFUL.isotopes == "steady"
+    assert steady["PYR"] == pytest.approx(-15.0)
+    assert m.FAITHFUL.isotopes == "code" and m.present_isotopes() == d  # the default since CP-R70
 
 
 def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
@@ -179,6 +184,7 @@ def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
         for name, (_, r) in family.items():
             assert r.spinup_sun == ("evolving" if "R4(b)" in name else "held"), name
             assert r.isotopes == ("sources" if "R8(b)" in name else "steady"), name
+            assert r.nfix_units == "concentrations", name
     assert fid.FROZEN.spinup_sun == "held"
 
 
@@ -196,7 +202,9 @@ def test_nitrate_surplus_separates_the_fixation_readings():
     # CP-R4: at Table 1 phosphate and twice its nitrate, the printed square gives 38.27 times today's
     # fixation and LW1's switch gives none
     cutoff = replace(m.FAITHFUL, nfix="cutoff")
-    assert m.nitrogen_fixation(1.0, 2.0) / m.K3 == pytest.approx(38.27, abs=0.01)
+    conc = replace(m.FAITHFUL, nfix_units="concentrations")
+    assert m.nitrogen_fixation(1.0, 2.0, conc) / m.K3 == pytest.approx(38.267, abs=0.001)
+    assert m.nitrogen_fixation(1.0, 2.0) / m.K3 == pytest.approx(37.591, abs=0.001)  # stocks, the default
     assert m.nitrogen_fixation(1.0, 2.0, cutoff) == 0.0
     assert m.nitrogen_fixation(1.0, 1.0) == m.nitrogen_fixation(1.0, 1.0, cutoff) == pytest.approx(m.K3)
 
