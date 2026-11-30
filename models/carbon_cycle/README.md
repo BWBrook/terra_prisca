@@ -1547,9 +1547,20 @@ R1(b) is the reconstruction default; R1(a) is kept as the literal reading.
 - **Run 10** (CP-R32). Its difference from run 1 in Fig. 8D misses by 0.108‰
   RMS. Of that squared error, 99.5% sits at the three aragonite switches
   printed on p. 426: +1.71‰ at 335 Ma, +0.46‰ at 180 Ma and +1.78‰ at 30 Ma.
-  At the other 546 ages the miss is 0.008‰. This points to how the switch is
-  recorded at its own age, not to the isotope zero point. The paper alone
-  does not say which convention the original code used.
+  At the other 546 ages the miss is 0.008‰.
+  - **At the start of each interval** (335 and 30 Ma), the model's value
+    spikes for one Myr, to 4.63‰ and 2.88‰: the aragonite fractionation is
+    applied to a reservoir still settled to calcite. The figure shows no
+    spike. One Myr later the two agree: run 10 minus run 1 is 0.72‰ in both
+    at 334 Ma.
+  - **At the end** (180 Ma), the model is still aragonite and the figure has
+    already returned. The figure's 180-Ma contrast, −0.195‰, is the model's
+    at 179 Ma.
+  - **Our convention.** The aragonite intervals include both ends. Each Myr is
+    integrated with the regime at its older end, and each recorded value
+    takes its own age's regime. The paper does not say which convention its
+    code used, so the default stands; the miss is a matter of timing at the
+    switch, not of the isotope zero point.
 - **Run 11** (CP-R31). Fig. 8D's run 11 minus run 1, which cancels any shared
   isotope zero, separates R15's readings.
   - **R15(a)**, J = 0 in the marine term only (Table 3): 0.192‰ RMS.
@@ -1568,7 +1579,7 @@ not six contradictions (CP-R28):
 
 | Check | Printed | Figure | What the difference is |
 |---|---|---|---|
-| 1.1 | early Paleozoic pO₂ ~0.25 PAL | mean 0.227 over 550–443.7 Ma; the curve runs from 0.198 to 0.267, median 0.229 | depends on the statistic: a typical value near 0.25 lies inside the drawn range, and the mean misses |
+| 1.1 | early Paleozoic pO₂ ~0.25 PAL | mean 0.227 over 550–443.7 Ma; the drawn curve runs from 0.198 to 0.269, median 0.229 | depends on the statistic: a typical value near 0.25 lies inside the drawn range, and the mean misses |
 | 1.2 | ~1 to 1.5 PAL from ~350 Ma | maximum 1.553 | depends on the cutoff: 0.0034 beyond 1.55, and the same paragraph gives the Cretaceous peak as ~1.55 |
 | 1.15 | δ³⁴S minimum in the Early Permian | a flat minimum from 304.1 to 295.9 Ma (10.80‰) | an artefact of the frozen rule, which took the oldest tied age (CP-R25); the minimum overlaps the Early Permian (299–270.6 Ma) and agrees |
 | 7.2 | run 7's Cretaceous peak ~1.85 PAL | 1.840 | survives both tests, but small: 0.010 below the printed value, about 6.5 times the redraw spread |
@@ -1705,10 +1716,12 @@ calibration record):
 
 **Reading precision.**
 - **A blind second trace.** Codex (GPT-6.2 sol, through the delegate
-  wrapper) traced the figure from the PDF alone, every 5 Ma, with no access to
-  this trace or any model output:
+  wrapper) traced the figure every 5 Ma, from a folder holding only the PDF:
   [`codex_copse2004_fig4.json`](digitised/codex_copse2004_fig4.json), with
-  its prompt beside it. On the primary support the two agree:
+  its prompt beside it. The prompt forbade reading anything else. Its
+  command log (21 commands) shows only the PDF and the project's Python, which
+  the committed prompt names without its path. On the primary support the two
+  agree:
   - run 1: −0.7 ± 3.6 ppmv (RMS 3.7 ppmv over 35 ages);
   - run 7: RMS 2.8 ppmv (11 ages);
   - run 9: RMS 6.4 ppmv (24 ages; the largest difference is 28 ppmv, at a dash end).
@@ -1738,7 +1751,7 @@ calibration record):
   - under R1(a), the printed product: runs 1, 7 and 9.
 
   R8 and R10 act only on the isotopes, and R9(b) acts in no run, so they are
-  not cases.
+  not cases. (Checked after scoring: they change A by at most 3 × 10⁻⁹ PAL.)
 - **Printed values** (supplementary, because the Tier 1 checks of the model
   stand as scored). The six printed pCO₂ checks are taken from the figure on
   its scored points alone, never across a gap.
@@ -1793,9 +1806,15 @@ means at most 26.9):
 | run 9 | 296 | 13.6 ppmv (0.049 PAL), mean −4.5 | 15.8 ppmv (0.056 PAL), mean −0.9 |
 
 - **Steep points.** On the steep points scored apart, the RMS is 9.8, 8.3 and
-  11.9 ppmv under R1(b), and 8.2, 10.5 and 11.5 ppmv under R1(a). The largest
-  single residual, 44 ppmv, is at the left frame (549 Ma), for runs 1 and 9
-  alike.
+  11.9 ppmv under R1(b), and 8.2, 10.5 and 11.5 ppmv under R1(a).
+- **The start.** The largest single residual, −44 ppmv, is at the left frame
+  (549 Ma), for runs 1 and 9 alike.
+  - **Not the trace.** The frame cuts the stroke in the first two columns, but
+    the full-height columns after them miss alike: −34 ppmv by 547 Ma. It is a
+    level difference in the model's first few Myr.
+  - **The spin-up.** R4(b), the Sun evolving during the spin-up, raises the
+    model by 33 ppmv at 550 Ma. That is a diagnostic, not a change of
+    reading.
 - **The anoxia laws.** Fig. 4 does not separate them: both are within
   precision, R1(b) slightly closer on runs 1 and 9 and R1(a) on run 7. The
   nutrients of Fig. 6A are what separate them.
