@@ -1,8 +1,9 @@
-"""COPSE: diagnostics after the Tier 1 freeze, answering Codex's review CP-R24 to CP-R42 (thread 201).
+"""COPSE: diagnostics after the Tier 1 freeze, answering Codex's reviews CP-R24 to CP-R53 (thread 201).
 
     uv run python -m terra_prisca.carbon_cycle.copse2004_supplement
 
 Nothing here changes the frozen Tier 1 scores, which stay pinned to R1(a) in ``copse2004_fidelity``.
+Run 11 is pinned to R15(a) in every row computed before CP-R44; its R15(b) rows say so (CP-R44).
 Every number was computed after them; each row names the review item, the quantity and its rule, the
 case and the value. Cases are on the reconstruction default, R1(b), unless they say R1(a). Writes
 ``copse2004_scores/supplement.csv``.
@@ -20,6 +21,7 @@ case and the value. Cases are on the reconstruction default, R1(b), unless they 
 from __future__ import annotations
 
 import csv
+import json
 import math
 from dataclasses import replace
 from functools import cache
@@ -29,6 +31,8 @@ import numpy as np
 
 from terra_prisca.carbon_cycle import copse2004 as m
 from terra_prisca.carbon_cycle import copse2004_fidelity as fid
+from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+from terra_prisca.carbon_cycle import copse2004_raster as ras
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 OUT = fid.OUT_DIR / "supplement.csv"
@@ -118,15 +122,18 @@ def r29(figs: dict, prec: dict, scores: list[dict]) -> list[dict]:
 
 # --- CP-R30: carbonate d13C, the mean offset and what is left ---
 
-def r30(figs: dict) -> list[dict]:
+def r30(figs: dict, r15: str = "R15(a)") -> list[dict]:
+    """CP-R30's shape of the d13C residual. Run 11 is pinned to the R15 reading named, R15(a) as computed
+    for CP-R30 under the case label "run 11 R1(b)"; R15(b), its default since CP-R44, is labelled as such."""
     out = []
     for panel, curve, key, q in fid.FIGURE_TARGETS:
-        if q != "d13C":
+        if q != "d13C" or (r15 == "R15(b)" and key != "11"):
             continue
-        a, r = residuals(run(reading(key)), panel, curve, q, figs)
+        land = m.J_O2 if r15 == "R15(a)" else 0.0
+        a, r = residuals(run(reading("11", j_o2_land=land) if key == "11" else reading(key)), panel, curve, q, figs)
         c = r - r.mean()
         ramp = in_ramps(a)
-        case = f"run {key} R1(b)"
+        case = f"run {key} R1(b)" + (" R15(b)" if r15 == "R15(b)" else "")
         out += [row("CP-R30", f"{panel} {curve}: mean residual", case, float(r.mean()), "permil"),
                 row("CP-R30", f"{panel} {curve}: residual range", case, f"{r.min():.4g} to {r.max():.4g}", "permil"),
                 row("CP-R30", f"{panel} {curve}: RMS with the mean removed", case, rms(c), "permil"),
@@ -146,7 +153,8 @@ def paired(figs, panel, a, b, q, out_a, out_b):
 def r31_r32_r36(figs: dict) -> list[dict]:
     out = []
     one = run(reading("1"))
-    for lab, r in (("R15(a)", reading("11")), ("R15(b)", reading("11", j_o2_land=0.0))):
+    for lab, r in (("R15(a)", reading("11", j_o2_marine=0.0, j_o2_land=m.J_O2)),
+                   ("R15(b)", reading("11", j_o2_marine=0.0, j_o2_land=0.0))):
         g, e, fd = paired(figs, "fig8d", "run 11", "run 1", "d13C", run(r), one)
         k = int(np.argmin(np.abs(g - 290)))
         out += [row("CP-R31", f"fig8d (run 11 - run 1) RMS error, {g[0]:.0f}-{g[-1]:.0f} Ma", f"run 11 {lab} R1(b)",
@@ -458,12 +466,159 @@ def amplitudes(figs: dict) -> list[dict]:
     return out
 
 
+# R7's one-change histories for CP_land (CP-R45): post-freeze, never cases of the Fig. 4 freeze
+CPLAND_ONE_CHANGE = (
+    ("R7(a): ramps 355-345 and 290-280 Ma (default)", m.FAITHFUL.cpland_ages),
+    ("R7(b): a step over 359.2-251.0 Ma", m.R7_STEP),
+    ("abrupt switches at R7(a)'s midpoints, 350 and 285 Ma", (350.0, 350.0 - 1e-9, 285.0 + 1e-9, 285.0)),
+    ("10-Myr ramps centred on 359.2 and 251.0 Ma", (364.2, 354.2, 256.0, 246.0)),
+    ("R7(a)'s onset, then a step down at 251.0 Ma", (355.0, 345.0, 251.0 + 1e-9, 251.0)),
+    ("a step up at 359.2 Ma, then R7(a)'s ramp down", (359.2, 359.2 - 1e-9, 290.0, 280.0)),
+)
+
+
+def blind_items() -> list[dict]:
+    return json.loads((ras.OUT / "codex_copse2004_fig4.json").read_text())["items"]
+
+
+def blind_clean(curve: str) -> np.ndarray:
+    pts = [(it["age_Ma"], it["ppmv"]) for it in blind_items()
+           if it["curve"] == curve and it["support"] == "clean" and it["ppmv"] is not None]
+    return np.array(pts, dtype=float).reshape(-1, 2)
+
+
+def trace_px() -> list[dict]:
+    """The frozen trace with each point's pixel position."""
+    with open(ras.FIG4_CSV) as f:
+        return [{"curve": r["curve"], "age_Ma": float(r["age_Ma"]), "ppmv": float(r["ppmv"]), "status": r["status"],
+                 "steep": r["steep"] == "1", "x_px": float(r["x_px"]), "y_px": float(r["y_px"])}
+                for r in csv.DictReader(f)]
+
+
+def columns(curve: str) -> dict[float, tuple[float, float]]:
+    """The frozen trace's primary points of a curve by pixel column: x -> (age, ppmv)."""
+    return {r["x_px"]: (r["age_Ma"], r["ppmv"]) for r in trace_px()
+            if r["curve"] == curve and r["status"] == "clean" and not r["steep"]}
+
+
+def fig4_review(figs: dict) -> list[dict]:
+    """CP-R43 to R53: the second review's questions on Fig. 4 and the frozen readings, after both freezes."""
+    out = []
+    t = f4.targets()
+    one = {lab: run(reading("1", anox=anox)) for lab, anox in LAWS}
+    # CP-R43: what the blind trace's agreement measures, and the models on its own clean readings
+    pts = t[("run 1", "primary")]
+    shared = [it for it in blind_items() if it["curve"] == "run 1" and it["ppmv"] is not None
+              and np.abs(pts[:, 0] - it["age_Ma"]).min() <= 0.25]
+    out += [row("CP-R43", "fig4 run 1: blind-trace ages within 0.25 Myr of the primary support", "blind trace",
+                len(shared), "ages"),
+            row("CP-R43", "fig4 run 1: of those, ages the blind trace marks merged", "blind trace",
+                sum(it["support"] == "merged" for it in shared), "ages"),
+            row("CP-R43", "fig4 run 1: blind-trace clean ages younger than 190 Ma", "blind trace",
+                int((blind_clean("run 1")[:, 0] < 190.0).sum()), "ages")]
+    for lab, anox in LAWS:
+        for c in ("run 1", "run 7", "run 9"):
+            b = blind_clean(c)
+            e = f4.model_ppmv(run(reading(c.split()[1], anox=anox)), b[:, 0]) - b[:, 1]
+            out.append(row("CP-R43", f"fig4 {c}: RMS error on the blind trace's clean readings ({len(e)} ages)",
+                           f"{c} {lab}", rms(e), "ppmv"))
+    # CP-R45: one change to CP_land's history at a time, on the frozen and the blind support
+    b1 = blind_clean("run 1")
+    for lab, ages in CPLAND_ONE_CHANGE:
+        o = run(replace(Q, cpland_ages=ages))
+        e, eb = f4.model_ppmv(o, pts[:, 0]) - pts[:, 1], f4.model_ppmv(o, b1[:, 0]) - b1[:, 1]
+        out += [row("CP-R45", f"fig4 run 1: RMS error on the primary support ({len(e)} points)",
+                    f"run 1 R1(b), CP_land {lab}", rms(e), "ppmv", "post-freeze"),
+                row("CP-R45", f"fig4 run 1: RMS error on the blind clean ages ({len(eb)})",
+                    f"run 1 R1(b), CP_land {lab}", rms(eb), "ppmv", "post-freeze")]
+    # CP-R46: run 7's drawn Cretaceous peak, at its vertices
+    a, v = fid._series(figs[("fig3c", "run 7")])
+    top = np.argsort(v)[::-1][:2]
+    out += [row("CP-R46", f"fig3c run 7: drawn vertex at {a[k]:.2f} Ma", "figure", float(v[k]), "PAL") for k in top]
+    # CP-R47: the sulfur minimum's level and age, and check 1.2's low endpoint
+    o = one["R1(b)"]
+    i300, i299 = (int(np.where(o["age"] == x)[0][0]) for x in (300.0, 299.0))
+    _, fv = fid._series(figs[("fig9", "run 1")])
+    out += [row("CP-R47", "d34S at 299 Ma minus at 300 Ma, the model's minimum", "run 1 R1(b)",
+                float(o["dS"][i299] - o["dS"][i300]), "permil"),
+            row("CP-R47", "d34S: the model's minimum minus the figure's drawn minimum, 550-0 Ma", "run 1 R1(b)",
+                float(o["dS"].min() - fv.min()), "permil", f"{o['dS'].min():.4f} against {fv.min():.4f}"),
+            row("CP-R47", "fig9: half a point of the axis", "figure", 0.5 * fid.UNITS_PER_PT["fig9"], "permil")]
+    p12 = next(x for x in fid.PRINTED if x.id == "1.2")
+    lo_m = fid.printed_statistic(o, p12)[0]
+    lo_f = fid.printed_statistic(fid.figure_as_output(figs, p12)[0], p12)[0]
+    out.append(row("CP-R47", "check 1.2: the low endpoint, model minus figure", "run 1 R1(b)",
+                   float(lo_m - lo_f), "PAL", f"{lo_m:.4f} against {lo_f:.4f}"))
+    # CP-R48: check 1.7's trough under the frozen seven-tick fit and between the two nearest ticks
+    cal = json.loads(ras.FIG4_JSON.read_text())
+    trough = min((r for r in trace_px() if r["curve"] == "run 1" and r["status"] == "clean"
+                  and fid.PERMO_CARBONIFEROUS[1] <= r["age_Ma"] <= fid.PERMO_CARBONIFEROUS[0]),
+                 key=lambda r: r["ppmv"])
+    y0, y1 = (next(tk["px"] for tk in cal["y_ticks"] if tk["ppmv"] == val) for val in (0.0, 1000.0))
+    two = 1000.0 * (y0 - trough["y_px"]) / (y0 - y1)
+    note = f"pixel ({trough['x_px']:.0f}, {trough['y_px']:.1f}), {trough['age_Ma']:.2f} Ma; the bound is 3.05 PAL, 854 ppmv"
+    out += [row("CP-R48", "fig4 run 1 trough: the frozen seven-tick fit", "figure", trough["ppmv"], "ppmv", note),
+            row("CP-R48", "fig4 run 1 trough: between the 0 and 1,000 ppmv ticks", "figure", two, "ppmv", note)]
+    # CP-R49: run 9 at the age of the dash-dot pattern's dot, measured on the scan (CP-R49)
+    o9 = run(reading("9"))
+    out.append(row("CP-R49", "fig4 run 9: model pCO2 at 300.54 Ma, the dot's age", "run 9 R1(b)",
+                   float(f4.model_ppmv(o9, np.array([300.54]))[0]), "ppmv"))
+    # CP-R50: the signed residuals at the start
+    for c in ("run 1", "run 9"):
+        p = t[(c, "primary")]
+        oc = run(reading(c.split()[1]))
+        for target in (p[:, 0].max(), 547.0):
+            k = int(np.argmin(np.abs(p[:, 0] - target)))
+            out.append(row("CP-R50", f"fig4 {c}: residual at {p[k, 0]:.3f} Ma", f"{c} R1(b)",
+                           float(f4.model_ppmv(oc, p[k:k + 1, 0])[0] - p[k, 1]), "ppmv"))
+    # CP-R51: run 10 minus run 1 in Fig. 8D just after the first switch
+    g, e, fd = paired(figs, "fig8d", "run 10", "run 1", "d13C", run(reading("10")), one["R1(b)"])
+    for age in (334.0, 333.0):
+        k = int(np.where(g == age)[0][0])
+        out += [row("CP-R51", f"fig8d (run 10 - run 1) at {age:.0f} Ma", "figure", float(fd[k]), "permil"),
+                row("CP-R51", f"fig8d (run 10 - run 1) at {age:.0f} Ma", "run 10 R1(b)", float(fd[k] + e[k]), "permil")]
+    # CP-R52: the responses to removing fire feedback (run 7) and the sulfur cycle (run 9), paired in Fig. 4
+    base = columns("run 1")
+    for c in ("run 7", "run 9"):
+        var = columns(c)
+        xs = sorted(set(base) & set(var))
+        ages = np.array([base[x][0] for x in xs])
+        fdiff = np.array([var[x][1] - base[x][1] for x in xs])
+        bb, bv = blind_clean("run 1"), blind_clean(c)
+        both = np.intersect1d(bb[:, 0], bv[:, 0])
+        bdiff = (np.array([bv[bv[:, 0] == x, 1][0] for x in both]) - np.array([bb[bb[:, 0] == x, 1][0] for x in both]))
+        for lab, anox in LAWS:
+            oc, o1 = run(reading(c.split()[1], anox=anox)), one[lab]
+            md = f4.model_ppmv(oc, ages) - f4.model_ppmv(o1, ages)
+            mb = f4.model_ppmv(oc, both) - f4.model_ppmv(o1, both)
+            out += [row("CP-R52", f"fig4 ({c} - run 1): RMS error on shared primary columns ({len(xs)})",
+                        f"{c} {lab}", rms(md - fdiff), "ppmv", "post-freeze"),
+                    row("CP-R52", f"fig4 ({c} - run 1): RMS error on blind ages clean in both ({len(both)})",
+                        f"{c} {lab}", rms(mb - bdiff), "ppmv", "post-freeze")]
+        out += [row("CP-R52", f"fig4 ({c} - run 1): RMS if the model gave no response, shared primary columns",
+                    "figure", rms(fdiff), "ppmv"),
+                row("CP-R52", f"fig4 ({c} - run 1): RMS if the model gave no response, blind ages", "blind trace",
+                    rms(bdiff), "ppmv")]
+    # CP-R53: check 1.9 on the whole window, on the frozen trace and on the blind trace's later readings
+    p19 = next(x for x in fid.PRINTED if x.id == "1.9")
+    lo, hi = fid.printed_statistic(one["R1(b)"], p19)
+    out.append(row("CP-R53", "check 1.9: the model's range over 300-0 Ma", "run 1 R1(b)", f"{lo:.4g} to {hi:.4g}", "PAL"))
+    for it in blind_items():
+        if it["curve"] == "run 1" and it["age_Ma"] in (110, 15):
+            hw = it["halfwidth_ppmv"]
+            out.append(row("CP-R53", f"fig4 run 1: the blind trace at {it['age_Ma']} Ma ({it['support']})",
+                           "blind trace", it["ppmv"] / ras.PPM_PER_PAL, "PAL",
+                           f"{it['ppmv']} ppmv" + (f" +/- {hw}" if hw else "")))
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
     scores = frozen_scores()
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
-            + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores))
+            + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
+            + fig4_review(figs))
 
 
 def write(path: Path = OUT) -> Path:

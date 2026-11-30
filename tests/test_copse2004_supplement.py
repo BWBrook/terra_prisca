@@ -20,8 +20,9 @@ def test_paired_fig8d_comparisons():
     # CP-R31: run 11 minus run 1 separates R15's readings; CP-R32: run 10's miss sits at the three switches
     figs = vec.read_figures()
     one = sup.run(sup.reading("1"))
-    _, a, nothing = sup.paired(figs, "fig8d", "run 11", "run 1", "d13C", sup.run(sup.reading("11")), one)
-    _, b, _ = sup.paired(figs, "fig8d", "run 11", "run 1", "d13C", sup.run(sup.reading("11", j_o2_land=0.0)), one)
+    marine, both = sup.reading("11", j_o2_land=sup.m.J_O2), sup.reading("11", j_o2_land=0.0)
+    _, a, nothing = sup.paired(figs, "fig8d", "run 11", "run 1", "d13C", sup.run(marine), one)
+    _, b, _ = sup.paired(figs, "fig8d", "run 11", "run 1", "d13C", sup.run(both), one)
     assert sup.rms(a) == pytest.approx(0.192, abs=2e-3) and sup.rms(b) == pytest.approx(0.0089, abs=5e-4)
     assert sup.rms(nothing) == pytest.approx(0.552, abs=2e-3)
     g, e, _ = sup.paired(figs, "fig8d", "run 10", "run 1", "d13C", sup.run(sup.reading("10")), one)

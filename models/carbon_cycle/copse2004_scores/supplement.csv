@@ -269,3 +269,61 @@ CP-R42,check 1.14: the value at 466.023 Ma minus the same trough,run 1 R1(b),20.
 CP-R42,check 1.14: the value at 443.7 Ma minus the same trough,run 1 R1(b),20.0068,permil,
 CP-R42,pCO2: Early Paleozoic maximum over Permo-Carboniferous minimum,run 1 R1(b),17.29 / 3.028 = 5.71,,
 CP-R42,pCO2: the same ratio from the printed levels (14 to 18 over ~3.0),print,4.67 to 6,,
+CP-R30,fig8d run 11: mean residual,run 11 R1(b) R15(b),-0.272465,permil,
+CP-R30,fig8d run 11: residual range,run 11 R1(b) R15(b),-0.4502 to -0.06024,permil,
+CP-R30,fig8d run 11: RMS with the mean removed,run 11 R1(b) R15(b),0.0507328,permil,
+CP-R30,fig8d run 11: share of the centred squared error in the coal ramps,run 11 R1(b) R15(b),0.937099,,
+CP-R30,fig8d run 11: centred RMS outside the coal ramps,run 11 R1(b) R15(b),0.013819,permil,
+CP-R43,fig4 run 1: blind-trace ages within 0.25 Myr of the primary support,blind trace,35,ages,
+CP-R43,"fig4 run 1: of those, ages the blind trace marks merged",blind trace,27,ages,
+CP-R43,fig4 run 1: blind-trace clean ages younger than 190 Ma,blind trace,11,ages,
+CP-R43,fig4 run 1: RMS error on the blind trace's clean readings (22 ages),run 1 R1(b),8.71715,ppmv,
+CP-R43,fig4 run 7: RMS error on the blind trace's clean readings (37 ages),run 7 R1(b),8.60449,ppmv,
+CP-R43,fig4 run 9: RMS error on the blind trace's clean readings (75 ages),run 9 R1(b),13.7698,ppmv,
+CP-R43,fig4 run 1: RMS error on the blind trace's clean readings (22 ages),run 1 R1(a),15.1764,ppmv,
+CP-R43,fig4 run 7: RMS error on the blind trace's clean readings (37 ages),run 7 R1(a),10.0565,ppmv,
+CP-R43,fig4 run 9: RMS error on the blind trace's clean readings (75 ages),run 9 R1(a),14.5403,ppmv,
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land R7(a): ramps 355-345 and 290-280 Ma (default)",10.4133,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land R7(a): ramps 355-345 and 290-280 Ma (default)",8.71715,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land R7(b): a step over 359.2-251.0 Ma",42.375,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land R7(b): a step over 359.2-251.0 Ma",29.1276,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land abrupt switches at R7(a)'s midpoints, 350 and 285 Ma",16.4365,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land abrupt switches at R7(a)'s midpoints, 350 and 285 Ma",17.1728,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land 10-Myr ramps centred on 359.2 and 251.0 Ma",42.5985,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land 10-Myr ramps centred on 359.2 and 251.0 Ma",28.6022,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land R7(a)'s onset, then a step down at 251.0 Ma",36.4391,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land R7(a)'s onset, then a step down at 251.0 Ma",18.0426,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the primary support (404 points),"run 1 R1(b), CP_land a step up at 359.2 Ma, then R7(a)'s ramp down",22.7335,ppmv,post-freeze
+CP-R45,fig4 run 1: RMS error on the blind clean ages (22),"run 1 R1(b), CP_land a step up at 359.2 Ma, then R7(a)'s ramp down",24.6931,ppmv,post-freeze
+CP-R46,fig3c run 7: drawn vertex at 95.02 Ma,figure,1.83992,PAL,
+CP-R46,fig3c run 7: drawn vertex at 94.07 Ma,figure,1.83992,PAL,
+CP-R47,"d34S at 299 Ma minus at 300 Ma, the model's minimum",run 1 R1(b),0.0025953,permil,
+CP-R47,"d34S: the model's minimum minus the figure's drawn minimum, 550-0 Ma",run 1 R1(b),-0.0207541,permil,10.7820 against 10.8027
+CP-R47,fig9: half a point of the axis,figure,0.1089,permil,
+CP-R47,"check 1.2: the low endpoint, model minus figure",run 1 R1(b),-0.0108815,PAL,0.7469 against 0.7578
+CP-R48,fig4 run 1 trough: the frozen seven-tick fit,figure,854.32,ppmv,"pixel (780, 806.5), 303.20 Ma; the bound is 3.05 PAL, 854 ppmv"
+CP-R48,"fig4 run 1 trough: between the 0 and 1,000 ppmv ticks",figure,852.906,ppmv,"pixel (780, 806.5), 303.20 Ma; the bound is 3.05 PAL, 854 ppmv"
+CP-R49,"fig4 run 9: model pCO2 at 300.54 Ma, the dot's age",run 9 R1(b),1139.63,ppmv,
+CP-R50,fig4 run 1: residual at 549.153 Ma,run 1 R1(b),-43.9048,ppmv,
+CP-R50,fig4 run 1: residual at 547.022 Ma,run 1 R1(b),-33.7574,ppmv,
+CP-R50,fig4 run 9: residual at 549.153 Ma,run 9 R1(b),-51.6705,ppmv,
+CP-R50,fig4 run 9: residual at 547.022 Ma,run 9 R1(b),-33.549,ppmv,
+CP-R51,fig8d (run 10 - run 1) at 334 Ma,figure,0.686389,permil,
+CP-R51,fig8d (run 10 - run 1) at 334 Ma,run 10 R1(b),0.718488,permil,
+CP-R51,fig8d (run 10 - run 1) at 333 Ma,figure,0.492569,permil,
+CP-R51,fig8d (run 10 - run 1) at 333 Ma,run 10 R1(b),0.490524,permil,
+CP-R52,fig4 (run 7 - run 1): RMS error on shared primary columns (57),run 7 R1(b),6.67858,ppmv,post-freeze
+CP-R52,fig4 (run 7 - run 1): RMS error on blind ages clean in both (22),run 7 R1(b),7.16464,ppmv,post-freeze
+CP-R52,fig4 (run 7 - run 1): RMS error on shared primary columns (57),run 7 R1(a),7.75034,ppmv,post-freeze
+CP-R52,fig4 (run 7 - run 1): RMS error on blind ages clean in both (22),run 7 R1(a),8.32064,ppmv,post-freeze
+CP-R52,"fig4 (run 7 - run 1): RMS if the model gave no response, shared primary columns",figure,102.377,ppmv,
+CP-R52,"fig4 (run 7 - run 1): RMS if the model gave no response, blind ages",blind trace,93.9838,ppmv,
+CP-R52,fig4 (run 9 - run 1): RMS error on shared primary columns (197),run 9 R1(b),5.61289,ppmv,post-freeze
+CP-R52,fig4 (run 9 - run 1): RMS error on blind ages clean in both (22),run 9 R1(b),8.34428,ppmv,post-freeze
+CP-R52,fig4 (run 9 - run 1): RMS error on shared primary columns (197),run 9 R1(a),9.5367,ppmv,post-freeze
+CP-R52,fig4 (run 9 - run 1): RMS error on blind ages clean in both (22),run 9 R1(a),10.6155,ppmv,post-freeze
+CP-R52,"fig4 (run 9 - run 1): RMS if the model gave no response, shared primary columns",figure,298.138,ppmv,
+CP-R52,"fig4 (run 9 - run 1): RMS if the model gave no response, blind ages",blind trace,202.681,ppmv,
+CP-R53,check 1.9: the model's range over 300-0 Ma,run 1 R1(b),1.129 to 4.683,PAL,
+CP-R53,fig4 run 1: the blind trace at 110 Ma (clean),blind trace,4.625,PAL,1295 ppmv
+CP-R53,fig4 run 1: the blind trace at 15 Ma (merged),blind trace,1.53571,PAL,430 ppmv +/- 55

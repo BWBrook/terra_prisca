@@ -117,7 +117,8 @@ class Reading:
     sulfur: bool = True             # run 9 sets False
     aragonite: bool = False         # run 10: eq. (44) in aragonite seas
     # R15, run 11: (a) J = 0 in the marine fractionation, eq. (46), as Table 3 says; (b) also in the land
-    # term, eq. (49), as the results text reads (p. 427)
+    # term, eq. (49), as the results text reads (p. 427) and the text under eq. (49) gives land plants the
+    # marine O2 dependence. Run 11's default is (b) (CP-R31, CP-R44); the frozen cases pin (a).
     j_o2_marine: float = J_O2
     j_o2_land: float = J_O2
     ds_o2: bool = False             # run 12: eq. (51)
@@ -148,7 +149,7 @@ RUNS = {
     "8": replace(FAITHFUL, name="run 8", pyrite_o2=False),
     "9": replace(FAITHFUL, name="run 9", sulfur=False),
     "10": replace(FAITHFUL, name="run 10", aragonite=True),
-    "11": replace(FAITHFUL, name="run 11", j_o2_marine=0.0),
+    "11": replace(FAITHFUL, name="run 11", j_o2_marine=0.0, j_o2_land=0.0),  # R15(b)
     "12": replace(FAITHFUL, name="run 12", ds_o2=True),
 }
 

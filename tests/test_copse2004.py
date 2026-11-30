@@ -9,6 +9,7 @@ from scipy.integrate import solve_ivp
 
 from terra_prisca.biosphere_lifespan import ck1992
 from terra_prisca.carbon_cycle import copse2004 as m
+from terra_prisca.carbon_cycle import copse2004_fidelity as fid
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 HAVE_PDF = vec.PDF.exists()
@@ -179,8 +180,13 @@ def test_nitrate_surplus_separates_the_fixation_readings():
 
 
 def test_run11_readings_differ_only_in_the_land_fractionation():
-    # CP-R15: Table 3 sets J = 0 in eq. (46) only; the p. 427 text also removes it from eq. (49)
-    marine, both = m.RUNS["11"], replace(m.RUNS["11"], j_o2_land=0.0)
+    # CP-R15: Table 3 sets J = 0 in eq. (46) only; the p. 427 text also removes it from eq. (49).
+    # CP-R44: run 11's default is (b); the frozen Tier 1 cases keep (a) by value
+    both, marine = m.RUNS["11"], replace(m.RUNS["11"], j_o2_land=m.J_O2)
+    assert (both.j_o2_marine, both.j_o2_land) == (0.0, 0.0)
+    frozen = fid.cases()
+    assert (frozen["run 11"][1].j_o2_marine, frozen["run 11"][1].j_o2_land) == (0.0, m.J_O2)
+    assert (frozen["run 11 R15(b)"][1].j_o2_marine, frozen["run 11 R15(b)"][1].j_o2_land) == (0.0, 0.0)
     x = m.initial_state()
     x[2] = 2.0
     f = m.forcings(0.0)

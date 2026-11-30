@@ -33,8 +33,9 @@ before it. The comparison uses the paper alone; no later implementation has been
   size); a run that leaves it stops and is scored only before.
 * Temperature anomalies are taken against the run's own value at 0 Ma (CP-R9).
 
-The cases are pinned to the defaults at the freeze (``FROZEN``, R1(a)'s printed product), so the frozen
-scores regenerate unchanged after the reconstruction default moved to R1(b) (CP-R24, CP-R40). The only
+The cases are pinned to the defaults at the freeze (``FROZEN``, R1(a)'s printed product; run 11 under
+R15(a)), so the frozen scores regenerate unchanged after the reconstruction defaults moved to R1(b)
+(CP-R24, CP-R40) and, for run 11, to R15(b) (CP-R44). The only
 change since the freeze is to the source pages of 13 printed checks (CP-R37). Post-freeze diagnostics
 are in ``copse2004_supplement``.
 """
@@ -210,6 +211,7 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
     for name, r in m.controls(F).items():
         out[f"null {name}"] = ("1", r)
     runs = {key: replace(r, anox=F.anox) for key, r in m.RUNS.items()}
+    runs["11"] = replace(runs["11"], j_o2_marine=0.0, j_o2_land=m.J_O2)  # R15(a), the default at the freeze
     for key, r in runs.items():
         if key == "1":
             continue
@@ -217,7 +219,7 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
         out[f"run {key} R1(b)"] = (key, replace(r, name=f"{r.name} R1(b)", anox="quotient"))
     out["run 2 R14(b)"] = ("2", replace(runs["2"], name="run 2 R14(b)", cp_law="printed"))
     out["run 2+3 R14(b)"] = ("2+3", replace(runs["2+3"], name="runs 2+3 R14(b)", cp_law="printed"))
-    out["run 11 R15(b)"] = ("11", replace(runs["11"], name="run 11 R15(b)", j_o2_land=0.0))
+    out["run 11 R15(b)"] = ("11", replace(runs["11"], name="run 11 R15(b)", j_o2_marine=0.0, j_o2_land=0.0))
     for key in ("4", "5"):
         out[f"run {key} R16(b)"] = (key, replace(runs[key], name=f"run {key} R16(b)", o2_ppm="mixing"))
     return out
