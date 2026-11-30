@@ -1140,7 +1140,8 @@ The local copy (SHA-256 `1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56
 is byte for byte the Julia blob, with CRLF line endings. With its 602 carriage
 returns removed it is byte for byte the MATLAB blob. The two distributions
 therefore carry one file; this was established from hashes, without reading
-the file. Both codes share maintainers, so this shows consistency between the
+the file. Byte identity apart from line endings makes the two copies
+numerically identical, the check CP-R17 asked for after the Tier 1 freeze. Both codes share maintainers, so this shows consistency between the
 distributions. It does not identify the C++ executable that wrote the file,
 or show that the file is the published baseline. Retrieve it with:
 
@@ -1162,11 +1163,14 @@ traces Fig. 4, the one raster figure, and
 holds its frozen rules.
 [`copse2004_supplement.py`](../../src/terra_prisca/carbon_cycle/copse2004_supplement.py)
 computes the diagnostics added after the freezes, in answer to the review.
+[`copse2004_archive.py`](../../src/terra_prisca/carbon_cycle/copse2004_archive.py)
+holds the frozen Tier 2 rules for the archived output.
 The tests are in
 [`tests/test_copse2004.py`](../../tests/test_copse2004.py),
 [`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py),
-[`tests/test_copse2004_fig4.py`](../../tests/test_copse2004_fig4.py) and
-[`tests/test_copse2004_supplement.py`](../../tests/test_copse2004_supplement.py).
+[`tests/test_copse2004_fig4.py`](../../tests/test_copse2004_fig4.py),
+[`tests/test_copse2004_supplement.py`](../../tests/test_copse2004_supplement.py) and
+[`tests/test_copse2004_archive.py`](../../tests/test_copse2004_archive.py).
 
 ```
 uv run python -m terra_prisca.carbon_cycle.copse2004_vector      # Figs 2, 3, 5-9 -> digitised/ (needs the scan)
@@ -1174,6 +1178,7 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_raster      # Fig. 4 -> dig
 uv run python -m terra_prisca.carbon_cycle.copse2004             # the baseline at a few ages
 uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity    # Tier 1 cases -> copse2004_scores/
 uv run python -m terra_prisca.carbon_cycle.copse2004_fig4        # Fig. 4 cases -> copse2004_scores/fig4_*
+uv run python -m terra_prisca.carbon_cycle.copse2004_archive     # Tier 2 -> copse2004_scores/archive_* (needs the archive)
 uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
 ```
 
@@ -1918,6 +1923,106 @@ means at most 26.9):
   minimum is 5.66 on the figure, and 5.71 (R1(b)) and 5.65 (R1(a)) in the
   model on the same ages.
 
+### Tier 2: the archive, frozen
+
+[`copse2004_archive.py`](../../src/terra_prisca/carbon_cycle/copse2004_archive.py)
+holds the rules. The commit that adds this section is the freeze, and its hash
+is on board thread 201. No row of the archive after 594 Ma had been read
+before it, and no later implementation's code has been read.
+
+**Reading.** The archive has 601 rows, from 600 to 0 Ma, and 28 columns. Each
+scored column maps to a model quantity:
+- O₂, CO₂ and the ocean stocks are normalised to today, as in the model;
+- T is in °C;
+- fluxes are in 10¹² mol/yr, and phosphorus weathering in 10¹⁰ mol P/yr;
+- C and G are in 10²¹ mol, PYR and GYP in 10²⁰ mol: the 600-Ma row is today's
+  stocks (5.00, 1.25, 1.80, 2.00);
+- d13C is carbonate burial's, eq. (43), and d34S is sulfate's.
+
+A repeats CO₂ to two decimals and is checked against it, not scored. Alk has
+no counterpart. A column's resolution is half a unit of its last printed
+decimal. Only statistics are committed, never the archive's values at each
+Ma (CP-R17).
+
+**Question 1: is the archive the published run 1?** It is scored against the
+paper's drawings as one more case, under rules already frozen:
+- **the Tier 1 rules,** for run 1's 17 figure curves (the eleven primary curves
+  and the baseline's repeats in Figs 3, 7 and 8) and its 15 printed checks;
+- **the Fig. 4 rules,** for run 1's pCO₂ curve and its four printed checks.
+
+The points, supports, precisions and verdicts are unchanged, and the archive
+is joined linearly between whole Ma, as the model is. It was calibrated on
+nothing, so both supports of the R7-calibrated curves get plain verdicts.
+
+Two verdicts are declared here. Both rest on three curves: O₂ (Fig. 3A),
+carbonate δ¹³C (Fig. 8A) and sulfate δ³⁴S (Fig. 9).
+- **Shape.** The archive is *consistent* with the published run 1 if O₂'s RMS
+  residual, and both isotopes' RMS residuals with the mean removed, are within
+  drawing precision. It is *inconsistent* if any of the three exceeds four
+  times its precision, twice the bound for "within". Otherwise the verdict is
+  *unresolved*.
+- **Level.** The same grades, on both isotopes' absolute RMS residuals.
+
+Why the verdicts take this form:
+- **Shape and level are kept apart** because the isotope levels are not a
+  blind test. R8(a) took its zero points from the archive's first rows, and the
+  reconstruction built on them sits 0.27‰ below Fig. 8A, so the archive may
+  miss Fig. 8A's level for the same reason.
+- **The verdicts test identity, not fidelity.** By the shape rule the
+  reconstruction itself is inconsistent with the published run 1: its δ¹³C
+  misses Fig. 8A in shape by about six times the precision (Tier 1).
+- **The printed checks are reported beside the verdicts, not used in them.**
+  The paper's figures themselves fail 6 of the 26 printed checks that have
+  one, so a print can differ from the run it describes.
+- **The ages are taken as labelled.** How the original code recorded a whole
+  Ma is unknown (run 10's switches). The three curves are also scored, for
+  report only, with each archived value moved one Myr older and one Myr
+  younger.
+
+**Question 2: how far is the reconstruction from the archive?** For each
+scored column, reconstruction minus archive at each whole Ma, in the archive's
+units:
+- **Statistics:** RMS, mean, the largest absolute difference and its age.
+- **Windows:** the forward run (550–0 Ma) and the spin-up (600–551 Ma), apart.
+- **Beside them:** the archive's resolution and its range over 550–0 Ma.
+- **Over 550–0 Ma, also** the share of the squared difference in R7's coal-ramp
+  intervals (360–340 and 295–275 Ma) and in the first 10 Myr (550–541 Ma).
+- **In the drawings.** Where a Tier 1 figure or Fig. 4 draws the quantity, the
+  difference is *indistinguishable in the drawings* if its RMS is at most
+  twice that figure's frozen precision, and *distinguishable* otherwise.
+- **Cases:**
+  - run 1 under the default, R1(b), and under R1(a);
+  - run 1 under each single alternative that changes it, each under R1(b):
+    R3(a), (a′), (c) and (d), R4(b), R5(b), R7(b), R8(b), R12(b) and R13(b).
+
+  The isotope levels of every case but R8(b) are seeded from the archive
+  (R8(a)). Only their shape, and R8(b), compare independently.
+
+Nothing is tuned, and no default changes on Tier 2. A reading the archive
+favours becomes a named archive-informed reading, adopted only after review,
+as Tier 3's code-informed readings will be. The two questions are reported
+apart: agreement with the archive is not agreement with the paper.
+
+**Seen before this freeze:**
+1. **The archive's header and its rows for 600–594 Ma**, first at the
+   proposal (message 4058) and again while writing the reader.
+2. **The 600-Ma row against the reconstruction's 600-Ma record**, all 26
+   scored columns, to confirm the units:
+   - T differs, 4.76 against 5.67 °C, as known since message 4059;
+   - carbonate and silicate weathering follow from it: g_T and f_T at the two
+     temperatures turn the reconstruction's 0.395 and 0.340 into 0.229 and
+     0.302, against the archive's 0.23 and 0.30;
+   - so do phosphorus weathering (1.99 becomes 1.96, the archive's value) and
+     gypsum weathering (0.03 becomes 0.017, printed 0.02);
+   - mccb = silw + carbw in both rows (0.53 and 0.74);
+   - d13C differs by 0.048‰ (0.037 against 0.085), and P by 0.001; the other
+     columns agree to their printed decimals.
+3. **Every Tier 1 and Fig. 4 result**, which shows how the reconstruction
+   meets the drawings. How the archive meets them is not known.
+4. **The stub test,** which runs these rules on the reconstruction written in
+   the archive's format. By the shape rule the reconstruction is inconsistent
+   with the published run 1 (above).
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the
@@ -1927,10 +2032,10 @@ means at most 26.9):
   the splice with Burke et al. before 509 Ma. D is checked against the upper
   subduction-rate curve of Engebretson et al.'s Fig. 5 over 0–150 Ma, and
   against Gaffin (1987) before that.
-- **The archive (CP-R12, R17).** Its provenance is tested on a second output
-  family, sulfate or carbonate δ¹³C, as well as on oxygen and the printed
-  values. Agreement with the archive is reported apart from agreement with
-  the paper's figures.
+- **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
+  isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
+  reported beside (Tier 2, above). Agreement with the archive is reported
+  apart from agreement with the paper's figures.
 
 ### Seen before the freeze
 

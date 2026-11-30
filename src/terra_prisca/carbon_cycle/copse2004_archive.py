@@ -1,0 +1,293 @@
+"""COPSE Tier 2: the archived baseline output, against the paper's drawings and against the reconstruction.
+
+    uv run python -m terra_prisca.carbon_cycle.copse2004_archive
+
+``base_514_namechange.txt`` ships as the "Bergman (2004)" comparison output with PALEOcopse.jl and with
+S. J. Daines's MATLAB COPSE; its provenance is on the model page. It stays in ``local/``. These rules
+were frozen before any row after 594 Ma was read (board thread 201, the Tier 2 freeze). The header and
+the rows for 600-594 Ma were seen at the proposal (message 4058).
+
+* Reading. 601 rows, 600 to 0 Ma, whitespace-separated under a header. Each scored column maps to a
+  model quantity (``COLUMNS``). O2, CO2 and the ocean stocks are normalised to today, as in the model;
+  T is in deg C; fluxes are in 1e12 mol/yr and phosphorus weathering in 1e10 mol P/yr; C and G are in
+  1e21 mol and PYR and GYP in 1e20 mol, so that the 600-Ma row is today's stocks (5.00, 1.25, 1.80,
+  2.00). d13C is that of carbonate burial, eq. (43), and d34S that of sulfate. A repeats CO2 to two
+  decimals and is checked against it, not scored; Alk has no counterpart. A column's resolution is
+  half a unit of its last printed decimal.
+* Question 1, against the drawings: is the archive the published run 1? The archive is scored as one
+  more case under the frozen Tier 1 rules (``copse2004_fidelity``) for run 1's 17 figure curves (the
+  eleven primary curves and the baseline's repeats in Figs 3, 7 and 8) and fifteen printed checks,
+  and under the frozen Fig. 4 rules (``copse2004_fig4``) for run 1's pCO2 curve and its four printed
+  checks: the same points, supports, precisions and verdicts, with the
+  archive joined linearly between whole Ma as the model is. It is calibrated on nothing, so both
+  supports of the three R7-calibrated curves get plain verdicts. Two verdicts, declared here, rest on
+  three curves: O2 (Fig. 3A), carbonate d13C (Fig. 8A) and sulfate d34S (Fig. 9).
+  - Shape: consistent with the published run 1 if O2's RMS residual and both isotopes' RMS residuals
+    with the mean removed are within drawing precision; inconsistent if any of the three exceeds four
+    times its precision (twice the bound for "within"); otherwise unresolved.
+  - Level: the same grades on both isotopes' absolute RMS residuals.
+  They are kept apart because the isotope levels are not a blind test: R8(a) took its zero points
+  from the archive's first rows, and the reconstruction built on them sits 0.27 permil below
+  Fig. 8A, so the archive may miss Fig. 8A's level for the same reason.
+  The verdicts ask about identity, not fidelity: by the shape rule the reconstruction itself is
+  inconsistent with the published run 1, because its d13C misses Fig. 8A in shape by about six
+  times the precision (Tier 1). The printed checks are reported beside the verdicts, not used in
+  them, because the paper's figures themselves fail 6 of the 26 printed checks that have one: a
+  print can differ from the run it describes. The original code's convention for recording a whole
+  Ma is unknown (run 10's switches), so the three curves are also scored, for report only, with
+  the archive's ages shifted by one Myr either way; the verdicts stay on its labelled ages.
+* Question 2, against the reconstruction: how far is the reconstruction from the archive? For each
+  scored column, reconstruction minus archive at each whole Ma, in the archive's units: RMS, mean,
+  the largest absolute difference and its age, over the forward run (550-0 Ma) and the spin-up
+  (600-551 Ma) separately, beside the archive's resolution and its range over 550-0 Ma. Over 550-0 Ma
+  also the share of the squared difference in R7's coal-ramp intervals (360-340 and 295-275 Ma) and in
+  the first ten Myr (550-541 Ma). Where a Tier 1 figure (or Fig. 4) draws the quantity, the
+  difference is called indistinguishable in the drawings if its RMS is at most twice that figure's
+  frozen precision, and distinguishable otherwise. Cases: run 1 under the default, R1(b); under R1(a);
+  and under each single alternative that changes run 1 (R3(a), R3(a'), R3(c), R3(d), R4(b), R5(b),
+  R7(b), R8(b), R12(b), R13(b)), each under R1(b). The isotope levels of every case but R8(b) are
+  seeded from the archive (R8(a)): only their shape, and R8(b), compare independently.
+* Nothing is tuned, and no default changes on Tier 2. A reading the archive favours becomes a named
+  archive-informed reading, adopted only after review, as Tier 3's code-informed readings will be.
+  The two questions are reported apart: agreement with the archive is not agreement with the paper.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+from terra_prisca.carbon_cycle import copse2004 as m
+from terra_prisca.carbon_cycle import copse2004_fidelity as fid
+from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+from terra_prisca.carbon_cycle import copse2004_raster as ras
+from terra_prisca.carbon_cycle import copse2004_vector as vec
+
+ARCHIVE = Path("local/sources/copse/base_514_namechange.txt")
+SHA256 = "1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56ec9b62da4"
+OUT_DIR = fid.OUT_DIR
+FORWARD, SPINUP = (550.0, 0.0), (600.0, 551.0)
+EARLY = (550.0, 541.0)
+
+# archive column -> (model key, scale, shift): model value = archive value * scale + shift
+COLUMNS = {
+    "O2": ("O", 1.0, 0.0), "CO2": ("A", 1.0, 0.0), "P": ("P", 1.0, 0.0), "N": ("N", 1.0, 0.0),
+    "S": ("S", 1.0, 0.0), "T": ("T", 1.0, 273.15), "V": ("V", 1.0, 0.0), "d13C": ("d_mccb", 1.0, 0.0),
+    "d34S": ("dS", 1.0, 0.0), "anox": ("anox", 1.0, 0.0),
+    "silw": ("silw", 1e12, 0.0), "oxdw": ("oxidw", 1e12, 0.0), "carbw": ("carbw", 1e12, 0.0),
+    "phsw": ("phosw", 1e10, 0.0), "mocb": ("mocb", 1e12, 0.0), "locb": ("locb", 1e12, 0.0),
+    "mccb": ("mccb", 1e12, 0.0), "gypw": ("gypw", 1e12, 0.0), "pyrw": ("pyrw", 1e12, 0.0),
+    "gypb": ("mgsb", 1e12, 0.0), "pyrb": ("mpsb", 1e12, 0.0),
+    "C": ("C", 1e21 / m.C0, 0.0), "G": ("G", 1e21 / m.G0, 0.0), "PYR": ("PYR", 1e20 / m.PYR0, 0.0),
+    "GYP": ("GYP", 1e20 / m.GYP0, 0.0), "CAL": ("CAL", 1.0, 0.0),
+}
+UNSCORED = ("time_My_", "Alk", "A")
+# a column the paper draws for run 1: (panel, curve, quantity, column units per figure unit)
+DRAWN = {"O2": ("fig3a", "run 1", "O2", 1.0), "T": ("fig5", "run 1", "T", 1.0),
+         "P": ("fig6a", "P run 1", "PO4", 1.0 / m.P_CONC0), "N": ("fig6a", "N run 1", "NO3", 1.0 / m.N_CONC0),
+         "S": ("fig6b", "run 1", "SO4", 1.0 / fid.SO4_PRESENT), "CAL": ("fig6c", "run 1", "Ca", 1.0 / fid.CA_PRESENT),
+         "mocb": ("fig7b", "marine", "Corg_marine", 1.0), "locb": ("fig7b", "land", "Corg_land", 1.0),
+         "d13C": ("fig8a", "run 1", "d13C", 1.0), "d34S": ("fig9", "run 1", "d34S", 1.0),
+         "CO2": ("fig4", "run 1", "CO2", 1.0 / ras.PPM_PER_PAL)}
+IDENTITY = (("fig3a", "run 1"), ("fig8a", "run 1"), ("fig9", "run 1"))
+UNCALIBRATED = SimpleNamespace(cpland_ages=None)  # the archive took nothing from Fig. 7
+
+
+def parse(text: str) -> tuple[dict[str, np.ndarray], dict[str, int]]:
+    """The archive's columns by header name, and the decimals each column is printed to."""
+    lines = [ln.split() for ln in text.splitlines() if ln.strip()]
+    head, rows = lines[0], lines[1:]
+    if any(len(r) != len(head) for r in rows):
+        raise ValueError("a row's width differs from the header's")
+    cols = {h: np.array([float(r[i]) for r in rows]) for i, h in enumerate(head)}
+    decimals = {h: max(len(r[i].partition(".")[2]) for r in rows) for i, h in enumerate(head)}
+    return cols, decimals
+
+
+def read(path: Path = ARCHIVE) -> tuple[dict[str, np.ndarray], dict[str, int]]:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SHA256:
+        raise ValueError(f"{path}: not the pinned archive")
+    return parse(raw.decode("ascii"))
+
+
+def format_checks(cols: dict[str, np.ndarray], decimals: dict[str, int]) -> list[dict]:
+    age = cols["time_My_"]
+    half = 0.5 * 10.0 ** -decimals["A"] + 0.5 * 10.0 ** -decimals["CO2"]
+    return [{"check": "rows", "value": len(age), "ok": len(age) == 601},
+            {"check": "ages 600 to 0 Ma in steps of 1 Myr", "value": f"{age[0]:g} to {age[-1]:g}",
+             "ok": bool(np.array_equal(age, np.arange(600.0, -1.0, -1.0)))},
+            {"check": "A repeats CO2 to its decimals", "value": float(np.abs(cols["A"] - cols["CO2"]).max()),
+             "ok": bool(np.abs(cols["A"] - cols["CO2"]).max() <= half + 1e-9)},
+            {"check": "Alk is constant", "value": f"{cols['Alk'].min():g} to {cols['Alk'].max():g}",
+             "ok": bool(np.ptp(cols["Alk"]) == 0.0)}]
+
+
+def as_output(cols: dict[str, np.ndarray]) -> dict:
+    """The archive in the model's units and layout, as a completed run."""
+    out = {"age": cols["time_My_"].copy(), "depleted": None}
+    for c, (key, scale, shift) in COLUMNS.items():
+        out[key] = cols[c] * scale + shift
+    return out
+
+
+def in_archive_units(out: dict, column: str) -> np.ndarray:
+    key, scale, shift = COLUMNS[column]
+    return (out[key] - shift) / scale
+
+
+def precision(figs: dict, prec: dict, panel: str, quantity: str) -> float:
+    """A curve's frozen drawing precision, as ``copse2004_fidelity.score`` assigns it."""
+    if panel == "fig4":
+        return f4.PRECISION
+    repeated = quantity in prec and panel in {p for p, _ in fid.REPEATS[quantity]}
+    return prec[quantity] if repeated else 0.5 * fid.UNITS_PER_PT["fig6a NO3" if quantity == "NO3" else panel]
+
+
+def identity(arch: dict, figs: dict) -> tuple[list[dict], list[dict]]:
+    """Question 1: the archive as one more case under the frozen Tier 1 and Fig. 4 rules."""
+    prec = fid.drawing_precision(figs)
+    curves = []
+    for panel, curve, run, q in fid.FIGURE_TARGETS:
+        if run != "1":
+            continue
+        supports = (("masked", True), ("full", False)) if (panel, curve) in fid.CALIBRATED else (("all", False),)
+        for support, masked in supports:
+            curves.append({"case": "archive", "panel": panel, "curve": curve, "quantity": q, "support": support}
+                          | fid.figure_score(arch, UNCALIBRATED, panel, curve, q, figs[(panel, curve)],
+                                             precision(figs, prec, panel, q), masked))
+    tg = f4.targets()
+    for support in ("primary", "steep"):
+        row = f4.curve_score(arch, tg[("run 1", support)])
+        curves.append({"case": "archive", "panel": "fig4", "curve": "run 1", "quantity": "CO2 (ppmv)",
+                       "support": support, "n": row["n"], "precision": row["precision_ppmv"]}
+                      | {("rms" if k == "rms_ppmv" else "mean" if k == "mean_ppmv" else k): v
+                         for k, v in row.items() if k not in ("n", "precision_ppmv")})
+    for shift in (-1.0, 1.0):  # report only: the archive's ages moved by one Myr
+        moved = arch | {"age": arch["age"] + shift}
+        for panel, curve in IDENTITY:
+            q = next(q for p_, c_, r_, q in fid.FIGURE_TARGETS if (p_, c_, r_) == (panel, curve, "1"))
+            row = fid.figure_score(moved, UNCALIBRATED, panel, curve, q, figs[(panel, curve)],
+                                   precision(figs, prec, panel, q))
+            curves.append({"case": f"archive, ages {shift:+.0f} Myr (report only)", "panel": panel, "curve": curve,
+                           "quantity": q, "support": "all"} | row)
+    for name, row in verdict([c for c in curves if c["case"] == "archive"]).items():
+        curves.append({"case": "archive", "panel": "verdict", "curve": "Figs 3A, 8A and 9, run 1",
+                       "quantity": name} | row)
+    printed = []
+    for p in fid.PRINTED:
+        if p.run != "1":
+            continue
+        row = {"case": "archive", "check": p.id, "quantity": p.quantity, "statistic": p.stat,
+               "interval": f"[{p.lo:g}, {p.hi:g})", "quote": p.quote, "page": p.page} | fid.printed_score(arch, p)
+        fig = fid.figure_as_output(figs, p)
+        if fig is not None:
+            f = fid.printed_score(fig[0], p)
+            row |= {"figure": f["model"], "figure_status": f["status"], "figure_covers_window": fig[1]}
+        printed.append(row)
+    for row in f4.printed_rows("run 1 archive", arch, f4.figure_support()):
+        printed.append(row | {"case": "archive (Fig. 4 rules)"})
+    return curves, printed
+
+
+def verdict(curves: list[dict]) -> dict[str, dict]:
+    """The two declared identity verdicts, shape and level, from a case's rows for Figs 3A, 8A and 9."""
+    by = {(r["panel"], r["curve"]): r for r in curves}
+    o2, d13, d34 = (by[k] for k in IDENTITY)
+
+    def grade(ratios):
+        return ("consistent with the published run 1" if all(x <= 2.0 for x in ratios) else
+                "inconsistent with the published run 1" if any(x > 4.0 for x in ratios) else "unresolved")
+
+    shape = [o2["rms"] / o2["precision"]] + [r["rms_offset_removed"] / r["precision"] for r in (d13, d34)]
+    level = [r["rms"] / r["precision"] for r in (d13, d34)]
+    return {"shape: O2, d13C and d34S centred": {
+                "status": grade(shape),
+                "note": f"RMS over precision: O2 {shape[0]:.3g}, d13C {shape[1]:.3g}, d34S {shape[2]:.3g}"},
+            "level: d13C and d34S": {
+                "status": grade(level),
+                "note": f"RMS over precision: d13C {level[0]:.3g}, d34S {level[1]:.3g}"}}
+
+
+def cases() -> dict[str, m.Reading]:
+    q = m.FAITHFUL
+    out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
+    for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
+                      ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
+                      ("R4(b)", {"spinup_sun": "evolving"}), ("R5(b)", {"forcing_steps": "linear"}),
+                      ("R7(b)", {"cpland_ages": m.R7_STEP}), ("R8(b)", {"isotopes": "sources"}),
+                      ("R12(b)", {"w_plateau": "text"}), ("R13(b)", {"b_today": "rescaled"})):
+        out[f"run 1 {label}"] = replace(q, name=f"run 1 {label}", **kw)
+    return out
+
+
+def _window(age: np.ndarray, window: tuple[float, float]) -> np.ndarray:
+    return (age <= window[0]) & (age >= window[1])
+
+
+def agreement(cols: dict[str, np.ndarray], decimals: dict[str, int], figs: dict,
+              selected: dict[str, m.Reading] | None = None, run=m.run) -> list[dict]:
+    """Question 2: each case minus the archive, column by column, in the archive's units."""
+    prec = fid.drawing_precision(figs)
+    age = cols["time_My_"]
+    ramps = np.zeros(len(age), bool)
+    for old, young in fid.R7_MASK:
+        ramps |= _window(age, (old, young))
+    rows = []
+    for name, reading in (cases() if selected is None else selected).items():
+        out = run(reading)
+        if out["depleted"] is not None or not np.array_equal(out["age"], age):
+            rows.append({"case": name, "status": "not comparable: the run did not complete on the archive's ages"})
+            continue
+        for c in COLUMNS:
+            d = in_archive_units(out, c) - cols[c]
+            span = float(np.ptp(cols[c][_window(age, FORWARD)]))
+            for label, window in (("550-0 Ma", FORWARD), ("600-551 Ma", SPINUP)):
+                sel = _window(age, window)
+                dd = d[sel]
+                k = int(np.argmax(np.abs(dd)))
+                rms = float(np.sqrt(np.mean(dd ** 2)))
+                row = {"case": name, "column": c, "window": label, "n": int(sel.sum()), "rms": rms,
+                       "mean": float(dd.mean()), "max_abs": float(abs(dd[k])), "age_at_max": float(age[sel][k]),
+                       "resolution": 0.5 * 10.0 ** -decimals[c], "archive_range": span,
+                       "rms_of_range": rms / span if span > 0 else None}
+                if label == "550-0 Ma":
+                    ss = float((dd ** 2).sum())
+                    row |= {"share_in_ramps": float((d[sel & ramps] ** 2).sum()) / ss if ss > 0 else None,
+                            "share_550_541": float((d[_window(age, EARLY)] ** 2).sum()) / ss if ss > 0 else None}
+                    if c in DRAWN:
+                        panel, _, q, per = DRAWN[c]
+                        p = precision(figs, prec, panel, q) * per
+                        row |= {"drawing_precision": p,
+                                "drawings": "indistinguishable" if rms <= 2.0 * p else "distinguishable"}
+                rows.append(row)
+    return rows
+
+
+def score(path: Path = ARCHIVE) -> dict[str, list[dict]]:
+    cols, decimals = read(path)
+    figs = vec.read_figures()
+    curves, printed = identity(as_output(cols), figs)
+    return {"archive_checks.csv": format_checks(cols, decimals), "archive_identity.csv": curves,
+            "archive_printed.csv": printed, "archive_agreement.csv": agreement(cols, decimals, figs)}
+
+
+def write(tables: dict[str, list[dict]], out_dir: Path = OUT_DIR) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, rows in tables.items():
+        keys = list(dict.fromkeys(k for r in rows for k in r))
+        with open(out_dir / name, "w", newline="") as f:
+            w = csv.DictWriter(f, keys, lineterminator="\n")
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: (f"{v:.6g}" if isinstance(v, float) else v) for k, v in r.items()})
+
+
+if __name__ == "__main__":
+    write(score())
+    print(f"wrote {OUT_DIR}/archive_*.csv")
