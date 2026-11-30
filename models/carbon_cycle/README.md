@@ -1153,12 +1153,16 @@ gh api repos/PALEOtoolkit/PALEOcopse.jl/contents/examples/COPSE/COPSE_test_outpu
 [`src/terra_prisca/carbon_cycle/copse2004.py`](../../src/terra_prisca/carbon_cycle/copse2004.py)
 holds the model, the readings, the runs and the controls.
 [`copse2004_vector.py`](../../src/terra_prisca/carbon_cycle/copse2004_vector.py)
-reads the vector figures from the scan. The tests are in
-[`tests/test_copse2004.py`](../../tests/test_copse2004.py).
+reads the vector figures from the scan.
+[`copse2004_fidelity.py`](../../src/terra_prisca/carbon_cycle/copse2004_fidelity.py)
+holds the frozen score rules. The tests are in
+[`tests/test_copse2004.py`](../../tests/test_copse2004.py) and
+[`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py).
 
 ```
-uv run python -m terra_prisca.carbon_cycle.copse2004_vector   # Fig. 2 -> digitised/ (needs the scan)
-uv run python -m terra_prisca.carbon_cycle.copse2004          # the baseline at a few ages
+uv run python -m terra_prisca.carbon_cycle.copse2004_vector    # Figs 2, 3, 5-9 -> digitised/ (needs the scan)
+uv run python -m terra_prisca.carbon_cycle.copse2004           # the baseline at a few ages
+uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity  # every case -> copse2004_scores/
 ```
 
 `copse2004.run(reading)` integrates 600 → 0 Ma and returns every reservoir,
@@ -1287,45 +1291,128 @@ forcing equal to 1 at 0 Ma (p. 401), and holds E and W to Table 2's 0–1. The
 extracted ranges match Table 2: D 0.981–1.724 (printed 0.98–1.73) and U
 0.528–1.167 (printed 0.53–1.17).
 
-### Before scoring: what the freeze fixes
+### Figs 3 and 5–9, extracted (CP-R8)
 
-Each run's comparison is fixed in a commit before any score is computed, and
-before any Tier 3 source is opened for that run (CP-R12). The commit holds
-the paper-only implementation, the controls, the figure extractions and these
-rules, and its hash goes on the board. The baseline is frozen first; runs
-2–12 follow, each before its later implementations are read.
+Figs 3 and 5–9 are vector line art like Fig. 2; Fig. 4 is a raster scan.
+`copse2004_vector.PANELS` defines 14 panels and 47 named curves, held in
+[`digitised/copse2004_figures.csv`](digitised/copse2004_figures.csv) as 19,339
+observed points: dash vertices and dot centres, each mapped through its panel's
+tick fit (residuals under 0.2 Myr). SigmaPlot draws each panel's curves in
+legend order, each as one left-to-right sweep. A curve is therefore named by
+its place in the drawing order. A test confirms every name independently
+against the legend row in the same place: line width, grey level, dots between
+dashes and dash length all match, for all 47. Two details of the drawing
+mattered:
+- Berner & Canfield's curve in Fig. 7A is drawn right to left. A run therefore
+  ends wherever a stroke starts left of the previous stroke's start, or more
+  than 20 pt from its end; consecutive strokes of one curve are never more than
+  a dash gap apart.
+- The same rule keeps Fig. 6's data markers out of run 8.
 
-- **Precision from the figures themselves (CP-R8).** Each panel is scored in
-  its own units, against its own axis calibration, over the ages its curve
-  covers, interpolated linearly. The 0.21-pt device grid is a coordinate step,
-  not a precision. The baseline O₂ curve is drawn in both Fig. 3A and Fig. 3B.
-  Codex's extraction finds the two copies, each calibrated on its own axes,
-  0.0015 PAL RMS apart and up to 0.010 PAL apart (at 344 Ma); the freeze will
-  reproduce this. That spread is the reading precision, and the repeated
-  baseline counts once in any combined score. Sampling density is stated per
-  curve: D's dots are a median 2.05 Myr apart, at most 4.66 Myr.
-- **Panel specifics (CP-R8).** Fig. 4 (pCO₂) is a raster scan and is scored
-  in pixels. Fig. 6A has separate P and N axes. Fig. 8's model curve is the
-  δ¹³C of newly buried marine carbonate. Fig. 9's curve is scored only where
-  it lies inside the axes.
-- **The calibration mask (CP-R7).** Under R7(a), Fig. 7B's land burial
-  supplied the ramp dates. It is excluded within 5 Myr of 355, 345, 290 and
-  280 Ma, and so is Fig. 7A's total organic burial, which repeats it in part
-  (land burial is total less marine). Outside the mask both are scored as
-  conditional on R7(a). R7(b) and the CP_land = 1 control are independent of
-  the calibration.
-- **Temperature anomalies (CP-R9).** Fig. 5 is scored in absolute
-  temperature. The printed anomalies refer to each curve's own plotted
-  endpoint: "1.4 K below present" is the baseline minimum against the
-  baseline at 0 Ma, not against the 15.0 °C calibration at 1 PAL CO₂.
-  Codex reads these as 14.06 and 15.51 °C, a difference of 1.45 K; the
-  freeze will reproduce them.
-- **Isotopes (CP-R11).** Adding a common h to the three starting carbon δ
-  values shifts every computed carbon δ by h and leaves all masses unchanged;
-  sulfur has its own free offset. Isotopes are scored two ways: absolute
-  error conditional on the stated starting values, and a shape score that
-  removes one common offset per element. The archive's starting levels,
-  already seen, cannot validate their own choice.
+Where the paper draws the baseline more than once, the copies give the
+reading precision:
+
+| Quantity | Copies | Median RMS between copies | Largest difference |
+|---|---|---|---|
+| O₂ | Figs 3A, 3B, 3C | 0.0015 PAL | 0.010 PAL (Figs 3A and 3B, 344 Ma) |
+| δ¹³C | Figs 8A–D | 0.005‰ | 0.07‰, at the steps near 350 and 290 Ma |
+| Organic burial | Figs 7A and 7B | 0.013 × 10¹² mol/yr | 0.07 × 10¹² mol/yr (284 Ma) |
+
+This reproduces Codex's 0.00153 and 0.0104 PAL at 344 Ma. Fig. 5 reproduces
+its 14.060 °C (baseline minimum, 305 Ma), 15.506 °C (baseline at 0.05 Ma) and
+13.507 °C (run 7's trough).
+
+### The frozen comparison
+
+[`copse2004_fidelity.py`](../../src/terra_prisca/carbon_cycle/copse2004_fidelity.py)
+holds the rules. The commit that adds this section is the freeze, and its
+hash is on board thread 201. No score was computed before it, and no later
+implementation has been read.
+
+**Figure targets.** Each curve is compared with the model quantity it plots:
+
+| Panel | Model quantity | Curves |
+|---|---|---|
+| Figs 3A, 3B, 3C | O₂ (PAL) | runs 1, 2, 9, 3; runs 1, 4, 5; runs 1, 7, 6 (from 350 Ma) |
+| Fig. 5 | T (°C) | runs 1, 7, 9 |
+| Fig. 6A | PO₄ = 2.2·P and NO₃ = 30.9·N, µmol/kg (Table 1; NO₃ on the right-hand axis) | runs 1, 2 |
+| Fig. 6B | SO₄ = 28.6·S, mmol/kg (Table 1) | runs 1, 2, 8 |
+| Fig. 6C | Ca = 10·CAL, mmol/kg (Table 1) | runs 1, 2, 8 |
+| Fig. 7A | organic burial, locb + mocb, 10¹² mol/yr | runs 1, 7, 2 |
+| Fig. 7B | total, marine (mocb) and land (locb) burial | run 1 |
+| Figs 8A–D | δ¹³C of newly buried marine carbonate | runs 1, 2, 3; 1, 7, 6; 1, 9, 8; 1, 11, 10 |
+| Fig. 9 | δ³⁴S of sulfate | runs 1, 2, 3, 12, 8 |
+
+- **Residuals.** Model minus figure, at each observed point, with the model
+  joined linearly between whole Ma.
+- **Points left out.** A point on the top or bottom edge of a frame, where the
+  curve may be clipped, is dropped; land burial's zeros are kept. Under R7(a),
+  Fig. 7B's total and land burial and Fig. 7A's baseline are masked within
+  5 Myr of 355, 345, 290 and 280 Ma (CP-R7); the rest is conditional on R7(a).
+  A run that stopped is scored only at ages before it stopped.
+- **Supports.** The curves R7(a) was calibrated on are scored twice in every
+  case, on the masked and on the full support, so that cases compare like with
+  like. Under R7(a) the full support is labelled "calibrated on".
+- **Verdict.** A curve is "within drawing precision" if its RMS residual is
+  at most twice the precision. That is the repeat spread above, or half a
+  point of the axis where the paper draws a curve once. Otherwise the numbers
+  stand alone, with the RMS also given as a fraction of the curve's plotted
+  range; no further grade is applied.
+- **Physical domain.** The only domain frozen is that no reservoir is
+  exhausted. A run that falls below 10⁻⁶ of a present size stops, and is
+  scored only before it stopped.
+- **Isotopes.** The RMS after removing the mean residual is reported beside
+  the absolute RMS (CP-R11).
+
+**Printed values.** There are 35 checks. Each is a statistic of a model
+quantity over a window of GTS 2004 (Gradstein et al. 2004), and is checked
+at the precision it is printed to: the model agrees if it rounds to the
+printed value. For "~1.4 PAL" that is [1.35, 1.45); for "~300 Ma", [250,
+350). A printed range "a to b" asks that the model's extremes fall within a
+and b at the same precision. Stated inequalities ("< 0.05 PAL") are checked
+as stated. Temperature anomalies are taken against the run's own 0-Ma value
+(CP-R9). The Early Paleozoic window runs from the model's 550 Ma to the end
+of the Ordovician (443.7 Ma). Where the paper also draws the curve, the same
+statistic is taken from its figure and reported beside the model's. The paper
+is not always consistent with itself here. Before the freeze, the figures were
+run through these checks as a test of the windows and intervals. They fail 6
+of the 26 checks that have a figure:
+- the Early Paleozoic mean O₂ is 0.227 PAL against "~0.25";
+- O₂ at 350 Ma is still 0.76 PAL, against "~1 to 1.5" from 350 Ma;
+- run 1's δ³⁴S minimum falls at 304 Ma, not in the Early Permian;
+- run 7's Cretaceous peak is 1.840 PAL against "~1.85";
+- run 9's minimum after 251 Ma is 1.099 PAL against "> 1.1";
+- run 12's δ³⁴S amplitude is 10.8‰ against "~9".
+
+The windows and intervals were kept as declared, not fitted to the figures.
+Where the figure fails its printed value, only the model-against-figure
+difference is informative.
+
+| Run | Checks |
+|---|---|
+| 1 | O₂: Early Paleozoic mean ~0.25, range ~1 to 1.5 after 350 Ma, Permo-Carboniferous peak ~1.4, Cretaceous peak ~1.55, 1.08 today. CO₂: ~14 to 18 in the Early Paleozoic, Permo-Carboniferous minimum ~3.0 at ~300 Ma, 1 to 5 after 300 Ma. T: minimum 1.4 K below present. Sulfate below half of today's in the Early Paleozoic. Ca peak 2 to 3.5 times today's, ca. 400 Ma. δ³⁴S drop ~20‰ with land plants, minimum in the Early Permian. |
+| 2 | O₂ 0.5 to 0.6 in the Early Paleozoic; Ca peak ~2 times today's |
+| 2+3 | O₂ 0.4 to 0.5 in the Early Paleozoic; both peaks above run 1's, under the same R1 reading |
+| 3 | O₂ < 0.05 in the Early Paleozoic |
+| 4 | O₂ up to ~2 after 145.5 Ma |
+| 6 | peaks 1.17 and 1.27; 1.0 today |
+| 7 | peaks ~1.6 and ~1.85; 1.22 today; CO₂ minimum ~2.7; T minimum 2 K below present |
+| 9 | O₂ < 0.1 early, peak > 1.6, > 1.1 after 251 Ma; CO₂ minimum ~4.0 |
+| 12 | δ³⁴S amplitude ~9‰ |
+
+**Cases.** Run 1 is scored under the defaults and under each single
+alternative reading: R1(b), R3(a), (a′), (c) and (d), R4(b), R5(b), R7(b),
+R8(b), R9(b), R10(b), R12(b) and R13(b). The ten nulls and controls are scored
+against run 1's targets. Each variant run is scored under the defaults and
+under R1(b), with R14(b) also for runs 2 and 2+3, R15(b) for run 11 and R16(b)
+for runs 4 and 5.
+
+**Deferred.** Fig. 4, the pCO₂ panel, is a raster scan and is not part of
+this freeze. The printed pCO₂ values are. Fig. 4 will be frozen before it is
+scored.
+
+### Later checks
+
 - **Upstream checks of the forcings (CP-R16).** U descends from the
   strontium curve through GEOCARB II's eq. (16) and its basalt-exchange ratio
   (eqs 14–15), as Codex reads GEOCARB II; the check will confirm this first. A direct overlay of COPSE's U on McArthur et al.'s Fig. 1 checks
@@ -1360,7 +1447,6 @@ solar override, and the new readings R14–R16.
 ### What stays open
 
 - Why the published run 3 survives (above).
-- The figure extractions for Figs 3–9 and the freeze.
-- The scores: Tier 1 against the printed numbers and the figures, then the
-  archive, then the Tier 3 code-informed readings.
-- The upstream checks of U and D.
+- The Tier 1 scores under the freeze; then the archive; then the Tier 3
+  code-informed readings.
+- Fig. 4, and the upstream checks of U and D.
