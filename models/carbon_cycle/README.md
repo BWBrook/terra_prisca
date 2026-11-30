@@ -1632,6 +1632,50 @@ minimum. P. 420 calls the fall "an order of magnitude" (CP-R42).
   against it, or printed while tracing. The trace was checked against the scan
   (overlays kept outside the repository), the legend and the blind trace only.
 
+### Fig. 4 results
+
+Scored on the Fig. 4 freeze (`7254bb1`, board message 4113), with no change to
+the rules: [`copse2004_scores/fig4_scores.csv`](copse2004_scores/fig4_scores.csv)
+and [`fig4_printed.csv`](copse2004_scores/fig4_printed.csv).
+
+**All three runs are within drawing precision under the reconstruction
+default.** RMS residuals on the primary support (precision 13.47 ppmv; within
+means at most 26.9):
+
+| Curve | Points | R1(b), the default | R1(a), the product |
+|---|---|---|---|
+| run 1 | 404 | 10.4 ppmv (0.037 PAL), mean −5.1 | 13.1 ppmv (0.047 PAL), mean +1.8 |
+| run 7 | 157 | 9.1 ppmv (0.032 PAL), mean −3.5 | 6.4 ppmv (0.023 PAL), mean +1.2 |
+| run 9 | 296 | 13.6 ppmv (0.049 PAL), mean −4.5 | 15.8 ppmv (0.056 PAL), mean −0.9 |
+
+- **Steep points.** On the steep points scored apart, the RMS is 9.8, 8.3 and
+  11.9 ppmv under R1(b), and 8.2, 10.5 and 11.5 ppmv under R1(a). The largest
+  single residual, 44 ppmv, is at the left frame (549 Ma), for runs 1 and 9
+  alike.
+- **The anoxia laws.** Fig. 4 does not separate them: both are within
+  precision, R1(b) slightly closer on runs 1 and 9 and R1(a) on run 7. The
+  nutrients of Fig. 6A are what separate them.
+- **R7.** Fig. 4 separates R7's readings independently of Fig. 7B, from which
+  R7(a)'s ramps were read: R7(b), the step over the Carboniferous–Permian,
+  misses by 42.4 ppmv.
+- **R3.** Its five forms spread from 10.4 (b, the default) and 10.7 (a′)
+  through 15.0 (d) and 16.2 (c) to 19.9 ppmv (a), all within. R3(a) carries a
+  +14 ppmv mean residual, and its steep points fall beyond (27.9 ppmv).
+- **Other readings.** R4(b) (8.2) and R13(b) (8.8) are slightly closer than
+  the default, and R5(b) and R12(b) slightly further (both 11.4). These
+  differences are smaller than the precision.
+- **The nulls.** Every null misses, from 111 ppmv (CP_land held at 1) to
+  2,811 ppmv (every forcing held at present).
+- **Printed values.** Under R1(b) the model agrees with all six printed pCO₂
+  values over the whole window (1.7: 3.028 PAL, against 3.057 under R1(a),
+  which differs). On the figure's own ages the model and the figure agree
+  together on 1.6, 1.8, 1.9 and 7.4. They differ together on 9.4, whose trough
+  lies between run 9's dashes: there the model reads 4.063 PAL and the figure
+  4.125. On 1.7 the model agrees and the figure does not: 3.029 against 3.051 PAL.
+- **The fall.** The early Paleozoic maximum over the Permo-Carboniferous
+  minimum is 5.66 on the figure, and 5.71 (R1(b)) and 5.65 (R1(a)) in the
+  model on the same ages.
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the

@@ -1,0 +1,57 @@
+case,check,curve,quote,page,interval,figure_support,n_points,figure,figure_status,figure_at_Ma,model_same_ages,model_same_ages_status,model_window,model_window_status
+figure,1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,,,,
+figure,1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,,,,
+figure,1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,,,,
+figure,1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,,,,
+figure,7.4,run 7,lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL,421,"[2.65, 2.75)",incomplete,86,2.705,agrees,303.6 to 303.2,,,,
+figure,9.4,run 9,minimum Permo-Carboniferous pCO2 ~4.0 PAL,421,"[3.95, 4.05)",incomplete,94,4.125,differs,307.0 to 305.3,,,,
+run 1 R1(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.3,agrees,15.35 to 17.29,agrees
+run 1 R1(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.029,agrees,3.028,agrees
+run 1 R1(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.498 to 4.157,agrees,1.129 to 4.683,agrees
+run 1 R1(b),drop,run 1,an order of magnitude drop,420,,,,5.66,,,5.71,,5.71,
+run 7 R1(b),7.4,run 7,lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL,421,"[2.65, 2.75)",incomplete,86,2.705,agrees,303.6 to 303.2,2.696,agrees,2.695,agrees
+run 9 R1(b),9.4,run 9,minimum Permo-Carboniferous pCO2 ~4.0 PAL,421,"[3.95, 4.05)",incomplete,94,4.125,differs,307.0 to 305.3,4.063,differs,4.038,agrees
+run 1 R1(b) R3(a),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.47 to 17.43,agrees,15.47 to 17.42,agrees
+run 1 R1(b) R3(a),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.053,differs,3.053,differs
+run 1 R1(b) R3(a),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R3(a),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.521 to 4.197,agrees,1.138 to 4.725,agrees
+run 1 R1(b) R3(a'),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.41 to 17.37,agrees,15.41 to 17.36,agrees
+run 1 R1(b) R3(a'),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.034,agrees,3.033,agrees
+run 1 R1(b) R3(a'),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R3(a'),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.502 to 4.168,agrees,1.13 to 4.697,agrees
+run 1 R1(b) R3(c),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.44 to 17.37,agrees,15.44 to 17.37,agrees
+run 1 R1(b) R3(c),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.065,differs,3.065,differs
+run 1 R1(b) R3(c),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R3(c),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.524 to 4.191,agrees,1.128 to 4.669,agrees
+run 1 R1(b) R3(d),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.43 to 17.37,agrees,15.43 to 17.36,agrees
+run 1 R1(b) R3(d),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.063,differs,3.063,differs
+run 1 R1(b) R3(d),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R3(d),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.523 to 4.189,agrees,1.128 to 4.669,agrees
+run 1 R1(b) R4(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.3,agrees,15.35 to 17.29,agrees
+run 1 R1(b) R4(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.029,agrees,3.028,agrees
+run 1 R1(b) R4(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R4(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.498 to 4.157,agrees,1.129 to 4.683,agrees
+run 1 R1(b) R5(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.32,agrees,15.35 to 17.31,agrees
+run 1 R1(b) R5(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.028,agrees,3.028,agrees
+run 1 R1(b) R5(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,305.3 to 301.1 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R5(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.501 to 4.151,agrees,1.12 to 4.679,agrees
+run 1 R1(b) R7(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.3,agrees,15.35 to 17.29,agrees
+run 1 R1(b) R7(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.067,differs,3.067,differs
+run 1 R1(b) R7(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.2 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R7(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.618 to 4.583,agrees,1.135 to 4.721,agrees
+run 1 R1(b) R12(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.3,agrees,15.35 to 17.29,agrees
+run 1 R1(b) R12(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.016,agrees,3.015,agrees
+run 1 R1(b) R12(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R12(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.486 to 4.146,agrees,1.129 to 4.672,agrees
+run 1 R1(b) R13(b),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.38 to 17.33,agrees,15.38 to 17.32,agrees
+run 1 R1(b) R13(b),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.044,agrees,3.043,agrees
+run 1 R1(b) R13(b),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.6 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(b) R13(b),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.512 to 4.178,agrees,1.135 to 4.704,agrees
+run 1 R1(a),1.6,run 1,pCO2 ~14 to 18 PAL in the Early Paleozoic,420,"[13.5, 18.5)",complete,248,15.36 to 17.27,agrees,,15.35 to 17.28,agrees,15.35 to 17.28,agrees
+run 1 R1(a),1.7,run 1,a Permo-Carboniferous minimum of ~3.0 PAL,420,"[2.95, 3.05)",incomplete,188,3.051,differs,305.3 to 300.2,3.057,differs,3.057,differs
+run 1 R1(a),1.8,run 1,[minimum] at ~300 Ma,420,"[250, 350)",incomplete,188,305.3 to 300.2 Ma,agrees,,304.9 to 300.2 Ma,agrees,305.0 to 301.0 Ma,agrees
+run 1 R1(a),1.9,run 1,From then on pCO2 is regulated in the range 1 to 5 PAL,420,"[0.5, 5.5)",incomplete,180,2.509 to 4.183,agrees,,2.553 to 4.179,agrees,1.129 to 4.696,agrees
+run 1 R1(a),drop,run 1,an order of magnitude drop,420,,,,5.66,,,5.65,,5.65,
+run 7 R1(a),7.4,run 7,lowering the Permo-Carboniferous minimum to pCO2 ~2.7 PAL,421,"[2.65, 2.75)",incomplete,86,2.705,agrees,303.6 to 303.2,2.716,agrees,2.715,agrees
+run 9 R1(a),9.4,run 9,minimum Permo-Carboniferous pCO2 ~4.0 PAL,421,"[3.95, 4.05)",incomplete,94,4.125,differs,307.0 to 305.3,4.07,differs,4.044,agrees
