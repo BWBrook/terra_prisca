@@ -1409,8 +1409,8 @@ under R1(b), with R14(b) also for runs 2 and 2+3, R15(b) for run 11 and R16(b)
 for runs 4 and 5.
 
 **Deferred.** Fig. 4, the pCO₂ panel, is a raster scan and is not part of
-this freeze. The printed pCO₂ values are. Fig. 4 will be frozen before it is
-scored.
+this freeze. The printed pCO₂ values are. Fig. 4 was traced and frozen on its
+own; see below.
 
 ### Tier 1 results
 
@@ -1519,6 +1519,118 @@ minimum (3.057 against "~3.0"), and run 2 misses both its values.
   RMS); the other nulls are 16 to 350 times worse on sulfate. The fit comes
   from the forcings and the model together, not from the curves' general
   shapes.
+
+### Fig. 4, traced and frozen
+
+Fig. 4 (p. 420) is the paper's one raster figure: a 300-ppi greyscale scan of
+the pCO₂ of runs 1, 7 and 9 among proxies and Berner's GEOCARB curve.
+[`copse2004_raster.py`](../../src/terra_prisca/carbon_cycle/copse2004_raster.py)
+traces it from the PDF's own image stream (SHA-256 `cc1a396a…`), and
+[`copse2004_fig4.py`](../../src/terra_prisca/carbon_cycle/copse2004_fig4.py)
+holds the comparison rules. The trace and the rules were committed before any
+model pCO₂ series was set beside the trace; the commit's hash is on board
+thread 201.
+
+**The trace**
+([`digitised/copse2004_fig4.csv`](digitised/copse2004_fig4.csv), with its
+calibration record):
+- **Axes.** The frame is a box. Its seven value ticks and six age ticks point
+  outward and fit linearly with residuals of at most 0.45 px. The left frame
+  falls at 550.0 Ma and the right one at the present.
+- **Thick strokes.** The legend draws runs 1, 7 and 9 5–6 px thick and Ekart's
+  curve 3 px; Berner's dots, the error bars and the open markers are thinner
+  still. Opening the ink mask (density ≥ 128) with a 5-px disk keeps the thick
+  strokes and the filled markers. A zone around each marker, and around strokes
+  piled on one another, is obscured.
+- **Run 1**, the solid curve, is the one thick stroke in every column; a
+  Viterbi path follows it. Of its 1,287 columns, 569 are clean, 26 crossed by
+  a thin line, 76 merged with another COPSE curve, 271 obscured, and 345
+  ambiguous: they lie in stretches between merges too short to rule out a
+  dash. The clean stretches are 549–441, 437–419, 339–253 (with short
+  breaks) and 226–190 Ma. The fall from 440 to 340 Ma and the last 190 Myr,
+  where the three runs lie on one another among the proxies, are not read.
+- **Runs 7 and 9** are dashed. The 17 dashes that touch nothing else are
+  assigned by their side of run 1: 11 to run 9 (550–171 Ma) and 6 to run 7
+  (328–47 Ma). Their lengths match the legend's 37 and 29 px, except one
+  37.8-px dash below run 1 at 322 Ma, which the blind trace also reads as
+  run 7. Dots and fragments are not read.
+- **Steep points**, where the value changes by more than 1 px per px of age,
+  are scored apart. There an age error of half a point moves the value by more
+  than half a point. They are 165 of run 1's 569 points, 9 of run 7's 166 and
+  61 of run 9's 357.
+
+**Reading precision.**
+- **A blind second trace.** Codex (GPT-6.2 sol, through the delegate
+  wrapper) traced the figure from the PDF alone, every 5 Ma, with no access to
+  this trace or any model output:
+  [`codex_copse2004_fig4.json`](digitised/codex_copse2004_fig4.json), with
+  its prompt beside it. On the primary support the two agree:
+  - run 1: −0.7 ± 3.6 ppmv (RMS 3.7 ppmv over 35 ages);
+  - run 7: RMS 2.8 ppmv (11 ages);
+  - run 9: RMS 6.4 ppmv (24 ages; the largest difference is 28 ppmv, at a dash end).
+
+  Its tick fits match mine to 0.03 px. Where I marked run 1 ambiguous at
+  160–150 Ma, the blind trace reads it 58–73 ppmv higher: my path had run along
+  a run-7 dash there, and the ambiguity rule had excluded it.
+- **Threshold.** At density thresholds of 160 and 96 the points move by
+  1.6–1.75 ppmv RMS. At 96, a thickened thin line is taken for a run-7 dash,
+  so the threshold is held at 128.
+- Both are well inside half a point of the axis, 13.47 ppmv (0.048 PAL). That
+  is the precision the Tier 1 rule gives a panel drawn once.
+
+**The rules.**
+- **Residuals.** Each traced point is compared with the model's pCO₂,
+  280 ppmv × A (the caption's PAL), joined linearly between whole Ma.
+  Residuals are model minus figure.
+- **Supports.** The primary support is run 1's clean points and the dash
+  points of runs 7 and 9, steep ones excluded. Steep points are scored apart.
+- **Verdict.** A curve is within drawing precision when its RMS residual is at
+  most twice 13.47 ppmv. A run that stops is scored only before it stopped.
+- **Cases**, 25 in all:
+  - on the reconstruction default, R1(b): runs 1, 7 and 9;
+  - run 1 under each other single reading that can move pCO₂: R3(a), (a′),
+    (c) and (d), R4(b), R5(b), R7(b), R12(b) and R13(b);
+  - the ten nulls, against run 1's targets;
+  - under R1(a), the printed product: runs 1, 7 and 9.
+
+  R8 and R10 act only on the isotopes, and R9(b) acts in no run, so they are
+  not cases.
+- **Printed values** (supplementary, because the Tier 1 checks of the model
+  stand as scored). The six printed pCO₂ checks are taken from the figure on
+  its scored points alone, never across a gap.
+  - The support is complete when points lie within 1 Myr of both ends of the
+    window and no gap inside it exceeds 5 Myr.
+  - An extremum's age is the span of point ages within 1 px of the extremum
+    (CP-R25), and it agrees when the span overlaps the interval.
+  - Inequalities are strict (CP-R35).
+  - The model's statistic on the same ages stands beside the figure's, and
+    the model's own over the whole window beside both (CP-R27).
+
+**The figure against its printed values**, from the trace alone:
+
+| Check | Printed (p. 420–421) | Figure | Support | Figure verdict |
+|---|---|---|---|---|
+| 1.6 | pCO₂ ~14 to 18 PAL in the Early Paleozoic | 15.36 to 17.27 PAL | complete | agrees |
+| 1.7 | a Permo-Carboniferous minimum of ~3.0 PAL | 3.051 PAL, at 305–300 Ma | incomplete (the foot of the fall is not read) | differs, by 0.001 PAL (0.3 ppmv) |
+| 1.8 | that minimum at ~300 Ma | 305–300 Ma | incomplete | agrees |
+| 1.9 | 1 to 5 PAL from 300 Ma | 2.51 to 4.18 PAL over 299–190 Ma | incomplete (nothing after 190 Ma) | agrees |
+| 7.4 | run 7's minimum ~2.7 PAL | 2.705 PAL, at 303.6–303.2 Ma | incomplete | agrees |
+| 9.4 | run 9's minimum ~4.0 PAL | 4.125 PAL, at 307–305 Ma | incomplete: its trough falls between dashes (the blind trace reads 4.09 PAL at 300 Ma) | differs, by 0.075 PAL |
+
+The figure's early Paleozoic maximum is 5.66 times its Permo-Carboniferous
+minimum. P. 420 calls the fall "an order of magnitude" (CP-R42).
+
+**Seen before this freeze.**
+- **Model pCO₂ statistics.** The Tier 1 printed checks 1.6–1.9, 7.4 and 9.4
+  for all 53 frozen cases are in `printed_scores.csv`: run 1's early range,
+  its Permo-Carboniferous minimum and that minimum's age, its later range, and
+  the minima of runs 7 and 9, under both R1 readings.
+- **Codex's figures.** CP-R35 and CP-R42 quote run 1's 303-Ma trough and
+  17.29/3.028 under R1(b).
+- **While debugging.** CO₂ at 550 and 300 Ma.
+- **Not done.** No model pCO₂ series was compared with the trace, plotted
+  against it, or printed while tracing. The trace was checked against the scan
+  (overlays kept outside the repository), the legend and the blind trace only.
 
 ### Later checks
 
