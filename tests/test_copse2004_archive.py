@@ -94,3 +94,12 @@ def test_shape_and_level_are_graded_apart():
     assert grades(1, 50, 1, 1, 1) == [ok, bad]          # a shifted d13C: right shape, wrong level
     assert grades(3, 1, 1, 1, 1) == ["unresolved", ok]
     assert grades(1, 1, 1, 9, 4.5) == [bad, bad]
+
+
+def test_diagnostics_run_on_a_stub(baseline):
+    # after the scores: a run against itself has no d13C offset beyond the archive's rounding
+    cols, _ = arc.parse(stub(baseline))
+    rows = arc.diagnostics(cols, run=lambda r: baseline)
+    offsets = [r["value"] for r in rows if r["item"] == "d13C offset"]
+    assert len(offsets) == 2 * len(arc.D13C_WINDOWS) and max(abs(v) for v in offsets) <= 0.0005
+    assert {r["item"] for r in rows} == {"d13C offset", "check 1.15", "check 1.7"}

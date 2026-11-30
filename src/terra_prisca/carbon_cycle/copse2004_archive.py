@@ -277,6 +277,34 @@ def score(path: Path = ARCHIVE) -> dict[str, list[dict]]:
             "archive_printed.csv": printed, "archive_agreement.csv": agreement(cols, decimals, figs)}
 
 
+# --- after the Tier 2 scores: diagnostics, reported apart from the frozen outputs ---
+
+D13C_WINDOWS = ((600.0, 599.0), (598.0, 591.0), (590.0, 551.0), (550.0, 0.0))
+
+
+def diagnostics(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
+    """Where the reconstruction's d13C offset from the archive forms, and the archive's own extrema behind
+    checks 1.7 and 1.15. Statistics only."""
+    age = cols["time_My_"]
+    rows = []
+    for name, reading in (("run 1", m.FAITHFUL), ("run 1 R4(b)", cases()["run 1 R4(b)"])):
+        d = in_archive_units(run(reading), "d13C") - cols["d13C"]
+        for window in D13C_WINDOWS:
+            sel = _window(age, window)
+            rows.append({"item": "d13C offset", "quantity": f"mean of reconstruction minus archive, "
+                         f"{window[0]:.0f}-{window[1]:.0f} Ma", "case": name, "value": float(d[sel].mean()),
+                         "unit": "permil"})
+    v = cols["d34S"]
+    tied = age[v == v.min()]
+    rows.append({"item": "check 1.15", "quantity": "archive d34S minimum, and the ages tied at it", "case": "archive",
+                 "value": float(v.min()), "unit": "permil", "note": f"{tied.max():g} to {tied.min():g} Ma"})
+    w = _window(age, fid.PERMO_CARBONIFEROUS)
+    k = int(np.argmin(cols["CO2"][w]))
+    rows.append({"item": "check 1.7", "quantity": "archive pCO2 minimum, 359.2-251.0 Ma", "case": "archive",
+                 "value": float(cols["CO2"][w][k]), "unit": "PAL", "note": f"at {age[w][k]:g} Ma"})
+    return rows
+
+
 def write(tables: dict[str, list[dict]], out_dir: Path = OUT_DIR) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, rows in tables.items():
@@ -290,4 +318,5 @@ def write(tables: dict[str, list[dict]], out_dir: Path = OUT_DIR) -> None:
 
 if __name__ == "__main__":
     write(score())
+    write({"archive_diagnostics.csv": diagnostics(read()[0])})
     print(f"wrote {OUT_DIR}/archive_*.csv")

@@ -1521,7 +1521,9 @@ change no frozen score.
   - **So the offset is not constant.** A shared isotope zero point could
     explain a common level, not these. Whether the archive is the published
     run will be tested on several quantities, not on a mean offset (Tier 2).
-    δ³⁴S shows no such offset.
+    δ³⁴S shows no such offset. Tier 2 found the archive, the published run,
+    at Fig. 8A's level: the offset is the reconstruction's, and it forms in
+    the spin-up (Tier 2 results).
 
 The quotient is the form of LW1 (eq. 2) and LW2 (Table 2), and the sign of
 COPSE's own Fig. 1A. It is also the form the paper's own curves need. Table 5
@@ -2023,6 +2025,121 @@ apart: agreement with the archive is not agreement with the paper.
    the archive's format. By the shape rule the reconstruction is inconsistent
    with the published run 1 (above).
 
+### Tier 2 results
+
+Scored on the freeze (`5f7cea1`, board message 4129), with no change to the
+rules: [`copse2004_scores/archive_identity.csv`](copse2004_scores/archive_identity.csv),
+`archive_printed.csv`, `archive_agreement.csv` and `archive_checks.csv`. The
+format checks pass: 601 rows from 600 to 0 Ma, A within 0.005 of CO₂, and Alk
+1 throughout.
+
+**Question 1: the archive is the published run 1, as far as the drawings can
+tell.** Both declared verdicts are *consistent*. As RMS over precision, the
+shape verdict rests on O₂ 0.79, δ¹³C 1.04 and δ³⁴S 0.18, and the level verdict
+on δ¹³C 1.09 and δ³⁴S 0.19. Every one of run 1's 17 curves is within drawing
+precision on every support, and so is Fig. 4.
+
+| Curve | Archive | Reconstruction, R1(b) (frozen scores) | Precision |
+|---|---|---|---|
+| O₂, Fig. 3A (PAL) | 0.0012 | 0.0031 | 0.0015 |
+| T, Fig. 5 (°C) | 0.0097 | 0.034 | 0.026 |
+| PO₄, Fig. 6A (µmol/kg) | 0.0016 | 0.0041 | 0.0061 |
+| NO₃, Fig. 6A (µmol/kg) | 0.027 | 0.060 | 0.098 |
+| SO₄, Fig. 6B (mmol/kg) | 0.014 | 0.029 | 0.098 |
+| Ca, Fig. 6C (mmol/kg) | 0.024 | 0.044 | 0.089 |
+| Organic burial, Fig. 7B, masked (10¹² mol/yr) | 0.0090 | 0.042 | 0.013 |
+| Marine burial, Fig. 7B | 0.0077 | 0.017 | 0.023 |
+| Land burial, Fig. 7B, masked | 0.0077 | 0.045 | 0.023 |
+| δ¹³C, Fig. 8A (‰) | 0.0058 | 0.28 | 0.0053 |
+| δ³⁴S, Fig. 9 (‰) | 0.020 | 0.043 | 0.11 |
+| pCO₂, Fig. 4 (ppmv) | 2.7 | 10.4 | 13.5 |
+
+- **The labelled ages are the drawn ones.** With every value moved one Myr
+  younger or older, the archive misses Fig. 3A's O₂ by 0.0080 and 0.0085 PAL
+  and Fig. 8A's δ¹³C by 0.047 and 0.045‰, both beyond precision. δ³⁴S, which
+  changes slowly, stays within.
+- **What the drawings are worth.** The published run lies 0.0012 PAL RMS from
+  Fig. 3A's vector curve and 2.7 ppmv from the Fig. 4 trace. That measures the
+  extraction directly: both are well inside the precisions used throughout.
+- **Printed values.** The archive's statistic matches the figure's on every
+  printed check, including the four the figure fails:
+  - **1.1:** mean O₂ 0.2272 PAL, against "~0.25";
+  - **1.2:** a maximum of 1.554, against "~1 to 1.5";
+  - **1.7:** the Permo-Carboniferous pCO₂ minimum, 3.054 PAL at 303 Ma,
+    against "~3.0";
+  - **1.15:** the δ³⁴S minimum, 10.77‰ at 301–300 Ma, against "in the Early
+    Permian", which begins at 299.0 Ma in GTS 2004.
+
+  These are differences between the paper's text and its own run, not
+  reading errors.
+
+  Two Tier 1 qualifications are now resolved:
+  - **1.7 (CP-R48).** The run's minimum is 3.054 PAL, so the trace's 3.051 was
+    right and the print's "~3.0" is loose. The reconstruction's 3.028 agrees
+    with the print but sits 0.026 PAL (7 ppmv) below the run.
+  - **1.15 (CP-R47).** The run's minimum falls at 301–300 Ma, and the
+    reconstruction's at 300 Ma matches it. What looked like a model-only miss
+    is a miss of the published run itself.
+
+**Question 2: the reconstruction against the archive.** Question 1 makes the
+archive the published run to the drawings' precision, so these numbers measure
+the reconstruction against that run at the archive's own precision, several
+times finer. Over the forward run (550–0 Ma), under the default:
+- **Indistinguishable in the drawings:**
+  - O₂, 0.0029 PAL RMS. Its largest difference is 0.014 PAL at 280 Ma, and
+    56% of the squared difference falls in the coal-ramp intervals.
+  - pCO₂, 0.031 PAL (8.6 ppmv), with its largest difference, 0.18 PAL, at
+    550 Ma.
+  - T, 0.032 °C; δ³⁴S, 0.037‰.
+  - PO₄, NO₃, sulfate, calcium and marine burial.
+- **Distinguishable:**
+  - δ¹³C, 0.274‰ RMS: a level offset of −0.272‰ and 0.030‰ of shape.
+  - Land burial, 0.050 against a bound of 0.045 × 10¹² mol/yr, 44% of it in
+    the coal ramps.
+- **Finer than any drawing.** The four crustal reservoirs agree to the
+  archive's rounding (RMS 0.0027–0.0030 at a resolution of 0.005). The
+  anoxic fraction agrees to 0.0017 RMS.
+
+The readings:
+- **R1.** Under R1(a) the anoxic fraction misses by 0.108 RMS, phosphate by
+  0.040 and O₂ by 0.019 PAL. The published run used the quotient, R1(b), to
+  the archive's precision.
+- **R4, the spin-up Sun. An archive-informed reading is proposed, not adopted.**
+  - **The spin-up.** Over 600–551 Ma the default misses the archive's pCO₂ by
+    0.62 PAL RMS and its T by 0.35 °C. R4(b), the Sun evolving from 600 Ma,
+    misses by 0.062 PAL and 0.047 °C, and starts at 4.97 °C against the
+    archive's 4.76 °C.
+  - **The forward run.** Over 550–0 Ma, R4(b) is also closer on pCO₂ (0.027),
+    sulfate, calcium and δ³⁴S (0.026‰), and at most 0.0003 further on any
+    other column.
+  - **Fig. 4.** It accounts for most of Fig. 4's start residual: it raises the
+    model 33 ppmv at 550 Ma.
+- **R5(b)**, forcings linear within each Myr, is mixed. It is closer on land
+  burial (0.031, within the bound) and on δ¹³C's shape (0.020‰), but further
+  on T (0.055 °C, distinguishable), pCO₂, PO₄, NO₃ and marine burial. The archive does
+  not favour it overall.
+- **R7.** R7(b) is far from the archive on every column (O₂ 0.096 PAL).
+  R7(a)'s inferred ramps are close but not exact: 56% of the remaining O₂
+  difference, and 44% of land burial's, falls in the ramp intervals.
+- **The others.**
+  - **R3.** Its forms differ by at most 0.005 °C in T. R3(b), the default, is
+    closest on pCO₂: 0.031 PAL, against 0.036–0.067 for the others.
+  - **R12(b)** is closer on T (0.028 °C) and further on pCO₂ (0.035 PAL).
+  - **R13(b)** is further on O₂ (0.0037 PAL) and T (0.045 °C).
+  - **R8(b)** misses the isotope levels by 0.93‰ (δ¹³C) and 1.09‰ (δ³⁴S), as
+    in Tier 1.
+- **δ¹³C's offset forms in the spin-up.** This is a diagnostic computed after
+  the scores, in `archive_diagnostics.csv`, as statistics only.
+  - **The mean difference** is +0.13‰ over 600–599 Ma and +0.05‰ over
+    598–591 Ma. It is then −0.27‰ over 590–551 Ma and over 550–0 Ma.
+  - **Under R4(b)** it is +0.02, −0.14, −0.25 and −0.27‰.
+  - **What it rules out.** The two runs start from the same δA (R8(a)), and
+    the offset forms within ten Myr under either spin-up Sun, then holds. No
+    declared reading removes it. The published run carries no such offset
+    against Fig. 8A, so it is the reconstruction's.
+  - **Where to look next.** How the isotope inventories evolve over the first
+    few Myr is a question for the later code (Tier 3).
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the
@@ -2061,7 +2178,11 @@ solar override, and the new readings R14–R16.
 - Why the published run 3 survives.
 - Why the Friend runs miss in level though their response to temperature is
   recovered.
-- Where δ¹³C's mean offset, and its excess at the coal ramps, come from.
+- Where δ¹³C's offset comes from. The published run carries none against
+  Fig. 8A; in the reconstruction it forms within ten Myr of the start, then
+  holds (Tier 2). Its excess at the coal ramps follows R7's inferred dates.
+- Whether R4(b), the Sun evolving through the spin-up, becomes the default:
+  archive-informed, and proposed.
 - How the original code assigned run 10's aragonite switches.
-- The archive (Tier 2), then the Tier 3 code-informed readings.
+- The Tier 3 code-informed readings.
 - The upstream checks of U and D.

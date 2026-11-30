@@ -1,0 +1,11 @@
+item,quantity,case,value,unit,note
+d13C offset,"mean of reconstruction minus archive, 600-599 Ma",run 1,0.127141,permil,
+d13C offset,"mean of reconstruction minus archive, 598-591 Ma",run 1,0.0457589,permil,
+d13C offset,"mean of reconstruction minus archive, 590-551 Ma",run 1,-0.273718,permil,
+d13C offset,"mean of reconstruction minus archive, 550-0 Ma",run 1,-0.271913,permil,
+d13C offset,"mean of reconstruction minus archive, 600-599 Ma",run 1 R4(b),0.0177675,permil,
+d13C offset,"mean of reconstruction minus archive, 598-591 Ma",run 1 R4(b),-0.135313,permil,
+d13C offset,"mean of reconstruction minus archive, 590-551 Ma",run 1 R4(b),-0.248625,permil,
+d13C offset,"mean of reconstruction minus archive, 550-0 Ma",run 1 R4(b),-0.272117,permil,
+check 1.15,"archive d34S minimum, and the ages tied at it",archive,10.77,permil,301 to 300 Ma
+check 1.7,"archive pCO2 minimum, 359.2-251.0 Ma",archive,3.054,PAL,at 303 Ma
