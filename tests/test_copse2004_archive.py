@@ -102,4 +102,4 @@ def test_diagnostics_run_on_a_stub(baseline):
     rows = arc.diagnostics(cols, run=lambda r: baseline)
     offsets = [r["value"] for r in rows if r["item"] == "d13C offset"]
     assert len(offsets) == 2 * len(arc.D13C_WINDOWS) and max(abs(v) for v in offsets) <= 0.0005
-    assert {r["item"] for r in rows} == {"d13C offset", "check 1.15", "check 1.7"}
+    assert {r["item"] for r in rows} == {"d13C offset", "check 1.15", "check 1.7", "Tier 3 seeds"}

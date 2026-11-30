@@ -338,3 +338,43 @@ CP-R56,"fig7b marine: RMS residual, frozen Tier 1 rule","run 1, the default sinc
 CP-R56,"fig7b land: RMS residual, frozen Tier 1 rule (masked)","run 1, the default since CP-R56 (R1(b), R4(b))",0.0451831,Corg_land,within drawing precision
 CP-R56,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.275512,d13C,beyond drawing precision
 CP-R56,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, the default since CP-R56 (R1(b), R4(b))",0.0371311,d34S,within drawing precision
+Tier 3,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(a)",0.275512,permil,beyond drawing precision
+Tier 3,fig8a run 1: RMS with the mean removed,"run 1, today's defaults, R8(a)",0.0313971,permil,
+Tier 3,fig8a run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(a)",0.877491,,
+Tier 3,fig8a run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(a)",0.0114587,permil,
+Tier 3,"fig8b run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(a)",0.274439,permil,beyond drawing precision
+Tier 3,fig8b run 1: RMS with the mean removed,"run 1, today's defaults, R8(a)",0.0330081,permil,
+Tier 3,fig8b run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(a)",0.886797,,
+Tier 3,fig8b run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(a)",0.0115776,permil,
+Tier 3,"fig8c run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(a)",0.274392,permil,beyond drawing precision
+Tier 3,fig8c run 1: RMS with the mean removed,"run 1, today's defaults, R8(a)",0.0321054,permil,
+Tier 3,fig8c run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(a)",0.883832,,
+Tier 3,fig8c run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(a)",0.0114162,permil,
+Tier 3,"fig8d run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(a)",0.275747,permil,beyond drawing precision
+Tier 3,fig8d run 1: RMS with the mean removed,"run 1, today's defaults, R8(a)",0.0303717,permil,
+Tier 3,fig8d run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(a)",0.859175,,
+Tier 3,fig8d run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(a)",0.01186,permil,
+Tier 3,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(a)",0.0371311,permil,within drawing precision
+Tier 3,fig9 run 1: RMS with the mean removed,"run 1, today's defaults, R8(a)",0.0356638,permil,
+Tier 3,fig9 run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(a)",0.453797,,
+Tier 3,fig9 run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(a)",0.0276024,permil,
+Tier 3,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(c)",0.0299026,permil,beyond drawing precision
+Tier 3,fig8a run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0298672,permil,
+Tier 3,fig8a run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.915378,,
+Tier 3,fig8a run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.00905935,permil,
+Tier 3,"fig8b run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(c)",0.0315675,permil,beyond drawing precision
+Tier 3,fig8b run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0315659,permil,
+Tier 3,fig8b run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.927368,,
+Tier 3,fig8b run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.00886853,permil,
+Tier 3,"fig8c run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(c)",0.0307754,permil,beyond drawing precision
+Tier 3,fig8c run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0307747,permil,
+Tier 3,fig8c run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.92149,,
+Tier 3,fig8c run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.00899612,permil,
+Tier 3,"fig8d run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(c)",0.0289938,permil,beyond drawing precision
+Tier 3,fig8d run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0289306,permil,
+Tier 3,fig8d run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.904714,,
+Tier 3,fig8d run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.00929288,permil,
+Tier 3,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, today's defaults, R8(c)",0.0371311,permil,within drawing precision
+Tier 3,fig9 run 1: RMS with the mean removed,"run 1, today's defaults, R8(c)",0.0356638,permil,
+Tier 3,fig9 run 1: share of the centred squared error in the coal ramps,"run 1, today's defaults, R8(c)",0.453797,,
+Tier 3,fig9 run 1: centred RMS outside the coal ramps,"run 1, today's defaults, R8(c)",0.0276024,permil,

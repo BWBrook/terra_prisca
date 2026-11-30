@@ -626,13 +626,35 @@ def new_default(figs: dict) -> list[dict]:
     return out
 
 
+def tier3_seeds(figs: dict) -> list[dict]:
+    """Tier 3, prediction 1 (CP-R62): R8(c), the 5_14 seeds both later codes use, against the drawings on the
+    frozen Tier 1 rule, beside R8(a); run 1 under today's defaults."""
+    prec = fid.drawing_precision(figs)
+    out = []
+    for lab, r in (("R8(a)", m.RUNS["1"]), ("R8(c)", replace(m.RUNS["1"], isotopes="code"))):
+        o = run(r)
+        case = f"run 1, today's defaults, {lab}"
+        for panel in ("fig8a", "fig8b", "fig8c", "fig8d", "fig9"):
+            q = "d34S" if panel == "fig9" else "d13C"
+            s = fid.figure_score(o, r, panel, "run 1", q, figs[(panel, "run 1")], arc.precision(figs, prec, panel, q))
+            a, e = residuals(o, panel, "run 1", q, figs)
+            c, ramp = e - e.mean(), in_ramps(a)
+            out += [row("Tier 3", f"{panel} run 1: RMS residual, frozen Tier 1 rule", case, s["rms"], "permil",
+                        s["status"]),
+                    row("Tier 3", f"{panel} run 1: RMS with the mean removed", case, rms(c), "permil"),
+                    row("Tier 3", f"{panel} run 1: share of the centred squared error in the coal ramps", case,
+                        float((c[ramp] ** 2).sum() / (c ** 2).sum())),
+                    row("Tier 3", f"{panel} run 1: centred RMS outside the coal ramps", case, rms(c[~ramp]), "permil")]
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
     scores = frozen_scores()
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
-            + fig4_review(figs) + new_default(figs))
+            + fig4_review(figs) + new_default(figs) + tier3_seeds(figs))
 
 
 def write(path: Path = OUT) -> Path:

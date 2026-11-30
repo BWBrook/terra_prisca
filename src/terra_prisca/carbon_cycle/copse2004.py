@@ -99,7 +99,9 @@ class Reading:
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).
     # (a) ramps read from Fig. 7B's land burial; (b) a step over GTS 2004's Carboniferous-Permian.
     cpland_ages: tuple[float, float, float, float] = (355.0, 345.0, 290.0, 280.0)
-    isotopes: str = "steady"        # R8: (a) "steady", the baseline's construction, used by every run; (b) "sources"
+    # R8: (a) "steady", the baseline's construction, used by every run; (b) "sources"; (c) "code", the seeds both
+    # later implementations take "from COPSE 5_14 code" (Tier 3: PALEOcopse.jl 4d9b7a6, Daines COPSE 7cd08f4)
+    isotopes: str = "steady"
     # R9: (a) "printed" squared at any sign; (b) "cutoff", the square switched off in nitrate surplus
     # (LW1 Table 1, F1: fixation only while NO3/16 < PO4)
     nfix: str = "printed"
@@ -131,7 +133,7 @@ class Reading:
     def __post_init__(self):
         allowed = {"anox": ("printed", "quotient"), "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse"),
                    "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
-                   "isotopes": ("steady", "sources"), "nfix": ("printed", "cutoff"),
+                   "isotopes": ("steady", "sources", "code"), "nfix": ("printed", "cutoff"),
                    "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled"),
                    "cp_law": ("lw2000", "printed"), "o2_ppm": ("linear", "mixing"),
                    "vegetation": ("oct", "friend")}
@@ -317,6 +319,8 @@ def present_isotopes(r: Reading = FAITHFUL) -> dict[str, float]:
     dA, dS = 0.0, 20.0
     if r.isotopes == "sources":
         return {"A": dA, "C": 1.5, "G": -23.5, "S": dS, "GYP": 18.5, "PYR": -15.7}
+    if r.isotopes == "code":
+        return {"A": dA, "C": 1.0, "G": -26.0, "S": dS, "GYP": dS, "PYR": -15.0}
     Tk = T0_C + 273.15
     eq = 9483.0 / Tk - 23.89
     d_mccb = dA + PHI * eq + 15.10 - 4232.0 / Tk

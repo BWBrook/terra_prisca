@@ -9,3 +9,9 @@ d13C offset,"mean of reconstruction minus archive, 590-551 Ma",run 1 R4(b),-0.24
 d13C offset,"mean of reconstruction minus archive, 550-0 Ma",run 1 R4(b),-0.272117,permil,
 check 1.15,"archive d34S minimum, and the ages tied at it",archive,10.77,permil,301 to 300 Ma
 check 1.7,"archive pCO2 minimum, 359.2-251.0 Ma",archive,3.054,PAL,at 303 Ma
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: mean",run 1 R4(b),-0.272117,permil,
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: RMS",run 1 R4(b),0.273727,permil,
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: RMS outside the coal ramps",run 1 R4(b),0.273832,permil,
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: mean",run 1 R4(b) R8(c),0.000169476,permil,
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: RMS",run 1 R4(b) R8(c),0.0280696,permil,
+Tier 3 seeds,"d13C, reconstruction minus archive, 550-0 Ma: RMS outside the coal ramps",run 1 R4(b) R8(c),0.00844931,permil,

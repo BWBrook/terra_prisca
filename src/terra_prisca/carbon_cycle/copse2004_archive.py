@@ -303,6 +303,18 @@ def diagnostics(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
     k = int(np.argmin(cols["CO2"][w]))
     rows.append({"item": "check 1.7", "quantity": "archive pCO2 minimum, 359.2-251.0 Ma", "case": "archive",
                  "value": float(cols["CO2"][w][k]), "unit": "PAL", "note": f"at {age[w][k]:g} Ma"})
+    # Tier 3, prediction 1 (CP-R62): the 5_14 seeds of both later codes, R8(c), under today's defaults
+    fwd = _window(age, FORWARD)
+    ramps = np.zeros(len(age), bool)
+    for old, young in fid.R7_MASK:
+        ramps |= _window(age, (old, young))
+    for name, reading in (("run 1 R4(b)", cases()["run 1 R4(b)"]),
+                          ("run 1 R4(b) R8(c)", replace(cases()["run 1 R4(b)"], isotopes="code"))):
+        d = in_archive_units(run(reading), "d13C") - cols["d13C"]
+        for q, v in (("mean", d[fwd].mean()), ("RMS", np.sqrt(np.mean(d[fwd] ** 2))),
+                     ("RMS outside the coal ramps", np.sqrt(np.mean(d[fwd & ~ramps] ** 2)))):
+            rows.append({"item": "Tier 3 seeds", "quantity": f"d13C, reconstruction minus archive, 550-0 Ma: {q}",
+                         "case": name, "value": float(v), "unit": "permil"})
     return rows
 
 

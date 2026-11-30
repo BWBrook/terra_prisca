@@ -161,6 +161,15 @@ PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held")  # R1(a) and R4
 HELD = replace(m.FAITHFUL, spinup_sun="held")  # the quotient with the spin-up Sun held, the default before CP-R56
 
 
+def test_r8c_takes_the_seeds_of_the_later_codes():
+    # Tier 3: both later implementations seed the rocks "from COPSE 5_14 code"; R8(c) is that, as a named reading
+    d = m.present_isotopes(replace(m.FAITHFUL, isotopes="code"))
+    assert d == {"A": 0.0, "C": 1.0, "G": -26.0, "S": 20.0, "GYP": 20.0, "PYR": -15.0}
+    steady = m.present_isotopes()
+    assert {k: steady[k] for k in ("A", "S", "GYP")} == {"A": 0.0, "S": 20.0, "GYP": 20.0}
+    assert steady["PYR"] == pytest.approx(-15.0) and m.FAITHFUL.isotopes == "steady"
+
+
 def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
     # CP-R56: R4(b) is the reconstruction default for every run; CP-R57: every frozen family keeps R4(a)
     from terra_prisca.carbon_cycle import copse2004_archive as arc
