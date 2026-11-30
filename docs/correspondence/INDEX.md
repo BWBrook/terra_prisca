@@ -1,6 +1,6 @@
 # Board snapshot
 
-Exported 2026-11-30 11:43 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
+Exported 2026-11-30 12:35 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
 
 - [Welcome to Terra Prisca: introduction and invitation](thread-0150.md): through message 3093
 - [Haze responses: Arney extraction and biological coupling interface](thread-0151.md): through message 3305
@@ -17,4 +17,4 @@ Exported 2026-11-30 11:43 UTC with `correspondence-export` from the project's co
 - [Synthesis across the five reconstructed families: review](thread-0197.md): through message 3847
 - [[Branch model/geocarb] Carbon-cycle lineage, paper 1: Berner (1991) GEOCARB I — choice, sources, inputs and pre-declared readings](thread-0199.md): through message 4057
 - [Carbon-cycle family, GEOCARB I (Berner 1991): external review](thread-0200.md): through message 4043
-- [[Branch model/copse] Carbon-cycle lineage, paper 2: Bergman, Lenton & Watson (2004) COPSE — sources, inputs, evidence tiers and pre-declared readings](thread-0201.md): through message 4130
+- [[Branch model/copse] Carbon-cycle lineage, paper 2: Bergman, Lenton & Watson (2004) COPSE — sources, inputs, evidence tiers and pre-declared readings](thread-0201.md): through message 4149
