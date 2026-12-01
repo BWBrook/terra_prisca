@@ -1082,8 +1082,9 @@ frozen (`fe6b273`) and scored** (board thread 201, branch `model/copse`). The bu
 The scores are under "Tier 1 results". Later reviews moved several defaults
 from the paper alone to readings the archive or the later codes support, each
 named under Readings. The default now takes its forcings from the 5_14 table
-(R11(c)) and tapers organic carbon degassing at low oxygen (R17(b)). The frozen
-cases keep the readings they were scored with.
+(R11(c)), tapers organic carbon degassing at low oxygen (R17(b)) and takes its
+climate law from the later codes (R3(e)). The frozen cases keep the readings
+they were scored with.
 
 COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
 sulfur and an evolving land biota. It predicts δ¹³C and δ³⁴S, so the isotope
@@ -1239,7 +1240,7 @@ R14–R16 answer the review.
 |---|---|---|
 | R1, the anoxic fraction | (b) 1 − k₁·o/newp′, the form of LW1's eq. (2) (pp. 228 and 231), LW2's Table 2 (p. 252) and COPSE's own Fig. 1A (p. 402), which draws newp → anox as a positive (solid) arrow and O → anox as a negative (dashed) one. A departure from print, adopted after the Tier 1 scores (CP-R24): only (b) reproduces the published runs, and the paper's nitrogen budget, evaluated on its own plotted curves, needs no anoxia from 300 to 200 Ma in runs 1 and 2, as (b) gives and (a) does not (Codex's check, 4092). | (a) 1 − k₁·o·newp′, as Table 5 prints, and as p. 412 says ("anti-correlated with both newp and atmospheric oxygen"): the literal reading, and the default at the Tier 1 freeze. Because the prose agrees with the print, the evidence identifies the calculation behind the figures, not a printing error. The two respond oppositely to production: at 1 PAL, half of today's production gives 0.57 under (a) and 0 under (b), and double production exchanges them. The frozen Tier 1 cases stay pinned to (a): there "run 1" is (a) and "run 1 R1(b)" is (b). |
 | R2, eqs (31)–(32) | division | a printing correction (above) |
-| R3, the amendment to 15.0 °C | (b) 280 ppm as a fraction of 1 atm (14.246 °C), then +0.754 K | (a) +0.76 K, 15.0 less the printed 14.24, as declared; on our CK92 it gives 14.953 °C today. (a′) the exact offset, +0.807 K. (c) S₀ raised. (d) the greenhouse term shifted. (e) The later codes' 0.194 K inside the CK92 update, with 280 ppm read as 280 × 1.013 × 10⁻⁶ bar: code-informed for the 0.194 K, inferred for the 1.013, which neither later code applies. It reproduces all 601 archived temperatures at the archive's CO₂ and both of p. 405's modern values (Tier 3; CP-R77, R81). A named reading, not yet the default. |
+| R3, the amendment to 15.0 °C | (e) the later codes' 0.194 K inside the CK92 update, with CO₂ at 280 × 1.013 × 10⁻⁶ bar per PAL. Both later codes add the 0.194 K. The 1.013 is an effective pressure scale inferred from the archive, which neither code applies (CP-R106). A departure adopted after Tier 3 (CP-R105): at the archive's CO₂ it reaches all 601 archived temperatures, and it gives both of p. 405's modern values, 14.24479 °C without the term and 14.99972 °C with it (printed, 14.24 and 15.0), so today is 0.00028 K short of 15.0 °C. | (b) 280 ppm as a fraction of 1 atm (14.246 °C), then +0.754 K: the default at every earlier freeze, where the frozen cases stay pinned to it (CP-R108). (a) +0.76 K, 15.0 less the printed 14.24, as declared; on our CK92 it gives 14.953 °C today. (a′) the exact offset, +0.807 K. (c) S₀ raised. (d) the greenhouse term shifted. |
 | R4, the Sun during spin-up | (b) evolving from 600 Ma. P. 401 counts insolation among the six forcings, entering through the time-dependent climate calculation. An archive-informed departure from the literal reading, adopted after Tier 2 (CP-R56): it reproduces the archive's spin-up, and the archive warms by 0.49 °C from 589 to 559 Ma while its CO₂ falls, which a held Sun cannot do. | (a) held at 550 Ma ("constant forcings representing the earliest Cambrian", p. 400): the literal reading, and the default at the Tier 1, Fig. 4 and Tier 2 freezes. The frozen cases stay pinned to it (CP-R57). |
 | R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age. Run 10's aragonite selector is not a forcing: it reads the solver's continuous age (CP-R51). | (b) linear between whole Ma. A countercheck, not a candidate: E alone one Myr older in every rate (`e_lag = 1`), as the archive's reported fluxes carry it (Tier 3, the forcing table, results). Integrated, it worsens the archive comparison for O₂ (0.0028 → 0.0054 PAL), CO₂ (0.022 → 0.033 PAL) and δ³⁴S (0.022 → 0.071‰), so (a) stays (CP-R97). |
 | R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
@@ -1478,7 +1479,9 @@ the rules. The scores are in
 [`copse2004_scores/`](copse2004_scores/): `figure_scores.csv`,
 `printed_scores.csv` and `run1_residuals.csv`.
 [`figures/copse2004_summary.png`](figures/copse2004_summary.png) sets run 1
-beside the paper's own drawing of it.
+beside the paper's own drawing of it. It is the Tier 1 comparison: run 1 under
+the readings scored at the freeze, under both R1 laws, not under today's
+defaults.
 
 ![COPSE run 1 against the paper's figures](figures/copse2004_summary.png)
 
@@ -2414,7 +2417,8 @@ it.**
     0.022 PAL, against 0.032 °C and 0.027 PAL for R3(b). With the table's
     forcings, R11(c), its CO₂ misses by 0.014 PAL, against 0.022 for R3(b)
     (CP-R97's runs).
-  - R3(e) is named, not yet the default.
+  - R3(e) was a named reading then. It became the default at CP-R105 (Tier 3:
+    the climate law, adopted).
 - **Run 3: two low-oxygen rules in the later code** (R17, CP-R78). With the
   defaults then, run 3 exhausts oxygen at 544.13 Ma.
   - **(a) Daines's run-3 weathering,** o/(o + 10⁻⁶): run 3 reaches the present,
@@ -2656,6 +2660,45 @@ in the supplement.
   nearly the taper's curves. Run 3's sulfur drawing challenges both readings,
   so R17(a) stays a named reading (CP-R91).
 
+### Tier 3: the climate law, adopted (R3(e))
+
+R3(e) has been the default in every run since CP-R105. The CK92 energy balance
+takes the later codes' 0.194 K inside its iteration, with CO₂ at
+280 × 1.013 × 10⁻⁶ bar per PAL. R3(b) remains selectable, and every frozen
+case keeps it (CP-R108). Three checks support the change. They answer
+different questions, so they are reported apart. The review rows are
+labelled CP-R105 to R110 in the supplement; the conditional fit is in
+`archive_diagnostics.csv` (Tier 3 R3).
+- **On the archive's own CO₂ (conditional).** At each row's CO₂ and Sun,
+  R3(e) reaches all 601 archived temperatures within the joint rounding of
+  CO₂ and T, with RMS 0.0031 °C over 550–0 Ma and 0.0027 °C over the spin-up.
+  R3(b) reaches 53.
+- **The pressure scale is the archive's.** With 0.194 K inside, the scales
+  every row allows run from 1.012988 to 1.013029, about 283.637–283.648 µbar
+  per PAL, bounded by the rows at 458 and 508 Ma. At 1.013 all 601 rows are
+  reached, at the exact atmosphere-to-bar factor of 1.01325 only 539, and at
+  1.000 none (CP-R106). A rounded conversion of 280 ppm would explain the
+  scale, but neither later code applies one, so it is inferred, not coded.
+  An offset added after the solve cannot stand in for the 0.194 K inside it:
+  at scale 1.013 the row at 107 Ma needs at least 0.806 K, and the row at
+  600 Ma allows at most 0.551 K (CP-R105).
+- **The integrated spin-up.** Run from 600 Ma with no archived value
+  supplied, R3(e) matches all 50 spin-up rows to half their last printed
+  digit in T, O₂ and nitrate, and 49 in CO₂. The exception, at 592 Ma, is
+  15.558385 against 15.559 PAL. CO₂'s RMS over the spin-up falls from
+  0.064 PAL under R3(b) to 0.0003 PAL (CP-R110). The four tabulated forcings
+  are constant through the spin-up, so this tests the climate law and the Sun.
+- **The coupled run, 550–0 Ma.** With the table, the taper and R5(a)'s
+  timing fixed, R3(e) takes the archive's T from 0.0225 to 0.0169 °C RMS and
+  CO₂ from 0.0218 to 0.0139 PAL. It does not improve every output: 13 of the
+  26 archive columns come closer and 13 move further, mostly slightly, O₂
+  among them (0.00280 to 0.00285 PAL) (CP-R107).
+- **Against the drawings.** Both laws are within drawing precision on all six
+  climate curves. R3(e) lowers Fig. 5's temperature RMS for runs 1, 7 and 9
+  from 0.0249, 0.0303 and 0.0295 °C to 0.0197, 0.0253 and 0.0249 °C, and
+  Fig. 4's CO₂ on its primary support from 8.38, 8.91 and 11.13 to 4.82, 5.88
+  and 8.26 ppmv. Run 1 keeps 9 of the 11 primary curves (CP-R107).
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the
@@ -2691,15 +2734,15 @@ constant, the Fig. 2 extraction, the solar override, and the new readings
 R14–R16. Later defaults were adopted after review, each with the frozen cases
 pinned: R1(b) (CP-R24), R15(b) for run 11 (CP-R44), R4(b) (CP-R56), R8(c)
 (CP-R70), R9's deficit in moles (CP-R82), R11(c), the 5_14 forcing table
-(CP-R86), and R17(b), the degassing taper (CP-R90).
+(CP-R86), R17(b), the degassing taper (CP-R90), and R3(e), the later codes'
+climate law (CP-R105).
 
 ### What stays open
 
 - Run 3: R17(b), now the default, lets it survive, but neither low-oxygen
   rule fits its whole curve, and its sulfur drawing challenges both (CP-R91).
-- Whether R3(e) becomes the default; its 1.013 is inferred, not coded. With
-  the table's forcings it takes CO₂'s RMS against the archive from 0.022 to
-  0.014 PAL (CP-R97's runs).
+- Why the archive implies an effective CO₂ pressure scale of 1.013 in R3(e),
+  which neither later code applies (CP-R106).
 - Why the Friend runs miss in level, though their response to temperature is
   recovered.
 - Which output convention or update order in 5_14 puts plant evolution from

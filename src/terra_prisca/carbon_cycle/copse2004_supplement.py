@@ -38,7 +38,7 @@ from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 OUT = fid.OUT_DIR / "supplement.csv"
 Q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations",
-            forcing_source="fig2", ocdeg_taper=False)  # as computed
+            forcing_source="fig2", ocdeg_taper=False, t_amend="atm")  # as computed
 P = replace(Q, anox="printed")              # R1(a), the printed product
 LAWS = (("R1(b)", "quotient"), ("R1(a)", "printed"))
 STRICT = {"9.2", "9.3", "2+3.2", "2+3.3"}  # "> 1.6", "> 1.1", "somewhat higher": equality fails
@@ -56,7 +56,7 @@ def run(r: m.Reading) -> dict:
 def reading(key: str, anox: str = "quotient", **kw) -> m.Reading:
     return replace(m.RUNS[key], anox=anox,
                    **({"spinup_sun": "held", "isotopes": "steady", "nfix_units": "concentrations",
-                       "forcing_source": "fig2", "ocdeg_taper": False} | kw))
+                       "forcing_source": "fig2", "ocdeg_taper": False, "t_amend": "atm"} | kw))
 
 
 def rms(x) -> float:
@@ -620,7 +620,7 @@ def new_default(figs: dict) -> list[dict]:
     """CP-R56: run 1 under today's defaults, R1(b) with R4(b), on the frozen Tier 1 rule (11 primary curves)."""
     prec = fid.drawing_precision(figs)
     default = replace(m.RUNS["1"], spinup_sun="evolving", isotopes="steady", nfix_units="concentrations",
-                      forcing_source="fig2", ocdeg_taper=False)  # pinned
+                      forcing_source="fig2", ocdeg_taper=False, t_amend="atm")  # pinned
     o = run(default)
     out = []
     for panel, curve, q, masked in PRIMARY:
@@ -636,7 +636,8 @@ def tier3_seeds(figs: dict) -> list[dict]:
     frozen Tier 1 rule, beside R8(a); run 1 under today's defaults."""
     prec = fid.drawing_precision(figs)
     out = []
-    base = replace(m.RUNS["1"], spinup_sun="evolving", nfix_units="concentrations", forcing_source="fig2", ocdeg_taper=False)
+    base = replace(m.RUNS["1"], spinup_sun="evolving", nfix_units="concentrations", forcing_source="fig2",
+                   ocdeg_taper=False, t_amend="atm")
     for lab, r in (("R8(a)", replace(base, isotopes="steady")), ("R8(c)", replace(base, isotopes="code"))):
         o = run(r)
         case = f"run 1, today's defaults, {lab}"
@@ -771,6 +772,91 @@ def r90_low_o2(figs: dict) -> list[dict]:
     return out
 
 
+# The defaults since CP-R105, by value: R3(e) on the defaults since CP-R90
+SINCE_R105 = SINCE_R90 | {"t_amend": "code"}
+
+
+def r105_climate(figs: dict) -> list[dict]:
+    """CP-R105 to R107 and R110: R3(e), the default since CP-R105, beside R3(b). The conditional checks evaluate
+    CK92 on the archive's own CO2 and each row's Sun, within the joint rounding of CO2 and T; the coupled checks
+    integrate runs 1, 7 and 9 under the defaults since CP-R90 with each R3 reading, by value. A review check."""
+    from scipy.optimize import brentq
+    cols, dec = arc.read()
+    age = cols["time_My_"]
+    sun = np.array([m.solar(float(a)) for a in age])
+    ha, ht = 0.5 * 10.0 ** -dec["CO2"], 0.5 * 10.0 ** -dec["T"]
+    spin = age > m.SPINUP_END
+    t_lo, t_hi = cols["T"] + 273.15 - ht, cols["T"] + 273.15 + ht
+    out = []
+
+    def bar(s, T):  # the CO2 pressure (bar) at which CK92 with 0.194 K inside gives T (K) under insolation s
+        return 10.0 ** brentq(lambda lp: m._ck_T(s, 10.0 ** lp, m.CODE_TEMPCORRECT) - T, -5.0, -1.0, xtol=1e-14)
+
+    per_pal = m.PCO2_PAL * 1e-6
+    lo = np.array([bar(s, t) for s, t in zip(sun, t_lo)]) / (per_pal * (cols["CO2"] + ha))
+    hi = np.array([bar(s, t) for s, t in zip(sun, t_hi)]) / (per_pal * (cols["CO2"] - ha))
+    for window, sel in (("600-0 Ma", np.ones(len(age), bool)), ("600-551 Ma", spin)):
+        i, j = int(np.argmax(np.where(sel, lo, -np.inf))), int(np.argmin(np.where(sel, hi, np.inf)))
+        out.append(row("CP-R106", f"CO2 pressure scale every row allows, 0.194 K inside, {window}: least to greatest",
+                       "archive's CO2 and T within rounding", f"{lo[i]:.9f} to {hi[j]:.9f}", "x 280e-6 bar per PAL",
+                       f"set by {age[i]:g} and {age[j]:g} Ma"))
+    for scale in (m.ARCHIVE_P_SCALE, m.ATM, 1.0):
+        out.append(row("CP-R106", "rows whose CO2 and T within rounding the scale reaches, 0.194 K inside",
+                       f"scale {scale:g}", int(((lo <= scale) & (scale <= hi)).sum()), "of 601"))
+    p = per_pal * m.ARCHIVE_P_SCALE  # CP-R105: an offset added after the solve, in place of 0.194 K inside
+    need = t_lo - np.array([m._ck_T(s, p * (a + ha)) for s, a in zip(sun, cols["CO2"])])
+    allow = t_hi - np.array([m._ck_T(s, p * (a - ha)) for s, a in zip(sun, cols["CO2"])])
+    i, j = int(np.argmax(need)), int(np.argmin(allow))
+    out.append(row("CP-R105", "an offset after the CK92 solve at scale 1.013: least any row needs, greatest any allows",
+                   "archive's CO2 and T within rounding", f"{need[i]:.4f} at {age[i]:g} Ma, {allow[j]:.4f} at {age[j]:g} Ma",
+                   "K"))
+    prec = fid.drawing_precision(figs)
+    fwd = (age <= arc.FORWARD[0]) & (age >= arc.FORWARD[1])
+    laws = (("R3(b)", SINCE_R90), ("R3(e)", SINCE_R105))
+    diff = {lab: {c: arc.in_archive_units(run(replace(m.RUNS["1"], **kw)), c) - cols[c] for c in arc.COLUMNS}
+            for lab, kw in laws}
+    case = "run 1, defaults since CP-R90 (R11(c), R17(b), R5(a))"
+    for lab, _ in laws:
+        for c, unit in (("T", "C"), ("CO2", "PAL"), ("O2", "PAL")):
+            out.append(row("CP-R107", f"{c}, coupled run minus archive, RMS, 550-0 Ma", f"{case}, {lab}",
+                           rms(diff[lab][c][fwd]), unit))
+    fit = {lab: {c: rms(diff[lab][c][fwd]) for c in arc.COLUMNS} for lab, _ in laws}
+    closer = sum(fit["R3(e)"][c] < fit["R3(b)"][c] for c in arc.COLUMNS)
+    further = sum(fit["R3(e)"][c] > fit["R3(b)"][c] for c in arc.COLUMNS)
+    out.append(row("CP-R107", "archive columns, RMS 550-0 Ma: closer under R3(e) than R3(b), further, equal", case,
+                   f"{closer}, {further}, {len(arc.COLUMNS) - closer - further}", f"of {len(arc.COLUMNS)}"))
+    for lab, _ in laws:  # CP-R110: the integrated spin-up, no archived value supplied
+        for c in ("T", "O2", "N", "CO2"):
+            n = int((np.abs(diff[lab][c][spin]) <= 0.5 * 10.0 ** -dec[c] + 1e-12).sum())
+            out.append(row("CP-R110", f"spin-up rows within half {c}'s last printed digit, 600-551 Ma",
+                           f"{case}, {lab}", n, f"of {int(spin.sum())}"))
+        e = diff[lab]["CO2"][spin]
+        k = int(np.argmax(np.abs(e)))
+        out.append(row("CP-R110", "CO2, coupled run minus archive, RMS, 600-551 Ma", f"{case}, {lab}", rms(e), "PAL",
+                       f"largest at {age[spin][k]:g} Ma: {cols['CO2'][spin][k] + e[k]:.6f} against "
+                       f"{cols['CO2'][spin][k]:.3f}"))
+    for lab, kw in laws:
+        r = replace(m.RUNS["1"], **kw)
+        o = run(r)
+        within = sum(fid.figure_score(o, r, panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q),
+                                      masked)["status"] == "within drawing precision"
+                     for panel, curve, q, masked in PRIMARY)
+        out.append(row("CP-R107", "primary curves within drawing precision, frozen Tier 1 rule", f"{case}, {lab}",
+                       within, "", f"of {len(PRIMARY)}"))
+        for key in ("1", "7", "9"):
+            rk = replace(m.RUNS[key], **kw)
+            ok = run(rk)
+            label = f"run {key}, defaults since CP-R90, {lab}"
+            sc = fid.figure_score(ok, rk, "fig5", f"run {key}", "T", figs[("fig5", f"run {key}")],
+                                  arc.precision(figs, prec, "fig5", "T"))
+            out.append(row("CP-R107", f"fig5 run {key}: RMS residual, frozen Tier 1 rule", label, sc["rms"], "C",
+                           sc["status"]))
+            sc = f4.curve_score(ok, f4.targets()[(f"run {key}", "primary")])
+            out.append(row("CP-R107", f"fig4 run {key}, primary support: RMS residual", label, sc["rms_ppmv"], "ppmv",
+                           sc["status"]))
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
@@ -778,7 +864,7 @@ def rows_all() -> list[dict]:
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
             + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
-            + r90_low_o2(figs))
+            + r90_low_o2(figs) + r105_climate(figs))
 
 
 def write(path: Path = OUT) -> Path:

@@ -220,7 +220,7 @@ def verdict(curves: list[dict]) -> dict[str, dict]:
 
 def cases() -> dict[str, m.Reading]:
     q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations",
-                forcing_source="fig2", ocdeg_taper=False)  # as frozen
+                forcing_source="fig2", ocdeg_taper=False, t_amend="atm")  # as frozen
     out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),

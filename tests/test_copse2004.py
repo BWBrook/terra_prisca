@@ -26,6 +26,13 @@ def test_atm_reading_reproduces_printed_14_24():
     assert abs(m._ck_T(ck1992.S0, 280e-6 * m.ATM) - 273.15 - 14.246) < 1e-3
 
 
+def test_r3e_gives_both_printed_modern_temperatures():
+    # CP-R105: at today's Sun and exactly 1 PAL, CK92 at 280 x 1.013e-6 bar gives 14.24479 C (p. 405 prints 14.24)
+    # and, with the later codes' 0.194 K inside the iteration, 14.99972 C (p. 405: 15.0)
+    assert m._ck_T(ck1992.S0, 280e-6 * m.ARCHIVE_P_SCALE) - 273.15 == pytest.approx(14.24479, abs=5e-6)
+    assert m.temperature(ck1992.S0, 1.0) - 273.15 == pytest.approx(14.99972, abs=5e-6)
+
+
 @pytest.mark.parametrize("kind", ["offset_exact", "atm", "s0", "greenhouse"])
 def test_each_reanchored_amendment_gives_15C_today(kind):
     r = replace(m.FAITHFUL, t_amend=kind)
@@ -49,12 +56,15 @@ def test_present_state_is_steady():
     # k16 = 3.762 (ignit = 0.9975 at o = 1) and k11 = 0.10345. The Friend law is normalised to 1 today.
     # Isotopes (CP-R71): R8(a)'s seeds are in isotopic steady state with present burial; R8(c)'s, the default,
     # are the historical run's starting values and are not, so dA moves at 1.8 permil/Myr there.
+    # The tables close at exactly 15.0 C today, so this holds the climate at R3(b); R3(e), the default since
+    # CP-R105, is 0.00028 K short of it (test_r3e_gives_both_printed_modern_temperatures).
     for r in (m.FAITHFUL, m.RUNS["4"], m.RUNS["5"]):
+        r = replace(r, t_amend="atm")
         res = m.steady_state_residuals(r)
         assert max(abs(res[k]) for k in m.RESERVOIRS) < 2e-4
         steady = m.steady_state_residuals(replace(r, isotopes="steady"))
         assert max(abs(v) for v in steady.values()) < 2e-3
-    assert m.steady_state_residuals()["dA"] == pytest.approx(1.8005, abs=1e-3)
+    assert m.steady_state_residuals(replace(m.FAITHFUL, t_amend="atm"))["dA"] == pytest.approx(1.8005, abs=1e-3)
 
 
 def test_printed_exact_values():
@@ -161,7 +171,7 @@ def test_marine_cp_law_endmembers():
     assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
 
 
-PAPER = {"forcing_source": "fig2", "ocdeg_taper": False}  # R11(a) and eq. (11), the defaults before CP-R86
+PAPER = {"forcing_source": "fig2", "ocdeg_taper": False, "t_amend": "atm"}  # R11(a), eq. (11), R3(b): the defaults before CP-R86
 PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held", **PAPER)  # R1(a) and R4(a), defaults at the freeze
 HELD = replace(m.FAITHFUL, spinup_sun="held", **PAPER)  # the quotient, the spin-up Sun held: the default before CP-R56
 
@@ -201,6 +211,22 @@ def test_the_public_default_takes_the_table_and_the_taper_and_the_frozen_cases_d
             assert (r.forcing_source, r.ocdeg_taper) == ("fig2", False), name
     assert (ft.FREEZE.forcing_source, ft.as_reading().forcing_source) == ("fig2", "table")
     assert not ft.FREEZE.ocdeg_taper and not ft.as_reading().ocdeg_taper
+
+
+def test_the_public_default_takes_r3e_and_the_frozen_cases_keep_r3b():
+    # CP-R105: R3(e) is the default in every run; CP-R108: every frozen family keeps R3(b) unless its name says
+    # another R3 reading, and so do the supplement's historical cases
+    from terra_prisca.carbon_cycle import copse2004_archive as arc
+    from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+    from terra_prisca.carbon_cycle import copse2004_forcing_table as ft
+    from terra_prisca.carbon_cycle import copse2004_supplement as sup
+    assert {r.t_amend for r in m.RUNS.values()} == {"code"}
+    named = {"R3(a)": "offset", "R3(a')": "offset_exact", "R3(c)": "s0", "R3(d)": "greenhouse"}
+    for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
+        for name, (_, r) in family.items():
+            assert r.t_amend == next((v for k, v in named.items() if k in name), "atm"), name
+    assert {sup.Q.t_amend, sup.P.t_amend, sup.reading("9").t_amend, ft.FREEZE.t_amend} == {"atm"}
+    assert sup.R82["t_amend"] == "atm"
 
 
 def test_the_table_is_read_verbatim():
@@ -280,9 +306,11 @@ def test_run3_stops_where_oxygen_is_exhausted():
     assert q["reservoir"] == "O" and 544.9 < q["age"] < 545.1
     q = m.run(replace(m.RUNS["3"], **PAPER))["depleted"]  # the defaults from CP-R56 to CP-R85
     assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
-    q = m.run(replace(m.RUNS["3"], ocdeg_taper=False))["depleted"]  # R11(c) with eq. (11) as printed
+    q = m.run(replace(m.RUNS["3"], ocdeg_taper=False, t_amend="atm"))["depleted"]  # R11(c), eq. (11) as printed, R3(b)
     assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
-    out = m.run(m.RUNS["3"])  # the default since CP-R90: degassing tapers below 0.1 PAL and run 3 survives
+    # the default since CP-R90: degassing tapers below 0.1 PAL and run 3 survives; least O2 0.01592 under R3(b),
+    # 0.01596 under R3(e), the default since CP-R105
+    out = m.run(m.RUNS["3"])
     assert out["depleted"] is None and 0.015 < out["O"].min() < 0.017
 
 
@@ -353,7 +381,8 @@ def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline, held_
     # CP-R10: the 50-Myr spin-up of p. 400 is kept; at 550 Ma sulfate still falls 1.43 percent per Myr
     # (measured under the product with the Sun held, the defaults then; the quotient differs only in O2's
     # drift). The evolving Sun of R4(b), the default since CP-R56, leaves nearly the same drift, and the table's
-    # forcings (R11(c), the default since CP-R86) the same at these digits. Each drift uses its run's reading.
+    # forcings (R11(c), the default since CP-R86) and R3(e) (the default since CP-R105) the same at these digits.
+    # Each drift uses its run's reading.
     d = m.drift(product_baseline, PRODUCT)
     assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00866, abs=5e-5)

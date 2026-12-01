@@ -53,13 +53,14 @@ CHECKS = {"1.6": "run 1", "1.7": "run 1", "1.8": "run 1", "1.9": "run 1", "7.4":
 
 def cases() -> dict[str, tuple[str, m.Reading]]:
     """name -> (the curve whose targets apply, reading)."""
-    D = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations", forcing_source="fig2", ocdeg_taper=False)  # as frozen
+    D = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations", forcing_source="fig2",
+                ocdeg_taper=False, t_amend="atm")  # as frozen
     assert D.anox == "quotient"
     out = {}
     for key in ("1", "7", "9"):
         out[f"run {key} R1(b)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(b)", spinup_sun="held",
                                                          isotopes="steady", nfix_units="concentrations",
-                                                         forcing_source="fig2", ocdeg_taper=False))
+                                                         forcing_source="fig2", ocdeg_taper=False, t_amend="atm"))
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
                       ("R4(b)", {"spinup_sun": "evolving"}), ("R5(b)", {"forcing_steps": "linear"}),
@@ -71,7 +72,8 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
     for key in ("1", "7", "9"):
         out[f"run {key} R1(a)"] = (f"run {key}", replace(m.RUNS[key], name=f"run {key} R1(a)", anox="printed",
                                                          spinup_sun="held", isotopes="steady",
-                                                         nfix_units="concentrations", forcing_source="fig2", ocdeg_taper=False))
+                                                         nfix_units="concentrations", forcing_source="fig2", ocdeg_taper=False,
+                                                         t_amend="atm"))
     return out
 
 

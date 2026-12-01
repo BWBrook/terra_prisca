@@ -12,7 +12,7 @@ thread 201 (message 4058):
   from Caldeira & Kasting (1992);
 * temperature from the Caldeira & Kasting (1992) energy balance, as
   reconstructed in ``terra_prisca.biosphere_lifespan.ck1992``, amended to
-  15.0 C today (reading R3);
+  15.0 C today (reading R3; the default, R3(e), gives 14.99972 C);
 * start at 600 Ma from the present reservoir sizes, 50 Myr on the 550-Ma
   forcings, then forward to the present with forcings updated every Myr
   (p. 400).
@@ -25,8 +25,10 @@ well (R15(b), CP-R44); the Sun brightens through the spin-up (R4(b)), as the
 archived baseline output shows (CP-R56); the rocks start from the isotope values
 both later implementations use (R8(c), CP-R70); nitrogen fixation's deficit
 is in moles (R9's units, CP-R82); U, D, W and E come from the 5_14 forcing
-table (R11(c), CP-R86); and organic carbon degassing tapers below 0.1 PAL of
-O2 in every run (R17(b), CP-R90). The R-numbers
+table (R11(c), CP-R86); organic carbon degassing tapers below 0.1 PAL of
+O2 in every run (R17(b), CP-R90); and the climate takes the later codes' 0.194 K
+inside the CK92 iteration, at the CO2 pressure scale the archive implies
+(R3(e), CP-R105). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -100,10 +102,12 @@ class Reading:
     # CP-R24). (a) stays the literal reading; the frozen Tier 1 cases are pinned to it.
     anox: str = "quotient"
     # R3: (a) "offset" +0.76 K, 15.0 less the printed 14.24 C, as declared; (a') "offset_exact", the offset
-    # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K; (c) "s0"; (d) "greenhouse";
-    # (e) "code", the later codes' 0.194 K inside the iteration with 280 ppm read as 280 x 1.013e-6 bar (Tier 3,
-    # CP-R77: it reproduces all 601 archived temperatures at the archive's CO2; the 1.013 is inferred, not coded)
-    t_amend: str = "atm"
+    # that gives 15.0 C today; (b) "atm", 280 ppm of a 1-atm atmosphere, then +0.754 K, the default at every
+    # earlier freeze, where the frozen cases stay pinned to it; (c) "s0"; (d) "greenhouse"; (e) "code", the later
+    # codes' 0.194 K inside the iteration, with CO2 at 280 x 1.013e-6 bar per PAL: the default since CP-R105. The
+    # 0.194 K is the later codes'; the 1.013 is an effective pressure scale inferred from the archive (CP-R106),
+    # which neither code applies. At the archive's CO2, (e) reaches all 601 archived temperatures (CP-R77).
+    t_amend: str = "code"
     # R4: (a) "held" at 550 Ma, the literal reading of p. 400; (b) "evolving" from 600 Ma, the default since
     # CP-R56: archive-informed (Tier 2), the frozen Tier 1, Fig. 4 and Tier 2 cases are pinned to (a)
     spinup_sun: str = "evolving"
@@ -228,7 +232,8 @@ def _ck_T(s: float, p_bar: float, gh: float = 0.0, guess: float = 288.0) -> floa
 
 ATM = 1.01325  # bar per atm
 OFFSET_PRINTED = 15.0 - 14.24  # R3(a): 15.0 C less CK92's printed 14.24 C (p. 405)
-CODE_TEMPCORRECT, CODE_BAR_PER_ATM = 0.194, 1.013  # R3(e): the later codes' K; the inferred, rounded conversion
+# R3(e): the later codes' correction (K), and the effective CO2 pressure scale the archive implies (CP-R106)
+CODE_TEMPCORRECT, ARCHIVE_P_SCALE = 0.194, 1.013
 
 
 @cache
@@ -263,7 +268,7 @@ def temperature(s: float, a: float, r: Reading = FAITHFUL, guess: float = 288.0)
     if r.t_amend == "s0":
         return _ck_T(s * k, p, guess=guess)
     if r.t_amend == "code":
-        return _ck_T(s, p * CODE_BAR_PER_ATM, k, guess=guess)
+        return _ck_T(s, p * ARCHIVE_P_SCALE, k, guess=guess)
     return _ck_T(s, p, k, guess=guess)
 
 
