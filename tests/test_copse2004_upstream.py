@@ -277,3 +277,18 @@ def test_the_format_check_passes_a_good_set_and_names_faults(synthetic, tmp_path
     text = (bad / "points.csv").read_text().replace(",clear\n", ",legible\n", 3)
     (bad / "points.csv").write_text(text)
     assert up.check_format(bad) == ["3 points with an unknown flag"]
+
+
+def test_coverage_may_list_either_bound_first(synthetic, tmp_path):
+    root, tab, rows = synthetic
+    for name in ("claude", "codex"):
+        (tmp_path / name).mkdir()
+        for f in up.SEALED_FILES:
+            (tmp_path / name / f).write_bytes((root / name / f).read_bytes())
+    lines = (tmp_path / "codex" / "coverage.csv").read_text().splitlines()
+    flipped = [lines[0]] + [",".join(c[:2] + [c[3], c[2], c[4]]) for c in (x.split(",") for x in lines[1:])]
+    (tmp_path / "codex" / "coverage.csv").write_text("\n".join(flipped) + "\n")
+    assert up.check_format(tmp_path / "codex") == []
+    out = rows_of(tmp_path, tab)
+    for key in (("Q1", "verdict", "Gaffin period"), ("Q4", "verdict", "Burke period")):
+        assert out[key]["value"] == rows[key]["value"]

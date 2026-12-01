@@ -538,8 +538,9 @@ def load(reader_dir: Path, meta: list | None = None) -> dict[str, dict[str, Seri
     scale = {k: _per_px(v) for k, v in by_page.items()}
     read: dict = {}
     for c in cov:
-        if c["status"] == "read":
-            read.setdefault((c["curve"], c["panel"]), []).append((float(c["from_Ma"]), float(c["to_Ma"])))
+        if c["status"] == "read":  # either bound may come first
+            a, b = float(c["from_Ma"]), float(c["to_Ma"])
+            read.setdefault((c["curve"], c["panel"]), []).append((min(a, b), max(a, b)))
     out: dict = {}
     for (curve, panel), rs in groups.items():
         marker = CURVES[curve].kind == "markers"
@@ -1024,7 +1025,8 @@ def check_format(reader_dir: Path) -> list[str]:
             note("coverage rows with an unknown curve or status")
             continue
         try:
-            groups.setdefault((c["curve"], c["panel"]), []).append((float(c["from_Ma"]), float(c["to_Ma"])))
+            a, b = float(c["from_Ma"]), float(c["to_Ma"])
+            groups.setdefault((c["curve"], c["panel"]), []).append((min(a, b), max(a, b)))
         except ValueError:
             note("coverage rows with a non-numeric age")
     for iv in groups.values():
