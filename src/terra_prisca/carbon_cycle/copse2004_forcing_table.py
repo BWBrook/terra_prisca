@@ -402,10 +402,11 @@ def r89_r97(cols: dict[str, np.ndarray], decimals: dict[str, int], run=m.run) ->
                 out.append(row("CP-R89", f"{k}, reconstruction minus archive, 550-0 Ma: RMS", case,
                                float(get[(case, k, "550-0 Ma")])))
     sel = (cols["time_My_"] <= arc.FORWARD[0]) & (cols["time_My_"] >= arc.FORWARD[1])
-    base = m.RUNS["1"]
-    for label, r in (("run 1, today's defaults", base), ("run 1, today's defaults, E one Myr older", replace(base, e_lag=1)),
-                     ("run 1, today's defaults, R3(e)", replace(base, t_amend="code")),
-                     ("run 1, today's defaults, R3(e), E one Myr older", replace(base, t_amend="code", e_lag=1))):
+    base = replace(FREEZE, forcing_source="table", ocdeg_taper=True)  # the defaults since CP-R90, by value
+    for label, r in (("run 1, R11(c) R17(b), R3(b)", base),
+                     ("run 1, R11(c) R17(b), R3(b), E one Myr older", replace(base, e_lag=1)),
+                     ("run 1, R11(c) R17(b), R3(e)", replace(base, t_amend="code")),
+                     ("run 1, R11(c) R17(b), R3(e), E one Myr older", replace(base, t_amend="code", e_lag=1))):
         o = run(r)
         for k, unit in (("locb", "1e12 mol/yr"), ("O2", "PAL"), ("CO2", "PAL"), ("d34S", "permil")):
             out.append(row("CP-R97", f"{k}, integrated run minus archive, 550-0 Ma: RMS", label,

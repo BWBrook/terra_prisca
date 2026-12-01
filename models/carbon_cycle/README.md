@@ -1079,7 +1079,11 @@ frozen (`fe6b273`) and scored** (board thread 201, branch `model/copse`). The bu
   present steady state, conservation, solver independence and the forcing
   extraction, and they pin the behaviour that separates each pair of readings.
 
-The scores are under "Tier 1 results".
+The scores are under "Tier 1 results". Later reviews moved several defaults
+from the paper alone to readings the archive or the later codes support, each
+named under Readings. The default now takes its forcings from the 5_14 table
+(R11(c)) and tapers organic carbon degassing at low oxygen (R17(b)). The frozen
+cases keep the readings they were scored with.
 
 COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
 sulfur and an evolving land biota. It predicts δ¹³C and δ³⁴S, so the isotope
@@ -1235,12 +1239,12 @@ R14–R16 answer the review.
 | R8, the starting isotopes | (c) the seeds both later implementations initialise: carbonate rock +1‰, organic rock −26‰, δA 0‰, sulfate and gypsum +20‰, pyrite −15‰, used for every run. Daines's configuration attributes them to COPSE 5_14; PALEOcopse's gives the same values. A code-informed departure, adopted after Tier 3 (CP-R70): they take δ¹³C's mean difference from the archive from −0.272‰ to +0.0002‰. They are the historical run's starting values, not a steady state: under present forcing δA moves from them at 1.8‰/Myr (CP-R71). | (a) The rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰ (carbon rocks +0.559 and −25.658‰): the default at every freeze, where the frozen cases stay pinned to it (CP-R22 made it the common seed of every run). (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
 | R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess among them is 0.707 of today's, so (b) changes none of them. |
 | R10, Δ_B's limit | (a) none | (b) a cap at 33‰ |
-| R11, U, D, E and W | (c) the 5_14 forcing table both later implementations load, joined linearly between its whole-Ma rows ([`upstream/`](upstream/README.md)). A code-informed departure, adopted after Tier 3 (CP-R86): it matches Fig. 2 closely with no shift in time, has the printed W plateau of 0.750, and brings all 14 compared archive columns closer, 24 of all 26 (CP-R89). Its 600- and 550-Ma rows are equal, so U, D, W and E stay fixed through the spin-up while the Sun evolves. It is the best surviving version of the published forcings; whether it is exactly the 2004 input is open, since Daines describes removing missing entries and the file dates from 2013. | (a) Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below): the paper-only reading, and the default at every freeze, where the frozen cases stay pinned to it. |
+| R11, U, D, E and W | (c) the 5_14 forcing table both later implementations load, joined linearly between its whole-Ma rows ([`upstream/`](upstream/README.md)). A code-informed departure, adopted after Tier 3 (CP-R86): it matches Fig. 2 closely, with no uniform whole-Myr shift (CP-R88), has the printed W plateau of 0.750, and brings all 14 compared archive columns closer, 24 of all 26 (CP-R89). Its 600- and 550-Ma rows are equal, so U, D, W and E stay fixed through the spin-up while the Sun evolves. It is the best surviving version of the published forcings; whether it is exactly the 2004 input is open, since Daines describes removing missing entries and the file dates from 2013. | (a) Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below): the paper-only reading, and the default at every freeze, where the frozen cases stay pinned to it. |
 | R12, W's plateau in Fig. 2 | (a) as drawn, 0.744. R12 corrects the drawing, so it applies to R11(a) only: the table's plateau is 0.750 as tabulated, and combining (b) with the table raises an error (CP-R98). | (b) the text's 0.75 (p. 404), the table's value (CP-R87) |
 | R13, B today | (a) eq. (1) as printed, B(0) = 0.997 | (b) rescaled to 1 today (p. 401) |
 | R14, run 2's C:P law | (a) C:P = 1/[(1 − anox)/217 + anox/4340], LW1's eq. (19) (p. 240). It gives 217 under oxic water, 4340 under anoxic water and 250.3 today, as the prose of p. 412 assigns them. | (b) eq. (33) as printed, k_oxic·k_anoxic/[(1 − anox)·k_oxic + anox·k_anoxic]: 4340 oxic, 1186 today, 217 anoxic. At today's stocks it buries a fifth of today's organic P, adding 4.58 ocean P inventories per Myr. |
 | R15, run 11 | (b) J = 0 in eq. (49), the land-plant term, as well as in eq. (46), the marine term. The text under eq. (49) gives land plants the marine O₂ dependence, and p. 427 describes removing the effect generally. A departure from Table 3, adopted after the Tier 1 scores (CP-R31, CP-R44): Fig. 8D's run 11 minus run 1, which cancels any shared isotope zero, misses by 0.0089‰ RMS under (b) and 0.192‰ under (a). | (a) J = 0 in eq. (46) only, as Table 3 says: the literal reading, and the default at the Tier 1 freeze. The frozen cases, and the supplement's rows computed before CP-R44, stay pinned to (a). Mass histories are run 1's under both. At 2 PAL the land δ¹³C differs by 5‰. |
-| R17, low-oxygen rules | (b) organic carbon degassing times min(1, max(0, 10·o)), a taper below 0.1 PAL, in every run. Daines's code attributes it to COPSE 5_14, applied always; the active defaults of both later implementations leave degassing independent of O₂. A code-informed departure, adopted after Tier 3 (CP-R90): it lets run 3 survive, and it takes run 9's early-Paleozoic errors in O₂ from 0.019 to 0.0008 PAL and in δ¹³C from 0.022 to 0.0018‰ (Tier 3, the degassing taper). | Eq. (11) as printed (p. 408), degassing independent of O₂: the literal reading, and the default at every freeze, where the frozen cases stay pinned to it. Under it run 3 exhausts oxygen. (a) Daines's run-3 weathering, o/(o + 10⁻⁶) in place of 1 in eq. (22) and pyrite weathering: a named reading (CP-R78, R91). |
+| R17, low-oxygen rules | (b) organic carbon degassing times min(1, max(0, 10·o)), a taper below 0.1 PAL, in every run: both later codes' "O2copsecrashprevent". Both attribute it to the original. PALEOcopse.jl (`src/COPSE/ModelBergman2004.jl` at 4d9b7a6) says the "COPSE 5_14 C code (and Berman 2004)" use it. Daines's MATLAB code (7cd08f4) says 5_14 applies it "always", and its run-3 experiment notes "Bergman (2004) uses this", though the setting is commented out there. Both keep oxygen-independent degassing as their active 2004 default (`f_ocdeg: 'O2indep'`). A code-informed departure, adopted after Tier 3 (CP-R90): it lets run 3 survive, and it takes run 9's early-Paleozoic errors in O₂ from 0.019 to 0.0008 PAL and in δ¹³C from 0.022 to 0.0018‰ (Tier 3, the degassing taper). | Eq. (11) as printed (p. 408), degassing independent of O₂: the literal reading, and the default at every freeze, where the frozen cases stay pinned to it. Under it run 3 exhausts oxygen. (a) Daines's run-3 weathering, o/(o + 10⁻⁶) in place of 1 in eq. (22) and pyrite weathering: a named reading (CP-R78, R91). |
 | R16, o″ in the Friend law | (a) 210,000·o, scaled like a″ = 280·a | (b) 10⁶·o/(o + k₁₆), eq. (6)'s mixing ratio. They agree at 1 PAL. |
 
 Two further unprinted details of the Friend law: R = 8.314 J mol⁻¹ K⁻¹, and
@@ -2184,7 +2188,7 @@ The readings:
   - **The forward run.** R4(b) is closer on pCO₂ (0.027 PAL), sulfate, calcium
     and δ³⁴S (0.026‰), and at most 0.0003 further on any other column. It
     takes Fig. 4's oldest-column residual from −43.9 to −15.6 ppmv.
-  - **Against the drawings.** Run 1 under today's defaults, R1(b) with R4(b),
+  - **Against the drawings.** Run 1 under the defaults then, R1(b) with R4(b),
     scores 8 of 11 on the frozen Tier 1 rule, as before. O₂ is still 0.2%
     past its bound (0.00306 PAL); sulfate (0.023 mmol/kg) and δ³⁴S (0.037‰)
     are closer (supplement, CP-R56).
@@ -2304,7 +2308,7 @@ identifies the original executable; the two share a lineage.
   values (from COPSE 5_14 code)". PALEOcopse's gives the same values without
   attribution. The archive is `base_514_namechange.txt`. The attribution to
   5_14 is the later code's; the original executable is not verified.
-- **Against the archive.** Under today's defaults δ¹³C's mean difference over
+- **Against the archive.** Under the defaults then δ¹³C's mean difference over
   550–0 Ma falls from −0.272 to +0.0002‰, and its RMS from 0.274 to 0.028‰
   (0.0084‰ outside the coal ramps).
 - **Against the drawings,** on the frozen Tier 1 rule, Fig. 8A's RMS falls from
@@ -2397,9 +2401,11 @@ it.**
     (CP-R81).
   - **The 1.013 is inferred.** Neither later code converts atmospheres to
     bar.
-  - **Coupled.** In a full run with today's other defaults, R3(e) misses the
-    archive's forward T by 0.028 °C and CO₂ by 0.022 PAL, against 0.032 °C
-    and 0.027 PAL for R3(b).
+  - **Coupled.** In a full run with the other defaults of CP-R82 (Fig. 2's
+    forcings), R3(e) misses the archive's forward T by 0.028 °C and CO₂ by
+    0.022 PAL, against 0.032 °C and 0.027 PAL for R3(b). With the table's
+    forcings, R11(c), its CO₂ misses by 0.014 PAL, against 0.022 for R3(b)
+    (CP-R97's runs).
   - R3(e) is named, not yet the default.
 - **Run 3: two low-oxygen rules in the later code** (R17, CP-R78). With the
   defaults then, run 3 exhausts oxygen at 544.13 Ma.
@@ -2578,7 +2584,7 @@ printed digit.
   rounded inputs that reproduces all four columns at once (CP-R100, not
   reproduced here).
 - **The lag stays out of the integrator.** Supplying E one Myr older to every
-  rate of the integrated model, under today's defaults, takes land burial's
+  rate of the integrated model, under R11(c) and R17(b), takes land burial's
   RMS against the archive from 0.048 to 0.032 × 10¹² mol/yr. It worsens O₂
   from 0.0028 to 0.0054 PAL, CO₂ from 0.022 to 0.033 PAL and δ³⁴S from 0.022
   to 0.071‰, and does the same under R3(e) (CP-R97). The archive's reported
@@ -2624,8 +2630,8 @@ as the paper-only reading, R11(a).
 
 R17(b) has been the default in every run since CP-R90. Organic carbon
 degassing is multiplied by min(1, max(0, 10·o)), so it changes only below
-0.1 PAL; eq. (11) as printed (p. 408) remains selectable. Under today's
-defaults only runs 3 and 9 fall below 0.1 PAL. Run 8 bottoms at 0.105 PAL and
+0.1 PAL; eq. (11) as printed (p. 408) remains selectable. Under the defaults
+since CP-R90 only runs 3 and 9 fall below 0.1 PAL. Run 8 bottoms at 0.105 PAL and
 every other run above 0.19 PAL, so the taper leaves them exactly as they were,
 run 1 included, and they do not test it. The review rows are labelled CP-R90
 in the supplement.
