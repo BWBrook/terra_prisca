@@ -371,8 +371,9 @@ def test_the_format_check_fails_what_the_scorer_cannot_use(synthetic, tmp_path):
     assert variant("inf", nonfinite) == ["1 points with a non-finite field"]
 
 
-def test_production_scoring_needs_all_six_seals(synthetic):  # CP-R171
+def test_production_scoring_needs_all_six_seals(synthetic, monkeypatch):  # CP-R171
     root, tab, _ = synthetic
+    monkeypatch.setattr(up, "SEALS", {})  # as before the reveal, so this never scores the sealed sets
     good = {k: {f: __import__("hashlib").sha256((root / k / f).read_bytes()).hexdigest() for f in up.SEALED_FILES}
             for k in up.READERS}
     for seals in ({}, {"claude": {}, "codex": {}}, {"claude": good["claude"]},
@@ -382,7 +383,7 @@ def test_production_scoring_needs_all_six_seals(synthetic):  # CP-R171
             up.score(root, tab, None, seals)
     files = up.sealed_files(root, good)
     assert set(files) == set(up.READERS) and all(set(v) == set(up.SEALED_FILES) for v in files.values())
-    assert up.main(["score"]) == 1  # SEALS is empty until the reveal
+    assert up.main(["score"]) == 1
     with pytest.raises(ValueError):
         up.score_synthetic(up.TRACE_DIR, tab)
 
@@ -467,6 +468,9 @@ def test_a_line_is_read_only_within_its_own_interval():  # CP-R164
     assert np.isnan(eng.at([150.0])[0]) and np.isfinite(eng.at([149.65])[0])
     reader = {"eng": eng, "gaf": line(np.arange(0.0, 550.1, 0.2), 3.0)}
     assert up.q2_rows({"a": reader})[-1]["value"] == "unavailable: Engebretson not read at 150 Ma"
+    near = line([9.9, 10.0, 10.03, 10.2], [0.0, 0.0, 1.0, 1.0], [(0, 10.0, "read"), (10.0, 10.02, "obscured"),
+                                                                 (10.02, 20.0, "read")], affine(0.1, 1.0))
+    assert np.isnan(near.at([10.01])[0])  # a 0.2-px gap: the point at 10.03 Ma is not pulled across it
     early = line([4.0, 6.0, 120.0, 150.0], [9.0, 2.0, 4.0, 6.0], [(0, 5.0 - 1.2, "undrawn"), (3.8, 4.2, "obscured"),
                                                                  (4.2, 5.0, "undrawn"), (5.0, 150.0, "read")])
     assert up.youngest(early) == (6.0, 2.0)  # the point outside read coverage is not the denominator
@@ -776,3 +780,84 @@ def test_a_failed_baseline_leaves_q4_its_diagnostic(tmp_path):
     for per in ("McArthur period", "Burke period"):
         assert out[("Q4", "verdict", per)]["value"].startswith("not run: the baseline reconstruction failed")
     assert any("the surviving diagnostic" in k[2] for k in out if k[0] == "Q4" and k[1] == "graded ages")
+
+
+def punch(d, curve, panel, gaps, status="obscured"):
+    """Cut open intervals of age out of one curve's points and read coverage, recording them with ``status``."""
+    rows = (d / "points.csv").read_text().splitlines()
+
+    def cut(r):
+        c = r.split(",")
+        a = float(c[2] or c[5])
+        return c[0] == curve and c[1] == panel and any(lo - 0.002 < a < hi + 0.002 for lo, hi in gaps)
+
+    (d / "points.csv").write_text("\n".join([rows[0], *(r for r in rows[1:] if not cut(r))]) + "\n")
+    cov = (d / "coverage.csv").read_text().splitlines()
+    out = [cov[0]]
+    for r in cov[1:]:
+        c = r.split(",")
+        if c[0] != curve or c[1] != panel or c[4] != "read":
+            out.append(r)
+            continue
+        lo, hi = sorted((float(c[2]), float(c[3])))
+        at = lo
+        for g0, g1 in sorted((max(lo, g0), min(hi, g1)) for g0, g1 in gaps if g1 > lo and g0 < hi):
+            if g1 <= at:
+                continue
+            g0 = max(g0, at)
+            out += [f"{curve},{panel},{at},{g0},read"] if g0 > at else []
+            out.append(f"{curve},{panel},{g0},{g1},{status}")
+            at = g1
+        out += [f"{curve},{panel},{at},{hi},read"] if hi > at else []
+    (d / "coverage.csv").write_text("\n".join(out) + "\n")
+
+
+def ragged(d, seed):
+    """A reader whose lines break as real ones do: dozens of narrow gaps placed by the seed, McArthur's centre read
+    over about a third of each panel, its bounds mostly obscured, lines ending at odd ages, markers missing."""
+    rng = np.random.default_rng(seed)
+
+    def gaps(lo, hi, n, w0, w1):
+        starts = np.sort(rng.uniform(lo, hi, n))
+        return [(float(s), float(s + rng.uniform(w0, w1))) for s in starts]
+
+    punch(d, "gaffin_fig4_rate", "-", gaps(5.0, 545.0, 40, 0.1, 0.5), "undrawn")
+    punch(d, "gaffin_fig4_rate", "-", gaps(5.0, 545.0, 6, 1.0, 4.0))
+    punch(d, "engebretson_fig5_subduction", "-", [(5.0, 5.0 + rng.uniform(0.1, 3.0)), *gaps(10.0, 170.0, 8, 0.3, 1.5)])
+    punch(d, "burke_fig1_line", "-", [*gaps(1.0, 520.0, 25, 0.3, 3.0), (rng.uniform(525.0, 539.0), 541.0)], "undrawn")
+    for panel, (lo, hi) in PANEL_SPAN.items():
+        width = (hi - lo) / 9.0
+        keep = rng.choice(9, 3, replace=False)
+        punch(d, "mcarthur_fig1_centre", panel, [(lo + k * width, lo + (k + 1) * width) for k in range(9) if k not in keep])
+        if panel not in ("b", "f"):
+            for bound in ("mcarthur_fig1_upper", "mcarthur_fig1_lower"):
+                punch(d, bound, panel, [(lo - 1.0, hi + 1.0)])
+    punch(d, "mcarthur_fig2a_halfwidth", "-", gaps(1.0, 500.0, 12, 1.0, 6.0))
+    node = float(rng.choice(np.arange(100.0, 500.0, 10.0)))
+    for curve in ("geocarb2_fig3_fG", "geocarb2_fig2_bas", "geocarb2_fig2_sw"):
+        punch(d, curve, "-", [(node - 5.0, node + 5.0)])
+
+
+def test_ragged_traces_score_end_to_end(tmp_path):  # every count reconciles on traces as broken as real ones
+    tab, curves = truth()
+    for name, seed in (("claude", 11), ("codex", 12)):
+        write_reader(tmp_path, name, seed, curves)
+        ragged(tmp_path / name, seed)
+        assert up.check_format(tmp_path / name)[0] == []
+    out = rows_of(tmp_path, tab)
+    groups = {(k[0], k[2]) for k in out if k[1] == "ages in the grid"}
+    assert len(groups) > 60
+    for item, case in groups:
+        counts = [int(out[(item, q, case)]["value"]) for q in ("graded ages", "ages without both readers",
+                                                                "ages lost to a pixel movement")]
+        assert sum(counts) == int(out[(item, "ages in the grid", case)]["value"]), (item, case)
+    inverse = [r["value"] for k, r in out.items() if k[1].startswith("inverse: ")]
+    assert inverse and all(sum(map(int, v.split(" / ")[1:])) == 509 for v in inverse)
+    for per in ("Engebretson period", "Gaffin period"):
+        assert ("Q1", "verdict", per) in out and ("Q2", "verdict, f_G", per) in out
+    for per in ("McArthur period", "Burke period"):
+        assert ("Q4", "verdict", per) in out
+    for rd in "cd":  # each reader lacks one f_G marker, which U1(c) and (d) need for B(0)
+        assert out[("Q3", "grade", f"550-10 Ma: triangles minus B, U2(b), U1({rd})")]["value"] == "unscorable"
+    graded = int(out[("Q3", "graded ages", "550-10 Ma: triangles minus B, U2(b), U1(b)")]["value"])
+    assert 0 < graded < int(out[("Q3", "ages in the grid", "550-10 Ma: triangles minus B, U2(b), U1(b)")]["value"])

@@ -231,7 +231,8 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
   - Support (R164 to R166). A line is read only inside one continuous read interval: linear between that interval's
     own points, and held over half a native pixel beyond its outermost points (each traced point stands for its
     pixel cell), never past the interval. A marker is linear only between adjacent present nodes. Engebretson's
-    denominator is his youngest supported point. Burke's period runs from 510 Ma to the oldest whole Ma that both
+    denominator is his youngest supported point, and McArthur's traced 0-Ma centre is the youngest point of panel
+    a's centre line where the reader drew that line to 0 Ma; a movement carries each with its line. Burke's period runs from 510 Ma to the oldest whole Ma that both
     readers' traces support; its interior holes and older blank tail are reported apart, and the Berner-only
     comparison covers every node in 510-550 Ma without that support. Under U2(b), B at an age needs every f_G node
     from 570 Ma down to the node at or below it, and U1(c) and (d) need all 58; elsewhere B is unsupported.
@@ -764,8 +765,8 @@ def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = Fal
           bridge: dict | None = None) -> tuple[Series, dict]:
     """A Series as the loader builds it, from one curve's points and its coverage intervals (lo, hi, status).
 
-    A point belongs to the read interval its age (a marker's node) lies in, or for a line lies within half a native
-    pixel of; any other point is left out and counted. ``bridge`` maps a gap status to the widest gap of that status,
+    A point belongs to the read interval its age (a marker's node) lies in; a line's point outside every interval
+    belongs to the nearest one if it lies within half a native pixel of it. Any other point is left out and counted. ``bridge`` maps a gap status to the widest gap of that status,
     in native pixels along the age axis between the observations either side, that the Q2 sensitivity joins
     (CP-R169).
     """
@@ -775,8 +776,11 @@ def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = Fal
     half = np.zeros(x.shape) if marker else HALF_CELL * ax
     reads = _reads(ivs)
     seg = np.full(x.shape, -1)
-    for k, (lo, hi) in enumerate(reads):
-        seg[(seg < 0) & (age >= lo - half - 1e-9) & (age <= hi + half + 1e-9)] = k
+    if reads:
+        lo, hi = (np.array([r[j] for r in reads])[:, None] for j in (0, 1))
+        dist = np.where(age < lo, lo - age, np.where(age > hi, age - hi, 0.0))
+        near = np.argmin(dist, axis=0)
+        seg = np.where(dist[near, np.arange(age.size)] <= half + 1e-9, near, -1)
     inside = seg >= 0
     x, y, age, value, allow, half, ax, seg = (v[inside] for v in (x, y, age, value, allow, half, ax, seg))
     label = np.arange(len(reads))
@@ -972,7 +976,8 @@ def summarise(rn: dict, keep=None) -> dict:
     for k in names:
         for r in rn["moved"][k].values():
             used &= np.isfinite(r)
-    ev = {"comp": comp, "used": used, "n": int(used.sum()), "without": int((want & ~have).sum()),
+    ev = {"comp": comp, "used": used, "grid": int(want.sum()), "n": int(used.sum()),
+          "without": int((want & ~have).sum()),
           "lost": comp.ages[have & ~used], "stats": {}, "grades": {}, "grade": "unscorable", "P": float("nan"),
           "S": float("nan"), "F": {}, "F_parts": {}, "S_parts": {}}
     if not used.any():
@@ -1251,7 +1256,8 @@ def ev_rows(ev: dict, item: str | None = None) -> list[dict]:
     c = ev["comp"]
     item = item or c.question
     case, note = f"{c.period}: {c.case}", c.role
-    out = [row(item, "graded ages", case, ev["n"], "", f"{note}; {span(c.ages[ev['used']])}"),
+    out = [row(item, "ages in the grid", case, ev["grid"], "", note),
+           row(item, "graded ages", case, ev["n"], "", f"{note}; {span(c.ages[ev['used']])}"),
            row(item, "ages without both readers", case, ev["without"], "", note),
            row(item, "ages lost to a pixel movement", case, ev["lost"].size, "",
                note + (f"; {span(ev['lost'])}" if ev["lost"].size else ""))]
