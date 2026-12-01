@@ -128,7 +128,8 @@ def entry(schema: str, page: str, pm: up.PixelMap, strokes: dict) -> dict:
     if schema == "codex":
         return {"mapping": {"age_Ma": {"numerator": list(pm.age_num), "denominator": list(pm.age_den)},
                             "value": {"numerator": list(pm.val_num), "denominator": list(pm.val_den)}},
-                "median_stroke_width_px_by_curve": strokes, "median_stroke_width_px": max(strokes.values(), default=2.0),
+                "median_stroke_width_px_by_curve": strokes,
+                "median_stroke_width_px": max(strokes.values(), default=2.0),
                 "decoded_pixel_sha256": sha, "pdf_sha256": up.PAGES[page].pdf_sha256}
     (a0, ax, ay), (v0, vx, vy) = pm.age_num, pm.val_num
     if page.startswith("geocarb2"):
@@ -221,11 +222,12 @@ def write_reader(root, name, seed, curves, schema=None, merged_bounds=("e",), bu
         if curve == "mcarthur_fig2a_halfwidth":
             ages = ages[(ages <= 230) | (ages >= 290)]
         put(curve, "-", ages, curves[curve](ages))
-    cover += [["engebretson_fig5_subduction", "-", 0, 5, "undrawn"], ["engebretson_fig5_subduction", "-", 5, 180, "read"],
-              ["gaffin_fig4_rate", "-", 0, 550, "read"], ["mcarthur_fig2a_halfwidth", "-", 0, 230, "read"],
-              ["mcarthur_fig2a_halfwidth", "-", 230, 290, "clipped"], ["mcarthur_fig2a_halfwidth", "-", 290, 509, "read"],
-              ["mcarthur_fig2a_halfwidth", "-", 509, 510, "undrawn"], ["burke_fig1_line", "-", 0, burke_end, "read"],
-              ["burke_fig1_line", "-", burke_end, 600, "undrawn"]]
+    cover += [["engebretson_fig5_subduction", "-", 0, 5, "undrawn"],
+              ["engebretson_fig5_subduction", "-", 5, 180, "read"], ["gaffin_fig4_rate", "-", 0, 550, "read"],
+              ["mcarthur_fig2a_halfwidth", "-", 0, 230, "read"], ["mcarthur_fig2a_halfwidth", "-", 230, 290, "clipped"],
+              ["mcarthur_fig2a_halfwidth", "-", 290, 509, "read"],
+              ["mcarthur_fig2a_halfwidth", "-", 509, 510, "undrawn"],
+              ["burke_fig1_line", "-", 0, burke_end, "read"], ["burke_fig1_line", "-", burke_end, 600, "undrawn"]]
     for panel, (lo, hi) in PANEL_SPAN.items():
         end = min(hi, 509)
         for curve in ("mcarthur_fig1_centre", "mcarthur_fig1_upper", "mcarthur_fig1_lower"):
@@ -435,7 +437,8 @@ def test_pixel_movements_follow_each_readers_mapping():  # CP-R161
 
 
 def test_the_stroke_is_the_named_median():  # CP-R162
-    assert up.stroke_of({"median_stroke_width_px": 4, "stroke_sample_count": 90}, "c") == (4.0, "median_stroke_width_px")
+    assert up.stroke_of({"median_stroke_width_px": 4, "stroke_sample_count": 90}, "c") == (
+        4.0, "median_stroke_width_px")
     panel = {"median_stroke_width_px_by_curve": {"upper": 3.0, "centre": 6.0}, "median_stroke_width_px": 9.0}
     assert up.stroke_of(panel, "upper") == (3.0, "median_stroke_width_px_by_curve[upper]")
     assert up.stroke_of(panel, "centre")[0] == 6.0 and up.stroke_of(panel, "lower") == (9.0, "median_stroke_width_px")
@@ -654,7 +657,8 @@ def test_a_source_is_identified_only_on_paired_ages():  # CP-R159, R160
                                 affine(1.0, 1e-4)),
                        gaf=line([80.0, 550.0], 3.0, pm=affine(1.0, 1e-4)))
     rows, _ = q2_verdict({"a": apart, "b": apart})
-    case = "Engebretson period: table D minus Engebretson / its youngest drawn rate | control: table D minus Gaffin / 3.0"
+    case = ("Engebretson period: table D minus Engebretson / its youngest drawn rate | "
+            "control: table D minus Gaffin / 3.0")
     assert rows[("Q2", "paired ages", case)]["value"] == 0
     assert rows[("Q2", "verdict, table D", "Engebretson period")]["value"] == "consistent"
     loose = q12_reader(gaf=line([0.0, 550.0], 5.94, pm=affine(1.0, 0.045)))  # its own 2 px allowance is 0.09
@@ -828,7 +832,8 @@ def ragged(d, seed):
     for panel, (lo, hi) in PANEL_SPAN.items():
         width = (hi - lo) / 9.0
         keep = rng.choice(9, 3, replace=False)
-        punch(d, "mcarthur_fig1_centre", panel, [(lo + k * width, lo + (k + 1) * width) for k in range(9) if k not in keep])
+        cuts = [(lo + k * width, lo + (k + 1) * width) for k in range(9) if k not in keep]
+        punch(d, "mcarthur_fig1_centre", panel, cuts)
         if panel not in ("b", "f"):
             for bound in ("mcarthur_fig1_upper", "mcarthur_fig1_lower"):
                 punch(d, bound, panel, [(lo - 1.0, hi + 1.0)])

@@ -228,14 +228,14 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
     unsupported is dropped from every term of that comparison (base, S and both readers' F) and listed, so each
     comparison is graded on one stated set of ages. A repeat spread with no overlap age read in both panels is no
     estimate.
-  - Support (R164 to R166). A line is read only inside one continuous read interval: linear between that interval's
-    own points, and held over half a native pixel beyond its outermost points (each traced point stands for its
-    pixel cell), never past the interval. A marker is linear only between adjacent present nodes. Engebretson's
-    denominator is his youngest supported point, and McArthur's traced 0-Ma centre is the youngest point of panel
-    a's centre line where the reader drew that line to 0 Ma; a movement carries each with its line. Burke's period runs from 510 Ma to the oldest whole Ma that both
-    readers' traces support; its interior holes and older blank tail are reported apart, and the Berner-only
-    comparison covers every node in 510-550 Ma without that support. Under U2(b), B at an age needs every f_G node
-    from 570 Ma down to the node at or below it, and U1(c) and (d) need all 58; elsewhere B is unsupported.
+  - Support (R164 to R166). A line is read only inside one continuous read interval: linear between that interval's own
+    points, and held over half a native pixel beyond its outermost points (each traced point stands for its pixel cell),
+    never past the interval. A marker is linear only between adjacent present nodes. Engebretson's denominator is his
+    youngest supported point, and McArthur's traced 0-Ma centre is the youngest point of panel a's centre line where the
+    reader drew that line to 0 Ma; a movement carries each with its line. Burke's period runs from 510 Ma to the oldest
+    whole Ma that both readers' traces support; its interior holes and older blank tail are reported apart, and the
+    Berner-only comparison covers every node in 510-550 Ma without that support. Under U2(b), B at an age needs every
+    f_G node from 570 Ma down to the node at or below it, and U1(c) and (d) need all 58; elsewhere B is unsupported.
   - Q3 (R167). Ties are judged on the nodes both candidates grade, with each one's P there. A candidate with no
     graded node is unscorable. The baseline has failed only if every candidate is graded and departs; the
     triangle-based diagnostic is then the surviving Q4 calculation. If none fits, the unresolved and untested
@@ -766,9 +766,9 @@ def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = Fal
     """A Series as the loader builds it, from one curve's points and its coverage intervals (lo, hi, status).
 
     A point belongs to the read interval its age (a marker's node) lies in; a line's point outside every interval
-    belongs to the nearest one if it lies within half a native pixel of it. Any other point is left out and counted. ``bridge`` maps a gap status to the widest gap of that status,
-    in native pixels along the age axis between the observations either side, that the Q2 sensitivity joins
-    (CP-R169).
+    belongs to the nearest one if it lies within half a native pixel of it. Any other point is left out and counted.
+    ``bridge`` maps a gap status to the widest gap of that status, in native pixels along the age axis between the
+    observations either side, that the Q2 sensitivity joins (CP-R169).
     """
     x, y, age, value = (np.atleast_1d(np.asarray(v, float)) for v in (x, y, age, value))
     allow = np.broadcast_to(np.asarray(allow, float), x.shape).astype(float)
