@@ -695,29 +695,33 @@ def run(r: Reading = FAITHFUL, rtol: float = 1e-8, atol: float = 1e-11, method: 
             break
         x = sol.y[:, -1]
     else:
-        record(0.0, x, record_forcings(0.0, r))
+        record(0.0, x, _record_forcings(0.0, r))
     keys = rows[0].keys()
     out = {k: np.array([row[k] for row in rows]) for k in keys}
     out["depleted"] = depleted
     return out
 
 
-def drift(out: dict, r: Reading = FAITHFUL, age: int = SPINUP_END) -> dict[str, float]:
+def drift(out: dict, r: Reading, age: int = SPINUP_END) -> dict[str, float]:
     """Relative rate of change (per Myr) of each reservoir at a recorded whole-Ma age (CP-R10).
 
-    At 550 Ma this measures how far the 50-Myr spin-up is from a steady state on the 550-Ma forcings.
+    At 550 Ma this measures how far the 50-Myr spin-up is from a steady state on the 550-Ma forcings. ``r`` must be
+    the reading the run was made with: the rates are recomputed from its equations (CP-R137).
     """
     i = int(np.where(out["age"] == age)[0][0])
     x = np.array([out[k][i] for k in RESERVOIRS])
     iso = np.array([x[RESERVOIRS.index(k)] * out[f"d{k}"][i] for k in ISOTOPES])
-    f = record_forcings(float(age), r)
+    f = _record_forcings(float(age), r)
     d, _, _ = derivatives(np.concatenate([x, iso]), f, r, float(age), float(out["T"][i]))
     return {k: float(d[j] / x[j]) for j, k in enumerate(RESERVOIRS) if x[j] > 0}
 
 
-def record_forcings(age: float, r: Reading = FAITHFUL) -> dict[str, float]:
+def _record_forcings(age: float, r: Reading) -> dict[str, float]:
     """The forcings a recorded whole Ma is reported with, by ``run``, ``drift`` and ``archived_fluxes`` alike: those
-    of the Myr it starts, so under R5(c) B(age - 1); and at 0 Ma, which starts no Myr, those of its own age (CP-R128)."""
+    of the Myr it starts, so under R5(c) B(age - 1); and at 0 Ma, which starts no Myr, those of its own age (CP-R128).
+    Only for the whole Ma a run records: an age between them belongs to a Myr this rule does not describe (CP-R143)."""
+    if age != round(age) or not 0 <= age <= START:
+        raise ValueError(f"{age} Ma is not a recorded whole Ma")
     if age > 0:
         return _segment_forcings(int(age), r, spinup=age > SPINUP_END)(float(age))
     return _segment_forcings(1, r, spinup=False)(0.0) if r.forcing_steps == "linear" else forcings(0.0, r)
@@ -729,15 +733,16 @@ def archived_fluxes(out: dict, r: Reading) -> dict:
     the rates that advanced the reservoirs are unchanged.
 
     ``r`` must be the reading the run was made with: the fluxes are recomputed from its equations (CP-R126). The E
-    one Myr older is the archive's, the forcing table's E at the row's age + 1, so a run integrated with ``e_lag``
-    is refused rather than shifted twice (CP-R127)."""
+    one Myr older is the run's own forcing history read at the row's age + 1: the 5_14 table by default, Fig. 2 under
+    R11(a) (CP-R142). That is the archive's convention, so a run integrated with ``e_lag`` is refused rather than
+    shifted twice (CP-R127)."""
     if r.e_lag:
         raise ValueError("archived_fluxes reads E at the row's age + 1, as the archive reports it; e_lag shifts E already")
     keep = ("V", "vnpp", "T", "age")
     rows = []
     for i, age in enumerate(out["age"]):
         x = np.array([out[k][i] for k in RESERVOIRS])
-        f = record_forcings(float(age), r)
+        f = _record_forcings(float(age), r)
         if "E" not in dict(r.forcing_override):
             f = {**f, "E": forcings(float(age) + 1.0, r)["E"]}
         rows.append(fluxes(x, f, r, float(age), float(out["T"][i])))

@@ -425,6 +425,23 @@ def test_drift_today_uses_the_forcings_the_last_row_records(held_baseline, linea
     assert m.drift(staggered_baseline, replace(m.FAITHFUL, **m.R5C), 0)["A"] == pytest.approx(-0.017863747, abs=1e-9)
 
 
+def test_drift_needs_the_runs_own_reading(staggered_run3):
+    # CP-R137: run 3's rates, rebuilt from its own stored fluxes, set the sign drift must give: O at 550 Ma and A at
+    # 0 Ma. The reading is required, since run 1's equations reverse both; the whole-Ma rule rejects other ages.
+    out, r = staggered_run3, replace(m.RUNS["3"], **m.R5C)
+    i, j = int(np.where(out["age"] == 550)[0][0]), int(np.where(out["age"] == 0)[0][0])
+    f = {k: out[k] for k in ("locb", "mocb", "oxidw", "ocdeg", "mpsb", "pyrw", "carbw", "ccdeg", "mccb")}
+    d_o = (f["locb"] + f["mocb"] - f["oxidw"] - f["ocdeg"] + 2 * f["mpsb"] - 2 * f["pyrw"])[i] * 1e6 / m.O0 / out["O"][i]
+    d_a = (f["oxidw"] + f["ocdeg"] + f["carbw"] + f["ccdeg"] - f["locb"] - f["mocb"] - f["mccb"])[j] * 1e6 / m.A0
+    assert m.drift(out, r, 550)["O"] == pytest.approx(d_o, rel=1e-9) and d_o == pytest.approx(-0.053841, abs=1e-6)
+    d_a /= out["A"][j]
+    assert m.drift(out, r, 0)["A"] == pytest.approx(d_a, rel=1e-9) and d_a == pytest.approx(-0.0223194, abs=1e-7)
+    with pytest.raises(TypeError):
+        m.drift(out, age=550)
+    with pytest.raises(ValueError, match="whole Ma"):
+        m._record_forcings(100.5, r)
+
+
 def test_the_two_named_anoxia_laws_stay_distinct(baseline, held_baseline, product_baseline):
     # CP-R40: the reconstruction default (quotient) and the literal reading (product) are separate runs.
     # Between 330 and 150 Ma the quotient's ocean is oxic at every age; the product's is anoxic at 161 of
@@ -486,7 +503,7 @@ def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline, held_
     d = m.drift(held_baseline, HELD)
     assert d["S"] == pytest.approx(-0.01435, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00883, abs=5e-5)
-    d = m.drift(baseline)
+    d = m.drift(baseline, m.FAITHFUL)
     assert d["S"] == pytest.approx(-0.01424, abs=5e-5) and d["CAL"] == pytest.approx(0.01057, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00896, abs=5e-5)
 

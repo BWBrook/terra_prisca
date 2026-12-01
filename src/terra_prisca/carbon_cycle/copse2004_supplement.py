@@ -1094,6 +1094,185 @@ def r121_transfer(figs: dict) -> list[dict]:
     return out
 
 
+def r138_responses(figs: dict) -> list[dict]:
+    """CP-R134 and R138: how much of R5(c)'s gain on the numbered runs' curves comes from its better run 1. Declared
+    by Codex before computing (CP-R134). The control keeps each run's R5(a) response, its curve minus run 1's, and adds
+    it to run 1 under R5(c), on the frozen vertices; the contrasts compare each run minus run 1 on the whole Ma both
+    drawn curves cover (CP-R31, R36), the same readout for both runs. The defaults since CP-R105, by value."""
+    prec = fid.drawing_precision(figs)
+    clocks = {"R5(a)": SINCE_R105, "R5(c)": SINCE_R120}
+    tested = {("fig5", "run 7"), ("fig5", "run 9"), ("fig3b", "run 4"), ("fig3b", "run 5")}
+    burial = {"Corg", "Corg_marine", "Corg_land"}
+    memo: dict = {}
+
+    def output(key, lab, readout):
+        if (key, lab, readout) not in memo:
+            r = replace(m.RUNS[key], **clocks[lab])
+            o = run(r)
+            memo[(key, lab, readout)] = o if readout == "ordinary" else m.archived_fluxes(o, r)
+        return memo[(key, lab, readout)]
+
+    out = []
+    for readout in ("ordinary", "archived-style"):
+        n = {"R5(a)": 0, "control": 0, "R5(c)": 0}
+        share, beats, better, worse_list, apart = [], 0, 0, [], []
+        for panel, curve, key, q in fid.FIGURE_TARGETS:
+            if key == "1":
+                continue
+            bound = 2 * arc.precision(figs, prec, panel, q)
+            a, e_a = residuals(output(key, "R5(a)", readout), panel, curve, q, figs)
+            _, e_c = residuals(output(key, "R5(c)", readout), panel, curve, q, figs)
+            shift = (fid.model_at(output("1", "R5(c)", readout), q, a)
+                     - fid.model_at(output("1", "R5(a)", readout), q, a))
+            e_x = e_a + shift
+            base = curve.replace(f"run {key}", "run 1")
+            _, c_a, _ = paired(figs, panel, curve, base, q, output(key, "R5(a)", readout), output("1", "R5(a)", readout))
+            _, c_c, _ = paired(figs, panel, curve, base, q, output(key, "R5(c)", readout), output("1", "R5(c)", readout))
+            if (panel, curve) in tested:
+                if readout == "ordinary":
+                    apart.append((rms(c_c) < rms(c_a), f"{panel} {curve} {rms(c_a):.5f} to {rms(c_c):.5f}"))
+                continue
+            r_a, r_x, r_c = rms(e_a), rms(e_x), rms(e_c)
+            n["R5(a)"] += r_a <= bound
+            n["control"] += r_x <= bound
+            n["R5(c)"] += r_c <= bound
+            if r_a > r_c:
+                share.append((r_a - r_x) / (r_a - r_c))
+            beats += r_c < r_x
+            better += rms(c_c) < rms(c_a)
+            if rms(c_c) >= rms(c_a):
+                worse_list.append(f"{panel} {curve} {rms(c_a):.5f} to {rms(c_c):.5f}")
+            if readout == "ordinary" or q in burial:
+                out += [row("CP-R138", f"{panel} {curve}: RMS residual with run {key}'s R5(a) response on run 1's R5(c)",
+                            f"run {key}, defaults since CP-R105, control, {readout} readout", r_x, q,
+                            f"R5(a) {r_a:.5f}, R5(c) {r_c:.5f}; bound {bound:.5f}"),
+                        row("CP-R138", f"{panel} {curve} minus {base}: RMS residual, every whole Ma both cover",
+                            f"run {key}, defaults since CP-R105, R5(c), {readout} readout", rms(c_c), q,
+                            f"R5(a) {rms(c_a):.5f}")]
+        case = f"CP-R119's curves, defaults since CP-R105, {readout} readout for burial"
+        out += [row("CP-R138", "within drawing precision: R5(a), the control, R5(c)", case,
+                    f"{n['R5(a)']}, {n['control']}, {n['R5(c)']}", "of 25"),
+                row("CP-R138", "median share of each curve's RMS reduction that the control gives", case,
+                    float(np.median(share)), "", f"{len(share)} curves whose RMS falls"),
+                row("CP-R138", "curves with a smaller RMS under R5(c) than under the control", case, int(beats), "of 25"),
+                row("CP-R138", "contrasts with run 1 closer under R5(c), every whole Ma both cover", case, int(better),
+                    "of 25", "not closer: " + ("; ".join(worse_list) or "none"))]
+        if readout == "ordinary":
+            out.append(row("CP-R138", "the four scored before (CP-R112): contrasts with run 1 closer under R5(c)",
+                           "runs 4, 5, 7 and 9, defaults since CP-R105", sum(c for c, _ in apart), f"of {len(apart)}",
+                           "; ".join(t for _, t in apart)))
+    return out
+
+
+def r139_phosphate(figs: dict) -> list[dict]:
+    """CP-R135 and R139 to R141: phosphate against the archive, a post hoc archive diagnostic. The defaults since
+    CP-R120, by value, beside the same with R9's deficit in Table 1's concentrations (nfix_units="concentrations",
+    the default before CP-R82), and beside phosphate reported from the molar run with the concentrations' N:P
+    coefficient. Only the reported phosphate is recomputed here; no run or readout changes. A review check."""
+    cols, dec = arc.read()
+    age = cols["time_My_"]
+    prec = fid.drawing_precision(figs)
+    fwd, spin = (age <= 550) & (age >= 0), age >= 551
+    mol = replace(m.RUNS["1"], **SINCE_R120)
+    conc = replace(mol, nfix_units="concentrations")
+    o_m, o_c = run(mol), run(conc)
+    a_m, a_c = m.archived_fluxes(o_m, mol), m.archived_fluxes(o_c, conc)
+    half = {c: 0.5 * 10.0 ** -dec[c] for c in arc.COLUMNS}
+    case_m = "run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout"
+    case_c = "run 1, defaults since CP-R120 with R9's deficit in Table 1's concentrations, archived-style readout"
+
+    def hits(o, c, sel):
+        return int((np.abs(arc.in_archive_units(o, c) - cols[c])[sel] <= half[c] + 1e-12).sum())
+
+    out = []
+    counts = {c: hits(a_m, c, fwd) for c in arc.COLUMNS}
+    out.append(row("CP-R139", "archive columns within half their last printed digit at 541 or more of 551 forward ages",
+                   case_m, sum(v >= 541 for v in counts.values()), f"of {len(counts)}",
+                   "below: " + "; ".join(f"{c} {v}" for c, v in counts.items() if v < 541)))
+    pa, pm, h = cols["P"], arc.in_archive_units(o_m, "P"), half["P"]
+    e = pm - pa
+    k = int(np.argmax(np.abs(e) * fwd))
+    out.append(row("CP-R139", "P (normalised), run minus archive, RMS, 550-0 Ma", case_m, rms(e[fwd]), "",
+                   f"largest {abs(e[k]):.6f} at {age[k]:g} Ma"))
+    sc = fid.figure_score(o_m, mol, "fig6a", "P run 1", "PO4", figs[("fig6a", "P run 1")],
+                          arc.precision(figs, prec, "fig6a", "PO4"))
+    out.append(row("CP-R139", "fig6a P run 1: RMS residual, frozen Tier 1 rule", case_m.replace(", archived-style readout",
+                   ""), sc["rms"], "PO4", f"bound {2 * sc['precision']:.5f}; {sc['status']}"))
+    # CP-R135: display corrections taken from the 50 spin-up rows alone, then scored on the forward rows
+    lo, hi = (pa - h) / pm, (pa + h) / pm
+    s_lo, s_hi = lo[spin].max(), hi[spin].min()
+    c_lo, c_hi = (pa - h - pm)[spin].max(), (pa + h - pm)[spin].min()
+    ratio = (m.P0 / m.P_CONC0) / (m.N0 / m.N_CONC0)
+    trial = {f"scale {0.5 * (s_lo + s_hi):.7f}, the spin-up window's midpoint": pm * 0.5 * (s_lo + s_hi),
+             f"offset {0.5 * (c_lo + c_hi):+.7f}, the spin-up window's midpoint": pm + 0.5 * (c_lo + c_hi),
+             "truncated to three decimals": np.floor(pm * 1000.0 + 1e-9) / 1000.0,
+             f"scale {ratio:.7f}, Table 1's stock-to-concentration ratio of P to N": pm * ratio,
+             f"scale {1 / ratio:.7f}, its reciprocal": pm / ratio, "unchanged": pm}
+    out.append(row("CP-R135", "P: the scale every spin-up row allows, 600-551 Ma", case_m,
+                   f"{s_lo:.7f} to {s_hi:.7f}", "", f"an additive offset: {c_lo:+.7f} to {c_hi:+.7f}"))
+    for lab, v in trial.items():
+        out.append(row("CP-R135", "P: forward ages within half the last printed digit", f"{case_m}, P {lab}",
+                       int((np.abs(v - pa)[fwd] <= h + 1e-12).sum()), "of 551"))
+    i, j = int(np.argmax(np.where(fwd, lo, -np.inf))), int(np.argmin(np.where(fwd, hi, np.inf)))
+    at = {a: int(np.where(age == a)[0][0]) for a in (104.0, 393.0)}
+    out.append(row("CP-R139", "P: the scales the forward rows allow, greatest lower bound and least upper bound", case_m,
+                   f"{lo[i]:.6f} at {age[i]:g} Ma, {hi[j]:.6f} at {age[j]:g} Ma", "",
+                   f"at 104 Ma at least {lo[at[104.0]]:.6f}; at 393 Ma at most {hi[at[393.0]]:.6f}"))
+    # CP-R140: the concentrations' coefficient, rerun and as a report on the molar run
+    pc = arc.in_archive_units(o_c, "P")
+    ec = pc - pa
+    over = np.abs(ec[fwd]) > h + 1e-12
+    out.append(row("CP-R140", "P: forward ages within half the last printed digit", case_c, hits(o_c, "P", fwd), "of 551",
+                   f"RMS {rms(ec[fwd]):.7f} (moles: {rms(e[fwd]):.7f}); outside: {int(over.sum())}, largest "
+                   f"{np.abs(ec[fwd]).max():.6f}; spin-up {hits(o_c, 'P', spin)} of {int(spin.sum())}"))
+    for c in ("O2", "CO2"):
+        out.append(row("CP-R140", f"{c}: forward ages within half the last printed digit", case_c, hits(a_c, c, fwd),
+                       "of 551", f"moles: {hits(a_m, c, fwd)}"))
+    eta_s, eta_c = m.N0 / (16.0 * m.P0), m.N_CONC0 / (16.0 * m.P_CONC0)
+    n_m = o_m["N"]
+    q = (o_m["P"] - eta_s * n_m) / (1.0 - eta_s)
+    star = (1.0 - eta_c) * q + eta_c * n_m
+    same = np.round(star, dec["P"]) == np.round(o_c["P"], dec["P"])
+    out.append(row("CP-R140", "P reported from the molar run with the concentrations' coefficient, rounded as printed: "
+                   "ages equal to the rerun's", case_m, int(same.sum()), f"of {len(age)}",
+                   f"largest difference {np.abs(star - o_c['P'])[fwd].max():.8f} forward, "
+                   f"{np.abs(star - o_c['P']).max():.8f} at any age; coefficients {eta_s:.8f} (stocks) and {eta_c:.8f} "
+                   f"(concentrations); the P stock that gives the second at Table 1's N: "
+                   f"{m.N0 / (16.0 * eta_c):.6g} mol"))
+    limited = [bool(np.all(o["N"] * m.N_CONC0 / 16.0 < o["P"] * m.P_CONC0)) for o in (o_m, o_c)]
+    out.append(row("CP-R140", "marine production nitrate-limited at every age", "run 1 under each R9 unit",
+                   f"{limited[0]}, {limited[1]}", "moles, concentrations"))
+    # CP-R141: the two explanations on every other archive column, and on Fig. 6A
+    agree, differ = 0, []
+    for c in arc.COLUMNS:
+        if c == "P":
+            continue
+        x, y = arc.in_archive_units(a_m, c), arc.in_archive_units(a_c, c)
+        eq = np.round(x, dec[c]) == np.round(y, dec[c])
+        agree += int(eq.sum())
+        for idx in np.where(~eq)[0]:
+            better = "moles" if abs(x[idx] - cols[c][idx]) < abs(y[idx] - cols[c][idx]) else "concentrations"
+            differ.append(f"{c} at {age[idx]:g} Ma, closer in {better}")
+    out.append(row("CP-R141", "other archive columns: cells the two runs round alike", "run 1, moles and concentrations",
+                   agree, f"of {(len(arc.COLUMNS) - 1) * len(age)}", "; ".join(differ)))
+    for key in ("1", "2"):
+        rm = replace(m.RUNS[key], **SINCE_R120)
+        rc = replace(rm, nfix_units="concentrations")
+        om, oc = run(rm), run(rc)
+        qk = (om["P"] - eta_s * om["N"]) / (1.0 - eta_s)
+        reported = {**om, "P": (1.0 - eta_c) * qk + eta_c * om["N"]}
+        vals = []
+        for lab, o, r in (("moles", om, rm), ("moles, P reported with the concentrations' coefficient", reported, rm),
+                          ("concentrations", oc, rc)):
+            sc = fid.figure_score(o, r, "fig6a", f"P run {key}", "PO4", figs[("fig6a", f"P run {key}")],
+                                  arc.precision(figs, prec, "fig6a", "PO4"))
+            vals.append(f"{lab} {sc['rms']:.5f}")
+        out.append(row("CP-R141", f"fig6a P run {key}: RMS residual, frozen Tier 1 rule",
+                       f"run {key}, defaults since CP-R120", "; ".join(vals), "PO4",
+                       f"bound {2 * sc['precision']:.5f}"))
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
@@ -1101,7 +1280,8 @@ def rows_all() -> list[dict]:
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
             + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
-            + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs) + r121_transfer(figs))
+            + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs) + r121_transfer(figs) + r138_responses(figs)
+            + r139_phosphate(figs))
 
 
 def write(path: Path = OUT) -> Path:

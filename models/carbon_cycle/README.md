@@ -1213,7 +1213,9 @@ the reservoir and the last state, and every later age is missing from the
 run (CP-R1). `copse2004.archived_fluxes(out, reading)` reads a run out as the
 archive reports its fluxes, with plant evolution one Myr older than in the
 vegetation column (CP-R113). It needs the reading the run was made with
-(CP-R126).
+(CP-R126), and so does `copse2004.drift(out, reading, age)` (CP-R137): a
+function that takes a run's output takes its reading too, while the functions
+that take a single state keep the default.
 
 ### Inputs: printed, read from figures, or inferred
 
@@ -1250,7 +1252,7 @@ R14–R16 answer the review.
 | R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
 | R7, the land C:P doubling | (a) ramps over 355 → 345 and 290 → 280 Ma, read from Fig. 7B | (b) a step over GTS 2004's 359.2–251.0 Ma. (a) is calibrated on Fig. 7B; see the mask below. |
 | R8, the starting isotopes | (c) the seeds both later implementations initialise: carbonate rock +1‰, organic rock −26‰, δA 0‰, sulfate and gypsum +20‰, pyrite −15‰, used for every run. Daines's configuration attributes them to COPSE 5_14; PALEOcopse's gives the same values. A code-informed departure, adopted after Tier 3 (CP-R70): they take δ¹³C's mean difference from the archive from −0.272‰ to +0.0002‰. They are the historical run's starting values, not a steady state: under present forcing δA moves from them at 1.8‰/Myr (CP-R71). | (a) The rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰ (carbon rocks +0.559 and −25.658‰): the default at every freeze, where the frozen cases stay pinned to it (CP-R22 made it the common seed of every run). (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
-| R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess among them is 0.707 of today's, so (b) changes none of them. |
+| R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess among them is 0.707 of today's, so (b) changes none of them. Table 1's concentrations reproduce the archive's phosphate, 545 of 551 forward ages against 341, whether they enter the deficit or only the reported phosphate. The other columns slightly favour moles (CP-R140, R141; Phosphate against the archive). |
 | R10, Δ_B's limit | (a) none | (b) a cap at 33‰ |
 | R11, U, D, E and W | (c) the 5_14 forcing table both later implementations load, joined linearly between its whole-Ma rows ([`upstream/`](upstream/README.md)). A code-informed departure, adopted after Tier 3 (CP-R86): it matches Fig. 2 closely, with no uniform whole-Myr shift (CP-R88), has the printed W plateau of 0.750, and brings all 14 compared archive columns closer, 24 of all 26 (CP-R89). Its 600- and 550-Ma rows are equal, so U, D, W and E stay fixed through the spin-up while the Sun evolves. It is the best surviving version of the published forcings; whether it is exactly the 2004 input is open, since Daines describes removing missing entries and the file dates from 2013. | (a) Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below): the paper-only reading, and the default at every freeze, where the frozen cases stay pinned to it. |
 | R12, W's plateau in Fig. 2 | (a) as drawn, 0.744. R12 corrects the drawing, so it applies to R11(a) only: the table's plateau is 0.750 as tabulated, and combining (b) with the table raises an error (CP-R98). | (b) the text's 0.75 (p. 404), the table's value (CP-R87) |
@@ -2716,13 +2718,18 @@ labelled CP-R105 to R110 in the supplement; the conditional fit is in
 
 R5(c) has been the default in every run since CP-R120. Codex found, on the
 archive, a timing of the three formula forcings within each Myr that brings
-the coupled run to the archive's last printed digit almost everywhere
-(CP-R111). Claude replayed it with a separate implementation, R5's modes and
-switches in `copse2004.Reading`, and every number Codex reported reproduces
-(the supplement's rows CP-R111 to R118). Codex then declared a check on the
-other numbered runs before scoring them (CP-R119), and the timing transfers
-(below; rows CP-R121 to R123, R130 and R132). R5(a), p. 400's reading, and
-R5(b) remain selectable, and every frozen case binds R5(a) by value. The
+the coupled run to the archive's last printed digit in O₂, CO₂ and
+temperature at nearly every age (CP-R111). Across all 26 archive columns, 23
+reach it at 541 or more of the 551 forward ages; the exceptions are phosphate
+(341, below), carbonate δ¹³C (396) and sulfate δ³⁴S (351) (CP-R139). Claude
+replayed the timing with a separate implementation, R5's modes and switches in
+`copse2004.Reading`. Every number in the comparisons Claude reran reproduces:
+the supplement's rows CP-R111 to R118, R121 to R123, R130, R132 and R138. The
+analyses marked "Codex" below were not rerun. Codex then declared a check on
+the other numbered runs before scoring them (CP-R119), and the timing
+transfers (below). R5(a), p. 400's reading, and R5(b) remain selectable. Every
+frozen case binds R5(a) by value, except the named R5(b) alternatives, which
+stay linear. The
 archive was used to find the timing, so its fit to the archive is not an
 independent test. The other runs are a check across experiments: they share
 forcings and outputs with run 1, and their older scores were known.
@@ -2784,6 +2791,18 @@ forcings and outputs with run 1, and their older scores were known.
   - **Still outside under R5(c) with that readout: 8.** These are run 3's three
     curves and carbonate δ¹³C in runs 6 to 10. Run 8's misses by 0.01069
     against 0.01060‰.
+  - **Most of the gain in level comes from run 1 (CP-R134, R138).** Codex
+    declared a control before computing it: each run's R5(a) response, its
+    curve minus run 1's, added to run 1 under R5(c).
+    - **The control.** It already gives 14 of the 25 within drawing precision
+      (16 with the archived-style burial), against 15 (17) for R5(c). It also
+      gives a median 88% of each curve's improvement.
+    - **The evidence for the experiments.** It lies in their responses. R5(c)
+      beats the control on 23 of the 25 curves, and each run minus run 1, on
+      the whole Ma both drawn curves cover, comes closer on 24 of 25. The
+      exception is run 2's δ³⁴S (0.02330 to 0.02361‰).
+    - **The four scored before.** The two temperature responses come closer;
+      the two Friend oxygen responses move away.
 - **Run 1, the two changes apart (CP-R132).** Within drawing precision, of
   the 11 primary curves:
   - 9 under R5(a);
@@ -2808,7 +2827,8 @@ forcings and outputs with run 1, and their older scores were known.
   - **The cause is open.** Codex found that a tighter solver, a one-Myr
     shift of either output and the archive's 0.999 starting phosphate do not
     account for it. It limits the accuracy claimed for the isotopes. It does
-    not count against the timing.
+    not count against the timing. Phosphate is the third column that misses
+    the archive's rounding (next section).
 - **The Friend runs (CP-R130).** Their miss is a level the two runs share,
   not the difference between them.
   - **The difference.** Fig. 3B's run 4 minus run 5 misses by 0.0070 PAL
@@ -2843,6 +2863,52 @@ forcings and outputs with run 1, and their older scores were known.
 - **What the evidence cannot settle.** The archive and the drawings
   constrain the sequence of calculations that reproduces the output. They
   cannot show how the original program ordered them.
+
+### Phosphate against the archive (post hoc)
+
+An archive diagnostic, found after the timing was adopted (CP-R139 to R141;
+the supplement's rows CP-R135, R139 to R141). It changes no default.
+- **The miss.** Under today's defaults phosphate reaches half its last printed
+  digit at 341 of the 551 forward ages, with RMS 0.00053 of today's stock
+  and the largest miss, 0.0012, at 439 Ma. It is well within Fig. 6A's
+  drawing bound (0.0020 against 0.0123 µmol/kg RMS). The archive is the finer
+  test (CP-R139).
+- **No display correction explains it (CP-R135, R139).** These all match fewer
+  forward ages than the model as it stands (341):
+  - a scale fitted on the 50 spin-up rows (303);
+  - an offset fitted the same way (264);
+  - truncation (282);
+  - Table 1's ratio of stock to concentration between P and N, either way up
+    (135 and 176).
+
+  No single scale fits the rows at 104 and 393 Ma together: one needs at least
+  1.000299 and the other at most 0.999335.
+- **Table 1's concentrations do (CP-R140).** R9's deficit normalises N by the
+  coefficient η = N₀/(16P₀).
+  - **The two coefficients.** From the printed stocks η is 0.877016; from the
+    printed concentrations, 30.9/(16 × 2.2), it is 0.877841.
+  - **The fit.** With the second, phosphate reaches 545 of 551 forward ages
+    (RMS 0.00029). It also reaches 49 of the 50 spin-up rows, all but the
+    archive's 0.999 at 600 Ma. O₂ still reaches all 551 and CO₂ 540, against
+    541.
+  - **The stock it implies.** A P stock of 3.09709 × 10¹⁵ mol, which rounds to
+    Table 1's 3.10, gives the same coefficient.
+- **The data cannot say where it entered (CP-R140, R141).** Phosphate can be
+  reported from the molar run with the concentrations' coefficient, leaving
+  fixation's deficit as it is. That rounds to the rerun's phosphate at all 601
+  ages.
+  - **The other columns.** The two runs round alike in 15,022 of 15,025 cells.
+    The three exceptions, O₂ at 577 Ma and CO₂ at 574 and 335 Ma, favour the
+    molar run.
+  - **The drawing.** Fig. 6A cannot separate the two (0.0020 against
+    0.0018 µmol/kg RMS).
+- **R9 stays in moles.** That is how p. 400 defines P and N and how both
+  later codes compute it, and it has been the default since CP-R82. The frozen
+  cases keep the concentrations they were scored with. The coefficient is
+  recorded as an archive diagnostic, with both mechanisms kept apart.
+- **Not reproduced here.** Codex's rerun from the archive's 0.999 starting
+  phosphate left the forward count at 341. The model has no hook for a
+  starting state, and none was added for one diagnostic.
 
 ### Later checks
 
@@ -2893,6 +2959,9 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   R124, R125).
 - Why the isotopes already miss their last printed digit in the spin-up,
   where the timings agree (CP-R123).
+- Whether Table 1's concentration ratio entered 5_14's equations or only its
+  reported phosphate; either reproduces the archive's phosphate (CP-R140,
+  R141).
 - Why the Friend runs miss in level, though their response to temperature is
   recovered.
 - Which output convention or update order in 5_14 puts plant evolution from

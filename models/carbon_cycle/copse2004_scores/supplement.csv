@@ -668,3 +668,85 @@ CP-R130,"fig3b run 4 minus run 5: RMS residual, every whole Ma both curves cover
 CP-R130,"fig3b runs 4 and 5: RMS of their mean residual, the level they share","runs 4 and 5, defaults since CP-R105, R5(a)",0.0252437,O2,correlation of the two residuals 0.973
 CP-R130,"fig3b run 4 minus run 5: RMS residual, every whole Ma both curves cover","runs 4 and 5, defaults since CP-R105, R5(c)",0.00720783,O2,547 ages; no difference between the runs would give 0.15125
 CP-R130,"fig3b runs 4 and 5: RMS of their mean residual, the level they share","runs 4 and 5, defaults since CP-R105, R5(c)",0.0265669,O2,correlation of the two residuals 0.975
+CP-R138,fig3a run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.00136361,O2,"R5(a) 0.00327, R5(c) 0.00119; bound 0.00306"
+CP-R138,"fig3a run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.00141682,O2,R5(a) 0.00142
+CP-R138,fig3a run 9: RMS residual with run 9's R5(a) response on run 1's R5(c),"run 9, defaults since CP-R105, control, ordinary readout",0.00175003,O2,"R5(a) 0.00453, R5(c) 0.00162; bound 0.00306"
+CP-R138,"fig3a run 9 minus run 1: RMS residual, every whole Ma both cover","run 9, defaults since CP-R105, R5(c), ordinary readout",0.0015654,O2,R5(a) 0.00170
+CP-R138,fig3a run 3: RMS residual with run 3's R5(a) response on run 1's R5(c),"run 3, defaults since CP-R105, control, ordinary readout",0.0639063,O2,"R5(a) 0.06573, R5(c) 0.06350; bound 0.00306"
+CP-R138,"fig3a run 3 minus run 1: RMS residual, every whole Ma both cover","run 3, defaults since CP-R105, R5(c), ordinary readout",0.0555363,O2,R5(a) 0.05578
+CP-R138,fig3c run 7: RMS residual with run 7's R5(a) response on run 1's R5(c),"run 7, defaults since CP-R105, control, ordinary readout",0.0021213,O2,"R5(a) 0.00511, R5(c) 0.00162; bound 0.00306"
+CP-R138,"fig3c run 7 minus run 1: RMS residual, every whole Ma both cover","run 7, defaults since CP-R105, R5(c), ordinary readout",0.00148499,O2,R5(a) 0.00209
+CP-R138,fig3c run 6: RMS residual with run 6's R5(a) response on run 1's R5(c),"run 6, defaults since CP-R105, control, ordinary readout",0.00205174,O2,"R5(a) 0.00261, R5(c) 0.00136; bound 0.00306"
+CP-R138,"fig3c run 6 minus run 1: RMS residual, every whole Ma both cover","run 6, defaults since CP-R105, R5(c), ordinary readout",0.00127709,O2,R5(a) 0.00185
+CP-R138,fig6a P run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.00208257,PO4,"R5(a) 0.00328, R5(c) 0.00188; bound 0.01226"
+CP-R138,"fig6a P run 2 minus P run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.00138251,PO4,R5(a) 0.00182
+CP-R138,fig6a N run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.0344136,NO3,"R5(a) 0.05029, R5(c) 0.03034; bound 0.19613"
+CP-R138,"fig6a N run 2 minus N run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.0642419,NO3,R5(a) 0.06574
+CP-R138,fig6b run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.0180693,SO4,"R5(a) 0.02165, R5(c) 0.01785; bound 0.19613"
+CP-R138,"fig6b run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.0211164,SO4,R5(a) 0.02121
+CP-R138,fig6b run 8: RMS residual with run 8's R5(a) response on run 1's R5(c),"run 8, defaults since CP-R105, control, ordinary readout",0.0202435,SO4,"R5(a) 0.02061, R5(c) 0.01779; bound 0.19613"
+CP-R138,"fig6b run 8 minus run 1: RMS residual, every whole Ma both cover","run 8, defaults since CP-R105, R5(c), ordinary readout",0.020288,SO4,R5(a) 0.02241
+CP-R138,fig6c run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.034977,Ca,"R5(a) 0.03725, R5(c) 0.03467; bound 0.17792"
+CP-R138,"fig6c run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.0386493,Ca,R5(a) 0.03873
+CP-R138,fig6c run 8: RMS residual with run 8's R5(a) response on run 1's R5(c),"run 8, defaults since CP-R105, control, ordinary readout",0.0384504,Ca,"R5(a) 0.03814, R5(c) 0.03602; bound 0.17792"
+CP-R138,"fig6c run 8 minus run 1: RMS residual, every whole Ma both cover","run 8, defaults since CP-R105, R5(c), ordinary readout",0.0404428,Ca,R5(a) 0.04235
+CP-R138,fig7a run 7: RMS residual with run 7's R5(a) response on run 1's R5(c),"run 7, defaults since CP-R105, control, ordinary readout",0.0411252,Corg,"R5(a) 0.05471, R5(c) 0.04177; bound 0.02645"
+CP-R138,"fig7a run 7 minus run 1: RMS residual, every whole Ma both cover","run 7, defaults since CP-R105, R5(c), ordinary readout",0.0139018,Corg,R5(a) 0.01439
+CP-R138,fig7a run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.0422906,Corg,"R5(a) 0.05285, R5(c) 0.04115; bound 0.02645"
+CP-R138,"fig7a run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.013641,Corg,R5(a) 0.01482
+CP-R138,fig8a run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.00917779,d13C,"R5(a) 0.04457, R5(c) 0.00803; bound 0.01060"
+CP-R138,"fig8a run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.00963647,d13C,R5(a) 0.01020
+CP-R138,fig8a run 3: RMS residual with run 3's R5(a) response on run 1's R5(c),"run 3, defaults since CP-R105, control, ordinary readout",0.0880038,d13C,"R5(a) 0.10042, R5(c) 0.08748; bound 0.01060"
+CP-R138,"fig8a run 3 minus run 1: RMS residual, every whole Ma both cover","run 3, defaults since CP-R105, R5(c), ordinary readout",0.0929158,d13C,R5(a) 0.09323
+CP-R138,fig8b run 7: RMS residual with run 7's R5(a) response on run 1's R5(c),"run 7, defaults since CP-R105, control, ordinary readout",0.0218493,d13C,"R5(a) 0.06449, R5(c) 0.01517; bound 0.01060"
+CP-R138,"fig8b run 7 minus run 1: RMS residual, every whole Ma both cover","run 7, defaults since CP-R105, R5(c), ordinary readout",0.00727369,d13C,R5(a) 0.01061
+CP-R138,fig8b run 6: RMS residual with run 6's R5(a) response on run 1's R5(c),"run 6, defaults since CP-R105, control, ordinary readout",0.0257179,d13C,"R5(a) 0.05613, R5(c) 0.01491; bound 0.01060"
+CP-R138,"fig8b run 6 minus run 1: RMS residual, every whole Ma both cover","run 6, defaults since CP-R105, R5(c), ordinary readout",0.00705077,d13C,R5(a) 0.01163
+CP-R138,fig8c run 9: RMS residual with run 9's R5(a) response on run 1's R5(c),"run 9, defaults since CP-R105, control, ordinary readout",0.0120465,d13C,"R5(a) 0.05086, R5(c) 0.01100; bound 0.01060"
+CP-R138,"fig8c run 9 minus run 1: RMS residual, every whole Ma both cover","run 9, defaults since CP-R105, R5(c), ordinary readout",0.00727825,d13C,R5(a) 0.00804
+CP-R138,fig8c run 8: RMS residual with run 8's R5(a) response on run 1's R5(c),"run 8, defaults since CP-R105, control, ordinary readout",0.0110194,d13C,"R5(a) 0.05037, R5(c) 0.01069; bound 0.01060"
+CP-R138,"fig8c run 8 minus run 1: RMS residual, every whole Ma both cover","run 8, defaults since CP-R105, R5(c), ordinary readout",0.00670091,d13C,R5(a) 0.00761
+CP-R138,fig8d run 11: RMS residual with run 11's R5(a) response on run 1's R5(c),"run 11, defaults since CP-R105, control, ordinary readout",0.0108469,d13C,"R5(a) 0.04869, R5(c) 0.01021; bound 0.01060"
+CP-R138,"fig8d run 11 minus run 1: RMS residual, every whole Ma both cover","run 11, defaults since CP-R105, R5(c), ordinary readout",0.00760833,d13C,R5(a) 0.00877
+CP-R138,fig8d run 10: RMS residual with run 10's R5(a) response on run 1's R5(c),"run 10, defaults since CP-R105, control, ordinary readout",0.156923,d13C,"R5(a) 0.16520, R5(c) 0.15686; bound 0.01060"
+CP-R138,"fig8d run 10 minus run 1: RMS residual, every whole Ma both cover","run 10, defaults since CP-R105, R5(c), ordinary readout",0.107594,d13C,R5(a) 0.10761
+CP-R138,fig9 run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, ordinary readout",0.0204961,d34S,"R5(a) 0.03326, R5(c) 0.02157; bound 0.21780"
+CP-R138,"fig9 run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), ordinary readout",0.023613,d34S,R5(a) 0.02330
+CP-R138,fig9 run 3: RMS residual with run 3's R5(a) response on run 1's R5(c),"run 3, defaults since CP-R105, control, ordinary readout",4.42445,d34S,"R5(a) 4.42507, R5(c) 4.42381; bound 0.21780"
+CP-R138,"fig9 run 3 minus run 1: RMS residual, every whole Ma both cover","run 3, defaults since CP-R105, R5(c), ordinary readout",4.26991,d34S,R5(a) 4.27049
+CP-R138,fig9 run 12: RMS residual with run 12's R5(a) response on run 1's R5(c),"run 12, defaults since CP-R105, control, ordinary readout",0.0291754,d34S,"R5(a) 0.02760, R5(c) 0.02139; bound 0.21780"
+CP-R138,"fig9 run 12 minus run 1: RMS residual, every whole Ma both cover","run 12, defaults since CP-R105, R5(c), ordinary readout",0.0235346,d34S,R5(a) 0.03237
+CP-R138,fig9 run 8: RMS residual with run 8's R5(a) response on run 1's R5(c),"run 8, defaults since CP-R105, control, ordinary readout",0.025662,d34S,"R5(a) 0.03001, R5(c) 0.02304; bound 0.21780"
+CP-R138,"fig9 run 8 minus run 1: RMS residual, every whole Ma both cover","run 8, defaults since CP-R105, R5(c), ordinary readout",0.0225375,d34S,R5(a) 0.02629
+CP-R138,"within drawing precision: R5(a), the control, R5(c)","CP-R119's curves, defaults since CP-R105, ordinary readout for burial","10, 14, 15",of 25,
+CP-R138,median share of each curve's RMS reduction that the control gives,"CP-R119's curves, defaults since CP-R105, ordinary readout for burial",0.881956,,25 curves whose RMS falls
+CP-R138,curves with a smaller RMS under R5(c) than under the control,"CP-R119's curves, defaults since CP-R105, ordinary readout for burial",23,of 25,
+CP-R138,"contrasts with run 1 closer under R5(c), every whole Ma both cover","CP-R119's curves, defaults since CP-R105, ordinary readout for burial",24,of 25,not closer: fig9 run 2 0.02330 to 0.02361
+CP-R138,the four scored before (CP-R112): contrasts with run 1 closer under R5(c),"runs 4, 5, 7 and 9, defaults since CP-R105",2,of 4,fig3b run 4 0.02831 to 0.02869; fig3b run 5 0.02435 to 0.02459; fig5 run 7 0.01411 to 0.01313; fig5 run 9 0.01498 to 0.01420
+CP-R138,fig7a run 7: RMS residual with run 7's R5(a) response on run 1's R5(c),"run 7, defaults since CP-R105, control, archived-style readout",0.0191609,Corg,"R5(a) 0.03076, R5(c) 0.01839; bound 0.02645"
+CP-R138,"fig7a run 7 minus run 1: RMS residual, every whole Ma both cover","run 7, defaults since CP-R105, R5(c), archived-style readout",0.0139605,Corg,R5(a) 0.01459
+CP-R138,fig7a run 2: RMS residual with run 2's R5(a) response on run 1's R5(c),"run 2, defaults since CP-R105, control, archived-style readout",0.0175893,Corg,"R5(a) 0.02908, R5(c) 0.01777; bound 0.02645"
+CP-R138,"fig7a run 2 minus run 1: RMS residual, every whole Ma both cover","run 2, defaults since CP-R105, R5(c), archived-style readout",0.013602,Corg,R5(a) 0.01469
+CP-R138,"within drawing precision: R5(a), the control, R5(c)","CP-R119's curves, defaults since CP-R105, archived-style readout for burial","10, 16, 17",of 25,
+CP-R138,median share of each curve's RMS reduction that the control gives,"CP-R119's curves, defaults since CP-R105, archived-style readout for burial",0.881956,,25 curves whose RMS falls
+CP-R138,curves with a smaller RMS under R5(c) than under the control,"CP-R119's curves, defaults since CP-R105, archived-style readout for burial",23,of 25,
+CP-R138,"contrasts with run 1 closer under R5(c), every whole Ma both cover","CP-R119's curves, defaults since CP-R105, archived-style readout for burial",24,of 25,not closer: fig9 run 2 0.02330 to 0.02361
+CP-R139,archive columns within half their last printed digit at 541 or more of 551 forward ages,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout",23,of 26,below: P 341; d13C 396; d34S 351
+CP-R139,"P (normalised), run minus archive, RMS, 550-0 Ma","run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout",0.000527996,,largest 0.001176 at 439 Ma
+CP-R139,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R120 (R9's deficit in moles)",0.00196337,PO4,bound 0.01226; within drawing precision
+CP-R135,"P: the scale every spin-up row allows, 600-551 Ma","run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout",0.9994362 to 0.9994393,,an additive offset: -0.0006163 to -0.0006051
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P scale 0.9994378, the spin-up window's midpoint",303,of 551,
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P offset -0.0006107, the spin-up window's midpoint",264,of 551,
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P truncated to three decimals",282,of 551,
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P scale 1.0009404, Table 1's stock-to-concentration ratio of P to N",135,of 551,
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P scale 0.9990604, its reciprocal",176,of 551,
+CP-R135,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout, P unchanged",341,of 551,
+CP-R139,"P: the scales the forward rows allow, greatest lower bound and least upper bound","run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout","1.000299 at 104 Ma, 0.999335 at 393 Ma",,at 104 Ma at least 1.000299; at 393 Ma at most 0.999335
+CP-R140,P: forward ages within half the last printed digit,"run 1, defaults since CP-R120 with R9's deficit in Table 1's concentrations, archived-style readout",545,of 551,"RMS 0.0002873 (moles: 0.0005280); outside: 6, largest 0.000512; spin-up 49 of 50"
+CP-R140,O2: forward ages within half the last printed digit,"run 1, defaults since CP-R120 with R9's deficit in Table 1's concentrations, archived-style readout",551,of 551,moles: 551
+CP-R140,CO2: forward ages within half the last printed digit,"run 1, defaults since CP-R120 with R9's deficit in Table 1's concentrations, archived-style readout",540,of 551,moles: 541
+CP-R140,"P reported from the molar run with the concentrations' coefficient, rounded as printed: ages equal to the rerun's","run 1, defaults since CP-R120 (R9's deficit in moles), archived-style readout",601,of 601,"largest difference 0.00000450 forward, 0.00001304 at any age; coefficients 0.87701613 (stocks) and 0.87784091 (concentrations); the P stock that gives the second at Table 1's N: 3.09709e+15 mol"
+CP-R140,marine production nitrate-limited at every age,run 1 under each R9 unit,"True, True","moles, concentrations",
+CP-R141,other archive columns: cells the two runs round alike,"run 1, moles and concentrations",15022,of 15025,"O2 at 577 Ma, closer in moles; CO2 at 574 Ma, closer in moles; CO2 at 335 Ma, closer in moles"
+CP-R141,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R120","moles 0.00196; moles, P reported with the concentrations' coefficient 0.00177; concentrations 0.00177",PO4,bound 0.01226
+CP-R141,"fig6a P run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R120","moles 0.00188; moles, P reported with the concentrations' coefficient 0.00184; concentrations 0.00184",PO4,bound 0.01226
