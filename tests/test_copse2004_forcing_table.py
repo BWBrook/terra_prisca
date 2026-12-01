@@ -1,4 +1,4 @@
-"""COPSE Tier 3: the forcing-table rules, run on a synthetic table before the real one is fetched."""
+"""COPSE Tier 3: the forcing-table rules, run on a synthetic table built from Fig. 2, and the committed table."""
 
 import numpy as np
 import pytest
@@ -12,7 +12,7 @@ from terra_prisca.carbon_cycle import copse2004_forcing_table as ft
 def synthetic():
     # Fig. 2's own forcings at whole Ma, laid out as both loaders read the file: age in yr before present, U, D, W, E
     ages = np.arange(0.0, 601.0)
-    f = [m.forcings(a) for a in ages]
+    f = [m.forcings(a, ft.FREEZE) for a in ages]
     return ft.columns(np.column_stack([ages * 1e6] + [[x[k] for x in f] for k in ft.FORCINGS]))
 
 
@@ -52,11 +52,36 @@ def test_timing_rules_on_a_run_written_as_the_archive(synthetic, run_as_archive)
     assert ft.verdict({"(i)": 1.0, "(ii)": 0.5, "(iii)": 1.0, "(iv)": 0.5}) == "an E delay in weathering is supported"
 
 
-def test_the_table_as_a_reading(synthetic, run_as_archive):
-    r = ft.as_reading(synthetic)
+def test_the_table_as_a_reading(run_as_archive):
+    t = ft.load()
+    assert ft.git_blob(m.TABLE.read_bytes()) == m.TABLE_BLOB
+    r = ft.as_reading()
     for a in (550.0, 400.0, 300.0, 120.0):
-        f, g = m.forcings(a, r), m.forcings(a)
-        assert all(f[k] == pytest.approx(g[k], abs=1e-12) for k in ft.FORCINGS)
+        i = int(np.where(t["age"] == a)[0][0])
+        assert all(m.forcings(a, r)[k] == t[k][i] for k in ft.FORCINGS)
+    assert {r["quantity"]: r["value"] for r in ft.plateau(t)}["W's plateau, by the declared rule"] == "0.750"
     out, cols = run_as_archive
-    rows = ft.against_archive(synthetic, cols, {c: 3 for c in arc.COLUMNS}, run=lambda reading: out)
+    rows = ft.against_archive(cols, {c: 3 for c in arc.COLUMNS}, run=lambda reading: out)
     assert {r["case"] for r in rows} == {"today's default", "today's default R11(c)"}
+
+
+def test_write_makes_its_directory(tmp_path):
+    # CP-R101: the command runs from an empty checkout of the score directory
+    path = ft.write([ft.row("x", "y", "z", 1.0)], tmp_path / "absent" / "forcing_table.csv")
+    assert path.read_text().splitlines()[1] == "x,y,z,1,,"
+
+
+def test_review_checks_date_the_forcings_of_a_model_run():
+    # CP-R94 to R96 on the reconstruction's own run under the table: it evaluates every rate with the forcings of
+    # each row's own age, so every check recovers U, W and E there, where the archive's fluxes carry E one Myr older
+    out = m.run(ft.as_reading())
+    cols = {"time_My_": out["age"]} | {c: arc.in_archive_units(out, c) for c in arc.COLUMNS}
+    t = ft.load()
+    rows = {(r["item"], r["quantity"]): r["value"] for r in ft.r94(t, cols) + ft.r95_r96(t, cols)}
+    assert rows[("CP-R94", "oxdw from U at the row's age: rows outside rounding")] == 0
+    assert rows[("CP-R94", "oxdw from U one Myr older: rows outside rounding")] > 100
+    assert rows[("CP-R95", "114-100 Ma, silw: V as printed, W at the row's age, rows outside rounding")] == 0
+    burial = ("E inferred from land burial divided by (4.5/4.35) CP_land phsw H, minus the table's E {}: "
+              "RMS where E changes")
+    assert float(rows[("CP-R96", burial.format("at the row's age"))]) < 1e-9
+    assert float(rows[("CP-R96", burial.format("one Myr older"))]) > 1e-3

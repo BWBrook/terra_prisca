@@ -1,4 +1,4 @@
-"""COPSE: diagnostics after the Tier 1 freeze, answering Codex's reviews CP-R24 to CP-R53 (thread 201).
+"""COPSE: diagnostics after the Tier 1 freeze, answering Codex's reviews from CP-R24 (thread 201).
 
     uv run python -m terra_prisca.carbon_cycle.copse2004_supplement
 
@@ -37,7 +37,8 @@ from terra_prisca.carbon_cycle import copse2004_raster as ras
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
 OUT = fid.OUT_DIR / "supplement.csv"
-Q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations")  # as computed
+Q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations",
+            forcing_source="fig2", ocdeg_taper=False)  # as computed
 P = replace(Q, anox="printed")              # R1(a), the printed product
 LAWS = (("R1(b)", "quotient"), ("R1(a)", "printed"))
 STRICT = {"9.2", "9.3", "2+3.2", "2+3.3"}  # "> 1.6", "> 1.1", "somewhat higher": equality fails
@@ -54,7 +55,8 @@ def run(r: m.Reading) -> dict:
 
 def reading(key: str, anox: str = "quotient", **kw) -> m.Reading:
     return replace(m.RUNS[key], anox=anox,
-                   **({"spinup_sun": "held", "isotopes": "steady", "nfix_units": "concentrations"} | kw))
+                   **({"spinup_sun": "held", "isotopes": "steady", "nfix_units": "concentrations",
+                       "forcing_source": "fig2", "ocdeg_taper": False} | kw))
 
 
 def rms(x) -> float:
@@ -617,7 +619,8 @@ def fig4_review(figs: dict) -> list[dict]:
 def new_default(figs: dict) -> list[dict]:
     """CP-R56: run 1 under today's defaults, R1(b) with R4(b), on the frozen Tier 1 rule (11 primary curves)."""
     prec = fid.drawing_precision(figs)
-    default = replace(m.RUNS["1"], spinup_sun="evolving", isotopes="steady", nfix_units="concentrations")  # pinned
+    default = replace(m.RUNS["1"], spinup_sun="evolving", isotopes="steady", nfix_units="concentrations",
+                      forcing_source="fig2", ocdeg_taper=False)  # pinned
     o = run(default)
     out = []
     for panel, curve, q, masked in PRIMARY:
@@ -633,7 +636,7 @@ def tier3_seeds(figs: dict) -> list[dict]:
     frozen Tier 1 rule, beside R8(a); run 1 under today's defaults."""
     prec = fid.drawing_precision(figs)
     out = []
-    base = replace(m.RUNS["1"], spinup_sun="evolving", nfix_units="concentrations")
+    base = replace(m.RUNS["1"], spinup_sun="evolving", nfix_units="concentrations", forcing_source="fig2", ocdeg_taper=False)
     for lab, r in (("R8(a)", replace(base, isotopes="steady")), ("R8(c)", replace(base, isotopes="code"))):
         o = run(r)
         case = f"run 1, today's defaults, {lab}"
@@ -664,7 +667,9 @@ def run3_rules(figs: dict) -> list[dict]:
              ("9", "printed", {}), ("9", "R17(b) degassing taper", {"ocdeg_taper": True}),
              ("1", "R17(b) degassing taper", {"ocdeg_taper": True}))
     for key, lab, kw in cases:
-        r = replace(m.RUNS[key], anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks", t_amend="atm", **kw)  # the defaults at CP-R82, by value
+        r = replace(m.RUNS[key], **({"anox": "quotient", "spinup_sun": "evolving", "isotopes": "code",
+                                     "nfix_units": "stocks", "t_amend": "atm", "forcing_source": "fig2",
+                                     "ocdeg_taper": False} | kw))  # the defaults at CP-R82, by value
         o = run(r)
         case = f"run {key}, R1(b) R4(b) R8(c), {lab}"
         if o["depleted"] is not None:
@@ -688,13 +693,92 @@ def run3_rules(figs: dict) -> list[dict]:
     return out
 
 
+# The defaults at CP-R82, by value, then the forcing source and degassing before CP-R86 and since CP-R90
+R82 = {"anox": "quotient", "spinup_sun": "evolving", "isotopes": "code", "nfix_units": "stocks", "t_amend": "atm"}
+BEFORE_R86 = R82 | {"forcing_source": "fig2", "ocdeg_taper": False}
+SINCE_R90 = R82 | {"forcing_source": "table", "ocdeg_taper": True}
+
+
+def r89_defaults(figs: dict) -> list[dict]:
+    """CP-R89: run 1 under the defaults before CP-R86 and since CP-R90, against all 17 run-1 vector curves and
+    the 11 primary ones on the frozen Tier 1 rule, and Fig. 4's run 1 on its primary support. A review check."""
+    prec = fid.drawing_precision(figs)
+    out = []
+    for label, kw in (("run 1, defaults before CP-R86 (R11(a), eq. 11)", BEFORE_R86),
+                      ("run 1, defaults since CP-R90 (R11(c), R17(b))", SINCE_R90)):
+        r = replace(m.RUNS["1"], **kw)
+        o = run(r)
+        for panel, curve, target, q in fid.FIGURE_TARGETS:
+            if target == "1":
+                sc = fid.figure_score(o, r, panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q))
+                out.append(row("CP-R89", f"{panel} {curve}: RMS residual, frozen Tier 1 rule", label, sc["rms"], q,
+                               sc["status"]))
+        within = 0
+        for panel, curve, q, masked in PRIMARY:
+            sc = fid.figure_score(o, r, panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q),
+                                  masked)
+            within += sc["status"] == "within drawing precision"
+        out.append(row("CP-R89", "primary curves within drawing precision, frozen Tier 1 rule", label, within, "",
+                       f"of {len(PRIMARY)}"))
+        sc = f4.curve_score(o, f4.targets()[("run 1", "primary")])
+        out.append(row("CP-R89", "fig4 run 1, primary support: RMS residual", label, sc["rms_ppmv"], "ppmv",
+                       sc["status"]))
+    return out
+
+
+def r90_low_o2(figs: dict) -> list[dict]:
+    """CP-R90 and R91: runs 9, 3 and 1 under the defaults since CP-R90, with and without R17(b), and run 3 with
+    R17(a), against the paper's curves on the frozen Tier 1 rule, the early Paleozoic apart; run 9's printed
+    checks. A review check."""
+    prec = fid.drawing_precision(figs)
+    early = fid.EARLY_PALEOZOIC
+    out = []
+    cases = (("9", "eq. (11) as printed", {"ocdeg_taper": False}), ("9", "R17(b)", {}),
+             ("3", "eq. (11) as printed", {"ocdeg_taper": False}),
+             ("3", "R17(a) alone", {"ocdeg_taper": False, "oxw_halfsat": 1e-6}), ("3", "R17(b) alone", {}),
+             ("3", "R17(a) and (b)", {"oxw_halfsat": 1e-6}))
+    for key, lab, kw in cases:
+        r = replace(m.RUNS[key], **(SINCE_R90 | kw))
+        o = run(r)
+        case = f"run {key}, defaults since CP-R90, {lab}"
+        if o["depleted"] is not None:
+            out.append(row("CP-R90", "the run stops", case, o["depleted"]["age"], "Ma",
+                           f"{o['depleted']['reservoir']} exhausted"))
+            continue
+        sel = (o["age"] <= early[0]) & (o["age"] >= early[1])
+        out.append(row("CP-R90", "O2 over 550-443.7 Ma: least to greatest", case,
+                       f"{o['O'][sel].min():.4g} to {o['O'][sel].max():.4g}", "PAL"))
+        for panel, q in (("fig3a", "O2"), ("fig5", "T"), ("fig8a", "d13C"), ("fig8c", "d13C"), ("fig9", "d34S")):
+            if (panel, f"run {key}") not in figs:
+                continue
+            sc = fid.figure_score(o, r, panel, f"run {key}", q, figs[(panel, f"run {key}")],
+                                  arc.precision(figs, prec, panel, q))
+            out.append(row("CP-R90", f"{panel} run {key}: RMS residual, frozen Tier 1 rule", case, sc["rms"], q,
+                           sc["status"]))
+            if q in ("O2", "d13C"):
+                a, e = residuals(o, panel, f"run {key}", q, figs)
+                out.append(row("CP-R90", f"{panel} run {key}: RMS residual over 550-443.7 Ma", case,
+                               rms(e[(a <= early[0]) & (a >= early[1])]), q))
+        for p in fid.PRINTED:
+            if p.run == key:
+                sc = fid.printed_score(o, p)
+                out.append(row("CP-R90", f"check {p.id}: {p.quote}", case, sc["model"], p.quantity, sc["status"]))
+    one = {lab: run(replace(m.RUNS["1"], **(SINCE_R90 | kw))) for lab, kw in (("R17(b)", {}),
+                                                                              ("eq. 11", {"ocdeg_taper": False}))}
+    out.append(row("CP-R90", "run 1: greatest |O2 difference| between R17(b) and eq. (11) as printed, 600-0 Ma",
+                   "run 1, defaults since CP-R90", float(np.abs(one["R17(b)"]["O"] - one["eq. 11"]["O"]).max()), "PAL",
+                   f"least O2 {one['R17(b)']['O'].min():.4g} PAL"))
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
     scores = frozen_scores()
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
-            + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs))
+            + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
+            + r90_low_o2(figs))
 
 
 def write(path: Path = OUT) -> Path:

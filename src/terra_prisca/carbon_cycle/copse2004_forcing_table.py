@@ -4,7 +4,10 @@
 
 ``copse_forcings.mat`` is one git blob (8f3450ab..., 5,878 bytes) in PALEOcopse.jl (4d9b7a6, MIT) and in S. J.
 Daines's COPSE (7cd08f4). Daines describes it as data from Bergman's COPSE run, modified to remove missing
-entries. It stays in ``local/``. These rules were committed before the file was fetched (board thread 201).
+entries. These rules were committed before the file was fetched (board thread 201). Since CP-R86 the table is the
+reconstruction's default forcing (R11(c)), and Barry approved a public copy (1 December 2026): it is read from
+``copse2004.TABLE``, and every case below stays pinned by value to what it meant at the freeze. The rows after the
+frozen ones are review checks (CP-R87 to R101), labelled by their CP number.
 
 * Reading. Both loaders read the variable ``copse_forcings`` as columns of age (yr before present), U, D, W and
   E. Reported: the row count, the first and last ages and the age spacing.
@@ -39,6 +42,7 @@ import csv
 import hashlib
 import math
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -47,10 +51,11 @@ from terra_prisca.carbon_cycle import copse2004 as m
 from terra_prisca.carbon_cycle import copse2004_archive as arc
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
-TABLE = Path("local/sources/copse/copse_forcings.mat")
-GIT_BLOB = "8f3450ab7602b0334321e6df630decabd34bf56f"
 OUT = arc.OUT_DIR / "forcing_table.csv"
-FORCINGS = ("U", "D", "W", "E")
+FORCINGS = m.TABLE_FORCINGS
+# The defaults at the freeze (0f78294), by value: Fig. 2's forcings (R11(a)) and eq. (11) as printed
+FREEZE = replace(m.FAITHFUL, anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks",
+                 t_amend="atm", forcing_source="fig2", ocdeg_taper=False)
 WINDOW = (550.0, 0.0)
 PLATEAU = (300.0, 116.0)  # the whole Ma inside Fig. 2's flat W, 300.5-116.0 Ma
 TIMING = (466.0, 350.0)
@@ -58,26 +63,7 @@ SHIFTS = (-2, -1, 0, 1, 2)
 SILW_HALF = 0.005  # the archive's half-unit in silicate weathering (1e12 mol/yr); its RMS is 0.005/sqrt(3)
 
 
-def git_blob(raw: bytes) -> str:
-    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
-
-
-def load(path: Path = TABLE) -> dict[str, np.ndarray]:
-    """The table as ages (Ma, descending) and the four forcings, after checking its git blob hash."""
-    from scipy.io import loadmat
-    raw = path.read_bytes()
-    if git_blob(raw) != GIT_BLOB:
-        raise ValueError(f"{path}: not the pinned table")
-    return columns(loadmat(path)["copse_forcings"])
-
-
-def columns(a: np.ndarray) -> dict[str, np.ndarray]:
-    a = np.asarray(a, dtype=float)
-    order = np.argsort(-a[:, 0])
-    t = {"age": a[order, 0] / 1e6}
-    for i, k in enumerate(FORCINGS, start=1):
-        t[k] = a[order, i]
-    return t
+git_blob, columns, load = m.git_blob, m.table_columns, m.forcing_table
 
 
 def at(t: dict, k: str, ages: np.ndarray) -> np.ndarray:
@@ -85,7 +71,7 @@ def at(t: dict, k: str, ages: np.ndarray) -> np.ndarray:
 
 
 def fig2(k: str, ages: np.ndarray) -> np.ndarray:
-    return np.array([m.forcings(float(a))[k] for a in ages])
+    return np.array([m.forcings(float(a), FREEZE)[k] for a in ages])
 
 
 def layout(t: dict) -> list[dict]:
@@ -196,20 +182,20 @@ def verdict(scores: dict[str, float]) -> str:
             (False, True): "a W delay is supported", (False, False): "neither delay identified"}[(e, w)]
 
 
-def as_reading(t: dict, r: m.Reading = m.FAITHFUL) -> m.Reading:
-    """R11(c): U, D, W and E from the table at every whole Ma the model asks for, as a forcing override per age."""
-    return replace(r, name=f"{r.name} R11(c)", forcing_table=tuple(
-        (float(a), *(float(t[k][i]) for k in FORCINGS)) for i, a in enumerate(t["age"])))
+def as_reading(r: m.Reading = FREEZE) -> m.Reading:
+    """R11(c): U, D, W and E from the table, joined linearly between its whole-Ma rows, on reading r."""
+    return replace(r, name=f"{r.name} R11(c)", forcing_source="table")
 
 
-def against_archive(t: dict, cols: dict[str, np.ndarray], decimals: dict[str, int], run=m.run) -> list[dict]:
+def against_archive(cols: dict[str, np.ndarray], decimals: dict[str, int], run=m.run) -> list[dict]:
     figs = vec.read_figures()
-    today = replace(m.FAITHFUL, anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks", t_amend="atm")  # the defaults at the freeze, by value
-    rows = arc.agreement(cols, decimals, figs, {"today's default": today,
-                                                "today's default R11(c)": as_reading(t, today)}, run=run)
-    keep = ("O2", "CO2", "T", "d13C", "d34S", "locb", "mocb", "silw", "carbw", "V", "P", "N", "S", "CAL")
+    rows = arc.agreement(cols, decimals, figs, {"today's default": FREEZE,
+                                                "today's default R11(c)": as_reading(FREEZE)}, run=run)
     return [row("Q4", f"{r['column']}, reconstruction minus archive, {r['window']}: RMS", r["case"], r["rms"])
-            for r in rows if r.get("column") in keep]
+            for r in rows if r.get("column") in KEEP]
+
+
+KEEP = ("O2", "CO2", "T", "d13C", "d34S", "locb", "mocb", "silw", "carbw", "V", "P", "N", "S", "CAL")  # Q4's columns
 
 
 def row(item, quantity, case, value, unit="", note=""):
@@ -225,10 +211,214 @@ def score(t: dict, cols: dict, decimals: dict, run=m.run) -> list[dict]:
     q3, scores = timing(t, cols)
     return (layout(t) + against_fig2(t) + plateau(t) + q3
             + [row("Q3", "E and W timing, by the declared rule", "table", verdict(scores))]
-            + against_archive(t, cols, decimals, run))
+            + against_archive(cols, decimals, run))
+
+
+# --- Review checks after the scores (CP-R87 to R97), appended below the frozen rows. None is a frozen rule. ---
+
+def r87_r88(t: dict) -> list[dict]:
+    """CP-R87: the run of whole ages at which the table's W is exactly 0.750. CP-R88: U and D read at other ages."""
+    i = j = int(np.where(t["age"] == 200.0)[0][0])
+    while t["W"][i - 1] == 0.75:
+        i -= 1
+    while t["W"][j + 1] == 0.75:
+        j += 1
+    out = [row("CP-R87", "W exactly 0.750: whole ages in the run through 200 Ma", "table", j - i + 1, "",
+               f"{t['age'][i]:g} to {t['age'][j]:g} Ma, spacing {-np.diff(t['age'][i:j + 1]).max():g} Myr"),
+           row("CP-R87", "W at the next older and next younger rows", "table",
+               f"{t['W'][i - 1]:g}, {t['W'][j + 1]:g}", "", f"at {t['age'][i - 1]:g} and {t['age'][j + 1]:g} Ma")]
+    sel = (t["age"] <= WINDOW[0]) & (t["age"] >= WINDOW[1])
+    for k in ("U", "D"):
+        for s in SHIFTS:
+            inside = sel & (t["age"] + s <= 600.0) & (t["age"] + s >= 0.0)
+            d = t[k][inside] - fig2(k, t["age"][inside] + s)
+            out.append(row("CP-R88", f"{k}: table minus Fig. 2 read {s:+d} Myr older, RMS", "table", rms(d)))
+    return out
+
+
+def r92(t: dict, cols: dict[str, np.ndarray]) -> list[dict]:
+    """CP-R92: in Question 3's window E and W mostly change together; both read half a Myr older, by the frozen
+    uplift calculation, as a post-hoc counterexample to reading the four integer cases as one delay."""
+    age = cols["time_My_"]
+    sel = (age <= TIMING[0]) & (age >= TIMING[1])
+    c = {k: cols[k][sel] for k in ("O2", "CO2", "T", "V", "G", "oxdw", "carbw", "silw")}
+    a = age[sel]
+    both = (at(t, "E", a) != at(t, "E", a + 1)) & (at(t, "W", a) != at(t, "W", a + 1))
+    e0, eh = at(t, "E", a), at(t, "E", a + 0.5)
+    lag = np.divide(eh, e0, out=np.zeros_like(e0), where=e0 > 0)
+
+    def fn(cc):
+        return silicate(cc, cc["V"] * lag, at(t, "W", a + 0.5))
+    d = fn(c) - c["silw"]
+    outside = int((np.abs(d) > bound(fn, c, ("O2", "CO2", "T", "V", "G", "oxdw"))).sum())
+    return [row("CP-R92", "rows where E and W both differ from one Myr older", "table", int(both.sum()), "",
+                f"of {int(sel.sum())}"),
+            row("CP-R92", "E and W both read half a Myr older: RMS against archived silicate weathering", "table",
+                rms(d), "1e12 mol/yr"),
+            row("CP-R92", "E and W both read half a Myr older: rows outside rounding", "table", outside,
+                f"of {int(sel.sum())}")]
+
+
+def r93(cols: dict[str, np.ndarray]) -> list[dict]:
+    """CP-R93: Question 3's control counted as declared, each input and silicate within half its last digit.
+
+    f_T/g_T rises with temperature, so the corners of the carbonate and temperature intervals bound the prediction.
+    """
+    age = cols["time_My_"]
+    sel = (age <= TIMING[0]) & (age >= TIMING[1])
+    carbw, silw = cols["carbw"][sel], cols["silw"][sel]
+    out = []
+    for label, k in (("same row", 0), ("one Myr older", 1), ("one Myr younger", -1)):
+        tc = np.array([cols["T"][age == a + k][0] for a in age[sel]])
+        corners = [(carbw + i * HALF["carbw"]) * (m.K12 / m.K14) * f_T(tc + j * HALF["T"]) / g_T(tc + j * HALF["T"])
+                   for i in (-1, 1) for j in (-1, 1)]
+        lo, hi = np.min(corners, axis=0), np.max(corners, axis=0)
+        bad = int(((hi < silw - SILW_HALF) | (lo > silw + SILW_HALF)).sum())
+        out.append(row("CP-R93", f"(0) silicate from carbonate weathering, temperature at the {label}: rows outside "
+                       "rounding", "archive", bad, f"of {int(sel.sum())}"))
+    return out
+
+
+def forward(cols: dict[str, np.ndarray]) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    age = cols["time_My_"]
+    sel = (age <= arc.FORWARD[0]) & (age >= arc.FORWARD[1])
+    return age[sel], {k: v[sel] for k, v in cols.items()}
+
+
+def r94(t: dict, cols: dict[str, np.ndarray]) -> list[dict]:
+    """CP-R94: oxidative and pyrite weathering, eq. (22) and its pyrite twin, from the table's U at three ages.
+
+    Neither flux reads E or W. Both rise with the stock and O2, so the corners bound the prediction.
+    """
+    a, c = forward(cols)
+    out = []
+    for label, k in (("at the row's age", 0), ("one Myr older", 1), ("one Myr younger", -1)):
+        u = at(t, "U", a + k)
+        for flux, stock, const, scale in (("oxdw", "G", m.K17, 1e21 / m.G0), ("pyrw", "PYR", m.K21, 1e20 / m.PYR0)):
+            def f(st, o, u=u, const=const, scale=scale):
+                return const / 1e12 * u * st * scale * np.sqrt(o)
+            lo, hi = f(c[stock] - 0.005, c["O2"] - HALF["O2"]), f(c[stock] + 0.005, c["O2"] + HALF["O2"])
+            bad = int(((hi < c[flux] - 0.005) | (lo > c[flux] + 0.005)).sum())
+            out += [row("CP-R94", f"{flux} from U {label}, the archive's {stock} and O2: RMS against the archive",
+                        "table", rms(f(c[stock], c["O2"]) - c[flux]), "1e12 mol/yr"),
+                    row("CP-R94", f"{flux} from U {label}: rows outside rounding", "table", bad, f"of {len(a)}")]
+    return out
+
+
+def veg(c: dict) -> np.ndarray:
+    """H, the vegetation of eqs (2)-(9) per unit E, from the archive's temperature (C), CO2 and O2 (PAL)."""
+    pco2 = m.PCO2_PAL * c["CO2"]
+    v_t = np.maximum(1.0 - ((c["T"] - 25.0) / 25.0) ** 2, 0.0)
+    v_c = np.maximum((pco2 - m.P_MIN) / (m.P_HALF + pco2 - m.P_MIN), 0.0)
+    v_o = np.maximum(1.5 - 0.5 * c["O2"], 0.0)
+    ignit = np.maximum(586.2 * c["O2"] / (c["O2"] + m.K16) - 122.102, 0.0)
+    return 2.0 * v_o * v_t * v_c * m.KFIRE / (m.KFIRE - 1.0 + ignit)
+
+
+def weathering(c: dict, u: np.ndarray, w: np.ndarray, v: np.ndarray) -> dict[str, np.ndarray]:
+    """Eqs (12)-(16): silicate and carbonate weathering in the archive's units."""
+    vw = np.minimum(v * w, 1.0)
+    a = c["CO2"]
+    co2 = np.sqrt(a) * (1.0 - vw) + (2.0 * a / (1.0 + a)) ** 0.4 * vw
+    bio = m.K15 + (1.0 - m.K15) * w * v
+    return {"silw": m.K12 / 1e12 * u * f_T(c["T"]) * co2 * bio, "carbw": m.K14 / 1e12 * u * g_T(c["T"]) * co2 * bio}
+
+
+def misfit(fn, c: dict, keys, observed: np.ndarray, sel: np.ndarray) -> tuple[float, int]:
+    """RMS over sel, and the rows outside the bound of each input moved by half its last digit, plus the output's."""
+    base = fn(c)
+    total = np.full_like(base, 0.005)
+    for k in keys:
+        total += np.abs(fn(c | {k: c[k] + HALF[k]}) - base)
+    d = base - observed
+    return rms(d[sel]), int((np.abs(d) > total)[sel].sum())
+
+
+def r95_r96(t: dict, cols: dict[str, np.ndarray]) -> list[dict]:
+    """CP-R95 and R96: weathering and land burial with W and E at other ages, on the archive's states.
+
+    U from the table at the row's age (independently dated, CP-R94). V either as printed or rebuilt as E times H.
+    """
+    a, c = forward(cols)
+    u, w0, w1, e0, e1 = (at(t, k, a + s) for k, s in (("U", 0), ("W", 0), ("W", 1), ("E", 0), ("E", 1)))
+    out = []
+    win = (a <= 114.0) & (a >= 100.0)
+    out.append(row("CP-R95", "114-100 Ma: E least and greatest; rows where W differs from one Myr older", "table",
+                   f"{e0[win].min():g}, {e0[win].max():g}; {int((w0 != w1)[win].sum())}", "", f"of {int(win.sum())}"))
+    for vlab, keys, vfn in (("V rebuilt as E times H", ("T", "CO2", "O2"), lambda cc: e0 * veg(cc)),
+                            ("V as printed", ("T", "CO2", "V"), lambda cc: cc["V"])):
+        for wlab, w in (("W at the row's age", w0), ("W one Myr older", w1)):
+            for flux in ("silw", "carbw"):
+                def fn(cc, w=w, vfn=vfn, flux=flux):
+                    return weathering(cc, u, w, vfn(cc))[flux]
+                r, bad = misfit(fn, c, keys, c[flux], win)
+                out += [row("CP-R95", f"114-100 Ma, {flux}: {vlab}, {wlab}, RMS", "table", r, "1e12 mol/yr"),
+                        row("CP-R95", f"114-100 Ma, {flux}: {vlab}, {wlab}, rows outside rounding", "table", bad,
+                            f"of {int(win.sum())}")]
+    every = np.ones(len(a), bool)
+    for elab, e in (("E at the row's age", e0), ("E one Myr older", e1)):
+        for flux in ("silw", "carbw"):
+            def fn(cc, e=e, flux=flux):
+                return weathering(cc, u, w0, e * veg(cc))[flux]
+            r, bad = misfit(fn, c, ("T", "CO2", "O2"), c[flux], every)
+            out += [row("CP-R96", f"550-0 Ma, {flux}: U and W at the row's age, V = {elab} times H, RMS", "table", r,
+                        "1e12 mol/yr"),
+                    row("CP-R96", f"550-0 Ma, {flux}: U and W at the row's age, V = {elab} times H, rows outside "
+                        "rounding", "table", bad, f"of {len(a)}")]
+    h = veg(c)
+    cp = np.array([m.cpland(float(x), FREEZE) for x in a])
+    changes = e0 != e1
+    for src, inferred in (("printed V divided by H", c["V"] / h),
+                          ("land burial divided by (4.5/4.35) CP_land phsw H", c["locb"] / (4.5 / 4.35 * cp * c["phsw"] * h))):
+        for elab, e in (("at the row's age", e0), ("one Myr older", e1)):
+            out.append(row("CP-R96", f"E inferred from {src}, minus the table's E {elab}: RMS where E changes",
+                           "table", rms((inferred - e)[changes]), "", f"{int(changes.sum())} rows"))
+    v_older = np.array([cols["V"][cols["time_My_"] == x + 1][0] for x in a])
+    for blab, v in (("the printed V of the row one Myr older", v_older), ("E one Myr older times H", e1 * h)):
+        out.append(row("CP-R96", f"550-0 Ma, land burial from {blab}: RMS against the archive", "table",
+                       rms(4.5 / 4.35 * cp * c["phsw"] * v - c["locb"]), "1e12 mol/yr"))
+    return out
+
+
+def r89_r97(cols: dict[str, np.ndarray], decimals: dict[str, int], run=m.run) -> list[dict]:
+    """CP-R89: Question 4's two cases over every scored column. CP-R97: E read one Myr older in every rate of the
+    integrated model, today's defaults with R3(b) and with R3(e)."""
+    figs = vec.read_figures()
+    rows = arc.agreement(cols, decimals, figs, {"today's default": FREEZE,
+                                                "today's default R11(c)": as_reading(FREEZE)}, run=run)
+    get = {(r["case"], r["column"], r["window"]): f"{r['rms']:.6g}" for r in rows if "column" in r}
+    out = []
+    for window in ("550-0 Ma", "600-551 Ma"):
+        for label, columns in (("Q4's 14 columns", KEEP), ("every scored column", tuple(arc.COLUMNS))):
+            new = [float(get[("today's default R11(c)", k, window)]) for k in columns]
+            old = [float(get[("today's default", k, window)]) for k in columns]
+            n = [sum(x < y for x, y in zip(new, old)), sum(x > y for x, y in zip(new, old)),
+                 sum(x == y for x, y in zip(new, old))]
+            out.append(row("CP-R89", f"R11(c) against the archive, {window}: columns closer, further, equal", label,
+                           ", ".join(map(str, n)), "", f"of {len(columns)}"))
+    for k in arc.COLUMNS:
+        if k not in KEEP:
+            for case in ("today's default", "today's default R11(c)"):
+                out.append(row("CP-R89", f"{k}, reconstruction minus archive, 550-0 Ma: RMS", case,
+                               float(get[(case, k, "550-0 Ma")])))
+    sel = (cols["time_My_"] <= arc.FORWARD[0]) & (cols["time_My_"] >= arc.FORWARD[1])
+    base = m.RUNS["1"]
+    for label, r in (("run 1, today's defaults", base), ("run 1, today's defaults, E one Myr older", replace(base, e_lag=1)),
+                     ("run 1, today's defaults, R3(e)", replace(base, t_amend="code")),
+                     ("run 1, today's defaults, R3(e), E one Myr older", replace(base, t_amend="code", e_lag=1))):
+        o = run(r)
+        for k, unit in (("locb", "1e12 mol/yr"), ("O2", "PAL"), ("CO2", "PAL"), ("d34S", "permil")):
+            out.append(row("CP-R97", f"{k}, integrated run minus archive, 550-0 Ma: RMS", label,
+                           rms((arc.in_archive_units(o, k) - cols[k])[sel]), unit))
+    return out
+
+
+def review(t: dict, cols: dict[str, np.ndarray], decimals: dict[str, int], run=m.run) -> list[dict]:
+    return r87_r88(t) + r92(t, cols) + r93(cols) + r94(t, cols) + r95_r96(t, cols) + r89_r97(cols, decimals, run)
 
 
 def write(rows: list[dict], path: Path = OUT) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, ("item", "quantity", "case", "value", "unit", "note"), lineterminator="\n")
         w.writeheader()
@@ -237,6 +427,7 @@ def write(rows: list[dict], path: Path = OUT) -> Path:
 
 
 if __name__ == "__main__":
-    print(write(score(load(), *arc.read())))
-    raw = TABLE.read_bytes()
+    table, (archive, digits), cached = load(), arc.read(), cache(m.run)
+    print(write(score(table, archive, digits, cached) + review(table, archive, digits, cached)))
+    raw = m.TABLE.read_bytes()
     print("sha256", hashlib.sha256(raw).hexdigest(), "git blob", git_blob(raw))

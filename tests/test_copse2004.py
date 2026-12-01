@@ -161,8 +161,9 @@ def test_marine_cp_law_endmembers():
     assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
 
 
-PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held")  # R1(a) and R4(a), the defaults at the freeze
-HELD = replace(m.FAITHFUL, spinup_sun="held")  # the quotient with the spin-up Sun held, the default before CP-R56
+PAPER = {"forcing_source": "fig2", "ocdeg_taper": False}  # R11(a) and eq. (11), the defaults before CP-R86
+PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held", **PAPER)  # R1(a) and R4(a), defaults at the freeze
+HELD = replace(m.FAITHFUL, spinup_sun="held", **PAPER)  # the quotient, the spin-up Sun held: the default before CP-R56
 
 
 def test_r8c_takes_the_seeds_of_the_later_codes():
@@ -186,6 +187,37 @@ def test_the_public_default_evolves_the_sun_and_the_frozen_cases_hold_it():
             assert r.isotopes == ("sources" if "R8(b)" in name else "steady"), name
             assert r.nfix_units == "concentrations", name
     assert fid.FROZEN.spinup_sun == "held"
+
+
+def test_the_public_default_takes_the_table_and_the_taper_and_the_frozen_cases_do_not():
+    # CP-R86 and R90: R11(c) and R17(b) are the reconstruction defaults; CP-R99: every frozen family keeps
+    # Fig. 2's forcings and eq. (11) as printed
+    from terra_prisca.carbon_cycle import copse2004_archive as arc
+    from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+    from terra_prisca.carbon_cycle import copse2004_forcing_table as ft
+    assert {(r.forcing_source, r.ocdeg_taper) for r in m.RUNS.values()} == {("table", True)}
+    for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
+        for name, (_, r) in family.items():
+            assert (r.forcing_source, r.ocdeg_taper) == ("fig2", False), name
+    assert (ft.FREEZE.forcing_source, ft.as_reading().forcing_source) == ("fig2", "table")
+    assert not ft.FREEZE.ocdeg_taper and not ft.as_reading().ocdeg_taper
+
+
+def test_the_table_is_read_verbatim():
+    # CP-R87 and R98: the table's W is 0.750 through 115 Ma and 0.767 at 114 Ma, at the public entry point, and
+    # R12(b), a correction to Fig. 2's drawing, cannot be combined with it
+    t = m.forcing_table()
+    assert len(t["age"]) == 552 and (t["age"][0], t["age"][-1]) == (600.0, 0.0)
+    for age in (300.0, 200.0, 115.0, 114.0, 50.0, 0.0):  # plateau ages and ramp ages
+        f = m.forcings(age)
+        i = int(np.where(t["age"] == age)[0][0])
+        assert all(f[k] == t[k][i] for k in m.TABLE_FORCINGS), age
+    assert (m.forcings(200.0)["W"], m.forcings(115.0)["W"], m.forcings(114.0)["W"]) == (0.75, 0.75, 0.767)
+    with pytest.raises(ValueError, match="R12"):
+        replace(m.FAITHFUL, w_plateau="text")
+    lagged = replace(m.FAITHFUL, e_lag=1)  # CP-R97's countercheck: E alone read one Myr older
+    assert m.forcings(400.0, lagged)["E"] == m.forcings(401.0)["E"] != m.forcings(400.0)["E"]
+    assert all(m.forcings(400.0, lagged)[k] == m.forcings(400.0)[k] for k in ("U", "D", "W"))
 
 
 def test_anoxia_responds_to_productivity_in_opposite_senses():
@@ -230,14 +262,18 @@ def test_run3_stops_where_oxygen_is_exhausted():
     # CP-R1: without the sqrt(o) weathering feedback the printed equations exhaust O2 and sulfate at
     # 545.28 Ma (with the Sun held, the default then); the run reports it instead of continuing with
     # negative stocks
-    out = m.run(replace(m.RUNS["3"], anox="printed", spinup_sun="held"))
+    out = m.run(replace(m.RUNS["3"], anox="printed", spinup_sun="held", **PAPER))
     d = out["depleted"]
     assert d["reservoir"] == "O" and 545.25 < d["age"] < 545.32
     assert d["state"]["S"] < 1e-5 and out["age"][-1] == 546 and (out["O"] > 0).all()
-    q = m.run(replace(m.RUNS["3"], spinup_sun="held"))["depleted"]
+    q = m.run(replace(m.RUNS["3"], spinup_sun="held", **PAPER))["depleted"]
     assert q["reservoir"] == "O" and 544.9 < q["age"] < 545.1
-    q = m.run(m.RUNS["3"])["depleted"]  # the default since CP-R56, R1(b) with R4(b)
+    q = m.run(replace(m.RUNS["3"], **PAPER))["depleted"]  # the defaults from CP-R56 to CP-R85
     assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
+    q = m.run(replace(m.RUNS["3"], ocdeg_taper=False))["depleted"]  # R11(c) with eq. (11) as printed
+    assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
+    out = m.run(m.RUNS["3"])  # the default since CP-R90: degassing tapers below 0.1 PAL and run 3 survives
+    assert out["depleted"] is None and 0.015 < out["O"].min() < 0.017
 
 
 @pytest.fixture(scope="module")
@@ -255,14 +291,14 @@ def held_baseline():
     return m.run(HELD)
 
 
-def test_the_two_named_anoxia_laws_stay_distinct(baseline, product_baseline):
+def test_the_two_named_anoxia_laws_stay_distinct(baseline, held_baseline, product_baseline):
     # CP-R40: the reconstruction default (quotient) and the literal reading (product) are separate runs.
     # Between 330 and 150 Ma the quotient's ocean is oxic at every age; the product's is anoxic at 161 of
-    # the 181 (up to 0.255), so its O2 departs by 0.018 PAL RMS (CP-R39)
+    # the 181 (up to 0.255), so its O2 departs by 0.018 PAL RMS (CP-R39). Held and product differ in R1 alone.
     sel = (baseline["age"] <= 330) & (baseline["age"] >= 150)
-    assert (baseline["anox"][sel] == 0).all()
+    assert (baseline["anox"][sel] == 0).all() and (held_baseline["anox"][sel] == 0).all()
     assert (product_baseline["anox"][sel] == 0).sum() == 20 and product_baseline["anox"][sel].max() > 0.25
-    assert np.sqrt(np.mean((baseline["O"] - product_baseline["O"]) ** 2)) > 0.015
+    assert np.sqrt(np.mean((held_baseline["O"] - product_baseline["O"]) ** 2)) > 0.015
 
 
 def _moles(out, k):
@@ -306,11 +342,12 @@ def test_solver_does_not_matter(baseline, kw):
 def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline, held_baseline):
     # CP-R10: the 50-Myr spin-up of p. 400 is kept; at 550 Ma sulfate still falls 1.43 percent per Myr
     # (measured under the product with the Sun held, the defaults then; the quotient differs only in O2's
-    # drift). The evolving Sun of R4(b), the default since CP-R56, leaves nearly the same drift.
-    d = m.drift(product_baseline)
+    # drift). The evolving Sun of R4(b), the default since CP-R56, leaves nearly the same drift, and the table's
+    # forcings (R11(c), the default since CP-R86) the same at these digits. Each drift uses its run's reading.
+    d = m.drift(product_baseline, PRODUCT)
     assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00866, abs=5e-5)
-    d = m.drift(held_baseline)
+    d = m.drift(held_baseline, HELD)
     assert d["S"] == pytest.approx(-0.01435, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)
     assert d["O"] == pytest.approx(-0.00883, abs=5e-5)
     d = m.drift(baseline)
@@ -330,9 +367,10 @@ def test_present_state_holds_for_600_myr_under_present_forcing():
 
 
 def test_w_plateau_and_b_today_readings():
-    text = replace(m.FAITHFUL, w_plateau="text")
-    assert abs(m.forcings(200.0)["W"] - 0.744) < 0.003
-    assert abs(m.forcings(200.0, text)["W"] - 0.75 * m.forcings(200.0)["W"] / m.W_PLATEAU) < 1e-12
-    assert m.forcings(0.0, text)["W"] == 1.0 and m.forcings(500.0, text)["W"] == m.forcings(500.0)["W"]
+    fig2 = replace(m.FAITHFUL, forcing_source="fig2")
+    text = replace(fig2, w_plateau="text")
+    assert abs(m.forcings(200.0, fig2)["W"] - 0.744) < 0.003
+    assert abs(m.forcings(200.0, text)["W"] - 0.75 * m.forcings(200.0, fig2)["W"] / m.W_PLATEAU) < 1e-12
+    assert m.forcings(0.0, text)["W"] == 1.0 and m.forcings(500.0, text)["W"] == m.forcings(500.0, fig2)["W"]
     rescaled = replace(m.FAITHFUL, b_today="rescaled")
     assert abs(m.forcings(0.0, rescaled)["B"] - 1.0) < 1e-12 and m.forcings(400.0, rescaled)["B"] > 0.75

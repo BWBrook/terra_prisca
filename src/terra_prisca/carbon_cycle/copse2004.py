@@ -6,8 +6,10 @@ thread 201 (message 4058):
 * reservoirs and their equations, Table 1; constants, Table 4; the ocean
   fluxes taken from Lenton & Watson (2000a), Table 5; flux functions,
   eqs (1)-(51);
-* forcings D, U, E and W from the vector Fig. 2 (``copse2004_vector``), B
-  from eq. (1), insolation from Caldeira & Kasting (1992);
+* forcings D, U, E and W from the 5_14 forcing table that both later
+  implementations load (``TABLE``, reading R11(c)), or from the vector Fig. 2
+  (``copse2004_vector``, the paper-only reading); B from eq. (1), insolation
+  from Caldeira & Kasting (1992);
 * temperature from the Caldeira & Kasting (1992) energy balance, as
   reconstructed in ``terra_prisca.biosphere_lifespan.ck1992``, amended to
   15.0 C today (reading R3);
@@ -21,8 +23,10 @@ fraction is LW1's quotient, not Table 5's product, because only the quotient
 reproduces the published runs (CP-R24); run 11 removes the O2 term on land as
 well (R15(b), CP-R44); the Sun brightens through the spin-up (R4(b)), as the
 archived baseline output shows (CP-R56); the rocks start from the isotope values
-both later implementations use (R8(c), CP-R70); and nitrogen fixation's deficit
-is in moles (R9's units, CP-R82). The R-numbers
+both later implementations use (R8(c), CP-R70); nitrogen fixation's deficit
+is in moles (R9's units, CP-R82); U, D, W and E come from the 5_14 forcing
+table (R11(c), CP-R86); and organic carbon degassing tapers below 0.1 PAL of
+O2 in every run (R17(b), CP-R90). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -32,12 +36,16 @@ negative stocks.
 
 from __future__ import annotations
 
+import hashlib
+import io
 import math
 from dataclasses import dataclass, field, replace
 from functools import cache
+from pathlib import Path
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.io import loadmat
 
 from terra_prisca.biosphere_lifespan import ck1992
 from terra_prisca.carbon_cycle import copse2004_vector as vec
@@ -100,6 +108,7 @@ class Reading:
     spinup_sun: str = "evolving"
     # R5: (a) "held", each Myr at the value of its older end; (b) "linear" between whole Ma
     forcing_steps: str = "held"
+    e_lag: int = 0  # CP-R97's countercheck: E read this many Myr older in every rate; 0 is R5(a)
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).
     # (a) ramps read from Fig. 7B's land burial; (b) a step over GTS 2004's Carboniferous-Permian.
     cpland_ages: tuple[float, float, float, float] = (355.0, 345.0, 290.0, 280.0)
@@ -115,7 +124,13 @@ class Reading:
     # cases have it. Production uses concentrations under both.
     nfix_units: str = "stocks"
     db_cap: bool = False            # R10: cap Delta_B at 33 permil
-    w_plateau: str = "drawn"        # R12: (a) "drawn" (0.744 in Fig. 2); (b) "text" (0.75, p. 404)
+    # R11, U, D, W and E: (c) "table", the 5_14 forcing table both later implementations load (TABLE), joined
+    # linearly between its whole-Ma rows: the default since CP-R86; (a) "fig2", Fig. 2's vertices, the paper-only
+    # reading and the default at every earlier freeze, where the frozen cases stay pinned to it
+    forcing_source: str = "table"
+    # R12, a correction to Fig. 2's drawing, so for forcing_source "fig2" only: (a) "drawn" (0.744 in Fig. 2);
+    # (b) "text" (0.75, p. 404). The table's plateau is 0.750 as tabulated (CP-R87, R98).
+    w_plateau: str = "drawn"
     b_today: str = "printed"        # R13: (a) "printed" eq. (1), B(0) = 0.997; (b) "rescaled" to 1 today
     # R14, run 2: (a) "lw2000" 1 / ((1 - anox)/217 + anox/4340), LW1 eq. (19), with the endmembers the prose of
     # p. 412 assigns and its C:P of about 250 today; (b) "printed" eq. (33), which reverses them
@@ -124,11 +139,12 @@ class Reading:
     # Table 3 runs
     vci: bool = False               # run 2: eq. (33) under R14
     oxidw_o2: bool = True           # run 3 sets False: eq. (22) and pyrw without sqrt(o)
-    # R17, run 3's low-O2 rules in the later code (Tier 3, CP-R78): (a) oxw_halfsat, Daines's run-3 weathering
-    # o/(o + halfsat) in place of 1 when oxidw_o2 is False (his 1e-6); (b) ocdeg_taper, organic C degassing times
-    # min(1, 10 o) below 0.1 PAL, which Daines's code says COPSE 5_14 applies always
+    # R17, low-O2 rules in the later code (Tier 3, CP-R78): (a) oxw_halfsat, Daines's run-3 weathering
+    # o/(o + halfsat) in place of 1 when oxidw_o2 is False (his 1e-6), a named reading; (b) ocdeg_taper, organic C
+    # degassing times min(1, 10 o) below 0.1 PAL, which Daines's code says COPSE 5_14 applies always: the default in
+    # every run since CP-R90. False is eq. (11) as printed (p. 408), the default at every earlier freeze.
     oxw_halfsat: float = 0.0
-    ocdeg_taper: bool = False
+    ocdeg_taper: bool = True
     vegetation: str = "oct"         # runs 4-5: "friend", eqs (52)-(55)
     friend_T: bool = True           # run 5 sets False: T0 (15 C) in eq. (55)
     fire: bool = True               # run 7 sets False: eq. (9)
@@ -143,13 +159,12 @@ class Reading:
     j_o2_land: float = J_O2
     ds_o2: bool = False             # run 12: eq. (51)
     forcing_override: tuple = field(default=())  # ((name, value), ...) holds a forcing constant
-    # R11(c), code-informed: ((age Ma, U, D, W, E), ...) in place of Fig. 2, joined linearly and held flat beyond
-    forcing_table: tuple = field(default=())
 
     def __post_init__(self):
         allowed = {"anox": ("printed", "quotient"),
                    "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse", "code"),
                    "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
+                   "forcing_source": ("table", "fig2"),
                    "isotopes": ("steady", "sources", "code"), "nfix": ("printed", "cutoff"),
                    "nfix_units": ("stocks", "concentrations"),
                    "w_plateau": ("drawn", "text"), "b_today": ("printed", "rescaled"),
@@ -158,6 +173,8 @@ class Reading:
         for k, ok in allowed.items():
             if getattr(self, k) not in ok:
                 raise ValueError(f"{k}={getattr(self, k)!r}; expected one of {ok}")
+        if self.w_plateau == "text" and self.forcing_source == "table":
+            raise ValueError("w_plateau='text' (R12(b)) corrects Fig. 2's drawn plateau; the table's is already 0.750")
 
 
 FAITHFUL = Reading()
@@ -281,6 +298,36 @@ def forcing_value(name: str, age: float) -> float:
     return float(np.interp(age, a, v))
 
 
+# R11(c): the forcing table both later implementations load as COPSE 5_14's, copied unmodified from PALEOcopse.jl
+# 4d9b7a6 (MIT), with its provenance in models/carbon_cycle/upstream/README.md
+TABLE = Path("models/carbon_cycle/upstream/copse_forcings.mat")
+TABLE_BLOB = "8f3450ab7602b0334321e6df630decabd34bf56f"
+TABLE_FORCINGS = ("U", "D", "W", "E")
+
+
+def git_blob(raw: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def table_columns(a: np.ndarray) -> dict[str, np.ndarray]:
+    """Rows of (age in yr before present, U, D, W, E), as ages in Ma, descending, and the four forcings."""
+    a = np.asarray(a, dtype=float)
+    order = np.argsort(-a[:, 0])
+    t = {"age": a[order, 0] / 1e6}
+    for i, k in enumerate(TABLE_FORCINGS, start=1):
+        t[k] = a[order, i]
+    return t
+
+
+@cache
+def forcing_table() -> dict[str, np.ndarray]:
+    """The table read as both later loaders read it, after checking its git blob."""
+    raw = TABLE.read_bytes()
+    if git_blob(raw) != TABLE_BLOB:
+        raise ValueError(f"{TABLE}: not the pinned 5_14 forcing table")
+    return table_columns(loadmat(io.BytesIO(raw))["copse_forcings"])
+
+
 def b_forcing(age: float) -> float:
     return float(vec.b_formula(age))
 
@@ -302,11 +349,12 @@ W_PLATEAU = 0.744  # Fig. 2, W from 300 to 110 Ma as drawn (R12)
 
 
 def forcings(age: float, r: Reading = FAITHFUL, sun_age: float | None = None) -> dict[str, float]:
-    if r.forcing_table:
-        t = np.array(r.forcing_table)[::-1]  # ascending age
-        f = {k: float(np.interp(age, t[:, 0], t[:, i])) for i, k in ((1, "U"), (2, "D"), (3, "W"), (4, "E"))}
+    lag = {"E": r.e_lag}
+    if r.forcing_source == "table":
+        t = forcing_table()
+        f = {k: float(np.interp(age + lag.get(k, 0), t["age"][::-1], t[k][::-1])) for k in TABLE_FORCINGS}
     else:
-        f = {k: forcing_value(k, age) for k in ("D", "U", "E", "W")}
+        f = {k: forcing_value(k, age + lag.get(k, 0)) for k in ("D", "U", "E", "W")}
     if r.w_plateau == "text":
         w = f["W"]
         f["W"] = w * 0.75 / W_PLATEAU if w <= W_PLATEAU else 0.75 + (w - W_PLATEAU) * 0.25 / (1.0 - W_PLATEAU)

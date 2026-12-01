@@ -1170,7 +1170,9 @@ computes the diagnostics added after the freezes, in answer to the review.
 [`copse2004_archive.py`](../../src/terra_prisca/carbon_cycle/copse2004_archive.py)
 holds the frozen Tier 2 rules for the archived output, and
 [`copse2004_forcing_table.py`](../../src/terra_prisca/carbon_cycle/copse2004_forcing_table.py)
-those for the 5_14 forcing table.
+those for the 5_14 forcing table. The table itself is in
+[`upstream/`](upstream/README.md), copied unmodified from PALEOcopse.jl with
+its MIT notice.
 The tests are in
 [`tests/test_copse2004.py`](../../tests/test_copse2004.py),
 [`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py),
@@ -1186,7 +1188,7 @@ uv run python -m terra_prisca.carbon_cycle.copse2004             # the baseline 
 uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity    # Tier 1 cases -> copse2004_scores/
 uv run python -m terra_prisca.carbon_cycle.copse2004_fig4        # Fig. 4 cases -> copse2004_scores/fig4_*
 uv run python -m terra_prisca.carbon_cycle.copse2004_archive     # Tier 2 -> copse2004_scores/archive_* (needs the archive)
-uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> copse2004_scores/forcing_table.csv (needs the table)
+uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> copse2004_scores/forcing_table.csv (needs the archive)
 uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
 ```
 
@@ -1206,6 +1208,7 @@ run (CP-R1).
 | B(t) | **formula**, eq. (1); B(0) = 0.997 (R13) |
 | E(t), W(t) | **partly printed**: zero before land plants, 1 today, W = 0.75 between, linear between stages (p. 404). The dates of the stages, and W's plateau as drawn (0.744, R12), come from Fig. 2. |
 | D(t), U(t) | **figure**: the histories come from Fig. 2. Their ranges (Table 2), sources and methods (p. 401) are printed. |
+| U, D, W and E, by default | **later code**: since CP-R86 the default takes all four from the 5_14 forcing table that both later implementations load (R11(c); [`upstream/`](upstream/README.md)). Fig. 2's histories remain the paper-only reading. |
 | CP_land | **partly printed**: the factor of two is printed (p. 411); its dates and shape are inferred from Fig. 7B (R7) |
 | I(t) | **formula by citation**, CK92 |
 | T | **formula by citation**, CK92; the amendment from CK92's 14.24 °C to 15.0 °C is **absent** (R3) |
@@ -1226,18 +1229,18 @@ R14–R16 answer the review.
 | R2, eqs (31)–(32) | division | a printing correction (above) |
 | R3, the amendment to 15.0 °C | (b) 280 ppm as a fraction of 1 atm (14.246 °C), then +0.754 K | (a) +0.76 K, 15.0 less the printed 14.24, as declared; on our CK92 it gives 14.953 °C today. (a′) the exact offset, +0.807 K. (c) S₀ raised. (d) the greenhouse term shifted. (e) The later codes' 0.194 K inside the CK92 update, with 280 ppm read as 280 × 1.013 × 10⁻⁶ bar: code-informed for the 0.194 K, inferred for the 1.013, which neither later code applies. It reproduces all 601 archived temperatures at the archive's CO₂ and both of p. 405's modern values (Tier 3; CP-R77, R81). A named reading, not yet the default. |
 | R4, the Sun during spin-up | (b) evolving from 600 Ma. P. 401 counts insolation among the six forcings, entering through the time-dependent climate calculation. An archive-informed departure from the literal reading, adopted after Tier 2 (CP-R56): it reproduces the archive's spin-up, and the archive warms by 0.49 °C from 589 to 559 Ma while its CO₂ falls, which a held Sun cannot do. | (a) held at 550 Ma ("constant forcings representing the earliest Cambrian", p. 400): the literal reading, and the default at the Tier 1, Fig. 4 and Tier 2 freezes. The frozen cases stay pinned to it (CP-R57). |
-| R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age. Run 10's aragonite selector is not a forcing: it reads the solver's continuous age (CP-R51). | (b) linear between whole Ma |
+| R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age. Run 10's aragonite selector is not a forcing: it reads the solver's continuous age (CP-R51). | (b) linear between whole Ma. A countercheck, not a candidate: E alone one Myr older in every rate (`e_lag = 1`), as the archive's reported fluxes carry it (Tier 3, the forcing table, results). Integrated, it worsens the archive comparison for O₂ (0.0028 → 0.0054 PAL), CO₂ (0.022 → 0.033 PAL) and δ³⁴S (0.022 → 0.071‰), so (a) stays (CP-R97). |
 | R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
 | R7, the land C:P doubling | (a) ramps over 355 → 345 and 290 → 280 Ma, read from Fig. 7B | (b) a step over GTS 2004's 359.2–251.0 Ma. (a) is calibrated on Fig. 7B; see the mask below. |
 | R8, the starting isotopes | (c) the seeds both later implementations initialise: carbonate rock +1‰, organic rock −26‰, δA 0‰, sulfate and gypsum +20‰, pyrite −15‰, used for every run. Daines's configuration attributes them to COPSE 5_14; PALEOcopse's gives the same values. A code-informed departure, adopted after Tier 3 (CP-R70): they take δ¹³C's mean difference from the archive from −0.272‰ to +0.0002‰. They are the historical run's starting values, not a steady state: under present forcing δA moves from them at 1.8‰/Myr (CP-R71). | (a) The rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰ (carbon rocks +0.559 and −25.658‰): the default at every freeze, where the frozen cases stay pinned to it (CP-R22 made it the common seed of every run). (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
 | R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess among them is 0.707 of today's, so (b) changes none of them. |
 | R10, Δ_B's limit | (a) none | (b) a cap at 33‰ |
-| R11, U, D, E and W | Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below) | |
-| R12, W's plateau | (a) as drawn, 0.744 | (b) the text's 0.75 (p. 404) |
+| R11, U, D, E and W | (c) the 5_14 forcing table both later implementations load, joined linearly between its whole-Ma rows ([`upstream/`](upstream/README.md)). A code-informed departure, adopted after Tier 3 (CP-R86): it matches Fig. 2 closely with no shift in time, has the printed W plateau of 0.750, and brings all 14 compared archive columns closer, 24 of all 26 (CP-R89). Its 600- and 550-Ma rows are equal, so U, D, W and E stay fixed through the spin-up while the Sun evolves. It is the best surviving version of the published forcings; whether it is exactly the 2004 input is open, since Daines describes removing missing entries and the file dates from 2013. | (a) Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below): the paper-only reading, and the default at every freeze, where the frozen cases stay pinned to it. |
+| R12, W's plateau in Fig. 2 | (a) as drawn, 0.744. R12 corrects the drawing, so it applies to R11(a) only: the table's plateau is 0.750 as tabulated, and combining (b) with the table raises an error (CP-R98). | (b) the text's 0.75 (p. 404), the table's value (CP-R87) |
 | R13, B today | (a) eq. (1) as printed, B(0) = 0.997 | (b) rescaled to 1 today (p. 401) |
 | R14, run 2's C:P law | (a) C:P = 1/[(1 − anox)/217 + anox/4340], LW1's eq. (19) (p. 240). It gives 217 under oxic water, 4340 under anoxic water and 250.3 today, as the prose of p. 412 assigns them. | (b) eq. (33) as printed, k_oxic·k_anoxic/[(1 − anox)·k_oxic + anox·k_anoxic]: 4340 oxic, 1186 today, 217 anoxic. At today's stocks it buries a fifth of today's organic P, adding 4.58 ocean P inventories per Myr. |
 | R15, run 11 | (b) J = 0 in eq. (49), the land-plant term, as well as in eq. (46), the marine term. The text under eq. (49) gives land plants the marine O₂ dependence, and p. 427 describes removing the effect generally. A departure from Table 3, adopted after the Tier 1 scores (CP-R31, CP-R44): Fig. 8D's run 11 minus run 1, which cancels any shared isotope zero, misses by 0.0089‰ RMS under (b) and 0.192‰ under (a). | (a) J = 0 in eq. (46) only, as Table 3 says: the literal reading, and the default at the Tier 1 freeze. The frozen cases, and the supplement's rows computed before CP-R44, stay pinned to (a). Mass histories are run 1's under both. At 2 PAL the land δ¹³C differs by 5‰. |
-| R17, run 3's low-oxygen rules | none: the printed equations, under which run 3 exhausts oxygen | (a) Daines's run-3 weathering, o/(o + 10⁻⁶) in place of 1 in eq. (22) and pyrite weathering. (b) Organic carbon degassing times min(1, 10·o) below 0.1 PAL, which Daines's code says COPSE 5_14 applies always (Tier 3; CP-R78). Named readings. |
+| R17, low-oxygen rules | (b) organic carbon degassing times min(1, max(0, 10·o)), a taper below 0.1 PAL, in every run. Daines's code attributes it to COPSE 5_14, applied always; the active defaults of both later implementations leave degassing independent of O₂. A code-informed departure, adopted after Tier 3 (CP-R90): it lets run 3 survive, and it takes run 9's early-Paleozoic errors in O₂ from 0.019 to 0.0008 PAL and in δ¹³C from 0.022 to 0.0018‰ (Tier 3, the degassing taper). | Eq. (11) as printed (p. 408), degassing independent of O₂: the literal reading, and the default at every freeze, where the frozen cases stay pinned to it. Under it run 3 exhausts oxygen. (a) Daines's run-3 weathering, o/(o + 10⁻⁶) in place of 1 in eq. (22) and pyrite weathering: a named reading (CP-R78, R91). |
 | R16, o″ in the Friend law | (a) 210,000·o, scaled like a″ = 280·a | (b) 10⁶·o/(o + k₁₆), eq. (6)'s mixing ratio. They agree at 1 PAL. |
 
 Two further unprinted details of the Friend law: R = 8.314 J mol⁻¹ K⁻¹, and
@@ -1251,8 +1254,11 @@ and O₂ (printed, 28%), and 42% at ten times today's CO₂ (printed, "more than
 `RUNS` holds Table 3's runs 1–12 and the combination of runs 2 and 3. Run 2
 uses R14(a); run 11 uses R15(b) (CP-R44), and the frozen Tier 1 cases keep
 R15(a). Every run evolves the Sun through the spin-up, R4(b), since CP-R56,
-starts from R8(c)'s isotopes since CP-R70, and takes R9's deficit in moles
-since CP-R82; every frozen case keeps R4(a), R8(a) and concentrations.
+starts from R8(c)'s isotopes since CP-R70, takes R9's deficit in moles
+since CP-R82, takes its forcings from the 5_14 table, R11(c), since CP-R86,
+and tapers organic carbon degassing below 0.1 PAL, R17(b), since CP-R90.
+Every frozen case keeps R4(a), R8(a), concentrations, Fig. 2's forcings and
+eq. (11) as printed.
 
 **Run 3 exhausts oxygen (CP-R1), and the published run 3 did not.** Without
 the √o dependence of oxidative weathering, oxygen falls to 10⁻⁶ PAL at
@@ -1261,7 +1267,8 @@ today's. Pyrite burial, which varies as 1/o, has drained the sulfate, and
 with it the oxygen source that balanced a weathering sink no longer tied to
 oxygen. Every declared reading that acts before 545 Ma does the same, between
 544.1 and 545.3 Ma (R1(b) at 544.99, R4(b) at 544.41, both at 544.13). Under
-the current defaults, R1(b) with R4(b), it stops at 544.13 Ma.
+the defaults from CP-R56 to CP-R85, R1(b) with R4(b), it stops at 544.13 Ma,
+and with the table's forcings at 544.12 Ma.
 The run therefore has no results after 545 Ma, and the paper's "extremely
 low pO₂ < 0.05 PAL in the early Paleozoic" (p. 417) is not a target it can
 meet: an exhausted ocean–atmosphere would meet it trivially. Fig. 3A,
@@ -1270,8 +1277,10 @@ close to the baseline after them. The printed equations, read every declared
 way, fail to reproduce a run the paper shows. The cause is unknown: a floor
 or limiter in the original code, a different early state, or a misreading
 here. It is a question for the later implementations, after the freeze.
-Tier 3 found two low-oxygen rules in the later code that let it survive (R17,
-Tier 3 results).
+Tier 3 found two low-oxygen rules in the later code that let it survive
+(R17). Under R17(b), the default since CP-R90, run 3 completes, with O₂ never
+below 0.016 PAL; its whole curve still misses Figs 3A and 9 (Tier 3, the
+degassing taper).
 Every other run, every reading tried, and every control completes.
 
 **Controls** (`copse2004.controls`), each a forcing held fixed for the whole
@@ -1302,7 +1311,8 @@ Myr: sulfate −1.43%, calcium +1.07%, oxygen −0.87%, pyrite +0.22%, CO₂
 0.423 to 0.247 of today's, and calcium rose from 1.49 to 2.28. Early Paleozoic
 results are therefore transients from the start, not steady states. These
 rates were measured with the Sun held; with it evolving, R4(b), they are
-nearly the same (sulfate −1.42%, calcium +1.06%, oxygen −0.90% per Myr).
+nearly the same (sulfate −1.42%, calcium +1.06%, oxygen −0.90% per Myr), and
+the table's forcings, R11(c), leave those digits unchanged.
 
 ### Fig. 2, read by drawing order (CP-R5)
 
@@ -2391,8 +2401,8 @@ it.**
     archive's forward T by 0.028 °C and CO₂ by 0.022 PAL, against 0.032 °C
     and 0.027 PAL for R3(b).
   - R3(e) is named, not yet the default.
-- **Run 3: two low-oxygen rules in the later code** (R17, CP-R78). With today's
-  defaults, run 3 exhausts oxygen at 544.13 Ma.
+- **Run 3: two low-oxygen rules in the later code** (R17, CP-R78). With the
+  defaults then, run 3 exhausts oxygen at 544.13 Ma.
   - **(a) Daines's run-3 weathering,** o/(o + 10⁻⁶): run 3 reaches the present,
     but early O₂ falls to 5 × 10⁻⁶ PAL. Fig. 3A RMS is 0.075 PAL (0.033 early);
     Fig. 8A 0.20‰; Fig. 9 2.07‰.
@@ -2405,7 +2415,8 @@ it.**
     below 0.1 PAL. There it takes Fig. 3A's early RMS from 0.019 to 0.0009 PAL
     and its whole-curve RMS from 0.0077 to 0.0044. Run 1, always above
     0.1 PAL, is untouched. That is evidence for the taper in the published
-    runs (supplement, CP-R78).
+    runs (supplement, CP-R78). R17(b) became the default for every run at
+    CP-R90 (Tier 3, the degassing taper).
 
 ### Tier 3: the forcing table, frozen
 
@@ -2471,57 +2482,116 @@ last ages, and the age spacing.
 ### Tier 3: the forcing table, results
 
 The table was fetched after the freeze (`0f78294`, board message 4168). It
-matches git blob `8f3450ab…`, with SHA-256 `7756eaba…16b3`, and stays in
-`local/sources/copse/`. The rules ran unchanged:
+matches git blob `8f3450ab…`, with SHA-256 `7756eaba…16b3`. Barry approved a
+public copy (1 December 2026), so it is now in the repository, unmodified,
+with its MIT notice: [`upstream/`](upstream/README.md). The rules ran
+unchanged:
 [`copse2004_scores/forcing_table.csv`](copse2004_scores/forcing_table.csv).
+The rows after the frozen ones, labelled CP-R87 to R97, are review checks
+added after the scores.
 
 **Layout.** 552 rows, from 600 to 0 Ma: one at 600 Ma, then every Myr from
-550 Ma. Its 600-Ma and 550-Ma rows are equal (U 1.048, D 1.2, W 0, E 0). The
-spin-up therefore holds the earliest-Cambrian forcings, as p. 400 says and as
-the reconstruction does, and the later codes' extrapolation before the table
-never acts.
+550 Ma. The 600-Ma and 550-Ma rows are equal (U 1.048, D 1.2, W 0, E 0), with
+no row between them. U, D, W and E therefore stay fixed through the spin-up,
+the "constant forcings representing the earliest Cambrian" of p. 400, while
+the Sun evolves under R4(b) (CP-R88). The later codes' extrapolation before
+the table never acts.
 
 **Question 1: the table against Fig. 2 (R11).**
 - **Close agreement.** The table differs from our Fig. 2 extraction by an RMS
   of 0.0025 (U), 0.0030 (D), 0.0038 (W) and 0.0006 (E). The largest single
-  differences are 0.017 in U, at 246 Ma, and 0.006 in W, at 300 Ma.
-- **No shift in time.** Fig. 2 read at the same age fits best for both E and
-  W; one Myr either way is worse. The drawing and the table share their
-  timing.
+  differences are 0.0169 in U at 246 Ma, 0.0092 in D at 50 Ma, 0.0063 in W at
+  300 Ma and 0.0031 in E at 351 Ma (CP-R88).
+- **The same timing.** Among uniform shifts of whole Myr, from two younger to
+  two older, Fig. 2 read at the table's own age fits E and W best, as
+  declared, and U and D as well (review rows, CP-R88). The test covers uniform
+  whole-Myr shifts; local and fractional offsets are outside it.
 
 **Question 2: W's plateau is the printed 0.750.**
 - **The value.** Every W over 300–116 Ma is 0.75000, so R12's text value (b)
   is the table's, and Fig. 2 draws it 0.006 low.
-- **Its end.** The plateau holds through 115 Ma, a Myr past the drawn end at
-  116.0 Ma. The archived weathering fluxes found the same (CP-R69).
+- **Its extent.** The table holds W at exactly 0.750 at 186 consecutive whole
+  ages, 300 to 115 Ma, with 0.745 at 301 Ma and 0.767 at 114 Ma (CP-R87). In
+  Fig. 2 the last flat dash ends at 115.99 Ma and the next rising dash starts
+  at 114.12 Ma, so 115 Ma falls in the gap and the drawing leaves the break
+  undated. This page earlier said the table runs a Myr past the drawn
+  plateau and that CP-R69 had dated the break. Both statements are
+  withdrawn; CP-R69 supported the plateau's height.
 
-**Question 3: one, not both, of two one-Myr delays.**
-- **The declared verdict is "neither delay identified".** With the table's W
-  and E, silicate weathering over 466–350 Ma misses by:
+**Question 3: neither delay identified, as declared.**
+- **The four cases.** With the table's W and E, silicate weathering over
+  466–350 Ma misses by:
   - (i) recorded V, W at the row: 0.048 × 10¹² mol/yr RMS, 32 of 117 rows
     outside rounding;
-  - (ii) V implied by land burial, i.e. E one Myr older: 0.020, no row
-    outside;
+  - (ii) recorded V times E(a + 1)/E(a), W at the row: 0.020, no row outside;
   - (iii) W one Myr older: 0.026, 3 rows outside;
   - (iv) both: 0.058, 28 rows outside.
 
-  The declared rule needs both pairs to favour one delay, and they do not:
-  adding either delay to the other makes things worse.
+  Case (ii) is the older-E hypothesis that land burial motivated (CP-R63).
+  The scorer computes it from the reported V and the table's E; it reads
+  neither land burial nor phosphorus weathering (CP-R92). The declared rule
+  needs both pairs to favour one delay, and they do not: adding either delay
+  to the other makes things worse.
+- **What the four cases establish.** Each single delay beats none, and
+  together they do worst. In this window E and W both change from one Myr to
+  the next on 89 of the 117 rows, so it cannot tell them apart. Reading both
+  half a Myr older, a post-hoc counterexample, gives 0.022 RMS with every row
+  inside rounding (CP-R92). The four integer cases identify no delay.
 - **The control holds.** The climate control, free of W, E, U and CO₂,
-  favours each row's own temperature (0.0038, against 0.031 one Myr either
-  way).
-- **The data want exactly one delay.** One of the two one-Myr shifts is
-  needed, not both. Land burial has no W in it and needs the E delay
-  (CP-R63), so the simplest account is one vegetation term, from E one Myr
-  older, behind both land burial and weathering. The reported V would then
-  be the only quantity at the row's own E. That is an inference beyond the
-  declared verdict.
+  favours each row's own temperature: 0.0038 × 10¹² mol/yr RMS with no row
+  outside rounding, against 0.031 with 94 rows outside for the temperature one
+  Myr older, and 0.032 with 97 one Myr younger. The counts are a review check
+  (CP-R93).
 
-**Question 4: R11(c), the table's forcings, against the archive.** Today's
-defaults with the table's U, D, W and E in place of Fig. 2's come closer to
-the archive over 550–0 Ma on every column compared:
+**Dating each forcing in the archive (review checks, CP-R94 to R97).**
+Outside Question 3's window, each forcing can be dated where the others drop
+out. Every comparison uses the archive's own rows and propagates half of each
+printed digit.
+- **U at the row's own age.** Oxidative and pyrite weathering depend on U,
+  their reservoir and O₂, and on neither E nor W. With the table's U at each
+  row's age, both match the archive within rounding at all 551 forward ages
+  (oxidative RMS 0.013 × 10¹² mol/yr). With U one Myr older, 316 and 136 rows
+  fall outside (oxidative RMS 0.063); one Myr younger, 314 and 134 (CP-R94).
+- **W at the row's own age.** From 114 to 100 Ma, E is 1 throughout and W
+  changes every Myr. With U and W at the row's age, silicate and carbonate
+  weathering match the archive at all 15 ages: silicate RMS 0.0049 with
+  vegetation rebuilt from each row's temperature, CO₂ and O₂, and 0.0043 with
+  the printed V. With W one Myr older, none of the 15 match (0.066). No
+  forward interval holds W fixed while E changes, so E needs its own test
+  (CP-R95).
+- **E one Myr older inside the fluxes.** Let H be the vegetation that each
+  row's own temperature, CO₂ and O₂ give per unit E. With U and W at the row's
+  age and vegetation E(a + 1)·H, silicate and carbonate weathering match the
+  archive within rounding at all 551 forward ages (RMS 0.0040 and 0.0046).
+  With E(a)·H, 121 and 120 rows fall outside (0.022 and 0.039). Two
+  independent inversions over the 139 ages at which E changes agree:
+  - the printed V divided by H recovers the table's E at the row's age (RMS
+    0.00025, against 0.0078 for E one Myr older);
+  - land burial divided by (4.5/4.35)·CP_land·phsw·H recovers E one Myr older
+    (0.00059, against 0.0078).
 
-| Column | Today's default | R11(c) |
+  Land burial built from E one Myr older times H misses the archive by
+  0.0043 × 10¹² mol/yr, and from the whole printed V of the row one Myr older
+  by 0.038 (CP-R96). The archive's vegetation column carries E at its own
+  age; the vegetation inside its weathering and burial fluxes carries E from
+  one Myr earlier. Codex's joint check finds, at every forward age, one set of
+  rounded inputs that reproduces all four columns at once (CP-R100, not
+  reproduced here).
+- **The lag stays out of the integrator.** Supplying E one Myr older to every
+  rate of the integrated model, under today's defaults, takes land burial's
+  RMS against the archive from 0.048 to 0.032 × 10¹² mol/yr. It worsens O₂
+  from 0.0028 to 0.0054 PAL, CO₂ from 0.022 to 0.033 PAL and δ³⁴S from 0.022
+  to 0.071‰, and does the same under R3(e) (CP-R97). The archive's reported
+  fluxes and the evolution of its states answer different questions. The first
+  is reconstructed closely; the output convention or update order in 5_14
+  behind it remains a hypothesis. R5(a) stays.
+
+**Question 4: R11(c), the table's forcings, against the archive.** With the
+table's U, D, W and E in place of Fig. 2's, the defaults at the freeze come
+closer to the archive over 550–0 Ma on all 14 columns compared, ten of them
+shown here (the CSV calls the first case "today's default"):
+
+| Column | Defaults at the freeze | R11(c) |
 |---|---|---|
 | O₂ (PAL) | 0.0029 | 0.0028 |
 | CO₂ (PAL) | 0.027 | 0.022 |
@@ -2534,9 +2604,43 @@ the archive over 550–0 Ma on every column compared:
 | marine burial | 0.014 | 0.0084 |
 | land burial | 0.050 | 0.048 |
 
-Over the spin-up R11(c) is no better (CO₂ 0.064 against 0.062 PAL). R11(c)
-is a named reading. It needs the table in `local/`, so making it the
-default is a question of distributing the table (MIT, through PALEOcopse.jl).
+Across all 26 scored columns, 24 come closer. The anoxic fraction
+(0.00168 → 0.00184) and crustal carbonate (0.002959 → 0.002962) move slightly
+away. Over the spin-up, the 14 columns split 6 closer, 6 further and 2 equal,
+CO₂ among the further (0.064 against 0.062 PAL). These counts are a review
+check (CP-R89).
+
+**Against the paper's figures** (review rows CP-R89 in the supplement), run 1
+under the defaults since CP-R90 improves on all 17 of its curves. Fig. 3A's
+O₂ moves inside drawing precision, from 0.003061 to 0.002940 PAL against the
+frozen bound of 0.003056, so 9 of the 11 primary curves lie inside, up from
+8. Total organic burial and δ¹³C remain outside. Fig. 4's CO₂ moves from 8.23
+to 8.38 ppmv on its primary support, both well inside its 27 ppmv.
+
+R11(c) has been the default since CP-R86. Fig. 2's forcings remain available
+as the paper-only reading, R11(a).
+
+### Tier 3: the degassing taper, adopted (R17(b))
+
+R17(b) has been the default in every run since CP-R90. Organic carbon
+degassing is multiplied by min(1, max(0, 10·o)), so it changes only below
+0.1 PAL; eq. (11) as printed (p. 408) remains selectable. Under today's
+defaults only runs 3 and 9 fall below 0.1 PAL. Run 8 bottoms at 0.105 PAL and
+every other run above 0.19 PAL, so the taper leaves them exactly as they were,
+run 1 included, and they do not test it. The review rows are labelled CP-R90
+in the supplement.
+- **Run 9 supplies two observables, and both improve.** The taper takes its
+  early-Paleozoic O₂ error against Fig. 3A from 0.0194 to 0.0008 PAL, and its
+  early carbonate δ¹³C error against Fig. 8C from 0.0215 to 0.0018‰. Over the
+  whole curve the O₂ error falls from 0.0078 to 0.0045 PAL, still beyond the
+  drawing's 0.0031, and all four of run 9's printed checks keep their
+  classification (9.3 misses under both, at 1.099 PAL).
+- **Run 3 completes**, with early O₂ from 0.016 to 0.039 PAL, against
+  Fig. 3A's 0.024–0.047. Against R17(a) alone, Daines's run-3 weathering, the
+  taper improves the whole curve's O₂ (0.075 → 0.066 PAL) and δ¹³C
+  (0.20 → 0.099‰), and worsens δ³⁴S (2.06 → 4.42‰). Both rules together give
+  nearly the taper's curves. Run 3's sulfur drawing challenges both readings,
+  so R17(a) stays a named reading (CP-R91).
 
 ### Later checks
 
@@ -2572,24 +2676,22 @@ the one declared, apart from the corrections the review required: R3(a)'s
 constant, the Fig. 2 extraction, the solar override, and the new readings
 R14–R16. Later defaults were adopted after review, each with the frozen cases
 pinned: R1(b) (CP-R24), R15(b) for run 11 (CP-R44), R4(b) (CP-R56), R8(c)
-(CP-R70) and R9's deficit in moles (CP-R82).
+(CP-R70), R9's deficit in moles (CP-R82), R11(c), the 5_14 forcing table
+(CP-R86), and R17(b), the degassing taper (CP-R90).
 
 ### What stays open
 
-- Run 3: the later code's two low-oxygen rules (R17) let it survive, and
-  neither fits its whole curve.
-- Whether R17(b), the degassing taper, applies to every run, as Daines's code
-  says 5_14 does. It improves run 9 and leaves run 1 untouched.
-- Whether R3(e) becomes the default; its 1.013 is inferred, not coded.
+- Run 3: R17(b), now the default, lets it survive, but neither low-oxygen
+  rule fits its whole curve, and its sulfur drawing challenges both (CP-R91).
+- Whether R3(e) becomes the default; its 1.013 is inferred, not coded. With
+  the table's forcings it takes CO₂'s RMS against the archive from 0.022 to
+  0.014 PAL (CP-R97's runs).
 - Why the Friend runs miss in level, though their response to temperature is
   recovered.
-- How the archive's vegetation and land burial came to differ by one Myr of
-  plant evolution: not one evaluation with a common E (CP-R73).
-- Whether R11(c), the 5_14 forcing table, becomes the default: it brings
-  every forward column closer to the archive, and its W plateau is the
-  printed 0.750 (R12(b)'s level). Making it the default means distributing
-  the table (MIT, through PALEOcopse.jl).
-- Which one-Myr delay the original's fluxes carry, in vegetation (E) or in W.
-  The declared test identifies neither; land burial points to E.
+- Which output convention or update order in 5_14 puts plant evolution from
+  one Myr earlier into the reported fluxes than into the reported vegetation
+  (CP-R96, R97).
+- Whether the table is exactly the 2004 input: Daines describes removing
+  missing entries, and this copy dates from 2013 (CP-R86).
 - How the original code assigned run 10's aragonite switches.
 - The upstream checks of U and D.

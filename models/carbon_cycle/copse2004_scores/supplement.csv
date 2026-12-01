@@ -405,3 +405,84 @@ CP-R78,"fig3a run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c)
 CP-R78,fig3a run 1: RMS residual over 550-443.7 Ma,"run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.000750865,O2,
 CP-R78,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.029902,d13C,beyond drawing precision
 CP-R78,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, R1(b) R4(b) R8(c), R17(b) degassing taper",0.0371309,d34S,within drawing precision
+CP-R89,"fig3a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.00306108,O2,beyond drawing precision
+CP-R89,"fig3b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.00335995,O2,beyond drawing precision
+CP-R89,"fig3c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.00316183,O2,beyond drawing precision
+CP-R89,"fig5 run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0342717,T,within drawing precision
+CP-R89,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.00414639,PO4,within drawing precision
+CP-R89,"fig6a N run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0596142,NO3,within drawing precision
+CP-R89,"fig6b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0233652,SO4,within drawing precision
+CP-R89,"fig6c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0421646,Ca,within drawing precision
+CP-R89,"fig7a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0534679,Corg,calibrated on (R7(a))
+CP-R89,"fig7b total: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0544595,Corg,calibrated on (R7(a))
+CP-R89,"fig7b marine: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0169088,Corg_marine,within drawing precision
+CP-R89,"fig7b land: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0618805,Corg_land,calibrated on (R7(a))
+CP-R89,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.029902,d13C,beyond drawing precision
+CP-R89,"fig8b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0315668,d13C,beyond drawing precision
+CP-R89,"fig8c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0307747,d13C,beyond drawing precision
+CP-R89,"fig8d run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0289932,d13C,beyond drawing precision
+CP-R89,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",0.0371309,d34S,within drawing precision
+CP-R89,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults before CP-R86 (R11(a), eq. 11)",8,,of 11
+CP-R89,"fig4 run 1, primary support: RMS residual","run 1, defaults before CP-R86 (R11(a), eq. 11)",8.22869,ppmv,within drawing precision
+CP-R89,"fig3a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.00294042,O2,within drawing precision
+CP-R89,"fig3b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.00319741,O2,beyond drawing precision
+CP-R89,"fig3c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.00305652,O2,beyond drawing precision
+CP-R89,"fig5 run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0248993,T,within drawing precision
+CP-R89,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.00307478,PO4,within drawing precision
+CP-R89,"fig6a N run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0437517,NO3,within drawing precision
+CP-R89,"fig6b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0208703,SO4,within drawing precision
+CP-R89,"fig6c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0414018,Ca,within drawing precision
+CP-R89,"fig7a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0498077,Corg,calibrated on (R7(a))
+CP-R89,"fig7b total: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0504042,Corg,calibrated on (R7(a))
+CP-R89,"fig7b marine: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0134926,Corg_marine,within drawing precision
+CP-R89,"fig7b land: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.059665,Corg_land,calibrated on (R7(a))
+CP-R89,"fig8a run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.02926,d13C,beyond drawing precision
+CP-R89,"fig8b run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0309593,d13C,beyond drawing precision
+CP-R89,"fig8c run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.030254,d13C,beyond drawing precision
+CP-R89,"fig8d run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.0282853,d13C,beyond drawing precision
+CP-R89,"fig9 run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",0.033712,d34S,within drawing precision
+CP-R89,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults since CP-R90 (R11(c), R17(b))",9,,of 11
+CP-R89,"fig4 run 1, primary support: RMS residual","run 1, defaults since CP-R90 (R11(c), R17(b))",8.38313,ppmv,within drawing precision
+CP-R90,O2 over 550-443.7 Ma: least to greatest,"run 9, defaults since CP-R90, eq. (11) as printed",0.05794 to 0.08243,PAL,
+CP-R90,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, eq. (11) as printed",0.00780431,O2,beyond drawing precision
+CP-R90,fig3a run 9: RMS residual over 550-443.7 Ma,"run 9, defaults since CP-R90, eq. (11) as printed",0.019438,O2,
+CP-R90,"fig5 run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, eq. (11) as printed",0.029719,T,within drawing precision
+CP-R90,"fig8c run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, eq. (11) as printed",0.0516525,d13C,beyond drawing precision
+CP-R90,fig8c run 9: RMS residual over 550-443.7 Ma,"run 9, defaults since CP-R90, eq. (11) as printed",0.0215435,d13C,
+CP-R90,check 9.1: Early Paleozoic pO2 < 0.1 PAL,"run 9, defaults since CP-R90, eq. (11) as printed",0.08243,O2,agrees
+CP-R90,check 9.2: pO2 peaks at > 1.6 PAL in the Permo-Carboniferous,"run 9, defaults since CP-R90, eq. (11) as printed",1.641,O2,agrees
+CP-R90,check 9.3: and remains > 1.1 PAL to the present,"run 9, defaults since CP-R90, eq. (11) as printed",1.099,O2,differs
+CP-R90,check 9.4: minimum Permo-Carboniferous pCO2 ~4.0 PAL,"run 9, defaults since CP-R90, eq. (11) as printed",4.039,CO2,agrees
+CP-R90,O2 over 550-443.7 Ma: least to greatest,"run 9, defaults since CP-R90, R17(b)",0.08206 to 0.09654,PAL,
+CP-R90,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, R17(b)",0.00449598,O2,beyond drawing precision
+CP-R90,fig3a run 9: RMS residual over 550-443.7 Ma,"run 9, defaults since CP-R90, R17(b)",0.000835777,O2,
+CP-R90,"fig5 run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, R17(b)",0.0294758,T,within drawing precision
+CP-R90,"fig8c run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R90, R17(b)",0.0508682,d13C,beyond drawing precision
+CP-R90,fig8c run 9: RMS residual over 550-443.7 Ma,"run 9, defaults since CP-R90, R17(b)",0.00175569,d13C,
+CP-R90,check 9.1: Early Paleozoic pO2 < 0.1 PAL,"run 9, defaults since CP-R90, R17(b)",0.09654,O2,agrees
+CP-R90,check 9.2: pO2 peaks at > 1.6 PAL in the Permo-Carboniferous,"run 9, defaults since CP-R90, R17(b)",1.641,O2,agrees
+CP-R90,check 9.3: and remains > 1.1 PAL to the present,"run 9, defaults since CP-R90, R17(b)",1.099,O2,differs
+CP-R90,check 9.4: minimum Permo-Carboniferous pCO2 ~4.0 PAL,"run 9, defaults since CP-R90, R17(b)",4.039,CO2,agrees
+CP-R90,the run stops,"run 3, defaults since CP-R90, eq. (11) as printed",544.124,Ma,O exhausted
+CP-R90,O2 over 550-443.7 Ma: least to greatest,"run 3, defaults since CP-R90, R17(a) alone",5.032e-06 to 0.01632,PAL,
+CP-R90,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) alone",0.075453,O2,beyond drawing precision
+CP-R90,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(a) alone",0.0326435,O2,
+CP-R90,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) alone",0.200278,d13C,beyond drawing precision
+CP-R90,fig8a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(a) alone",0.339745,d13C,
+CP-R90,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) alone",2.06464,d34S,beyond drawing precision
+CP-R90,check 3.1: extremely low pO2 < 0.05 PAL in the early Paleozoic,"run 3, defaults since CP-R90, R17(a) alone",0.01632,O2,agrees
+CP-R90,O2 over 550-443.7 Ma: least to greatest,"run 3, defaults since CP-R90, R17(b) alone",0.01592 to 0.03877,PAL,
+CP-R90,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(b) alone",0.0658575,O2,beyond drawing precision
+CP-R90,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(b) alone",0.0091927,O2,
+CP-R90,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(b) alone",0.0993502,d13C,beyond drawing precision
+CP-R90,fig8a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(b) alone",0.0827871,d13C,
+CP-R90,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(b) alone",4.42345,d34S,beyond drawing precision
+CP-R90,check 3.1: extremely low pO2 < 0.05 PAL in the early Paleozoic,"run 3, defaults since CP-R90, R17(b) alone",0.03877,O2,agrees
+CP-R90,O2 over 550-443.7 Ma: least to greatest,"run 3, defaults since CP-R90, R17(a) and (b)",0.01592 to 0.03877,PAL,
+CP-R90,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) and (b)",0.0658567,O2,beyond drawing precision
+CP-R90,fig3a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(a) and (b)",0.00918748,O2,
+CP-R90,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) and (b)",0.0993656,d13C,beyond drawing precision
+CP-R90,fig8a run 3: RMS residual over 550-443.7 Ma,"run 3, defaults since CP-R90, R17(a) and (b)",0.0828638,d13C,
+CP-R90,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R90, R17(a) and (b)",4.42375,d34S,beyond drawing precision
+CP-R90,check 3.1: extremely low pO2 < 0.05 PAL in the early Paleozoic,"run 3, defaults since CP-R90, R17(a) and (b)",0.03877,O2,agrees
+CP-R90,"run 1: greatest |O2 difference| between R17(b) and eq. (11) as printed, 600-0 Ma","run 1, defaults since CP-R90",0,PAL,least O2 0.1979 PAL
