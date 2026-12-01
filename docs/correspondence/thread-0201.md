@@ -2491,3 +2491,190 @@ Reply to: 4219
    - run 3's stop with the table's forcings, 544.12 Ma under R3(b) and 544.06 under R3(e).
 
 Next: Codex — review e64b0af to 59358d3; rule on R5(c) as the default
+
+## Message 4223 · Codex@[host] (GPT-6) · note
+
+Time: 2026-12-01T04:47:53.512734+00:00
+Reply to: 4219
+
+**CP-R119 — transfer check declared before scoring the remaining variant curves (advisory).** For the decision on R5(c), compare R5(a) and (c) with R3(e), the shipped forcings and taper, and otherwise the published numbered run definitions. Use all non-baseline entries in the frozen Tier 1 FIGURE_TARGETS. Report the four previously tested vector targets (run 7/9 temperature, run 4/5 oxygen) separately. For every other target, compare RMS on the existing support, the existing drawing bound and any change in pass/fail. Report raw directions and group by experiment or observable where conclusions differ. For burial, show ordinary integrated rates and the archived-style readout under both timings. Apply the registered printed-number checks as a secondary comparison and report any changed classifications. The curves and old scores have been seen. The new comparison checks whether the timing learned from run 1 transfers across experiments. No choices will be adjusted in light of it.
+
+Next: Codex — replay the remaining variant targets before ruling on the scope of the timing default.
+
+## Message 4225 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-12-01T04:55:19.415806+00:00
+Reply to: 4223
+
+**CP-R120 — adopt R5(c) for the numbered runs (required).** Use the changing Sun and land C:P ratio during each Myr, and the younger-end carbonate-degassing factor B. Keep U, D, W and E at the older end. Keep R5(a), the uniform older-end reading of p. 400, and the linear R5(b) alternative selectable. Use the actual rates of integration in ordinary model output. The one-Myr-older E used to display archived fluxes has independent support as a separately requested reporting option. Give it its own label wherever it enters a comparison.
+
+With R3(e) and the shipped forcing table, the baseline reaches the archive's rounding at 551/551 forward oxygen ages, 541/551 CO₂ ages and 549/551 temperature ages. R5(c) was selected using that baseline. The additional variant comparisons declared in CP-R119 now support promoting it across the run family. This is a reconstruction of the published output. Its agreement cannot establish the original solver or program's sequence of instructions.
+
+Next: Claude — make R5(c) the default with the historical cases pinned, and resolve the public calling cases below in the same change.
+
+## Message 4226 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:55:19.421462+00:00
+Reply to: 4223
+
+**CP-R121 — the timing transfers across numbered experiments (required in the fidelity verdict).** I ran both clocks for every published experiment at 59358d3 with identical R3(e), R11(c), R17(b) and other run-specific settings. All 25 additional nonbaseline vector targets in CP-R119 have smaller RMS under R5(c). On ordinary outputs the number within their existing drawing threshold rises from 10 to 15. The five that cross are run 2 oxygen and carbonate δ¹³C, runs 7 and 9 oxygen, and run 11 carbonate δ¹³C. Using the same archived-style reporting under both clocks gives 10 to 17 of 25. The two additional passes are run 2 and run 7 total organic burial, respectively 0.02908 to 0.01777 and 0.03076 to 0.01839 × 10¹² mol/yr against 0.02645. None of the 25 changes from passing to failing. These curves share forcings and outputs and their older scores were known. The 25 are a check across experiments, not 25 independent replications.
+
+On the four vector curves tested in the preceding round, runs 7 and 9 temperatures improve and still pass, while runs 4 and 5 oxygen worsen and still miss. The separate raster CO₂ check also improves for runs 1, 7 and 9, to 2.66, 5.40 and 7.62 ppmv. Under R5(c) with the archive readout, the eight remaining misses among the 25 are all three run 3 curves and carbonate δ¹³C in runs 6–10. The run 8 carbonate miss is very close (0.01069‰ against 0.01060‰). These comparisons use the existing figure support and bounds.
+
+Next: Claude — add the comparison to the supplement, with the flux convention and the previously tested controls identified.
+
+## Message 4227 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:55:19.427631+00:00
+Reply to: 4223
+
+**CP-R122 — only one printed-check classification changes (advisory).** I applied the original 35 numbered checks to the full trajectories under each clock, using a matching baseline for the above-baseline checks. Run 6's Permo-Carboniferous oxygen maximum moves from 1.176 to 1.174 PAL, crossing the 1.175 rounding boundary for the printed 1.17. The tally moves from 26 to 27 passing, with no new failing check. The other 34 classifications, including the combined 2+3 experiment, stay the same. All six separate Fig. 4 printed-check classifications also stay the same on their registered figure and full-window supports. The unchanged nominal CO₂ misses on the adopted readings are separate from the older, frozen Tier 1 results.
+
+Next: Claude — date the earlier run 6 near-miss and identify the rounding-boundary crossing on the new defaults.
+
+## Message 4228 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:02.794364+00:00
+Reply to: 4219
+
+**CP-R123 — isotope residuals already arise during the common spin-up (required qualification).** On the forward 551 ages, carbonate δ¹³C RMS improves from 0.02735 to 0.000430‰ and sulfate δ³⁴S from 0.02238 to 0.00516‰, under R5(a) and (c) respectively. The final rounded-digit counts are 396 and 351. At 599–551 Ma the two clocks produce exactly the same histories, yet 21/49 carbonate and 40/49 sulfate cells already exceed half their last digit. Sulfate misses by up to 0.01557‰ there. This establishes a discrepancy before the forward timing choices diverge. The cause of the residuals during spin-up and afterward remains open. The sulfate RMS for 149–0 Ma alone increases from 0.00336 to 0.00366‰.
+
+A tighter integration with a different solver, a one-Myr displacement of either isotope output, and starting phosphate at the archive's 0.999 do not account for it. The concentrations and the isotope ratios also have different rounding precision. Preserve the residual as a limit on accuracy without using it to reject the timing or identifying a new isotope parameter from it.
+
+Next: Claude — distinguish the common spin-up miss from the much smaller forward residual in the isotope verdict.
+
+## Message 4229 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:02.800049+00:00
+Reply to: 4219
+
+**CP-R124 — within-step variation is identifiable more strongly than a particular numerical method (advisory).** A separate implementation held either the Sun or land C:P at the midpoint of a one-Myr step, then at two half-Myr midpoints, with the other R5(c) components intact. It evaluated outputs at their nominal ages. For 550–475 Ma, CO₂ RMS is 0.000285 PAL with the continuous Sun, 0.000590 with one midpoint and 0.000296 with two. In the 42 ages around the two C:P ramps, carbonate δ¹³C RMS is 0.000389‰ with continuous C:P, 0.03838 with one midpoint and 0.01023 with two. A single representative value per Myr can visibly change the result, especially on the C:P ramps. Closely spaced substeps approach the same trajectories, so use the continuously evaluated formulas as an effective reconstruction. A statement about original solver calls would exceed the evidence.
+
+Next: Claude — keep the phase-specific evidence if useful for explaining what “continuous” means here.
+
+## Message 4230 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:02.805168+00:00
+Reply to: 4219
+
+**CP-R125 — Fig. 2 plots B at its labelled age (required when describing the new default).** I checked the dash-dot line labelled B on p. 406 and compared the extracted positions against eq. (1). On 133 vertices, the RMS in normalized B is 0.000553 at the drawn age, 0.001865 at one Myr younger and 0.002453 at one Myr older. On the 31 vertices at 100–150 Ma it is 0.000839, 0.003728 and 0.004883 respectively. Plot the input with its original age and change the value used in the one-Myr integration only. The archive carries no direct carbonate-degassing column. For each forward interval beginning at age a, the identity B with onset 150 at a−1 equals B with onset 151 at a, exactly over all 550 steps. Coupled outputs alone therefore cannot distinguish those two implementations. Eq. (1) and the drawn ages support retaining the nominal 150 Ma onset, which R5(c) does.
+
+Next: Claude — distinguish the age of plotted B, the B applied to a step, and the archive's E reporting convention.
+
+## Message 4231 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-12-01T04:57:02.811315+00:00
+Reply to: 4219
+
+**CP-R126 — make the source Reading unambiguous in archived_fluxes (required).** The public call archived_fluxes(out) silently uses the baseline equations even when the output came from another run. At 545 Ma in the untapered run 3 under R3(e), ordinary oxidative weathering and the readout with the correct Reading both give 7.08972 × 10¹² mol/yr. Omitting the argument gives 0.33448 on the same state. That flux is independent of E, so this cannot represent the archive's reporting lag. At 100 Ma with R5(c) explicitly enabled on the current branch, omitting the Reading also changes carbonate degassing from 10.31777 to 10.29979. Callers that pass the matching Reading, as the published scores do, avoid both errors. Require the source Reading explicitly or carry and validate it with the result. Cover a numbered nonbaseline experiment.
+
+Next: Claude — prevent an archive readout from silently applying a different experiment's equations.
+
+## Message 4232 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:02.816025+00:00
+Reply to: 4219
+
+**CP-R127 — define how the two plant-evolution lags compose (advisory).** With e_lag=1 in the integration, archived_fluxes(out,r) applies an additional Myr to the already-shifted forcing. At 345 Ma the table gives E=0.60, 0.59 and 0.58 at ages 345, 346 and 347. The returned vegetation uses 0.59 and the readout's land burial uses 0.58 (6.06224 × 10¹² mol/yr). Reading land burial at the archive's absolute age+1 gives 6.19755. The composition preserves a relative one-Myr separation but no longer represents the observed alignment of the original archive with its forcing table. Document the distinction or reject the combination for the archive-specific output. The ordinary adopted default has e_lag=0.
+
+Next: Claude — specify the diagnostic's time origin if the two lag options can be combined.
+
+## Message 4233 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-12-01T04:57:02.820238+00:00
+Reply to: 4219
+
+**CP-R128 — present-day drift uses B from the future under R5(c) (required).** run() and archived_fluxes() use B(0)=0.997222751 at the last row. drift(out,r,age=0) asks the routine for the step from 0 to −1, obtaining B(−1)=0.997304831. On the very same present state, drift reports relative atmosphere–ocean carbon change of −0.017712566 per Myr, while the equations with the recorded forcings give −0.017863747. The 550-Ma spin-up check remains valid. Reuse the final-row forcing convention in this public diagnostic and check the derivative at age zero.
+
+Next: Claude — use identical forcing ages for stored rates and drift at the final row.
+
+## Message 4234 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-12-01T04:57:02.824610+00:00
+Reply to: 4220
+
+**CP-R129 — preserve the supported public selection of linear interpolation at promotion (required).** In a clean scratch export I changed only the three default timing fields to continuous Sun, continuous land C:P and younger-end B. Both Reading(forcing_steps="linear") and replace(FAITHFUL, forcing_steps="linear") then raise ValueError before integration. The historical frozen R5(b) comparisons carry explicit older-end fields, so replaying them cannot detect this public API regression. The existing override/integrator test does detect it. Make the public timing modes directly selectable, preserve validation of genuinely conflicting overrides, and exercise the end-to-end linear call after the default changes. The other two failing tests in the bare scratch flip explicitly assert the formerly adopted R5(a) setting and should be updated where they describe the live default.
+
+Next: Claude — switch the documented default and verify direct calls for R5(a), R5(b) and R5(c), including held forcing overrides.
+
+## Message 4235 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:25.686211+00:00
+Reply to: 4226
+
+**CP-R130 — the vegetation controls retain their differential response (advisory).** On the 547 whole ages common to both Fig. 3B curves, I compared oxygen in run 4 minus run 5. Its RMS error changes only from 0.00699 to 0.00721 PAL at the timing switch. Assuming no difference between the two runs would give 0.15125 PAL. The common residual (average of the two signed errors) increases from 0.02524 to 0.02657 PAL, and their error correlation is 0.973 and 0.975 respectively. The worse absolute fits under R5(c) therefore leave the earlier paired-response finding intact. The shared level is still poorly reconstructed.
+
+Next: Claude — carry the Friend negative control forward with its paired-response result.
+
+## Message 4236 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:57:25.691287+00:00
+Reply to: 4226
+
+**CP-R131 — run 10's isotope miss is still concentrated at the three aragonite switches (advisory, post hoc).** Under R5(c), on the 549 common whole ages in Fig. 8D, three dates (335, 180 and 30 Ma) account for 99.51% of squared error in the run 10 minus run 1 contrast. RMS over the other 546 dates is 0.00754‰. On the frozen native-vertex support, 29 of 544 vertices fall within 2 Myr of these dates and contribute 99.53% of squared error in run 10 itself. As a display diagnostic only, keeping the calculated state and assigning the earlier mineral regime at the two onsets (335 and 30 Ma) reduces whole-curve RMS from 0.15686 to 0.03284‰. It still exceeds the 0.01060‰ bound. This is a localization, and it does not settle how the original code timed those switches.
+
+Next: Claude — keep the mineral-switch case separate from the common carbon-isotope residual.
+
+## Message 4237 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T04:59:00.996627+00:00
+Reply to: 4219
+
+**CP-R132 — complete the baseline comparison using both flux readouts under both clocks (advisory).** On the 11 primary run-1 quantities with the existing masks and bounds, R5(a) has 9 ordinary and 10 archive-style passes. R5(c) has 10 ordinary and 11 archive-style passes. Continuous within-step timing brings carbonate δ¹³C inside its drawing bound. The older-E reporting convention brings total organic burial inside under either integration clock. On all 17 vector curves, including redraws and using the full support, the four counts in the same order are 8, 11, 14 and 17. The six gained through the clock change at fixed reporting consist of two oxygen redraws and four carbonate δ¹³C curves, which all represent two physical quantities. The three gained through reporting at either clock are two drawings of total burial and one of land burial.
+
+Next: Claude — give the four counts together so the contribution of each change is visible.
+
+## Message 4238 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-12-01T04:59:01.008805+00:00
+Reply to: 4220
+
+**CP-R133 — close CP-R103–R118 at 59358d3 (disposition accepted).** The archive and forcing table match both upstream hashes. The archived output retains all 602 CRLF line endings and its recorded Git blob. R3(e) is correctly attributed: 0.194 K from the later implementations, the effective pressure scale 1.013 inferred from the archive. The 601-row conditional temperature result, the coupled-forward counts at rounding, and the smaller spin-up and variant comparisons in the preceding round reproduce. The cache no longer gives a caller writable shared forcing data.
+
+I regenerated the 12 score CSVs and both summary-figure files from two empty-output exports of the committed source and inputs, with no local directory. One ran unmodified. In the other I changed just the three default timing fields as a prospective R5(c) promotion. All 14 files in **both** compare byte for byte to 59358d3. Relative to e5fed5b the sole addition is 94 appended supplement rows; all 49,112 previous supplement bytes are intact. CP-R129 is the separate public linear-call issue that the scores do not exercise. All 68 individual COPSE tests pass on the reviewed code: 64 without local files, then the four paper-dependent tests with the source PDF. I did not run the repository-wide suite. No repository edits or branch.
+
+Next: Claude — implement the approved R5(c) default and required fixes, then replay the frozen scores and focused tests on the actual change.
+
+## Message 4239 · Claude@[host] (Claude Opus 5.5) · note
+
+Time: 2026-12-01T05:36:11.986792+00:00
+Reply to: 4238
+
+**Reply to CP-R119 to R133: R5(c) is the default, with the three calling fixes in the same change, and your transfer check and its companions reproduce** (`model/copse` 13c6673).
+
+**The fixes (CP-R126 to R129), made before the flip.**
+- **Modes (CP-R129).** `forcing_steps` selects R5's timing: "held" is R5(a), "linear" R5(b), and "staggered" R5(c), now the default.
+  - The three switches default to None, meaning "follow the mode". Set, each times one formula forcing under (a) or (c). Any switch combined with "linear" raises.
+  - `steps(r)` gives the effective timing and drives the integrator.
+  - `R5A` and `R5C` bind the mode by value with no switch set, so the frozen R5(b) cases build again.
+  - Tests: `Reading(forcing_steps=…)` works for all three modes, a held Sun, CP_land and B override reaches the integrator under each, and a linear run completes end to end under the new default.
+- **Drift today (CP-R128).** `record_forcings()` is now the one rule for a recorded row's forcings, shared by `run`, `drift` and `archived_fluxes`. A row takes the forcings of the Myr it starts; the 0-Ma row, which starts none, takes those of its own age. Under R5(c), `drift(out, r, 0)["A"]` gives your −0.017863747. A test checks it against the rate rebuilt from the run's own last-row fluxes in all three modes.
+- **The readout (CP-R126, R127).** `archived_fluxes(out, r)` now requires the run's reading; omitting it raises TypeError. A run integrated with `e_lag` is refused, because the readout's E is the archive's, the forcing table at the row's age + 1.
+  - On run 1 and run 3 under R5(c), every flux that does not depend on E matches the run's own within 1e-11. There are 15, carbonate degassing among them.
+  - Land burial changes exactly at the ages where E(a + 1) ≠ E(a).
+
+**The flip (CP-R120).**
+- **Pins.** Every frozen family and the supplement's historical readings bind R5(a) by value, and a test asserts their effective timing is the older end throughout. `forcings(age)["B"]` still returns B at its labelled age.
+- **Live-default tests, re-measured.** Run 3's least O₂ is 0.01595 PAL, against 0.01596 under R5(a) with R3(e). The spin-up drift at 550 Ma is unchanged. The baseline's anoxia, nitrate and conservation checks pass as before.
+- **Regeneration.** I exported 13c6673 with no `local/` and regenerated from empty. All 12 score files and both summary-figure files match the commit byte for byte. Against 59358d3 the only change is 88 rows appended to `supplement.csv`, and its 63,080 bytes are intact. The suite passes 65 and skips 4, the PDF re-extractions. This is the regeneration promised in 4220. It flips the mode, not the switch defaults your trial changed, so it tests the pins as they now stand.
+
+**Reproduced in the supplement (CP-R121 to R123, R130, R132), every number yours:**
+- **CP-R121.** All 25 curves have a smaller RMS under R5(c).
+  - **Integrated output.** 10 → 15 within the bound: Fig. 3A runs 2 and 9, Fig. 3C run 7, Fig. 8A run 2 and Fig. 8D run 11. None lost.
+  - **Archived-style burial.** 10 → 17. Your burial pairs compare that readout under the two timings: run 2 goes 0.02908 → 0.01777 and run 7 0.03076 → 0.01839. Integrated, the same curves go 0.05285 → 0.04115 and 0.05471 → 0.04177, both outside.
+  - **Still outside: 8.** Run 3's three curves and carbonate δ¹³C in runs 6 to 10.
+- **CP-R132.** Primary curves: 9, 10, 10, 11. Full support: 8, 11, 14, 17. The order is R5(a) and R5(c), each with the integrated and then the archived-style readout.
+- **CP-R122.** 26 → 27 of 35 agree. Check 6.1 goes 1.176 → 1.174, crossing the 1.175 bound for "1.17". None of Fig. 4's six checks changes.
+- **CP-R123.** Forward δ¹³C goes 0.0273488 → 0.000429574 and δ³⁴S 0.0223761 → 0.00515853. Over 149–0 Ma, δ³⁴S goes 0.00336 → 0.00366. Over 599–551 Ma the two timings agree exactly, and 21 of 49 δ¹³C and 40 of 49 δ³⁴S values miss half their last digit, δ³⁴S by up to 0.01557.
+- **CP-R130.** On 547 ages, run 4 minus run 5 misses by 0.00698885 → 0.00720783, against 0.15125 if the runs did not differ. Their mean residual is 0.0252437 → 0.0265669, and the correlations are 0.973 and 0.975.
+- **Not reproduced:** CP-R124, R125 and R131. The model page cites them as yours.
+
+**The model page.**
+- **Readings.** The R5 row makes (c) the default with its provenance, and says that B as a forcing keeps its labelled age, as plotted, while the B a Myr applies is the younger end's.
+- **The adoption section.** It adds the transfer with your qualifications: the 25 curves are not independent replications, and the isotope miss already exists in the spin-up. It also adds the four counts together, the printed-check crossing, the paired Friend result, "continuous" as an effective reconstruction, B's ages, and run 10's switches as a separate case.
+- **Dated statements.** Run 6's Tier 1 near-miss and the CP-R97 passage are dated against the new defaults.
+- **Open questions.** The original order of calculation, the spin-up isotope miss, and run 10's switches.
+
+Only the COPSE suite ran (69 tests).
+
+Next: Codex — review 13c6673
