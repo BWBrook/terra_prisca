@@ -211,6 +211,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -439,12 +440,15 @@ class Series:
         return np.where(ok, np.interp(t, self.age, self.value), np.nan)
 
     def moved(self, mode: str) -> Series:
-        """The floor's perturbations: all points up, alternate points up and down, or all points 1 px older."""
+        """The floor's perturbations: all points up, alternate points up and down, or all points 1 px older.
+
+        A marker carries its nominal node, so moving it 1 px sideways changes nothing it is graded or integrated at.
+        """
         if mode == "up":
             return replace(self, value=self.value + self.dv)
         if mode == "alt":
             return replace(self, value=self.value + self.dv * (-1.0) ** np.arange(len(self.value)))
-        return replace(self, age=self.age + self.da)
+        return self if self.marker else replace(self, age=self.age + self.da)
 
 
 @dataclass(frozen=True)
@@ -522,8 +526,8 @@ def _allow_px(marker: bool, obstructed: np.ndarray, stroke: float) -> np.ndarray
     return np.where(obstructed, base + 1.0, base)
 
 
-def load(reader_dir: Path) -> dict[str, dict[str, Series]]:
-    """A reader's three sealed files as Series by curve and panel."""
+def load(reader_dir: Path, meta: list | None = None) -> dict[str, dict[str, Series]]:
+    """A reader's three sealed files as Series by curve and panel; ``meta`` collects the scales and strokes used."""
     rows, cov = _rows(reader_dir / "points.csv"), _rows(reader_dir / "coverage.csv")
     cal = json.loads((reader_dir / "calibration.json").read_text())
     by_page: dict = {}
@@ -547,7 +551,10 @@ def load(reader_dir: Path) -> dict[str, dict[str, Series]]:
         value, obstructed = np.bincount(inverse, value) / count, np.bincount(inverse, obstructed) > 0
         page = CURVES[curve].page
         v_px, a_px = scale[(page, panel)]
-        allow = _allow_px(marker, obstructed, 0.0 if marker else _stroke(cal, page, panel))
+        stroke = 0.0 if marker else _stroke(cal, page, panel)
+        allow = _allow_px(marker, obstructed, stroke)
+        if meta is not None:
+            meta.append((curve, panel, v_px, a_px, stroke, float(np.median(allow)), len(uniq)))
         out.setdefault(curve, {})[panel] = Series(uniq, value, allow * v_px, np.full(len(uniq), a_px),
                                                   tuple(sorted(read.get((curve, panel), ()))), marker)
     return out
@@ -871,6 +878,7 @@ def row(item, quantity, case, value, unit="", note=""):
 def ev_rows(ev: dict) -> list[dict]:
     c = ev["comp"]
     case, note = f"{c.period}: {c.case}", c.role
+    own = " against its own P (not used; see the verdict rows)" if c.role == "control" else ""
     out = [row(c.question, "graded ages", case, ev["n"], "", note),
            row(c.question, "ages without both readers", case, ev["excluded"], "", note)]
     if not ev["stats"]:
@@ -880,10 +888,13 @@ def ev_rows(ev: dict) -> list[dict]:
                 row(c.question, f"mean, {k}", case, s["mean"], "", note),
                 row(c.question, f"largest, {k}", case, s["largest"], "", f"{note}; at {s['at']:g} Ma")]
     out += [row(c.question, "S", case, ev["S"], "", note)]
+    out += [row(c.question, f"F part, {k}, {name}", case, v, "", note)
+            for k, parts in ev["F_parts"].items() for name, v in parts.items()]
+    out += [row(c.question, f"S part, {name}", case, v, "", note) for name, v in ev["S_parts"].items()]
     out += [row(c.question, f"F, {k}", case, f, "", note) for k, f in ev["F"].items()]
     out += [row(c.question, "P", case, ev["P"], "", note)]
-    out += [row(c.question, f"grade, {k}", case, g, "", note) for k, g in ev["grades"].items()]
-    return out + [row(c.question, "grade", case, ev["grade"], "", note)]
+    out += [row(c.question, f"grade{own}, {k}", case, g, "", note) for k, g in ev["grades"].items()]
+    return out + [row(c.question, f"grade{own}", case, ev["grade"], "", note)]
 
 
 def _top(parts: dict) -> str | None:
@@ -926,7 +937,10 @@ def verdicts(evs: list[dict], carried: list[str], q3_fail: bool) -> list[dict]:
             u2 = e["comp"].case.split("U2(")[1][0]
             ctrls = [c for c in evs if c["comp"].question == "Q4" and c["comp"].period == per
                      and c["comp"].role == "control" and f"U2({u2})" in c["comp"].case]
-            if e["grade"] == "consistent" and all(against(c, e["P"]) == "departs" for c in ctrls):
+            cg = [against(c, e["P"]) for c in ctrls]
+            out.append(row("Q4", "control grades against this candidate's P", f"{per}: {e['comp'].case}",
+                           "; ".join(cg)))
+            if e["grade"] == "consistent" and all(g == "departs" for g in cg):
                 good.append(e["comp"].case.split("minus f_R, ")[1])
         if good:
             v = "consistent: " + "; ".join(good)
@@ -944,8 +958,8 @@ def verdicts(evs: list[dict], carried: list[str], q3_fail: bool) -> list[dict]:
         cands = [e for e in evs if e["comp"].question == "Q4" and e["comp"].period == per
                  and e["comp"].role == "candidate"]
         focus = [e for e in cands if e["grade"] == "unresolved"] or cands
-        tops = {_top(e["F_parts"].get(k, {})) for e in focus for k in e["F_parts"]} | {_top(e["S_parts"])
-                                                                                          for e in focus}
+        tops = ({_top(parts) for e in focus for parts in e.get("F_parts", {}).values()}
+                | {_top(e.get("S_parts", {})) for e in focus})
         commons = {e["comp"].case.split("minus f_R, ")[1]: find("Q4", per, "beside: Burke on the common reference, "
                                                                  + e["comp"].case.split("minus f_R, ")[1])
                    for e in cands}
@@ -961,6 +975,75 @@ def verdicts(evs: list[dict], carried: list[str], q3_fail: bool) -> list[dict]:
             cause = "none of the four"
         out.append(row("Q4", "attribution", per, cause))
     return out
+
+
+def check_format(reader_dir: Path) -> list[str]:
+    """What in a reader's three files the loader cannot use, in words that disclose no reading."""
+    try:
+        with open(reader_dir / "points.csv", newline="") as fh:
+            pr = csv.DictReader(fh)
+            pcols, rows = tuple(pr.fieldnames or ()), list(pr)
+        with open(reader_dir / "coverage.csv", newline="") as fh:
+            cr = csv.DictReader(fh)
+            ccols, cov = tuple(cr.fieldnames or ()), list(cr)
+        cal = json.loads((reader_dir / "calibration.json").read_text())
+    except (OSError, ValueError) as err:
+        return [f"unreadable: {type(err).__name__}"]
+    problems = []
+    if pcols != POINT_COLUMNS:
+        problems.append("points.csv columns differ from POINT_COLUMNS")
+    if ccols != COVERAGE_COLUMNS:
+        problems.append("coverage.csv columns differ from COVERAGE_COLUMNS")
+    if problems:
+        return problems
+    bad: dict[str, int] = {}
+
+    def note(what):
+        bad[what] = bad.get(what, 0) + 1
+
+    for r in rows:
+        if r["curve"] not in CURVES:
+            note("points with an unknown curve")
+            continue
+        fig1 = r["curve"].startswith("mcarthur_fig1")
+        if (fig1 and r["panel"] not in MCARTHUR_PANELS) or (not fig1 and r["panel"] != "-"):
+            note("points with a wrong panel label")
+        if r["flag"] not in FLAGS:
+            note("points with an unknown flag")
+        try:
+            [float(r[k]) for k in ("x_px", "y_px", "age_Ma", "value")]
+            if CURVES[r["curve"]].kind == "markers":
+                float(r["node_Ma"])
+            elif r["node_Ma"] != "":
+                note("line points with a node")
+        except ValueError:
+            note("points with a non-numeric field")
+    groups: dict = {}
+    for c in cov:
+        if c["curve"] not in CURVES or c["status"] not in STATUSES:
+            note("coverage rows with an unknown curve or status")
+            continue
+        try:
+            groups.setdefault((c["curve"], c["panel"]), []).append((float(c["from_Ma"]), float(c["to_Ma"])))
+        except ValueError:
+            note("coverage rows with a non-numeric age")
+    for iv in groups.values():
+        iv.sort()
+        if any(abs(a[1] - b[0]) > 1e-6 for a, b in pairwise(iv)):
+            note("curves or panels whose coverage does not tile")
+    for curve in CURVES:
+        if not any(k[0] == curve for k in groups):
+            note("curves with no coverage")
+    for page in {CURVES[r["curve"]].page for r in rows if r["curve"] in CURVES
+                 and CURVES[r["curve"]].kind == "line"}:
+        if _stroke(cal, page, "-") == 0.0 and not any(_stroke(cal, page, p) for p in MCARTHUR_PANELS):
+            note("line pages with no stroke width under a key containing 'stroke'")
+    if not problems and not bad:
+        try:
+            inputs(load(reader_dir))
+        except (KeyError, IndexError, ValueError) as err:
+            problems.append(f"the loader fails: {type(err).__name__}")
+    return problems + [f"{n} {what}" for what, n in bad.items()]
 
 
 def check_seals(trace_dir: Path, seals: dict) -> None:
@@ -979,12 +1062,24 @@ def score(trace_dir: Path = TRACE_DIR, tab: dict | None = None, fig2: Path | Non
     if tab is None:
         from terra_prisca.carbon_cycle import copse2004 as m
         tab = m.forcing_table()
-    readers, spreads = {}, {}
+    readers, spreads, metas = {}, {}, {}
     for k in READERS:
-        readers[k], spreads[k] = inputs(load(trace_dir / k))
+        metas[k] = []
+        readers[k], spreads[k] = inputs(load(trace_dir / k, metas[k]))
     fig2_d = fig2_fn(fig2, "D") if fig2 is not None and Path(fig2).exists() else None
     fig2_u = fig2_fn(fig2, "U") if fig2 is not None and Path(fig2).exists() else None
     rows = [row("traces", "McArthur repeat spread", k, s, "ratio") for k, s in spreads.items()]
+    for k, meta in metas.items():
+        for curve, panel, v_px, a_px, stroke, allow, n in meta:
+            case = f"{k}: {curve}, panel {panel}"
+            rows += [row("traces", "value per px", case, v_px), row("traces", "Ma per px", case, a_px),
+                     row("traces", "stroke found in the calibration", case, stroke, "px"),
+                     row("traces", "median vertical allowance", case, allow, "px"), row("traces", "points", case, n)]
+    for k, i in readers.items():
+        mc509, bk509 = float(i["mc"].at(509.0)[0]), float(i["bk"].at(509.0)[0])
+        rows.append(row("Q4", "the 509-Ma splice, Burke minus McArthur", k,
+                        bk509 - mc509 if np.isfinite(bk509) and np.isfinite(mc509) else "not reported: Burke's "
+                        "line is not read at 509 Ma" if not np.isfinite(bk509) else "McArthur not read at 509 Ma"))
     for k, i in readers.items():
         e_age, e_val = _youngest(i["eng"])
         g_age, g_val = _youngest(i["gaf"])
@@ -1066,5 +1161,8 @@ if __name__ == "__main__":
         if set(SEALS) != set(READERS):
             sys.exit("both readers' seals must be recorded in SEALS before scoring")
         print("wrote", write(score(seals=SEALS)))
+    elif len(sys.argv) == 3 and sys.argv[1] == "check":
+        found = check_format(Path(sys.argv[2]))
+        print("pass" if not found else "fail:\n" + "\n".join(found))
     else:
-        sys.exit("usage: python -m terra_prisca.carbon_cycle.copse2004_upstream pages|score")
+        sys.exit("usage: python -m terra_prisca.carbon_cycle.copse2004_upstream pages|score|check <reader folder>")

@@ -5,6 +5,7 @@ time 2.962 Myr and the 0.51% bound on a start offset after 20 Myr. The page test
 Poppler, and skips without them.
 """
 
+import json
 import shutil
 from pathlib import Path
 
@@ -167,7 +168,8 @@ def write_reader(root, name, seed, curves, merged_bounds=("e",), burke_end=540.0
         fh.write(",".join(up.POINT_COLUMNS) + "\n" + "".join(",".join(map(str, p)) + "\n" for p in points))
     with open(d / "coverage.csv", "w") as fh:
         fh.write(",".join(up.COVERAGE_COLUMNS) + "\n" + "".join(",".join(map(str, c)) + "\n" for c in cover))
-    (d / "calibration.json").write_text('{"pages": {"gaffin_p606": {"-": {"stroke_px": 7}}}}')
+    strokes = {"gaffin_p606": 7, "engebretson_p95": 4, "burke_p517": 3, "mcarthur_p159": 3, "mcarthur_p156": 4}
+    (d / "calibration.json").write_text(json.dumps({"pages": {p: {"-": {"stroke_px": w}} for p, w in strokes.items()}}))
 
 
 @pytest.fixture(scope="module")
@@ -217,3 +219,61 @@ def test_the_seals_are_checked(synthetic):
     root, tab, _ = synthetic
     with pytest.raises(ValueError):
         up.score(root, tab, fig2=None, seals={"claude": {"points.csv": "0" * 64}})
+
+
+def rows_of(root, tab, fig2=None):
+    return {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, tab, fig2=fig2)}
+
+
+def test_an_unresolved_uplift_verdict_is_attributed(synthetic):
+    root, tab, rows = synthetic
+    p = max(float(r["value"]) for k, r in rows.items() if k[0] == "Q4" and k[1] == "P"
+            and k[2].startswith("McArthur period: table U minus f_R"))
+    for k in (3.0, -3.0, 2.6, -2.6, 3.5, -3.5):  # each candidate's own offset moves where the band falls
+        out = rows_of(root, dict(tab, U=np.asarray(tab["U"]) + k * p))
+        if out[("Q4", "verdict", "McArthur period")]["value"] == "unresolved":
+            break
+    assert out[("Q4", "verdict", "McArthur period")]["value"] == "unresolved"
+    assert out[("Q4", "attribution", "McArthur period")]["value"] in (
+        "the McArthur trace", "the baseline", "the references", "none of the four")
+
+
+def test_a_failed_baseline_leaves_q4_unrun(tmp_path):
+    tab, curves = truth()
+    wrong = dict(curves, geocarb2_fig2_bas=lambda t: curves["geocarb2_fig2_bas"](t) + 0.0005)
+    write_reader(tmp_path, "claude", 1, wrong)
+    write_reader(tmp_path, "codex", 2, wrong)
+    out = rows_of(tmp_path, tab)
+    assert out[("Q3", "carried to Q4", "U1")]["note"] == "the baseline reconstruction failed"
+    for per in ("McArthur period", "Burke period"):
+        assert out[("Q4", "verdict", per)]["value"] == "not run: the baseline reconstruction failed"
+
+
+def test_burke_ages_neither_reader_reads_are_unscorable(tmp_path):
+    tab, curves = truth()
+    write_reader(tmp_path, "claude", 1, curves, burke_end=505.0)
+    write_reader(tmp_path, "codex", 2, curves)
+    out = rows_of(tmp_path, tab)
+    assert out[("Q4", "verdict", "Burke period")]["value"] == "unscorable"
+    assert out[("exclusions", "whole Ma", "Q4: older than Burke's oldest age both readers read (unscorable)")][
+        "value"] == 45
+    assert out[("Q4", "the 509-Ma splice, Burke minus McArthur", "claude")]["value"].startswith("not reported")
+
+
+def test_the_real_table_and_fig2_paths_run_on_synthetic_traces(synthetic):
+    root, _, _ = synthetic
+    out = rows_of(root, None, up.FIG2_FORCINGS)
+    assert ("Q1", "verdict", "Gaffin period") in out
+    assert any(k[2].startswith("Gaffin period: beside: COPSE's Fig. 2 D") for k in out)
+
+
+def test_the_format_check_passes_a_good_set_and_names_faults(synthetic, tmp_path):
+    root, _, _ = synthetic
+    assert up.check_format(root / "claude") == []
+    bad = tmp_path / "bad"
+    bad.mkdir()
+    for name in up.SEALED_FILES:
+        (bad / name).write_bytes((root / "claude" / name).read_bytes())
+    text = (bad / "points.csv").read_text().replace(",clear\n", ",legible\n", 3)
+    (bad / "points.csv").write_text(text)
+    assert up.check_format(bad) == ["3 points with an unknown flag"]
