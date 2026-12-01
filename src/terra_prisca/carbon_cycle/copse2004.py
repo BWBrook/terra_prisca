@@ -42,6 +42,7 @@ import math
 from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
+from types import MappingProxyType
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -320,12 +321,20 @@ def table_columns(a: np.ndarray) -> dict[str, np.ndarray]:
 
 
 @cache
-def forcing_table() -> dict[str, np.ndarray]:
-    """The table read as both later loaders read it, after checking its git blob."""
+def _table() -> MappingProxyType:
+    """The verified table every run reads, read-only, so no caller can change a later run's forcings (CP-R109)."""
     raw = TABLE.read_bytes()
     if git_blob(raw) != TABLE_BLOB:
         raise ValueError(f"{TABLE}: not the pinned 5_14 forcing table")
-    return table_columns(loadmat(io.BytesIO(raw))["copse_forcings"])
+    t = table_columns(loadmat(io.BytesIO(raw))["copse_forcings"])
+    for v in t.values():
+        v.flags.writeable = False
+    return MappingProxyType(t)
+
+
+def forcing_table() -> dict[str, np.ndarray]:
+    """The table read as both later loaders read it, after checking its git blob: a copy, free to change."""
+    return {k: v.copy() for k, v in _table().items()}
 
 
 def b_forcing(age: float) -> float:
@@ -351,7 +360,7 @@ W_PLATEAU = 0.744  # Fig. 2, W from 300 to 110 Ma as drawn (R12)
 def forcings(age: float, r: Reading = FAITHFUL, sun_age: float | None = None) -> dict[str, float]:
     lag = {"E": r.e_lag}
     if r.forcing_source == "table":
-        t = forcing_table()
+        t = _table()
         f = {k: float(np.interp(age + lag.get(k, 0), t["age"][::-1], t[k][::-1])) for k in TABLE_FORCINGS}
     else:
         f = {k: forcing_value(k, age + lag.get(k, 0)) for k in ("D", "U", "E", "W")}

@@ -220,6 +220,16 @@ def test_the_table_is_read_verbatim():
     assert all(m.forcings(400.0, lagged)[k] == m.forcings(400.0)[k] for k in ("U", "D", "W"))
 
 
+def test_a_caller_cannot_change_the_table_later_runs_read():
+    # CP-R109: the table a caller receives is a copy; the one every run reads is read-only
+    t = m.forcing_table()
+    i = int(np.where(t["age"] == 200.0)[0][0])
+    t["W"][i] = 0.5
+    assert m.forcings(200.0)["W"] == 0.75 and m.forcing_table()["W"][i] == 0.75
+    with pytest.raises(ValueError, match="read-only"):
+        m._table()["W"][i] = 0.5
+
+
 def test_anoxia_responds_to_productivity_in_opposite_senses():
     # CP-R3: at 1 PAL, half of today's production gives 0.57 under the product and none under the quotient;
     # double production exchanges them. The quotient is the default since CP-R24.

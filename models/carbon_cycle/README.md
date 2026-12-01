@@ -1131,18 +1131,23 @@ What the upstream sources settle:
 
 ### The original model's output (Tier 2)
 
-`local/sources/copse/base_514_namechange.txt` ships as the "Bergman (2004)"
-comparison output with two public COPSE codes. It stays in `local/`, pinned
-here by its upstream locations (CP-R17):
+`base_514_namechange.txt` is the output of Bergman's baseline run, which two
+public COPSE codes ship as their "Bergman (2004)" comparison. PALEOcopse.jl's
+loader (`examples/COPSE/compare_output.jl` at `4d9b7a6`) describes it as
+"Noam's COPSE run (header changed to remove brackets)". PALEOcopse.jl's copy
+is in [`upstream/`](upstream/README.md), unmodified under its MIT licence, with
+Barry's approval (CP-R103). Until 1 December 2026 it stayed in `local/`,
+pinned by its upstream locations (CP-R17):
 
 | Distribution | Revision | Path | Size | Git blob |
 |---|---|---|---|---|
 | PALEOcopse.jl (MIT, © 2022 Lenton, Mills & Daines) | `4d9b7a61f7ca003cb059bc2b438e77f33602ced9` | `examples/COPSE/COPSE_test_output/base_514_namechange.txt` | 115,583 bytes | `4023b64186ab0ba87832d5b94d06c46167c54c0e` |
 | S. J. Daines, COPSE (MATLAB; no project-wide licence found) | `7cd08f4e0b9262d701f5189a42110eab76325cf9` | `examples/copse/COPSE_test_output/base_514_namechange.txt` | 114,981 bytes | `5c7340dc12de84e73f4a044061343d0199afa43c` |
 
-The local copy (SHA-256 `1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56ec9b62da4`)
-is byte for byte the Julia blob, with CRLF line endings. With its 602 carriage
-returns removed it is byte for byte the MATLAB blob. The two distributions
+The packaged copy (SHA-256 `1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56ec9b62da4`)
+is byte for byte the Julia blob, with CRLF line endings, which the
+repository's `.gitattributes` keeps under any line-ending setting (CP-R104).
+With its 602 carriage returns removed it is byte for byte the MATLAB blob. The two distributions
 therefore carry one file; this was established from hashes, without reading
 the file. Byte identity apart from line endings makes the two copies
 numerically identical, the check CP-R17 asked for after the Tier 1 freeze. Both codes share maintainers, so this shows consistency between the
@@ -1151,11 +1156,7 @@ or show that the file is the published baseline. Tier 2 tests the second
 question: the archive is consistent with the published run 1 at drawing
 precision on every curve. The drawings cannot authenticate the executable,
 quantities the paper does not plot, or every printed digit (Tier 2 results,
-CP-R55). Retrieve it with:
-
-```
-gh api repos/PALEOtoolkit/PALEOcopse.jl/contents/examples/COPSE/COPSE_test_output/base_514_namechange.txt?ref=4d9b7a61f7ca003cb059bc2b438e77f33602ced9 --jq .download_url
-```
+CP-R55).
 
 ### Code
 
@@ -1174,7 +1175,7 @@ computes the diagnostics added after the freezes, in answer to the review.
 [`copse2004_archive.py`](../../src/terra_prisca/carbon_cycle/copse2004_archive.py)
 holds the frozen Tier 2 rules for the archived output, and
 [`copse2004_forcing_table.py`](../../src/terra_prisca/carbon_cycle/copse2004_forcing_table.py)
-those for the 5_14 forcing table. The table itself is in
+those for the 5_14 forcing table. The table and the archived output are in
 [`upstream/`](upstream/README.md), copied unmodified from PALEOcopse.jl with
 its MIT notice.
 The tests are in
@@ -1191,10 +1192,17 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_raster      # Fig. 4 -> dig
 uv run python -m terra_prisca.carbon_cycle.copse2004             # the baseline at a few ages
 uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity    # Tier 1 cases -> copse2004_scores/
 uv run python -m terra_prisca.carbon_cycle.copse2004_fig4        # Fig. 4 cases -> copse2004_scores/fig4_*
-uv run python -m terra_prisca.carbon_cycle.copse2004_archive     # Tier 2 -> copse2004_scores/archive_* (needs the archive)
-uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> copse2004_scores/forcing_table.csv (needs the archive)
+uv run python -m terra_prisca.carbon_cycle.copse2004_archive     # Tier 2 -> copse2004_scores/archive_*
+uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> copse2004_scores/forcing_table.csv
 uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
+uv run python -m terra_prisca.carbon_cycle.figures_copse2004     # the summary figure -> figures/
 ```
+
+Rescoring needs only the repository. From a fresh clone, every score file and
+the summary figure regenerate byte for byte, and the tests pass except the
+four that re-extract the drawings (CP-R117). Re-extracting the drawings, the
+first two commands, needs the paper's scan in `local/sources/copse/`, which is
+not redistributed. Their output, the digitised figures, is in the repository.
 
 `copse2004.run(reading)` integrates 600 → 0 Ma and returns every reservoir,
 flux and isotope ratio at each whole Ma. A run in which a reservoir falls to

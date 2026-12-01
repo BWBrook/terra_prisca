@@ -3,9 +3,10 @@
     uv run python -m terra_prisca.carbon_cycle.copse2004_archive
 
 ``base_514_namechange.txt`` ships as the "Bergman (2004)" comparison output with PALEOcopse.jl and with
-S. J. Daines's MATLAB COPSE; its provenance is on the model page. It stays in ``local/``. These rules
-were frozen before any row after 594 Ma was read (board thread 201, the Tier 2 freeze). The header and
-the rows for 600-594 Ma were seen at the proposal (message 4058).
+S. J. Daines's MATLAB COPSE. PALEOcopse.jl's copy is in ``models/carbon_cycle/upstream/``, unmodified under
+its MIT licence (CP-R103), with its provenance; ``read`` checks its SHA-256. These rules were frozen before any
+row after 594 Ma was read (board thread 201, the Tier 2 freeze), when the file was kept in ``local/``. The
+header and the rows for 600-594 Ma were seen at the proposal (message 4058).
 
 * Reading. 601 rows, 600 to 0 Ma, whitespace-separated under a header. Each scored column maps to a
   model quantity (``COLUMNS``). O2, CO2 and the ocean stocks are normalised to today, as in the model;
@@ -69,7 +70,9 @@ from terra_prisca.carbon_cycle import copse2004_fig4 as f4
 from terra_prisca.carbon_cycle import copse2004_raster as ras
 from terra_prisca.carbon_cycle import copse2004_vector as vec
 
-ARCHIVE = Path("local/sources/copse/base_514_namechange.txt")
+# PALEOcopse.jl 4d9b7a6, examples/COPSE/COPSE_test_output/, with its CRLF line ends (.gitattributes, CP-R104)
+ARCHIVE = Path("models/carbon_cycle/upstream/base_514_namechange.txt")
+BLOB = "4023b64186ab0ba87832d5b94d06c46167c54c0e"
 SHA256 = "1f5bd7dfd4cd3968dd30e2264e9cc7cd6859b0aea53883e78397d56ec9b62da4"
 OUT_DIR = fid.OUT_DIR
 FORWARD, SPINUP = (550.0, 0.0), (600.0, 551.0)

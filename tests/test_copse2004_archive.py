@@ -1,6 +1,7 @@
 """COPSE Tier 2: the archive's reader and the frozen rules, checked on a stub before the archive is read.
 
-Only the archive's header and its 600-Ma row are read here; both were seen at the proposal (message 4058).
+The frozen rules run on a stub here. Since the archive joined the repository (CP-R103), two tests read the packaged
+file itself: its bytes and layout, and its 600-Ma row, the one row seen at the proposal (message 4058).
 """
 
 import numpy as np
@@ -15,7 +16,6 @@ HEADER = ["time_My_", "O2", "CO2", "P", "N", "S", "T", "V", "Alk", "d13C", "d34S
           "phsw", "mocb", "locb", "mccb", "gypw", "pyrw", "gypb", "pyrb", "A", "C", "G", "PYR", "GYP", "CAL"]
 DECIMALS = {"time_My_": 2, "O2": 3, "CO2": 3, "P": 3, "N": 3, "S": 3, "T": 2, "V": 3, "Alk": 2, "d13C": 3,
             "d34S": 2, "anox": 3} | {c: 2 for c in HEADER[12:]}
-HAVE_ARCHIVE = arc.ARCHIVE.exists()
 
 
 def stub(out: dict) -> str:
@@ -37,16 +37,25 @@ def test_every_column_is_scored_or_named_unscored():
     assert set(arc.DRAWN) <= set(arc.COLUMNS)
 
 
-@pytest.mark.skipif(not HAVE_ARCHIVE, reason="the archive is not in local/")
+def test_the_packaged_archive_is_the_upstream_file():
+    # CP-R103 and R104: PALEOcopse.jl's blob byte for byte, CRLF line ends kept by .gitattributes, read through
+    # the hash check: 601 rows of age and 28 outputs, 600 to 0 Ma
+    raw = arc.ARCHIVE.read_bytes()
+    assert len(raw) == 115_583 and raw.count(b"\r\n") == 602 and m.git_blob(raw) == arc.BLOB
+    cols, decimals = arc.read()
+    assert list(cols) == HEADER and {len(v) for v in cols.values()} == {601}
+    assert all(c["ok"] for c in arc.format_checks(cols, decimals))
+    with pytest.raises(ValueError, match="pinned"):
+        arc.read(arc.ARCHIVE.with_name("README.md"))
+
+
 def test_units_from_the_600_Ma_row(baseline):
-    # The header and the 600-Ma row only: today's stocks under the 550-Ma forcings, the state both runs
+    # The 600-Ma row only: today's stocks under the 550-Ma forcings, the state both runs
     # start from. In the declared units every flux and stock lands within a factor of two of the
     # reconstruction's; a wrong unit would miss by a factor of ten or more. The rows differ in T
     # (4.76 against 5.67 C, known since message 4059), which moves the weathering fluxes.
-    with open(arc.ARCHIVE) as f:
-        head, first = f.readline().split(), f.readline().split()
-    assert head == HEADER
-    row = {h: np.array([float(v)]) for h, v in zip(head, first)}
+    cols, _ = arc.read()
+    row = {h: v[:1] for h, v in cols.items()}
     assert row["time_My_"][0] == 600.0
     for c in arc.COLUMNS:
         mine = float(arc.in_archive_units(baseline, c)[0])
