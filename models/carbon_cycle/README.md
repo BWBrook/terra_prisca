@@ -1204,6 +1204,7 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> 
 uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
 uv run python -m terra_prisca.carbon_cycle.figures_copse2004     # the summary figure -> figures/
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream pages  # CP-R16 source pages -> local/ (needs the PDFs)
+uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score  # CP-R16 -> copse2004_scores/upstream.csv (after the reveal)
 ```
 
 Rescoring needs only the repository. From a fresh clone, every score file and
@@ -2927,7 +2928,10 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   before either reader took a coordinate (`34758b5`). Claude and Codex each
   trace the source curves blind and post hashes of their traces before either
   sees the other's; the scoring code is committed before the traces are
-  exchanged, and the scores follow.
+  exchanged, and the scores follow. Codex sealed its trace in message 4268.
+  The scoring code (`80466d1`, `064d4b5`) was committed before either set was
+  opened and was tested only on synthetic traces; `check <folder>` tells a
+  reader whether the loader can use its files without disclosing a reading.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
