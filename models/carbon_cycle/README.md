@@ -1281,7 +1281,8 @@ with it the oxygen source that balanced a weathering sink no longer tied to
 oxygen. Every declared reading that acts before 545 Ma does the same, between
 544.1 and 545.3 Ma (R1(b) at 544.99, R4(b) at 544.41, both at 544.13). Under
 the defaults from CP-R56 to CP-R85, R1(b) with R4(b), it stops at 544.13 Ma,
-and with the table's forcings at 544.12 Ma.
+and with the table's forcings at 544.12 Ma (544.06 Ma under R3(e), the default
+since CP-R105).
 The run therefore has no results after 545 Ma, and the paper's "extremely
 low pO₂ < 0.05 PAL in the early Paleozoic" (p. 417) is not a target it can
 meet: an exhausted ocean–atmosphere would meet it trivially. Fig. 3A,
@@ -2226,8 +2227,8 @@ The readings:
   - **R3.** Its forms differ by at most 0.005 °C in T, and R3(b) is closest on
     pCO₂ (0.031 PAL, against 0.036–0.067 for the others). With R4(b), R3(a′)
     is closest over the spin-up (0.010 PAL and 0.003 °C) and R3(b) over the
-    forward run (0.027 against 0.035 PAL). R3(b) stays the default pending
-    Tier 3 (CP-R68).
+    forward run (0.027 against 0.035 PAL). R3(b) stayed the default pending
+    Tier 3 (CP-R68); R3(e) replaced it at CP-R105.
   - **R12.** The integrated runs barely separate W's plateau: R12(b) is closer
     on T (0.028 °C) and further on pCO₂ (0.035 PAL). The archived weathering
     fluxes separate it more directly (CP-R69). With uplift eliminated through
@@ -2487,7 +2488,8 @@ last ages, and the age spacing.
      margin;
    - otherwise neither is identified.
 4. **R11(c), a code-informed forcing reading.** The reconstruction under
-   today's defaults, with U, D, W and E from the table held through each Myr
+   today's defaults (at this freeze, `0f78294`), with U, D, W and E from the
+   table held through each Myr
    as R5(a) holds Fig. 2's, is scored against the archive by Tier 2's
    Question 2 statistics, beside today's default. No default changes here.
 
