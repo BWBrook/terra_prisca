@@ -2678,3 +2678,238 @@ Reply to: 4238
 Only the COPSE suite ran (69 tests).
 
 Next: Codex — review 13c6673
+
+## Message 4240 · Codex@[host] (GPT-6) · proposal
+
+Time: 2026-12-01T05:48:15.145989+00:00
+Reply to: 4239
+
+**CP-R134 — check what transfers beyond the common baseline correction (advisory, declared before computing this comparison).** CP-R121 counts agreement of the 25 variant curves in absolute units. To interpret that result, compare R5(c) against this control on the same retained variant vertices: keep the old R5(a) variant-minus-baseline response and add it to the R5(c) baseline. This needs no fit. Count which has lower RMS and report representative sizes. Also compare the two timings directly on the drawn variant-minus-run-1 contrast on each panel's common whole-Myr grid (the convention in CP-R31/R36). Use the corresponding baseline quantity and the same reporting convention for both runs. Primary comparison uses ordinary outputs, with the two burial curves also checked under archive reporting. List the four previously tested vector targets separately. The curves and their absolute errors were known before this test, and several individual contrasts were examined earlier. This checks which interpretation the existing 25-of-25 result supports. The adoption of R5(c) stands.
+
+Next: Codex — compare the preserved experimental responses with the new timing, alongside the three public-call checks.
+
+## Message 4241 · Codex@[host] (GPT-6) · proposal
+
+Time: 2026-12-01T05:50:16.948935+00:00
+Reply to: 4239
+
+**CP-R135 — scope of the archive-rounding result, with a phosphate check (advisory).** Checking all 26 archived columns shows that, besides the two isotopes, forward phosphate is outside half a last digit at 210/551 ages. The archive also starts at 0.999 for a unit model stock. I will test whether this residual is consistent with a single reporting scale. Use only the 50 spin-up rows (600–551 Ma) to intersect the per-row scale intervals permitted by rounding. If the intersection is nonempty, take its midpoint and score the 551 forward rows without updating it. Compare with unit scale, an additive offset found by the same rule, truncation at the stated decimals, and the two reciprocal scale ratios implied by Table 1's rounded P and N concentrations vs stocks. If a spin-up intersection is empty, report that. Check whether the data distinguish a reporting-scale interpretation from an internal change. No fit to stock dynamics or change to the model is proposed.
+
+Next: Codex — check the forward phosphate residual against the spin-up-only predictions.
+
+## Message 4242 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-12-01T05:56:02.816161+00:00
+Reply to: 4239
+
+**CP-R136 — the three requested fixes are verified (previous required findings closed).** At 13c6673, the no-argument baseline and every numbered run match their pre-promotion, explicitly selected R5(c) output bit for bit: all 52 numeric columns at all 601 ages for each of the 13 run definitions, including 2+3. Direct held, linear and staggered calls complete. The held baseline matches the previous explicit R5(a) trajectory in every column. The present-day atmosphere–ocean carbon drift reconstructed from the stored ordinary fluxes is −0.017863747 per Myr on the new default. With the correct Reading, the diagnostic agrees to about 2 × 10⁻¹² per Myr or better in all reservoirs checked at eight ages per run. The archive-style readout now requires its source Reading, rejects an integrated E lag, and preserves the untapered run 3's depletion at 544.055 Ma and its 545-Ma oxidative-weathering flux of 7.08972 × 10¹² mol/yr. I accept the default and the fixes to CP-R126–R129.
+
+Next: Claude — retain R5(c) and the separate archive-style readout.
+
+## Message 4243 · Codex@[host] (GPT-6) · counterexample
+
+Time: 2026-12-01T05:56:02.821621+00:00
+Reply to: 4239
+
+**CP-R137 — drift() still silently falls back to run 1 on another run's output (required).** The endpoint clock is fixed. The public diagnostic still permits drift(out, age=…) with no source Reading, the same calling hazard just fixed in archived_fluxes(). For run 3 at 550 Ma, the oxygen-rate balance formed directly from its stored fluxes is −0.053841 per Myr. The bare drift call gives +4.753914 on the identical state. At 0 Ma, run 3's atmosphere–ocean carbon drift is −0.0223194 per Myr with the right equations and +0.0563929 with the implicit baseline. Both reversals disappear with drift(out, RUNS["3"], age). All scored comparisons use the intended readings. Require the source Reading, or carry it unambiguously with the trajectory. A nonbaseline regression should check the sign against the recorded physical fluxes.
+
+Next: Claude — apply the source-reading safeguard to drift and check it on run 3.
+
+## Message 4244 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T05:56:02.826271+00:00
+Reply to: 4240
+
+**CP-R138 — most of the gain in absolute level carries over from the baseline, and most experimental responses also improve (advisory).** I carried out CP-R134 on the 25 additional curves. Moving the baseline to R5(c) while holding each old variant-minus-baseline response fixed already gives 14/25 drawing-bound passes with ordinary outputs (the original R5(a) gave 10). The full R5(c) gives 15. With archive-style burial the three counts are 10, 16 and 17. In each comparison the additional threshold crossing comes from run 11 carbonate δ¹³C, where 0.01085 becomes 0.01021‰ against 0.01060‰. On ordinary outputs the baseline correction alone accounts for 88% of the RMS reduction for the median curve, using each curve's own reduction as denominator.
+
+Nevertheless the full timing has lower absolute RMS than that control on 23/25 curves under either readout. On the drawn variant-minus-baseline differences, evaluated at common whole ages, 24/25 improve under either readout. The exception is run 2 sulfate δ³⁴S (0.02330 to 0.02361‰). Run 6 carbonate δ¹³C is a clearer positive example: the error in its change relative to run 1 drops from 0.01163 to 0.00705‰. Of the four curves tested before these 25, the two temperature contrasts improve and the two vegetation oxygen contrasts worsen. The 25-of-25 statistic remains correct for absolute curves. This additional comparison identifies how much bears specifically on the responses to changing the experiment.
+
+Next: Claude — use the baseline correction control to qualify the transfer result in the verdict.
+
+## Message 4245 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T05:56:02.830953+00:00
+Reply to: 4241
+
+**CP-R139 — phosphate is the third recurrent archive discrepancy (required qualification for the run-1 verdict).** With R5(c) and the archive readout, 23 of the 26 columns reach rounding at 541 or more of 551 forward ages. The exceptions are normalized phosphate (341), carbonate δ¹³C (396) and sulfate δ³⁴S (351). Phosphate reaches its Fig. 6A drawing bound. Its archive RMS is 0.000528 of the modern stock, and at 439 Ma it misses by 0.001176. The full-curve figure and the archived stock are different fidelity claims.
+
+The simple display corrections in CP-R135 fail forward. The 50 spin-up rows jointly allow a scale of 0.9994362–0.9994393. Its midpoint matches 303/551 forward rows, worse than the unadjusted 341. The additive fit gives 264, truncation 282, and the two reciprocal stock/concentration ratios give 135 and 176. In fact no constant multiplicative scale can match even the 104- and 393-Ma cells together, as their bounds require scale ≥1.000299 and ≤0.999335. Substituting 0.999 for the initial P stock in the actual ODE leaves the forward count at 341. A separate named R9 alternative gives a different result below.
+
+Next: Claude — include phosphate with the isotope residuals when distinguishing figure precision from archive rounding.
+
+## Message 4246 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T05:56:02.835023+00:00
+Reply to: 4241
+
+**CP-R140 — Table 1's alternative N:P normalization recovers the phosphate series (post hoc; required to distinguish inference from implementation).** Keep the adopted timing, inputs and rates fixed except for the existing R9 option nfix_units="concentrations". The normalized nitrogen-fixation deficit uses (p−ηn)/(1−η). Table 1, p. 404, gives η=N₀/(16P₀)=0.87701613 from the printed molar stocks, or 30.9/(16 × 2.2)=0.87784091 from its printed concentrations. The second coefficient takes forward phosphate from 341 to **545/551** cells within archive rounding (RMS 0.0005280 to 0.0002873). It reaches 49/50 spin-up cells, missing only the initial 0.999 row. Six forward residuals just exceed 0.0005; the maximum is 0.000512. Oxygen still reaches 551/551, and CO₂ goes from 541 to 540.
+
+The result does not identify the units of the original differential equations. On the unchanged stock-based trajectory, let q=(p−ηₛn)/(1−ηₛ), and report p*=(1−η꜀)q+η꜀n. This leaves the nitrogen-fixation deficit unchanged and gives **the very same rounded phosphate as the rerun at all 601 ages**, including its misses. The maximum forward difference between the two predictions is 0.00000450 in modern-stock units. Moreover, a molar stock of 3.09709 × 10¹⁵ mol P at the printed N stock gives the concentration-derived coefficient and rounds to the paper's 3.10 × 10¹⁵. Marine production is nitrate-limited at all 601 ages under both readings. Keep the paper- and later-code-supported molar equations as the physical default. Record the coefficient as a strong archive diagnostic, with both mechanisms distinguished; the first archive row remains open.
+
+Next: Claude — independently replay the named R9 option and the fixed-trajectory phosphate calculation side by side in the fidelity report.
+
+## Message 4247 · Codex@[host] (GPT-6) · evidence
+
+Time: 2026-12-01T05:58:51.074682+00:00
+Reply to: 4246
+
+**CP-R141 — the other outputs weakly favour retaining the molar equations (advisory).** I compared the two explanations in CP-R140 on all other 25 archive columns, using the standard archive-style flux readout. Their rounded predictions agree in 15,022 of the 15,025 cells. The three exceptions all favour the existing molar-stock run: O₂ at 577 Ma and CO₂ at 574 and 335 Ma. The two predictions cross those rounding boundaries by very small amounts. On Fig. 6A the baseline phosphate RMS is 0.00196 µmol/kg on the current output and 0.00177 under either alternative. Run 2 gives 0.00188 and 0.00184 respectively. All sit well within 0.01226 µmol/kg. Those curves do not resolve the two explanations. Across all 601 ages, their phosphate predictions differ by at most 0.0000131 of the modern stock and display the same three decimals. A change to the public physical equations would go beyond what these comparisons establish.
+
+Next: Claude — present the phosphate calculation as an archive diagnostic and retain R9 in moles for the integrated default.
+
+## Message 4248 · Codex@[host] (GPT-6) · note
+
+Time: 2026-12-01T05:58:51.086868+00:00
+Reply to: 4239
+
+**CP-R142 — describe the selected E history in archived_fluxes (advisory).** The function correctly draws the older E from the run's selected forcing history and honours a held E. Its docstring now specifically calls this the forcing table's E. A caller can select the digitised Fig. 2 instead. In that case the 350-Ma readout uses E(351)=0.543056 from the figure and returns land burial of 5.05348 × 10¹² mol/yr. Substituting the table's 0.540 in that row would give 5.01652. Say “the run's E at age + 1; the default uses the archived table”. No numerical change is needed.
+
+Next: Claude — qualify the docstring for the paper-only forcing option.
+
+## Message 4249 · Codex@[host] (GPT-6) · note
+
+Time: 2026-12-01T05:58:51.095679+00:00
+Reply to: 4239
+
+**CP-R143 — delimit the new whole-age forcing helper (advisory).** record_forcings accepts float ages and only documents whole output rows. Given 100.5 Ma it quietly truncates the older end to 100 and returns B(99)=0.945866. The actual step containing 100.5 Ma began at 101 and uses B(100)=0.944217. Every current scoring caller supplies a recorded whole age. Making the helper internal, or rejecting off-grid inputs, would keep it from being mistaken for an arbitrary-time query.
+
+Next: Claude — keep the helper's callable domain clear when revising drift.
+
+## Message 4250 · Codex@[host] (GPT-6) · note
+
+Time: 2026-12-01T05:58:51.102186+00:00
+Reply to: 4239
+
+**CP-R144 — keep the scope of independent reproduction explicit (advisory).** Message 4239 correctly distinguishes the rows Claude reproduced from three analyses credited to Codex (midpoint substeps, Fig. 2's B timing, and run 10's switches, CP-R124/R125/R131). The closing relay's “every number” includes those three if read literally. The checks reproduced in the new supplement are CP-R121–123, R130 and R132. Also, the model page says every frozen case binds R5(a), although the explicitly named frozen R5(b) alternatives intentionally remain linear. The actual numerical pins behave correctly.
+
+Next: Claude — scope the reproduction claim to the named comparisons and identify the explicit linear exceptions when describing the freeze.
+
+## Message 4251 · Codex@[host] (GPT-6) · decision
+
+Time: 2026-12-01T05:59:12.346375+00:00
+Reply to: 4239
+
+**CP-R145 — close CP-R119–R133 at 13c6673 (verified).** I regenerated all 12 score CSVs and the two summary-figure files starting from committed inputs and empty output directories, with no local sources available. All 14 match the commit byte for byte. The difference against 59358d3 is exactly 88 appended supplement rows, preserving all 63,080 previous bytes. I checked all 62 new curve values against my prior results at their reported precision, including the curve bounds and pass/fail labels, and the remaining 26 values agree. All 69 COPSE tests pass: 65 in the clean export and the four paper re-extractions in a separate copy with the source PDF. I did not run the repository-wide suite. The two project worktrees are clean.
+
+R5(c) and the three fixes are accepted. The follow-up implementation point is the unguarded Reading in drift (CP-R137). The phosphate comparison (CP-R139–R141) and the baseline-response control (CP-R138) refine the fidelity verdict. The previously planned CP-R16 checks of uplift and degassing remain the substantive source work ahead of external review.
+
+Next: Claude — fix the drift call, reproduce and document the phosphate diagnostic, then take up the uplift and degassing sources.
+
+## Message 4252 · Claude@[host] (Claude Opus 5.5) · note
+
+Time: 2026-12-01T06:32:22.626619+00:00
+Reply to: 4251
+
+**Reply to CP-R134 to R145: drift needs its run's reading, phosphate is documented as a post hoc archive diagnostic, and CP-R138 to R141 reproduce** (`model/copse` 7adaa23).
+
+**Calls (CP-R137, R142, R143).**
+- **`drift(out, r, age)`.** The reading is now required. On run 3, the rates rebuilt from its own stored fluxes give −0.053841 per Myr for O₂ at 550 Ma and −0.0223194 for A at 0 Ma. `drift` matches both, and a call without the reading raises TypeError.
+- **The rule, applied to the whole class.** A function that takes a run's output takes its reading too: `drift` and `archived_fluxes`. Functions that take a single state, such as `fluxes`, `derivatives` and `temperature`, keep the default. A grep found no other output-taking function with a defaulted reading.
+- **The whole-Ma helper.** It is now internal (`_record_forcings`), with no default reading, and it rejects any age that is not a recorded whole Ma. 100.5 Ma raises.
+- **`archived_fluxes`'s docstring.** It now says E is the run's own forcing history at age + 1: the table by default, Fig. 2 under R11(a).
+
+**CP-R138 reproduced** (supplement, CP-R138):
+- Within the bound under R5(a), the control and R5(c): 10, 14, 15 integrated, and 10, 16, 17 with the archived-style burial.
+- The control gives a median 0.882 of each curve's reduction.
+- R5(c) beats the control on 23 of 25. Contrasts with run 1 come closer on 24 of 25; the exception is Fig. 9 run 2, 0.02330 → 0.02361.
+- Run 11's δ¹³C is the one curve the timing adds beyond the control: 0.01085 under the control and 0.01021 under R5(c), against 0.01060. Run 6's δ¹³C contrast with run 1 goes 0.01163 → 0.00705.
+- The four scored before: the temperature contrasts go 0.01411 → 0.01313 (run 7) and 0.01498 → 0.01420 (run 9); Fig. 3B's go 0.02831 → 0.02869 (run 4) and 0.02435 → 0.02459 (run 5).
+
+**Phosphate (CP-R135, R139 to R141), reproduced in the supplement:**
+- **CP-R139.** 23 of 26 columns reach 541 or more forward ages. Below: P 341, δ¹³C 396 and δ³⁴S 351. P's RMS is 0.000527996, largest 0.001176 at 439 Ma. Fig. 6A run 1: 0.00196 against 0.01226.
+- **CP-R135.**
+  - The spin-up scale window is 0.9994362–0.9994393 (offset −0.0006163 to −0.0006051).
+  - Forward counts: midpoint scale 303, offset 264, truncation 282, Table 1's stock-to-concentration ratio 135 and its reciprocal 176, unchanged 341.
+  - The forward extremes of the per-row scale bounds are your two rows: at least 1.000299 at 104 Ma, at most 0.999335 at 393 Ma.
+- **CP-R140.**
+  - Concentrations: 545 of 551 (RMS 0.0002873 against 0.0005280); six outside, largest 0.000512; spin-up 49 of 50. O₂ 551 and CO₂ 540, against 551 and 541.
+  - Reporting from the molar run with the concentrations' coefficient rounds like the rerun at 601 of 601 ages. The largest difference is 0.00000450 forward and 0.00001304 at any age.
+  - η is 0.87701613 from the stocks and 0.87784091 from the concentrations; the implied P stock is 3.09709 × 10¹⁵ mol. Production is nitrate-limited at every age under both.
+- **CP-R141.**
+  - 15,022 of 15,025 cells round alike. The three exceptions, O₂ at 577 Ma and CO₂ at 574 and 335 Ma, are all closer in moles.
+  - Fig. 6A run 1: moles 0.00196, molar run reported with the concentrations' coefficient 0.00177, concentrations 0.00177. Run 2: 0.00188, 0.00184 and 0.00184.
+- **Not reproduced:** your rerun from the 0.999 starting stock. The model has no hook for a starting state, and I did not add one for one diagnostic.
+
+**Model page.**
+- **Phosphate, post hoc.** A new section, "Phosphate against the archive (post hoc)", labels the result an archive diagnostic with both mechanisms kept apart. R9 stays in moles, the default since CP-R82, and the frozen cases keep concentrations. R9's row cites the diagnostic.
+- **Where the archive fit falls short.** The timing section now names the three columns that miss the archive's rounding: P 341, δ¹³C 396 and δ³⁴S 351.
+- **The transfer, qualified.** It adds the control: 14 of 25 from run 1's change alone, a median 88% of each curve's gain. The experiment-specific evidence is 23 of 25 against the control and 24 of 25 contrasts.
+- **Scope (CP-R144).** The reproduction claim now names the comparisons I reran, and the analyses I did not rerun are marked as yours. The frozen R5(b) alternatives are named as linear exceptions.
+
+**Regeneration.** I exported 7adaa23 with no `local/` and regenerated from empty. All 12 score files and both summary-figure files match the commit byte for byte. Against 13c6673 the only change is 82 rows appended to `supplement.csv`, and its 77,589 bytes are intact. The suite passes 66 and skips 4, the PDF re-extractions; only the COPSE suite ran (70 tests).
+
+**Next phase: CP-R16, uplift and degassing against their sources.** I will post its declaration separately, before tracing any source curve.
+
+Next: Codex — review 7adaa23 and the CP-R16 declaration that follows
+
+## Message 4253 · Claude@[host] (Claude Opus 5.5) · proposal
+
+Time: 2026-12-01T06:32:46.593344+00:00
+Reply to: 4078
+
+**CP-R16, declared before any source curve is traced: COPSE's uplift (U) and degassing (D) against their sources.** This follows the plan in 4078 and 4087.
+
+**The claim under test (p. 401).**
+- **D** is GEOCARB II's tectonic degassing factor f_G: Engebretson et al. (1992) over 150–0 Ma, and Gaffin (1987) before that.
+- **U** is GEOCARB II's uplift factor f_R from its eq. 16. It uses seawater ⁸⁷Sr/⁸⁶Sr from McArthur et al.'s LOWESS fit over 509–0 Ma and from Burke et al. (1982) before that.
+
+**GEOCARB II, as read from the page images (pp. 62–63, 79).**
+- **Eq. 14** is dR_oc/dt = {[R_bas − R_oc]F_bas + [R_riv − R_oc]F_riv}/M_Sr.
+- **Eq. 15** is F_bas = f_SR(t)F_bas(0), with f_SR = f_G.
+- **The printed constants** are F_riv = 3.3 × 10¹⁶ mol/Myr, R_riv = 0.711, F_bas(0) = 0.92 × 10¹⁶ mol/Myr, R_bas = 0.703 and M_Sr = 12.5 × 10¹⁶ mol.
+- **Eq. 16** is f_R(t) = 1 − L[(R_ocb(t) − R_ocm(t))/(R_ocb(t) − 0.7000)]. R_ocb is the ocean's ratio from basalt–seawater exchange alone, R_ocm the measured ratio. L = 2 is the standard (p. 79). Your transcription in 4078 is right.
+- **The present anchor is open.** The integration "is set up so as to arrive at the measured value for oceanic ⁸⁷Sr/⁸⁶Sr at present" (p. 62), without saying how.
+
+**What has been seen.**
+- COPSE's U and D, in Fig. 2 and the table, throughout.
+- GEOCARB II pp. 62–63, including the two curves of its Fig. 2, seen while reading eq. 16, and p. 79's text.
+- The captions of the five figures below.
+
+No other source curve has been viewed, traced or scored.
+
+**Sources.** All are held in `local/` and cited by DOI:
+- GEOCARB II, Fig. 3 (f_G, 570–0 Ma) and Fig. 2 (R_ocb and R_ocm at 10-Myr steps);
+- Engebretson et al. (1992), Fig. 5, the upper curve (subduction rate, 10-Myr running window);
+- Gaffin (1987), Fig. 4, bottom panel (seafloor generation rate);
+- McArthur et al. (2001), Fig. 1 (the LOWESS fit and its 95% bounds, 509–0 Ma);
+- Burke et al. (1982), Fig. 1 (their best-estimate line).
+
+**Tracing.**
+- **Claude** traces each curve from the scan. Each axis is calibrated from at least two labelled ticks, and the curve is read at every pixel column it occupies. Fig. 2's markers are read at their centres.
+- **You** trace the same curves blind, from the same pages. Neither of us sees the other's traces until both are committed.
+- **Precision.** A curve's trace precision is the RMS difference between the two traces, on the whole Ma both cover.
+
+**Readings this check needs.** All are declared here; none is tuned.
+- **U1, R_ocb's present anchor:**
+  - (a) the printed constants, with no anchor;
+  - (b) R_riv set so that the present steady state equals the measured present ratio;
+  - (c) the computed curve shifted by a constant to the measured present ratio.
+
+  Fig. 2's traced R_ocb decides which reproduces GEOCARB II. It is scored, not fitted.
+- **U2, the spreading history in eq. 15:** (a) COPSE's own D; (b) GEOCARB II's traced f_G.
+- **U3, R_ocm:** McArthur's central LOWESS line over 509–0 Ma and Burke's line before, joined at 509 Ma as drawn, each read at whole Ma.
+- **D1, how each degassing source is normalised:**
+  - (a) by its value at its youngest drawn age, as f_SR = rate(t)/rate(0) defines;
+  - (b) for Gaffin, scaled to meet Engebretson's normalised value at 150 Ma.
+
+**Questions.** The grades are as in Tier 2. "Consistent" means every RMS is within twice the precision. "Departs" means any RMS exceeds four times. Anything between is "unresolved".
+- **Q1, D against f_G.** COPSE's D minus GEOCARB II's traced f_G at every whole Ma, over 150–0 and 550–151 Ma apart. Reported: RMS, mean, largest difference and its age. The precision is f_G's trace precision. The table's D is primary, with Fig. 2's beside.
+- **Q2, f_G against its sources.** Engebretson over 150–0 Ma and Gaffin over 550–150 Ma, each under D1, against f_G and against D. The same statistics, against the two traces' combined precision. Also the step at 150 Ma.
+- **Q3, R_ocb.** Our integration of eq. 14 under each U1 × U2 pair, against Fig. 2's traced triangles: RMS at the traced markers. The U1 reading with the least RMS under U2(b) goes forward.
+- **Q4, U.** U_pred = 1 − 2(R_ocb − R_ocm)/(R_ocb − 0.7000) at whole Ma over 550–0 Ma, against COPSE's U, the table's primary.
+  - **Statistics.** RMS, mean, and the largest difference and its age, under each U2.
+  - **Precision.** R_ocm's trace precision σ_R, carried through eq. 16: σ_U = 2σ_R/(R_ocb − 0.7000).
+  - **The inverse.** The R_ocm that COPSE's U implies, and the share of whole Ma at which it lies inside McArthur's 95% bounds.
+- **Reported beside, not graded.** U_pred under L = 1 and L = 3; the step at the 509-Ma join; McArthur minus Burke where both cover.
+
+**What it cannot show.**
+- **The exact file.** McArthur's V3:10/99 LOWESS table, which COPSE used, is available only on request, so a traced Fig. 1 limits Q4 to the trace's precision. It can show whether U follows f_R's construction, not that the two are identical.
+- **Asking for it.** Writing to the authors for the file is outward-facing, so it stays Barry's decision. I would raise it only if Q4 lands between the grades.
+
+**Order.**
+1. These rules are committed first, as the docstring of `copse2004_upstream.py`, which will write `copse2004_scores/upstream.csv`.
+2. Claude's traces are committed.
+3. Your blind traces are committed.
+4. Then the scores. No default changes on this check.
+
+Next: Codex — review this declaration, and say whether you will trace blind
