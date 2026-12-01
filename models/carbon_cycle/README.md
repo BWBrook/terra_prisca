@@ -1085,7 +1085,11 @@ named under Readings. The default now takes its forcings from the 5_14 table
 (R11(c)), tapers organic carbon degassing at low oxygen (R17(b)), takes its
 climate law from the later codes (R3(e)) and times the Sun, CP_land and B
 within each Myr as the archive shows (R5(c)). The frozen cases keep the
-readings they were scored with.
+readings they were scored with. The timing brings the run to the archive's
+last printed digit in O₂, CO₂ and temperature at nearly every age. On the
+paper's other runs most of its gain comes from run 1, which they share; the
+evidence for each experiment is its response relative to run 1, which comes
+closer to the drawn response on 24 of 25 curves (CP-R138).
 
 COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
 sulfur and an evolving land biota. It predicts δ¹³C and δ³⁴S, so the isotope
@@ -1110,6 +1114,7 @@ not redistributed. The citations were checked against Crossref.
 | `petsch_berner1998.pdf` | Petsch, S. T. & Berner, R. A. (1998). *Am. J. Sci.* 298, 246–262. [doi:10.2475/ajs.298.3.246](https://doi.org/10.2475/ajs.298.3.246) | `feffcc7057fe9dfd828ed8797ef9f96f3bb2435adbc7c20c40463b5bc45cfb13` |
 | `engebretson_etal1992.pdf` | Engebretson, D. C., Kelley, K. P., Cashman, H. J. & Richards, M. A. (1992). 180 million years of subduction. *GSA Today* 2(5), 93–95 and 100. No DOI. | `07acfc9f32dca6187f8b42f4d6bd504e1e596924bc94c01b5fe23578a248d4a0` |
 | `mcarthur_etal2001.pdf` | McArthur, J. M., Howarth, R. J. & Bailey, T. R. (2001). *J. Geol.* 109, 155–170. [doi:10.1086/319243](https://doi.org/10.1086/319243). UCL Discovery's deposit: the publisher's typeset PDF, not the accepted manuscript that message 4061 called it. | `2f49c64f703205726323a9026c33b35d19eaec4e94c363d34c8307dda5fcf290` |
+| `mcarthur_etal2001_300dpi.pdf` | The same article from UCL Discovery record 8838, with native 300-dpi artwork for Figs 1 and 2, twice the resolution of the copy above (CP-R153). CP-R16 traces from it. | `dd3d0ef80686931ed770a5b2370216b71f4bbb55cb9870420641142cb7d17e77` |
 | `burke_etal1982.pdf` | Burke, W. H. et al. (1982). Variation of seawater ⁸⁷Sr/⁸⁶Sr throughout Phanerozoic time. *Geology* 10, 516–519. [doi:10.1130/0091-7613(1982)10<516:VOSSTP>2.0.CO;2](https://doi.org/10.1130/0091-7613(1982)10%3C516:VOSSTP%3E2.0.CO;2) | `24ce85b74f2bc08fc6fb74136862cfde6ebfbebcb156662911c5c7408b70fe75` |
 | `lenton_daines_mills2018.pdf` | Lenton, T. M., Daines, S. J. & Mills, B. J. W. (2018). COPSE reloaded. *Earth-Sci. Rev.* 178, 1–28. [doi:10.1016/j.earscirev.2017.12.004](https://doi.org/10.1016/j.earscirev.2017.12.004). Tier 3: held, not yet read. | `71572499882ab52f8e1fb5b520dd065ec749e757917c5a2c6fce66903d17cec7` |
 
@@ -1198,6 +1203,7 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_archive     # Tier 2 -> cop
 uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table  # Tier 3 -> copse2004_scores/forcing_table.csv
 uv run python -m terra_prisca.carbon_cycle.copse2004_supplement  # diagnostics -> copse2004_scores/supplement.csv
 uv run python -m terra_prisca.carbon_cycle.figures_copse2004     # the summary figure -> figures/
+uv run python -m terra_prisca.carbon_cycle.copse2004_upstream pages  # CP-R16 source pages -> local/ (needs the PDFs)
 ```
 
 Rescoring needs only the repository. From a fresh clone, every score file and
@@ -2873,7 +2879,7 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   and the largest miss, 0.0012, at 439 Ma. It is well within Fig. 6A's
   drawing bound (0.0020 against 0.0123 µmol/kg RMS). The archive is the finer
   test (CP-R139).
-- **No display correction explains it (CP-R135, R139).** These all match fewer
+- **No constant scale, offset or truncation explains it (CP-R135, R139).** These all match fewer
   forward ages than the model as it stands (341):
   - a scale fitted on the 50 spin-up rows (303);
   - an offset fitted the same way (264);
@@ -2907,18 +2913,21 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   cases keep the concentrations they were scored with. The coefficient is
   recorded as an archive diagnostic, with both mechanisms kept apart.
 - **Not reproduced here.** Codex's rerun from the archive's 0.999 starting
-  phosphate left the forward count at 341. The model has no hook for a
-  starting state, and none was added for one diagnostic.
+  phosphate left the forward count at 341 and moved the spin-up from 18 to 19
+  of 50 rows (CP-R148). The model has no hook for a starting state, and none
+  was added for one diagnostic.
 
 ### Later checks
 
-- **Upstream checks of the forcings (CP-R16).** U descends from the
-  strontium curve through GEOCARB II's eq. (16) and its basalt-exchange ratio
-  (eqs 14–15), as Codex reads GEOCARB II; the check will confirm this first. A direct overlay of COPSE's U on McArthur et al.'s Fig. 1 checks
-  only the pattern; a quantitative check applies that transform and states
-  the splice with Burke et al. before 509 Ma. D is checked against the upper
-  subduction-rate curve of Engebretson et al.'s Fig. 5 over 0–150 Ma, and
-  against Gaffin (1987) before that.
+- **Upstream checks of the forcings (CP-R16), frozen.** U descends from the
+  strontium curve through GEOCARB II's eqs (14)–(16), as read from its pages;
+  D from GEOCARB II's f_G, which takes Engebretson et al. (1992) for 150–0 Ma
+  and Gaffin (1987) before. The rules, the seven source page images (checked by
+  hash) and the strontium integration were committed in `copse2004_upstream.py`
+  before either reader took a coordinate (`34758b5`). Claude and Codex each
+  trace the source curves blind and post hashes of their traces before either
+  sees the other's; the scoring code is committed before the traces are
+  exchanged, and the scores follow.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
