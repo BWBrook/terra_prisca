@@ -156,36 +156,50 @@ def test_r5_switches_time_the_formula_forcings_within_each_myr():
     assert young(100.0)["B"] == young(99.2)["B"] == m.b_forcing(99.0) != m.b_forcing(100.0)
     assert m._segment_forcings(100, replace(m.FAITHFUL, b_step="continuous", b_lag=-0.5), False)(99.5)["B"] == \
         m.b_forcing(99.0)  # CP-R116's countercheck
-    a = m._segment_forcings(350, m.FAITHFUL, False)
+    a = m._segment_forcings(350, replace(m.FAITHFUL, **m.R5A), False)
     assert a(349.5)["I"] == m.solar(350.0) and a(349.5)["B"] == m.b_forcing(350.0)  # R5(a): all at the older end
-    with pytest.raises(ValueError, match="R5"):
-        replace(c, forcing_steps="linear")
+    assert m.forcings(100.0, c)["B"] == m.b_forcing(100.0)  # B as a forcing keeps its labelled age (CP-R125)
+    with pytest.raises(ValueError, match="R5"):  # a switch with R5(b)'s interpolation conflicts
+        replace(m.FAITHFUL, forcing_steps="linear", sun_step="continuous")
     over = replace(c, forcing_override=(("I", ck1992.S0), ("CPland", 1.0)))  # overrides still win (CP-R6)
     assert m._segment_forcings(350, over, False)(349.5)["I"] == ck1992.S0
     assert m._segment_forcings(350, over, False)(349.5)["CPland"] == 1.0
 
 
-def test_the_archived_readout_moves_only_the_reported_fluxes():
-    # CP-R113: the archived-style readout takes E one Myr older in the reported fluxes and leaves the states, V and T
-    out = {k: np.ones(3) for k in m.RESERVOIRS} | {"age": np.array([402.0, 401.0, 400.0]), "T": np.full(3, 288.0)}
-    e = [m.forcings(a)["E"] for a in (403.0, 402.0, 401.0, 400.0)]
-    assert e[0] != e[1]  # E changes over 403-400 Ma
-    rows = [m.fluxes(np.ones(10), m.forcings(a), m.FAITHFUL, a, 288.0) for a in out["age"]]
-    out |= {k: np.array([F[k] for F in rows]) for k in ("silw", "V")}
-    read = m.archived_fluxes(out)
-    assert np.array_equal(read["V"], out["V"]) and np.array_equal(read["O"], out["O"])
-    for i, a in enumerate(out["age"]):
-        older = m.fluxes(np.ones(10), {**m.forcings(a), "E": m.forcings(a + 1)["E"]}, m.FAITHFUL, a, 288.0)
-        assert read["silw"][i] == older["silw"]
-    assert read["silw"][0] != out["silw"][0]
+E_FREE = ("ccdeg", "ocdeg", "oxidw", "pyrw", "mocb", "mopb", "monb", "nfix", "denit", "fepb", "capb", "mpsb", "mgsb",
+          "anox", "newp")  # fluxes that do not depend on plant evolution E
+
+
+def test_the_archived_readout_moves_only_the_reported_fluxes(staggered_baseline, staggered_run3):
+    # CP-R113, R126: the archived-style readout takes E one Myr older in the reported fluxes and leaves the states, V,
+    # T and every flux that does not depend on E, carbonate degassing under R5(c) included, as the run made them, in
+    # run 1 and in run 3, whose oxidative weathering has its own law; it needs the run's reading
+    for out, r in ((staggered_baseline, replace(m.FAITHFUL, **m.R5C)), (staggered_run3, replace(m.RUNS["3"], **m.R5C))):
+        read = m.archived_fluxes(out, r)
+        assert np.array_equal(read["V"], out["V"]) and np.array_equal(read["O"], out["O"])
+        for k in E_FREE:
+            np.testing.assert_allclose(read[k], out[k], rtol=1e-11, atol=0, err_msg=k)
+        moved = np.array([m.forcings(a + 1.0, r)["E"] != m.forcings(a, r)["E"] for a in out["age"]])
+        assert moved.sum() > 100 and (read["locb"][moved] != out["locb"][moved]).all()
+        np.testing.assert_allclose(read["locb"][~moved], out["locb"][~moved], rtol=1e-11, atol=0)
+    with pytest.raises(TypeError):
+        m.archived_fluxes(staggered_baseline)
+    with pytest.raises(ValueError, match="e_lag"):
+        m.archived_fluxes(staggered_baseline, replace(m.FAITHFUL, **m.R5C, e_lag=1))
 
 
 def test_overrides_reach_the_integrator():
-    # CP-R6: a held insolation must survive the evolving spin-up sun and linear interpolation
+    # CP-R6: a held forcing must survive the evolving spin-up sun and every R5 timing (CP-R129: each R5 mode is
+    # directly selectable, whatever the default)
+    held = (("I", ck1992.S0), ("CPland", 1.0), ("B", 1.0))
     for kw, age_hi, age, spinup in (({"spinup_sun": "evolving"}, 551, 550.5, True),
-                                    ({"forcing_steps": "linear"}, 500, 499.5, False)):
-        r = replace(m.FAITHFUL, **kw, forcing_override=(("I", ck1992.S0),))
-        assert m._segment_forcings(age_hi, r, spinup)(age)["I"] == ck1992.S0
+                                    ({"forcing_steps": "linear"}, 500, 499.5, False),
+                                    ({"forcing_steps": "held"}, 350, 349.5, False),
+                                    ({"forcing_steps": "staggered"}, 350, 349.5, False)):
+        r = replace(m.FAITHFUL, **kw, forcing_override=held)
+        assert all(m._segment_forcings(age_hi, r, spinup)(age)[k] == v for k, v in held), kw
+    for mode in ("held", "linear", "staggered"):
+        assert m.Reading(forcing_steps=mode).forcing_steps == mode
     c = m.controls()
     assert dict(c["present_I"].forcing_override)["I"] == ck1992.S0
     assert dict(c["held550"].forcing_override)["I"] == m.solar(550)
@@ -213,7 +227,7 @@ HELD = replace(m.FAITHFUL, spinup_sun="held", **PAPER)  # the quotient, the spin
 
 
 def test_r8c_takes_the_seeds_of_the_later_codes():
-    # Tier 3: both later implementations seed the rocks "from COPSE 5_14 code"; R8(c) is that, as a named reading
+    # Tier 3: both later implementations seed the rocks "from COPSE 5_14 code"; R8(c) is that, the default since CP-R70
     d = m.present_isotopes(replace(m.FAITHFUL, isotopes="code"))
     assert d == {"A": 0.0, "C": 1.0, "G": -26.0, "S": 20.0, "GYP": 20.0, "PYR": -15.0}
     steady = m.present_isotopes(replace(m.FAITHFUL, isotopes="steady"))
@@ -265,21 +279,23 @@ def test_the_public_default_takes_r3e_and_the_frozen_cases_keep_r3b():
     assert sup.R82["t_amend"] == "atm"
 
 
-def test_the_frozen_cases_bind_r5a_by_value():
-    # R5(c) is a named reading (CP-R111); every frozen family and the supplement's historical readings already bind
-    # R5(a), so a later R5 default leaves them as scored
+def test_the_public_default_takes_r5c_and_the_frozen_cases_keep_r5a():
+    # CP-R120: R5(c) is the default in every run; every frozen family and the supplement's historical readings bind
+    # R5(a) by value with no switch set, so they keep the timing they were scored with
     from terra_prisca.carbon_cycle import copse2004_archive as arc
     from terra_prisca.carbon_cycle import copse2004_fig4 as f4
     from terra_prisca.carbon_cycle import copse2004_forcing_table as ft
     from terra_prisca.carbon_cycle import copse2004_supplement as sup
-    switches = ("sun_step", "cpland_step", "b_step")
-    assert all(getattr(m.FAITHFUL, k) == "older" for k in switches) and m.FAITHFUL.forcing_steps == "held"
+    older = {"I": "older", "CPland": "older", "B": "older"}
+    assert {r.forcing_steps for r in m.RUNS.values()} == {"staggered"}
+    assert m.steps(m.FAITHFUL) == {"I": "continuous", "CPland": "continuous", "B": "younger"}
     for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
         for name, (_, r) in family.items():
             assert r.forcing_steps == ("linear" if "R5(b)" in name else "held"), name
-            assert {getattr(r, k) for k in switches} == {"older"}, name
+            assert (r.sun_step, r.cpland_step, r.b_step) == (None, None, None), name
     for r in (sup.Q, sup.reading("1"), ft.FREEZE, replace(m.FAITHFUL, **sup.SINCE_R105)):
-        assert {getattr(r, k) for k in switches} == {"older"} and r.forcing_steps == "held"
+        assert m.steps(r) == older
+    assert m.steps(replace(m.FAITHFUL, **sup.SINCE_R120)) == m.steps(m.FAITHFUL)
 
 
 def test_the_table_is_read_verbatim():
@@ -362,7 +378,7 @@ def test_run3_stops_where_oxygen_is_exhausted():
     q = m.run(replace(m.RUNS["3"], ocdeg_taper=False, t_amend="atm"))["depleted"]  # R11(c), eq. (11) as printed, R3(b)
     assert q["reservoir"] == "O" and 544.05 < q["age"] < 544.2
     # the default since CP-R90: degassing tapers below 0.1 PAL and run 3 survives; least O2 0.01592 under R3(b),
-    # 0.01596 under R3(e), the default since CP-R105
+    # 0.01596 under R3(e) (CP-R105), and 0.01595 under R5(c) (CP-R120), the defaults since
     out = m.run(m.RUNS["3"])
     assert out["depleted"] is None and 0.015 < out["O"].min() < 0.017
 
@@ -380,6 +396,33 @@ def product_baseline():
 @pytest.fixture(scope="module")
 def held_baseline():
     return m.run(HELD)
+
+
+@pytest.fixture(scope="module")
+def staggered_baseline():
+    return m.run(replace(m.FAITHFUL, **m.R5C))
+
+
+@pytest.fixture(scope="module")
+def staggered_run3():
+    return m.run(replace(m.RUNS["3"], **m.R5C))
+
+
+@pytest.fixture(scope="module")
+def linear_baseline():
+    return m.run(replace(m.FAITHFUL, forcing_steps="linear"))
+
+
+def test_drift_today_uses_the_forcings_the_last_row_records(held_baseline, linear_baseline, staggered_baseline):
+    # CP-R128: the 0-Ma row starts no Myr, so drift there takes the forcings the run recorded at 0 Ma, under every
+    # R5 mode; under R5(c) that is B(0), not B(-1). Rebuilt from the row's own fluxes, d(ln A)/dt agrees.
+    for out, r in ((held_baseline, HELD), (linear_baseline, replace(m.FAITHFUL, forcing_steps="linear")),
+                   (staggered_baseline, replace(m.FAITHFUL, **m.R5C))):
+        assert out["depleted"] is None and out["age"][-1] == 0.0
+        f = {k: out[k][-1] for k in ("oxidw", "ocdeg", "carbw", "ccdeg", "locb", "mocb", "mccb")}
+        rebuilt = (f["oxidw"] + f["ocdeg"] + f["carbw"] + f["ccdeg"] - f["locb"] - f["mocb"] - f["mccb"]) * 1e6
+        assert m.drift(out, r, 0)["A"] == pytest.approx(rebuilt / m.A0 / out["A"][-1], rel=1e-9), r.forcing_steps
+    assert m.drift(staggered_baseline, replace(m.FAITHFUL, **m.R5C), 0)["A"] == pytest.approx(-0.017863747, abs=1e-9)
 
 
 def test_the_two_named_anoxia_laws_stay_distinct(baseline, held_baseline, product_baseline):
@@ -435,6 +478,7 @@ def test_spinup_leaves_measured_disequilibrium(baseline, product_baseline, held_
     # (measured under the product with the Sun held, the defaults then; the quotient differs only in O2's
     # drift). The evolving Sun of R4(b), the default since CP-R56, leaves nearly the same drift, and the table's
     # forcings (R11(c), the default since CP-R86) and R3(e) (the default since CP-R105) the same at these digits.
+    # R5(c) (CP-R120) leaves the spin-up unchanged.
     # Each drift uses its run's reading.
     d = m.drift(product_baseline, PRODUCT)
     assert d["S"] == pytest.approx(-0.01433, abs=5e-5) and d["CAL"] == pytest.approx(0.01074, abs=5e-5)

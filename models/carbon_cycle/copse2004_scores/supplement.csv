@@ -580,3 +580,91 @@ CP-R112,"fig3b run 4: RMS residual, frozen Tier 1 rule","run 4, defaults since C
 CP-R112,"fig3b run 4: RMS residual, frozen Tier 1 rule","run 4, defaults since CP-R105, R5(c)",0.0364432,O2,bound 0.00306; beyond drawing precision
 CP-R112,"fig3b run 5: RMS residual, frozen Tier 1 rule","run 5, defaults since CP-R105, R5(a)",0.0265184,O2,bound 0.00306; beyond drawing precision
 CP-R112,"fig3b run 5: RMS residual, frozen Tier 1 rule","run 5, defaults since CP-R105, R5(c)",0.0285109,O2,bound 0.00306; beyond drawing precision
+CP-R121,"fig3a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.00327122,O2,CP-R119's 25; bound 0.00306; beyond drawing precision
+CP-R121,"fig3a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0011883,O2,CP-R119's 25; bound 0.00306; within drawing precision
+CP-R121,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(a)",0.00452648,O2,CP-R119's 25; bound 0.00306; beyond drawing precision
+CP-R121,"fig3a run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(c)",0.00162328,O2,CP-R119's 25; bound 0.00306; within drawing precision
+CP-R121,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(a)",0.0657305,O2,CP-R119's 25; bound 0.00306; beyond drawing precision
+CP-R121,"fig3a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(c)",0.0635019,O2,CP-R119's 25; bound 0.00306; beyond drawing precision
+CP-R121,"fig3b run 4: RMS residual, frozen Tier 1 rule","run 4, defaults since CP-R105, R5(a)",0.0339338,O2,scored before (CP-R112); bound 0.00306; beyond drawing precision
+CP-R121,"fig3b run 4: RMS residual, frozen Tier 1 rule","run 4, defaults since CP-R105, R5(c)",0.0364432,O2,scored before (CP-R112); bound 0.00306; beyond drawing precision
+CP-R121,"fig3b run 5: RMS residual, frozen Tier 1 rule","run 5, defaults since CP-R105, R5(a)",0.0265184,O2,scored before (CP-R112); bound 0.00306; beyond drawing precision
+CP-R121,"fig3b run 5: RMS residual, frozen Tier 1 rule","run 5, defaults since CP-R105, R5(c)",0.0285109,O2,scored before (CP-R112); bound 0.00306; beyond drawing precision
+CP-R121,"fig3c run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(a)",0.00510898,O2,CP-R119's 25; bound 0.00306; beyond drawing precision
+CP-R121,"fig3c run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(c)",0.00161918,O2,CP-R119's 25; bound 0.00306; within drawing precision
+CP-R121,"fig3c run 6: RMS residual, frozen Tier 1 rule","run 6, defaults since CP-R105, R5(a)",0.00260862,O2,CP-R119's 25; bound 0.00306; within drawing precision
+CP-R121,"fig3c run 6: RMS residual, frozen Tier 1 rule","run 6, defaults since CP-R105, R5(c)",0.00136113,O2,CP-R119's 25; bound 0.00306; within drawing precision
+CP-R121,"fig5 run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(a)",0.0252964,T,scored before (CP-R112); bound 0.05204; within drawing precision
+CP-R121,"fig5 run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(c)",0.0142939,T,scored before (CP-R112); bound 0.05204; within drawing precision
+CP-R121,"fig5 run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(a)",0.0248862,T,scored before (CP-R112); bound 0.05204; within drawing precision
+CP-R121,"fig5 run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(c)",0.0142189,T,scored before (CP-R112); bound 0.05204; within drawing precision
+CP-R121,"fig6a P run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.00328117,PO4,CP-R119's 25; bound 0.01226; within drawing precision
+CP-R121,"fig6a P run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.00188263,PO4,CP-R119's 25; bound 0.01226; within drawing precision
+CP-R121,"fig6a N run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.0502927,NO3,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6a N run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0303434,NO3,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6b run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.021645,SO4,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6b run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0178466,SO4,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6b run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(a)",0.0206064,SO4,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6b run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(c)",0.017787,SO4,CP-R119's 25; bound 0.19613; within drawing precision
+CP-R121,"fig6c run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.0372491,Ca,CP-R119's 25; bound 0.17792; within drawing precision
+CP-R121,"fig6c run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0346729,Ca,CP-R119's 25; bound 0.17792; within drawing precision
+CP-R121,"fig6c run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(a)",0.0381405,Ca,CP-R119's 25; bound 0.17792; within drawing precision
+CP-R121,"fig6c run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(c)",0.0360228,Ca,CP-R119's 25; bound 0.17792; within drawing precision
+CP-R121,"fig7a run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(a)",0.0547099,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(a), archived-style readout",0.0307567,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(c)",0.0417681,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(c), archived-style readout",0.0183876,Corg,CP-R119's 25; bound 0.02645; within drawing precision
+CP-R121,"fig7a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.0528506,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a), archived-style readout",0.0290808,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0411465,Corg,CP-R119's 25; bound 0.02645; beyond drawing precision
+CP-R121,"fig7a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c), archived-style readout",0.0177683,Corg,CP-R119's 25; bound 0.02645; within drawing precision
+CP-R121,"fig8a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.0445667,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8a run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.00802797,d13C,CP-R119's 25; bound 0.01060; within drawing precision
+CP-R121,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(a)",0.100415,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8a run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(c)",0.0874791,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8b run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(a)",0.0644878,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8b run 7: RMS residual, frozen Tier 1 rule","run 7, defaults since CP-R105, R5(c)",0.0151742,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8b run 6: RMS residual, frozen Tier 1 rule","run 6, defaults since CP-R105, R5(a)",0.0561289,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8b run 6: RMS residual, frozen Tier 1 rule","run 6, defaults since CP-R105, R5(c)",0.0149057,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8c run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(a)",0.0508642,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8c run 9: RMS residual, frozen Tier 1 rule","run 9, defaults since CP-R105, R5(c)",0.0110025,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8c run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(a)",0.0503653,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8c run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(c)",0.0106891,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8d run 11: RMS residual, frozen Tier 1 rule","run 11, defaults since CP-R105, R5(a)",0.0486925,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8d run 11: RMS residual, frozen Tier 1 rule","run 11, defaults since CP-R105, R5(c)",0.0102053,d13C,CP-R119's 25; bound 0.01060; within drawing precision
+CP-R121,"fig8d run 10: RMS residual, frozen Tier 1 rule","run 10, defaults since CP-R105, R5(a)",0.165198,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig8d run 10: RMS residual, frozen Tier 1 rule","run 10, defaults since CP-R105, R5(c)",0.156863,d13C,CP-R119's 25; bound 0.01060; beyond drawing precision
+CP-R121,"fig9 run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(a)",0.0332563,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"fig9 run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R105, R5(c)",0.0215698,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(a)",4.42507,d34S,CP-R119's 25; bound 0.21780; beyond drawing precision
+CP-R121,"fig9 run 3: RMS residual, frozen Tier 1 rule","run 3, defaults since CP-R105, R5(c)",4.42381,d34S,CP-R119's 25; bound 0.21780; beyond drawing precision
+CP-R121,"fig9 run 12: RMS residual, frozen Tier 1 rule","run 12, defaults since CP-R105, R5(a)",0.0276047,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"fig9 run 12: RMS residual, frozen Tier 1 rule","run 12, defaults since CP-R105, R5(c)",0.0213884,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"fig9 run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(a)",0.0300137,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"fig9 run 8: RMS residual, frozen Tier 1 rule","run 8, defaults since CP-R105, R5(c)",0.0230418,d34S,CP-R119's 25; bound 0.21780; within drawing precision
+CP-R121,"CP-R119's curves with a smaller RMS under R5(c) than R5(a), integrated output","numbered runs other than 1, defaults since CP-R105",25,of 25,
+CP-R121,"CP-R119's curves within drawing precision, ordinary readout for burial","numbered runs other than 1, defaults since CP-R105, R5(a) to R5(c)",10 to 15,of 25,"gained: fig3a run 2, fig3a run 9, fig3c run 7, fig8a run 2, fig8d run 11; lost: none"
+CP-R121,"CP-R119's curves within drawing precision, archived-style readout for burial","numbered runs other than 1, defaults since CP-R105, R5(a) to R5(c)",10 to 17,of 25,"gained: fig3a run 2, fig3a run 9, fig3c run 7, fig7a run 2, fig7a run 7, fig8a run 2, fig8d run 11; lost: none"
+CP-R121,"CP-R119's curves beyond drawing precision under R5(c), archived-style readout for burial","numbered runs other than 1, defaults since CP-R105",8,of 25,fig3a run 3; fig8a run 3; fig8b run 7; fig8b run 6; fig8c run 9; fig8c run 8; fig8d run 10; fig9 run 3
+CP-R132,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults since CP-R105, R5(a), ordinary readout",9,,of 11
+CP-R132,"run-1 curves with RMS within twice their precision, full support","run 1, defaults since CP-R105, R5(a), ordinary readout",8,,of 17
+CP-R132,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults since CP-R105, R5(a), archived-style readout",10,,of 11
+CP-R132,"run-1 curves with RMS within twice their precision, full support","run 1, defaults since CP-R105, R5(a), archived-style readout",11,,of 17
+CP-R132,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults since CP-R105, R5(c), ordinary readout",10,,of 11
+CP-R132,"run-1 curves with RMS within twice their precision, full support","run 1, defaults since CP-R105, R5(c), ordinary readout",14,,of 17
+CP-R132,"primary curves within drawing precision, frozen Tier 1 rule","run 1, defaults since CP-R105, R5(c), archived-style readout",11,,of 11
+CP-R132,"run-1 curves with RMS within twice their precision, full support","run 1, defaults since CP-R105, R5(c), archived-style readout",17,,of 17
+CP-R122,printed checks that agree,"numbered runs, defaults since CP-R105, R5(a)",26,of 35,
+CP-R122,printed checks that agree,"numbered runs, defaults since CP-R105, R5(c)",27,of 35,
+CP-R122,check 6.1: peaks of 1.17 PAL in the Permo-Carboniferous,"run 6, R5(a) to R5(c)",1.176 to 1.174,O2,"differs to agrees; printed interval [1.165, 1.175)"
+CP-R122,"Fig. 4's printed checks whose classification changes, figure ages or whole window","runs 1, 7 and 9, R5(a) to R5(c)",0,of 6,
+CP-R123,"d13C, run minus archive, RMS, 550-0 Ma","run 1, defaults since CP-R105, R5(a)",0.0273488,permil,149-0 Ma: 0.00716
+CP-R123,"d13C, run minus archive, RMS, 550-0 Ma","run 1, defaults since CP-R105, R5(c)",0.000429574,permil,149-0 Ma: 0.00050
+CP-R123,"d13C: spin-up ages beyond half the last printed digit, 599-551 Ma","run 1, defaults since CP-R105, either timing",21,of 49,largest 0.00239 permil; the timings differ there by at most 0
+CP-R123,"d34S, run minus archive, RMS, 550-0 Ma","run 1, defaults since CP-R105, R5(a)",0.0223761,permil,149-0 Ma: 0.00336
+CP-R123,"d34S, run minus archive, RMS, 550-0 Ma","run 1, defaults since CP-R105, R5(c)",0.00515853,permil,149-0 Ma: 0.00366
+CP-R123,"d34S: spin-up ages beyond half the last printed digit, 599-551 Ma","run 1, defaults since CP-R105, either timing",40,of 49,largest 0.01557 permil; the timings differ there by at most 0
+CP-R130,"fig3b run 4 minus run 5: RMS residual, every whole Ma both curves cover","runs 4 and 5, defaults since CP-R105, R5(a)",0.00698885,O2,547 ages; no difference between the runs would give 0.15125
+CP-R130,"fig3b runs 4 and 5: RMS of their mean residual, the level they share","runs 4 and 5, defaults since CP-R105, R5(a)",0.0252437,O2,correlation of the two residuals 0.973
+CP-R130,"fig3b run 4 minus run 5: RMS residual, every whole Ma both curves cover","runs 4 and 5, defaults since CP-R105, R5(c)",0.00720783,O2,547 ages; no difference between the runs would give 0.15125
+CP-R130,"fig3b runs 4 and 5: RMS of their mean residual, the level they share","runs 4 and 5, defaults since CP-R105, R5(c)",0.0265669,O2,correlation of the two residuals 0.975

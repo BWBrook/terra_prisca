@@ -14,8 +14,9 @@ thread 201 (message 4058):
   reconstructed in ``terra_prisca.biosphere_lifespan.ck1992``, amended to
   15.0 C today (reading R3; the default, R3(e), gives 14.99972 C);
 * start at 600 Ma from the present reservoir sizes, 50 Myr on the 550-Ma
-  forcings, then forward to the present with forcings updated every Myr
-  (p. 400).
+  forcings, then forward to the present with the tabulated forcings updated
+  every Myr (p. 400), and the Sun, CP_land and B timed within each Myr as the
+  archive shows (reading R5).
 
 Interpretive choices are fields of ``Reading``; the defaults are the faithful
 reconstruction, and each departure from print is named there. R1's anoxic
@@ -28,7 +29,8 @@ is in moles (R9's units, CP-R82); U, D, W and E come from the 5_14 forcing
 table (R11(c), CP-R86); organic carbon degassing tapers below 0.1 PAL of
 O2 in every run (R17(b), CP-R90); and the climate takes the later codes' 0.194 K
 inside the CK92 iteration, at the CO2 pressure scale the archive implies
-(R3(e), CP-R105). The R-numbers
+(R3(e), CP-R105); and within each Myr the Sun and CP_land follow the solver's
+age while B takes the Myr's younger end (R5(c), CP-R120). The R-numbers
 are those of board thread 201 (R1-R13 in messages 4058-4060, R14-R16 added in
 reply to Codex's review CP-R1 to CP-R23). Fluxes are in mol/yr; reservoirs are
 integrated normalised to Table 1, with time in Myr. A run stops where a
@@ -88,6 +90,8 @@ O2_PPM0 = 210000.0  # o'' today: 21 percent, as eq. (6) gives at o = 1
 
 
 STEPS = ("older", "continuous", "younger")
+# R5's modes that hold U, D, W and E through each Myr, and the timing of the Sun, CP_land and B within it
+MODE_STEPS = {"held": ("older", "older", "older"), "staggered": ("continuous", "continuous", "younger")}
 
 
 @dataclass(frozen=True)
@@ -114,15 +118,17 @@ class Reading:
     # R4: (a) "held" at 550 Ma, the literal reading of p. 400; (b) "evolving" from 600 Ma, the default since
     # CP-R56: archive-informed (Tier 2), the frozen Tier 1, Fig. 4 and Tier 2 cases are pinned to (a)
     spinup_sun: str = "evolving"
-    # R5: (a) "held", each Myr at the value of its older end; (b) "linear" between whole Ma
-    forcing_steps: str = "held"
-    # R5's switches for the formula forcings, under (a): within the Myr from a to a - 1 the Sun, CP_land and B each
-    # take their "older" end a (R5(a)), the solver's "continuous" age, or the "younger" end a - 1. The candidate
-    # of CP-R111, the Sun and CP_land continuous and B at the younger end, is a named reading (R5(c)), not the
-    # default. U, D, W and E stay at the older end.
-    sun_step: str = "older"
-    cpland_step: str = "older"
-    b_step: str = "older"
+    # R5, the forcings within each Myr from a to a - 1: (a) "held", every forcing at the older end a, as p. 400
+    # reads, the default at every earlier freeze, where the frozen cases stay pinned to it; (b) "linear" between
+    # whole Ma; (c) "staggered", the default since CP-R120: U, D, W and E at the older end, the Sun and CP_land at
+    # the solver's continuous age, and B at the younger end a - 1. Found on the archive (CP-R111), it transfers to
+    # the numbered runs (CP-R121). B as a forcing keeps its labelled age; only the B a Myr applies is the younger.
+    forcing_steps: str = "staggered"
+    # Switches for review checks (CP-R116): None follows forcing_steps; "older", "continuous" or "younger" times the
+    # Sun, CP_land or B otherwise, under (a) or (c)
+    sun_step: str | None = None
+    cpland_step: str | None = None
+    b_step: str | None = None
     e_lag: int = 0  # CP-R97's countercheck: E read this many Myr older in every rate; 0 is R5(a)
     b_lag: float = 0.0  # CP-R116's countercheck: B read this many Myr older (-0.5: half a Myr younger)
     # R7: CP_land rises 1 -> 2 between the first two ages and falls back between the last two (Ma).
@@ -179,8 +185,8 @@ class Reading:
     def __post_init__(self):
         allowed = {"anox": ("printed", "quotient"),
                    "t_amend": ("offset", "offset_exact", "atm", "s0", "greenhouse", "code"),
-                   "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear"),
-                   "sun_step": STEPS, "cpland_step": STEPS, "b_step": STEPS,
+                   "spinup_sun": ("held", "evolving"), "forcing_steps": ("held", "linear", "staggered"),
+                   "sun_step": (None, *STEPS), "cpland_step": (None, *STEPS), "b_step": (None, *STEPS),
                    "forcing_source": ("table", "fig2"),
                    "isotopes": ("steady", "sources", "code"), "nfix": ("printed", "cutoff"),
                    "nfix_units": ("stocks", "concentrations"),
@@ -192,15 +198,14 @@ class Reading:
                 raise ValueError(f"{k}={getattr(self, k)!r}; expected one of {ok}")
         if self.w_plateau == "text" and self.forcing_source == "table":
             raise ValueError("w_plateau='text' (R12(b)) corrects Fig. 2's drawn plateau; the table's is already 0.750")
-        if self.forcing_steps == "linear" and {self.sun_step, self.cpland_step, self.b_step} != {"older"}:
-            raise ValueError("R5's switches time forcings held through each Myr (R5(a)), not R5(b)'s linear ones")
+        if self.forcing_steps == "linear" and {self.sun_step, self.cpland_step, self.b_step} != {None}:
+            raise ValueError("R5's switches time the Sun, CP_land and B under R5(a) or R5(c); R5(b) interpolates them")
 
 
 FAITHFUL = Reading()
-# R5(a) by value: the frozen and historical cases bind it, so a later R5 default leaves them as scored
-R5A = {"forcing_steps": "held", "sun_step": "older", "cpland_step": "older", "b_step": "older"}
-# R5(c), the candidate of CP-R111: U, D, W and E held at the older end, the Sun and CP_land continuous, B younger
-R5C = R5A | {"sun_step": "continuous", "cpland_step": "continuous", "b_step": "younger"}
+# R5(a) and R5(c) by value, switches unset: the frozen and historical cases bind R5(a)
+R5A = {"forcing_steps": "held", "sun_step": None, "cpland_step": None, "b_step": None}
+R5C = R5A | {"forcing_steps": "staggered"}
 RUNS = {
     "1": FAITHFUL,
     "2": replace(FAITHFUL, name="run 2", vci=True),
@@ -216,6 +221,15 @@ RUNS = {
     "11": replace(FAITHFUL, name="run 11", j_o2_marine=0.0, j_o2_land=0.0),  # R15(b)
     "12": replace(FAITHFUL, name="run 12", ds_o2=True),
 }
+
+
+def steps(r: Reading) -> dict[str, str] | None:
+    """The timing of the Sun, CP_land and B within each Myr: R5's mode, then any switch. None under R5(b)."""
+    if r.forcing_steps not in MODE_STEPS:
+        return None
+    mode = dict(zip(("I", "CPland", "B"), MODE_STEPS[r.forcing_steps]))
+    return {k: s if s is not None else mode[k] for k, s in (("I", r.sun_step), ("CPland", r.cpland_step),
+                                                            ("B", r.b_step))}
 
 
 # --- temperature: Caldeira & Kasting (1992), amended to 15.0 C today (R3) ---
@@ -609,20 +623,18 @@ def derivatives(x: np.ndarray, f: dict, r: Reading = FAITHFUL, age: float = 0.0,
 def _segment_forcings(age_hi: int, r: Reading, spinup: bool):
     """Forcings for the Myr from age_hi to age_hi - 1: a function of age (Ma).
 
-    Under R5(a) the whole Myr takes the forcings of its older end, age_hi, except where R5's switches time the Sun,
-    CP_land or B otherwise. A recorded whole Ma takes the forcings of the Myr it starts, so under the younger-end
-    switch its B is B(age - 1); the 0-Ma row takes B(0). Overrides apply last, after the within-step selection,
-    so a held forcing is what the integrator actually uses (CP-R6).
+    Under R5(a) the whole Myr takes the forcings of its older end, age_hi; under R5(c) the Sun and CP_land follow
+    the solver's age and B takes the younger end, age_hi - 1 (``steps``). Overrides apply last, after the
+    within-step selection, so a held forcing is what the integrator actually uses (CP-R6).
     """
     if spinup:
         base = forcings(SPINUP_END, r, sun_age=SPINUP_END)
         fn = (lambda age: {**base, "I": solar(age)}) if r.spinup_sun == "evolving" else (lambda age: base)
-    elif r.forcing_steps == "held":
+    elif r.forcing_steps in MODE_STEPS:
         f = forcings(age_hi, r)
         formula = {"I": solar, "CPland": lambda a: cpland(a, r), "B": lambda a: b_value(a, r)}
         when = {"continuous": lambda age: age, "younger": lambda age: age_hi - 1}
-        timed = [(k, when[step]) for k, step in (("I", r.sun_step), ("CPland", r.cpland_step), ("B", r.b_step))
-                 if step != "older"]
+        timed = [(k, when[step]) for k, step in steps(r).items() if step != "older"]
 
         def fn(age):
             return {**f, **{k: formula[k](at(age)) for k, at in timed}} if timed else f
@@ -683,8 +695,7 @@ def run(r: Reading = FAITHFUL, rtol: float = 1e-8, atol: float = 1e-11, method: 
             break
         x = sol.y[:, -1]
     else:
-        f0 = _segment_forcings(1, r, spinup=False)(0.0) if r.forcing_steps == "linear" else forcings(0.0, r)
-        record(0.0, x, f0)
+        record(0.0, x, record_forcings(0.0, r))
     keys = rows[0].keys()
     out = {k: np.array([row[k] for row in rows]) for k in keys}
     out["depleted"] = depleted
@@ -699,20 +710,34 @@ def drift(out: dict, r: Reading = FAITHFUL, age: int = SPINUP_END) -> dict[str, 
     i = int(np.where(out["age"] == age)[0][0])
     x = np.array([out[k][i] for k in RESERVOIRS])
     iso = np.array([x[RESERVOIRS.index(k)] * out[f"d{k}"][i] for k in ISOTOPES])
-    f = _segment_forcings(age, r, spinup=age > SPINUP_END)(float(age))
+    f = record_forcings(float(age), r)
     d, _, _ = derivatives(np.concatenate([x, iso]), f, r, float(age), float(out["T"][i]))
     return {k: float(d[j] / x[j]) for j, k in enumerate(RESERVOIRS) if x[j] > 0}
 
 
-def archived_fluxes(out: dict, r: Reading = FAITHFUL) -> dict:
+def record_forcings(age: float, r: Reading = FAITHFUL) -> dict[str, float]:
+    """The forcings a recorded whole Ma is reported with, by ``run``, ``drift`` and ``archived_fluxes`` alike: those
+    of the Myr it starts, so under R5(c) B(age - 1); and at 0 Ma, which starts no Myr, those of its own age (CP-R128)."""
+    if age > 0:
+        return _segment_forcings(int(age), r, spinup=age > SPINUP_END)(float(age))
+    return _segment_forcings(1, r, spinup=False)(0.0) if r.forcing_steps == "linear" else forcings(0.0, r)
+
+
+def archived_fluxes(out: dict, r: Reading) -> dict:
     """A run read out as the archived output reports it (CP-R96, R113): at each whole Ma the fluxes from the recorded
     state with plant evolution E one Myr older, and the vegetation column V with E of its own age. A readout only:
-    the rates that advanced the reservoirs are unchanged."""
+    the rates that advanced the reservoirs are unchanged.
+
+    ``r`` must be the reading the run was made with: the fluxes are recomputed from its equations (CP-R126). The E
+    one Myr older is the archive's, the forcing table's E at the row's age + 1, so a run integrated with ``e_lag``
+    is refused rather than shifted twice (CP-R127)."""
+    if r.e_lag:
+        raise ValueError("archived_fluxes reads E at the row's age + 1, as the archive reports it; e_lag shifts E already")
     keep = ("V", "vnpp", "T", "age")
     rows = []
     for i, age in enumerate(out["age"]):
         x = np.array([out[k][i] for k in RESERVOIRS])
-        f = (_segment_forcings(int(age), r, spinup=age > SPINUP_END)(float(age)) if age > 0 else forcings(0.0, r))
+        f = record_forcings(float(age), r)
         if "E" not in dict(r.forcing_override):
             f = {**f, "E": forcings(float(age) + 1.0, r)["E"]}
         rows.append(fluxes(x, f, r, float(age), float(out["T"][i])))

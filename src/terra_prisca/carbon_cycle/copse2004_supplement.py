@@ -772,8 +772,9 @@ def r90_low_o2(figs: dict) -> list[dict]:
     return out
 
 
-# The defaults since CP-R105, by value: R3(e) on the defaults since CP-R90
+# The defaults since CP-R105, by value: R3(e) on the defaults since CP-R90; and since CP-R120, R5(c) on those
 SINCE_R105 = SINCE_R90 | {"t_amend": "code"}
+SINCE_R120 = SINCE_R105 | m.R5C
 
 
 def r105_climate(figs: dict) -> list[dict]:
@@ -858,10 +859,10 @@ def r105_climate(figs: dict) -> list[dict]:
 
 
 def r111_timing(figs: dict) -> list[dict]:
-    """CP-R111 to R118: the candidate timing R5(c) (the Sun and CP_land continuous, B at the younger end of each Myr)
-    replayed with Claude's own implementation, beside R5(a), on the defaults since CP-R105 by value. A review check:
-    R5(a) stays the default. The archived-style readout (``copse2004.archived_fluxes``) changes only what is reported,
-    not the rates."""
+    """CP-R111 to R118: the timing R5(c) (the Sun and CP_land continuous, B at the younger end of each Myr), then a
+    candidate, replayed with Claude's own implementation, beside R5(a), on the defaults since CP-R105 by value. A
+    review check: R5(a) was the default then, and R5(c) became it at CP-R120. The archived-style readout
+    (``copse2004.archived_fluxes``) changes only what is reported, not the rates."""
     cols, dec = arc.read()
     age = cols["time_My_"]
     prec = fid.drawing_precision(figs)
@@ -960,6 +961,139 @@ def r111_timing(figs: dict) -> list[dict]:
     return out
 
 
+def r121_transfer(figs: dict) -> list[dict]:
+    """CP-R119 to R123, R130 and R132: R5(c), the timing adopted at CP-R120, beside R5(a), each on the defaults since
+    CP-R105 otherwise, by value. Codex declared the transfer check before scoring (CP-R119): every frozen Tier 1
+    figure target of a numbered run other than run 1, on its frozen support and bound, with the four scored before
+    (CP-R112) reported apart. Burial is scored as integrated and under the archived-style readout, under both
+    timings. Then run 1's counts under both, the printed checks, the isotopes over the spin-up and the forward run,
+    and the Friend runs' paired response. A review check."""
+    cols, dec = arc.read()
+    age = cols["time_My_"]
+    prec = fid.drawing_precision(figs)
+    clocks = (("R5(a)", SINCE_R105), ("R5(c)", SINCE_R120))
+    tested = {("fig5", "run 7"), ("fig5", "run 9"), ("fig3b", "run 4"), ("fig3b", "run 5")}
+    burial = {"Corg", "Corg_marine", "Corg_land"}
+    memo: dict = {}
+    out = []
+
+    def outputs(key, lab, kw):
+        if (key, lab) not in memo:
+            r = replace(m.RUNS[key], **kw)
+            o = run(r)
+            memo[(key, lab)] = (r, o, m.archived_fluxes(o, r))
+        return memo[(key, lab)]
+
+    def window(old, young):
+        return (age <= old) & (age >= young)
+
+    def ok(sc):
+        return sc["status"].startswith("within")
+
+    # CP-R121: the numbered runs' curves
+    passes = {(lab, readout): set() for lab, _ in clocks for readout in ("ordinary", "archived-style")}
+    fit: dict = {}
+    for panel, curve, key, q in fid.FIGURE_TARGETS:
+        if key == "1":
+            continue
+        note = "scored before (CP-R112)" if (panel, curve) in tested else "CP-R119's 25"
+        for lab, kw in clocks:
+            r, o, a = outputs(key, lab, kw)
+            for readout, oo in (("ordinary", o), ("archived-style", a)):
+                if readout == "archived-style" and q not in burial:
+                    ok_ = (panel, curve) in passes[(lab, "ordinary")]
+                else:
+                    sc = fid.figure_score(oo, r, panel, curve, q, figs[(panel, curve)],
+                                          arc.precision(figs, prec, panel, q))
+                    ok_ = ok(sc)
+                    fit[(panel, curve, lab, readout)] = sc["rms"]
+                    out.append(row("CP-R121", f"{panel} {curve}: RMS residual, frozen Tier 1 rule",
+                                   f"run {key}, defaults since CP-R105, {lab}"
+                                   + (", archived-style readout" if readout == "archived-style" else ""),
+                                   sc["rms"], q, f"{note}; bound {2 * sc['precision']:.5f}; {sc['status']}"))
+                if ok_:
+                    passes[(lab, readout)].add((panel, curve))
+    targets = [(p, c) for p, c, k, _ in fid.FIGURE_TARGETS if k != "1" and (p, c) not in tested]
+    smaller = sum(fit[(p, c, "R5(c)", "ordinary")] < fit[(p, c, "R5(a)", "ordinary")] for p, c in targets)
+    out.append(row("CP-R121", "CP-R119's curves with a smaller RMS under R5(c) than R5(a), integrated output",
+                   "numbered runs other than 1, defaults since CP-R105", smaller, f"of {len(targets)}"))
+    for readout in ("ordinary", "archived-style"):
+        n = {lab: len(passes[(lab, readout)] & set(targets)) for lab, _ in clocks}
+        gained = sorted((passes[("R5(c)", readout)] - passes[("R5(a)", readout)]) & set(targets))
+        lost = sorted((passes[("R5(a)", readout)] - passes[("R5(c)", readout)]) & set(targets))
+        out.append(row("CP-R121", f"CP-R119's curves within drawing precision, {readout} readout for burial",
+                       "numbered runs other than 1, defaults since CP-R105, R5(a) to R5(c)",
+                       f"{n['R5(a)']} to {n['R5(c)']}", f"of {len(targets)}",
+                       "gained: " + ", ".join(f"{p} {c}" for p, c in gained)
+                       + "; lost: " + (", ".join(f"{p} {c}" for p, c in lost) or "none")))
+    misses = [f"{p} {c}" for p, c in targets if (p, c) not in passes[("R5(c)", "archived-style")]]
+    out.append(row("CP-R121", "CP-R119's curves beyond drawing precision under R5(c), archived-style readout for burial",
+                   "numbered runs other than 1, defaults since CP-R105", len(misses), f"of {len(targets)}",
+                   "; ".join(misses)))
+    # CP-R132: run 1's counts under both timings and both readouts
+    for lab, kw in clocks:
+        r, o, a = outputs("1", lab, kw)
+        for readout, oo in (("ordinary", o), ("archived-style", a)):
+            primary = sum(ok(fid.figure_score(oo, r, panel, curve, q, figs[(panel, curve)],
+                                              arc.precision(figs, prec, panel, q), masked))
+                          for panel, curve, q, masked in PRIMARY)
+            full = [fid.figure_score(oo, r, panel, curve, q, figs[(panel, curve)], arc.precision(figs, prec, panel, q))
+                    for panel, curve, target, q in fid.FIGURE_TARGETS if target == "1"]
+            case = f"run 1, defaults since CP-R105, {lab}, {readout} readout"
+            out += [row("CP-R132", "primary curves within drawing precision, frozen Tier 1 rule", case, primary, "",
+                        f"of {len(PRIMARY)}"),
+                    row("CP-R132", "run-1 curves with RMS within twice their precision, full support", case,
+                        sum(sc["rms"] <= 2 * sc["precision"] for sc in full), "", f"of {len(full)}")]
+    # CP-R122: the printed checks, "above the baseline" against run 1 under the same timing
+    status = {}
+    for lab, kw in clocks:
+        base = outputs("1", lab, kw)[1]
+        for p in fid.PRINTED:
+            status[(lab, p.id)] = fid.printed_score(outputs(p.run, lab, kw)[1], p, base)
+        out.append(row("CP-R122", "printed checks that agree", f"numbered runs, defaults since CP-R105, {lab}",
+                       sum(status[(lab, p.id)]["status"] == "agrees" for p in fid.PRINTED), f"of {len(fid.PRINTED)}"))
+    for p in fid.PRINTED:
+        a, c = status[("R5(a)", p.id)], status[("R5(c)", p.id)]
+        if a["status"] != c["status"]:
+            out.append(row("CP-R122", f"check {p.id}: {p.quote}", f"run {p.run}, R5(a) to R5(c)",
+                           f"{a['model']} to {c['model']}", p.quantity,
+                           f"{a['status']} to {c['status']}; printed interval [{p.lo:g}, {p.hi:g})"))
+    figure = f4.figure_support()
+    f4s = {}
+    for lab, kw in clocks:
+        for key in ("1", "7", "9"):
+            for r_ in f4.printed_rows(f"run {key} {lab}", outputs(key, lab, kw)[1], figure):
+                f4s[(lab, r_["check"])] = (r_.get("model_same_ages_status"), r_.get("model_window_status"))
+    out.append(row("CP-R122", "Fig. 4's printed checks whose classification changes, figure ages or whole window",
+                   "runs 1, 7 and 9, R5(a) to R5(c)", sum(f4s[("R5(a)", c)] != f4s[("R5(c)", c)] for c in f4.CHECKS),
+                   f"of {len(f4.CHECKS)}"))
+    # CP-R123: the isotopes, over the forward run and over the spin-up the two timings share
+    o_a, o_c = outputs("1", "R5(a)", SINCE_R105)[1], outputs("1", "R5(c)", SINCE_R120)[1]
+    spin, fwd, late = window(599, m.SPINUP_END + 1), window(*arc.FORWARD), window(149, 0)
+    for c in ("d13C", "d34S"):
+        for lab, o in (("R5(a)", o_a), ("R5(c)", o_c)):
+            e = arc.in_archive_units(o, c) - cols[c]
+            out.append(row("CP-R123", f"{c}, run minus archive, RMS, 550-0 Ma", f"run 1, defaults since CP-R105, {lab}",
+                           rms(e[fwd]), "permil", f"149-0 Ma: {rms(e[late]):.5f}"))
+        e = (arc.in_archive_units(o_c, c) - cols[c])[spin]
+        same = float(np.abs(arc.in_archive_units(o_a, c) - arc.in_archive_units(o_c, c))[spin].max())
+        out.append(row("CP-R123", f"{c}: spin-up ages beyond half the last printed digit, 599-551 Ma",
+                       "run 1, defaults since CP-R105, either timing", int((np.abs(e) > 0.5 * 10.0 ** -dec[c] + 1e-12).sum()),
+                       f"of {int(spin.sum())}", f"largest {np.abs(e).max():.5f} permil; the timings differ there by "
+                       f"at most {same:.3g}"))
+    # CP-R130: the Friend runs' paired response, on every whole Ma both Fig. 3B curves cover
+    g, (fa, fb) = grid(figs, ("fig3b", "run 4"), ("fig3b", "run 5"))
+    for lab, kw in clocks:
+        e4 = fid.model_at(outputs("4", lab, kw)[1], "O2", g) - fa
+        e5 = fid.model_at(outputs("5", lab, kw)[1], "O2", g) - fb
+        case = f"runs 4 and 5, defaults since CP-R105, {lab}"
+        out += [row("CP-R130", "fig3b run 4 minus run 5: RMS residual, every whole Ma both curves cover", case,
+                    rms(e4 - e5), "O2", f"{len(g)} ages; no difference between the runs would give {rms(fa - fb):.5f}"),
+                row("CP-R130", "fig3b runs 4 and 5: RMS of their mean residual, the level they share", case,
+                    rms((e4 + e5) / 2), "O2", f"correlation of the two residuals {np.corrcoef(e4, e5)[0, 1]:.3f}")]
+    return out
+
+
 def rows_all() -> list[dict]:
     figs = vec.read_figures()
     prec = fid.drawing_precision(figs)
@@ -967,7 +1101,7 @@ def rows_all() -> list[dict]:
     return (r29(figs, prec, scores) + r30(figs) + r31_r32_r36(figs) + r33(figs, prec, scores) + r38(figs, scores)
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
             + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
-            + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs))
+            + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs) + r121_transfer(figs))
 
 
 def write(path: Path = OUT) -> Path:
