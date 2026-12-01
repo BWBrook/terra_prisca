@@ -44,7 +44,7 @@ PANELS = (
 
 def runs() -> dict[str, dict]:
     held = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations",
-                   forcing_source="fig2", ocdeg_taper=False, t_amend="atm")  # Tier 1's
+                   forcing_source="fig2", ocdeg_taper=False, t_amend="atm", **m.R5A)  # Tier 1's
     return {"run 1, R1(a) printed product": m.run(replace(held, anox="printed")),
             "run 1, R1(b) quotient (default)": m.run(replace(held, anox="quotient"))}
 

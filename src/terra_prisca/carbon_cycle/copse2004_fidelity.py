@@ -194,7 +194,7 @@ PRINTED = (
 # reading, so a case named here means what it meant when scored, whatever the reconstruction default
 # (R1(b), the quotient, since CP-R24). "run 1" is the product; "run 1 R1(b)" the quotient.
 FROZEN = replace(m.FAITHFUL, anox="printed", spinup_sun="held", isotopes="steady", nfix_units="concentrations",
-                 forcing_source="fig2", ocdeg_taper=False, t_amend="atm")
+                 forcing_source="fig2", ocdeg_taper=False, t_amend="atm", **m.R5A)
 
 
 def cases() -> dict[str, tuple[str, m.Reading]]:
@@ -212,7 +212,7 @@ def cases() -> dict[str, tuple[str, m.Reading]]:
     for name, r in m.controls(F).items():
         out[f"null {name}"] = ("1", r)
     runs = {key: replace(r, anox=F.anox, spinup_sun=F.spinup_sun, isotopes=F.isotopes, nfix_units=F.nfix_units,
-                         forcing_source=F.forcing_source, ocdeg_taper=F.ocdeg_taper, t_amend=F.t_amend)
+                         forcing_source=F.forcing_source, ocdeg_taper=F.ocdeg_taper, t_amend=F.t_amend, **m.R5A)
             for key, r in m.RUNS.items()}
     runs["11"] = replace(runs["11"], j_o2_marine=0.0, j_o2_land=m.J_O2)  # R15(a), the default at the freeze
     for key, r in runs.items():

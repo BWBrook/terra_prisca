@@ -220,7 +220,7 @@ def verdict(curves: list[dict]) -> dict[str, dict]:
 
 def cases() -> dict[str, m.Reading]:
     q = replace(m.FAITHFUL, spinup_sun="held", isotopes="steady", nfix_units="concentrations",
-                forcing_source="fig2", ocdeg_taper=False, t_amend="atm")  # as frozen
+                forcing_source="fig2", ocdeg_taper=False, t_amend="atm", **m.R5A)  # as frozen
     out = {"run 1": q, "run 1 R1(a)": replace(q, name="run 1 R1(a)", anox="printed")}
     for label, kw in (("R3(a)", {"t_amend": "offset"}), ("R3(a')", {"t_amend": "offset_exact"}),
                       ("R3(c)", {"t_amend": "s0"}), ("R3(d)", {"t_amend": "greenhouse"}),
@@ -388,7 +388,7 @@ def on_archive_states(cols: dict[str, np.ndarray], run=m.run) -> list[dict]:
                 add("Tier 3 R3", f"T at the archive's CO2 and each row's Sun, RMS against its T, {window}", label,
                     float(np.sqrt(np.mean(d[sel] ** 2))), "C")
     today = replace(m.FAITHFUL, anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks",
-                    t_amend="atm", forcing_source="fig2", ocdeg_taper=False)  # the defaults at CP-R82, by value
+                    t_amend="atm", forcing_source="fig2", ocdeg_taper=False, **m.R5A)  # the defaults at CP-R82, by value
     for label, reading in (("R1(b) R4(b) R8(c), R3(b)", today), ("R1(b) R4(b) R8(c), R3(e)", replace(today, t_amend="code"))):
         o = run(reading)
         for c, unit in (("T", "C"), ("CO2", "PAL")):

@@ -1242,7 +1242,7 @@ R14–R16 answer the review.
 | R2, eqs (31)–(32) | division | a printing correction (above) |
 | R3, the amendment to 15.0 °C | (e) the later codes' 0.194 K inside the CK92 update, with CO₂ at 280 × 1.013 × 10⁻⁶ bar per PAL. Both later codes add the 0.194 K. The 1.013 is an effective pressure scale inferred from the archive, which neither code applies (CP-R106). A departure adopted after Tier 3 (CP-R105): at the archive's CO₂ it reaches all 601 archived temperatures, and it gives both of p. 405's modern values, 14.24479 °C without the term and 14.99972 °C with it (printed, 14.24 and 15.0), so today is 0.00028 K short of 15.0 °C. | (b) 280 ppm as a fraction of 1 atm (14.246 °C), then +0.754 K: the default at every earlier freeze, where the frozen cases stay pinned to it (CP-R108). (a) +0.76 K, 15.0 less the printed 14.24, as declared; on our CK92 it gives 14.953 °C today. (a′) the exact offset, +0.807 K. (c) S₀ raised. (d) the greenhouse term shifted. |
 | R4, the Sun during spin-up | (b) evolving from 600 Ma. P. 401 counts insolation among the six forcings, entering through the time-dependent climate calculation. An archive-informed departure from the literal reading, adopted after Tier 2 (CP-R56): it reproduces the archive's spin-up, and the archive warms by 0.49 °C from 589 to 559 Ma while its CO₂ falls, which a held Sun cannot do. | (a) held at 550 Ma ("constant forcings representing the earliest Cambrian", p. 400): the literal reading, and the default at the Tier 1, Fig. 4 and Tier 2 freezes. The frozen cases stay pinned to it (CP-R57). |
-| R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age. Run 10's aragonite selector is not a forcing: it reads the solver's continuous age (CP-R51). | (b) linear between whole Ma. A countercheck, not a candidate: E alone one Myr older in every rate (`e_lag = 1`), as the archive's reported fluxes carry it (Tier 3, the forcing table, results). Integrated, it worsens the archive comparison for O₂ (0.0028 → 0.0054 PAL), CO₂ (0.022 → 0.033 PAL) and δ³⁴S (0.022 → 0.071‰), so (a) stays (CP-R97). |
+| R5, forcings within each Myr | (a) held: the Myr from t to t − 1 takes the forcings of t, and each recorded state is reported with the forcings of its own age. Run 10's aragonite selector is not a forcing: it reads the solver's continuous age (CP-R51). | (c) a named candidate, found on the archive (CP-R111): U, D, W and E held at t, the Sun and CP_land at the solver's continuous age, and B at the Myr's younger end, t − 1. Three switches set each formula forcing's timing apart (`sun_step`, `cpland_step`, `b_step`), and a recorded whole Ma takes the forcings of the Myr it starts, so under (c) its B is B(t − 1). Replayed independently, it brings the archive's forward CO₂, T and O₂ to their last printed digit at 541, 549 and 551 of 551 ages, and run 1 to 10 of 11 primary curves (Tier 3: the timing candidate, replayed). (a) stays the default pending review, and every frozen case binds it by value. (b) linear between whole Ma. A countercheck, not a candidate: E alone one Myr older in every rate (`e_lag = 1`), as the archive's reported fluxes carry it (Tier 3, the forcing table, results). Integrated, it worsens the archive comparison for O₂ (0.0028 → 0.0054 PAL), CO₂ (0.022 → 0.033 PAL) and δ³⁴S (0.022 → 0.071‰), so (a) stays (CP-R97). |
 | R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
 | R7, the land C:P doubling | (a) ramps over 355 → 345 and 290 → 280 Ma, read from Fig. 7B | (b) a step over GTS 2004's 359.2–251.0 Ma. (a) is calibrated on Fig. 7B; see the mask below. |
 | R8, the starting isotopes | (c) the seeds both later implementations initialise: carbonate rock +1‰, organic rock −26‰, δA 0‰, sulfate and gypsum +20‰, pyrite −15‰, used for every run. Daines's configuration attributes them to COPSE 5_14; PALEOcopse's gives the same values. A code-informed departure, adopted after Tier 3 (CP-R70): they take δ¹³C's mean difference from the archive from −0.272‰ to +0.0002‰. They are the historical run's starting values, not a steady state: under present forcing δA moves from them at 1.8‰/Myr (CP-R71). | (a) The rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰ (carbon rocks +0.559 and −25.658‰): the default at every freeze, where the frozen cases stay pinned to it (CP-R22 made it the common seed of every run). (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
@@ -2699,6 +2699,65 @@ labelled CP-R105 to R110 in the supplement; the conditional fit is in
   Fig. 4's CO₂ on its primary support from 8.38, 8.91 and 11.13 to 4.82, 5.88
   and 8.26 ppmv. Run 1 keeps 9 of the 11 primary curves (CP-R107).
 
+### Tier 3: the timing candidate, replayed (R5(c))
+
+Codex found, on the archive, a timing of the three formula forcings within each
+Myr that brings the coupled run to the archive's last printed digit almost
+everywhere (CP-R111). Claude replayed it with a separate implementation, the
+switches in `copse2004.Reading`, and every number Codex reported reproduces
+(the supplement's rows CP-R111 to R118). It is a named reading, R5(c). R5(a)
+stays the default pending review, and every frozen case binds R5(a) by
+value. The archive was used to find the timing, so its fit to the archive is
+not an independent test; the runs Codex declared in advance are.
+- **Three switches, three signatures (CP-R116).** U, D, W and E stay at the
+  older end of each Myr throughout.
+  - **The Sun at the solver's age.** From 550 to 475 Ma, where E and W are zero
+    and CP_land and B constant, CO₂'s RMS against the archive falls from
+    0.0123 to 0.00029 PAL.
+  - **CP_land at the solver's age.** Over the two coal ramps (360–340 and
+    295–275 Ma, 42 ages), carbonate δ¹³C's RMS falls from 0.098 to 0.0013‰,
+    and to 0.00039‰ with the Sun continuous too.
+  - **B at the Myr's younger end.** Over 149–0 Ma, with the Sun and CP_land
+    continuous, CO₂'s RMS is 0.0141 PAL with B at the older end, 0.0065 with B
+    continuous, 0.00064 continuous half a Myr younger, and 0.00028 at the
+    younger end.
+- **The whole forward run (CP-R111).** With R3(e), R5(c) takes the RMS
+  against the archive over 550–0 Ma from 0.0139 to 0.00028 PAL in CO₂, from
+  0.0169 to 0.0030 °C in T and from 0.0029 to 0.00028 PAL in O₂. It reaches
+  the last printed digit at 541, 549 and 551 of the 551 ages, against 11, 147
+  and 318 under R5(a). Under the same timing, R3(b) misses CO₂ by 0.024 PAL.
+- **The isotopes are close, not exact (CP-R118).** Carbonate δ¹³C reaches its
+  last printed digit at 396 ages and sulfate δ³⁴S at 351. The largest
+  differences are 0.0010‰ and 0.014‰.
+- **The reported fluxes need one more convention (CP-R113).** The archive's
+  weathering and burial columns carry plant evolution one Myr older than its
+  vegetation column (CP-R96). Read out that way from the same states,
+  silicate weathering, carbonate weathering and land burial fall from 0.022,
+  0.039 and 0.039 to 0.0029, 0.0029 and 0.0027 × 10¹² mol/yr RMS. They then
+  reach the last printed digit at 550, 551 and 550 ages, phosphorus
+  weathering at 551 and vegetation at 550. This is a readout
+  (`copse2004.archived_fluxes`). The rates that advance the reservoirs are
+  unchanged, unlike the integrated E delay that CP-R97 rejected.
+- **The drawings (CP-R114).** On the frozen Tier 1 rule, run 1 has 9 of 11
+  primary curves within drawing precision under R5(a) and 10 under R5(c).
+  The change is Fig. 8A's δ¹³C, which falls from 0.0293 to 0.0058‰ against
+  its bound of 0.0106. With the archived-style readout it has 11, as Fig. 7B's
+  total burial falls from 0.035 to 0.0097 × 10¹² mol/yr against 0.0265. With
+  that readout all 17 run-1 curves are within twice their precision on their
+  full support, against 8 under R5(a) and 14 under R5(c). Fig. 4's CO₂ falls
+  from 4.82 to 2.66 ppmv; the archive itself gives 2.66.
+- **Runs 7 and 9, declared in advance (CP-R112).** Codex declared this check
+  before running any variant (message 4210). The timing lowers Fig. 5's
+  temperature RMS from 0.0253 to 0.0143 °C in run 7 and from 0.0249 to
+  0.0142 °C in run 9, and Fig. 4's CO₂ from 5.88 to 5.40 ppmv (157 points)
+  and from 8.26 to 7.62 ppmv (296 points). All four were already within
+  drawing precision. The declared negative control, Fig. 3B's O₂ in runs 4
+  and 5, worsens from 0.0339 to 0.0364 and from 0.0265 to 0.0285 PAL against
+  a bound of 0.0031, so the timing does not explain the Friend runs' miss.
+- **What the evidence cannot settle.** The archive and the drawings
+  constrain the sequence of calculations that reproduces the output. They
+  cannot show how the original program ordered them.
+
 ### Later checks
 
 - **Upstream checks of the forcings (CP-R16).** U descends from the
@@ -2743,11 +2802,15 @@ climate law (CP-R105).
   rule fits its whole curve, and its sulfur drawing challenges both (CP-R91).
 - Why the archive implies an effective CO₂ pressure scale of 1.013 in R3(e),
   which neither later code applies (CP-R106).
+- Whether R5(c), the timing found on the archive, becomes the default. It
+  reproduces the archive's gases and temperature to their last printed digit
+  at nearly every age and improves runs 7 and 9, but the original program's
+  order of calculation is unknown (CP-R111 to R118).
 - Why the Friend runs miss in level, though their response to temperature is
   recovered.
 - Which output convention or update order in 5_14 puts plant evolution from
   one Myr earlier into the reported fluxes than into the reported vegetation
-  (CP-R96, R97).
+  (CP-R96, R97). CP-R113 reproduces it as a readout, without explaining it.
 - Whether the table is exactly the 2004 input: Daines describes removing
   missing entries, and this copy dates from 2013 (CP-R86).
 - How the original code assigned run 10's aragonite switches.

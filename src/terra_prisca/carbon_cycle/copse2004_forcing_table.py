@@ -55,7 +55,7 @@ OUT = arc.OUT_DIR / "forcing_table.csv"
 FORCINGS = m.TABLE_FORCINGS
 # The defaults at the freeze (0f78294), by value: Fig. 2's forcings (R11(a)) and eq. (11) as printed
 FREEZE = replace(m.FAITHFUL, anox="quotient", spinup_sun="evolving", isotopes="code", nfix_units="stocks",
-                 t_amend="atm", forcing_source="fig2", ocdeg_taper=False)
+                 t_amend="atm", forcing_source="fig2", ocdeg_taper=False, **m.R5A)
 WINDOW = (550.0, 0.0)
 PLATEAU = (300.0, 116.0)  # the whole Ma inside Fig. 2's flat W, 300.5-116.0 Ma
 TIMING = (466.0, 350.0)

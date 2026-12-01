@@ -144,6 +144,42 @@ def test_forcings_keep_observations_and_anchor_separate():
         assert abs(m.forcing_value(k, 0.0544) - min(pts[k][-1, 1], 1.0 if k in "EW" else 9.0)) < 1e-9
 
 
+def test_r5_switches_time_the_formula_forcings_within_each_myr():
+    # CP-R111, R116: under R5(c) the Sun and CP_land follow the solver's age and B takes the Myr's younger end, while
+    # U, D, W and E stay at the older end; a recorded whole Ma takes the forcings of the Myr it starts
+    c = replace(m.FAITHFUL, **m.R5C)
+    seg = m._segment_forcings(350, c, False)
+    held = m.forcings(350.0)
+    assert seg(349.5)["I"] == m.solar(349.5) and seg(349.5)["CPland"] == m.cpland(349.5) != held["CPland"]
+    assert all(seg(349.5)[k] == held[k] for k in m.TABLE_FORCINGS)
+    young = m._segment_forcings(100, c, False)
+    assert young(100.0)["B"] == young(99.2)["B"] == m.b_forcing(99.0) != m.b_forcing(100.0)
+    assert m._segment_forcings(100, replace(m.FAITHFUL, b_step="continuous", b_lag=-0.5), False)(99.5)["B"] == \
+        m.b_forcing(99.0)  # CP-R116's countercheck
+    a = m._segment_forcings(350, m.FAITHFUL, False)
+    assert a(349.5)["I"] == m.solar(350.0) and a(349.5)["B"] == m.b_forcing(350.0)  # R5(a): all at the older end
+    with pytest.raises(ValueError, match="R5"):
+        replace(c, forcing_steps="linear")
+    over = replace(c, forcing_override=(("I", ck1992.S0), ("CPland", 1.0)))  # overrides still win (CP-R6)
+    assert m._segment_forcings(350, over, False)(349.5)["I"] == ck1992.S0
+    assert m._segment_forcings(350, over, False)(349.5)["CPland"] == 1.0
+
+
+def test_the_archived_readout_moves_only_the_reported_fluxes():
+    # CP-R113: the archived-style readout takes E one Myr older in the reported fluxes and leaves the states, V and T
+    out = {k: np.ones(3) for k in m.RESERVOIRS} | {"age": np.array([402.0, 401.0, 400.0]), "T": np.full(3, 288.0)}
+    e = [m.forcings(a)["E"] for a in (403.0, 402.0, 401.0, 400.0)]
+    assert e[0] != e[1]  # E changes over 403-400 Ma
+    rows = [m.fluxes(np.ones(10), m.forcings(a), m.FAITHFUL, a, 288.0) for a in out["age"]]
+    out |= {k: np.array([F[k] for F in rows]) for k in ("silw", "V")}
+    read = m.archived_fluxes(out)
+    assert np.array_equal(read["V"], out["V"]) and np.array_equal(read["O"], out["O"])
+    for i, a in enumerate(out["age"]):
+        older = m.fluxes(np.ones(10), {**m.forcings(a), "E": m.forcings(a + 1)["E"]}, m.FAITHFUL, a, 288.0)
+        assert read["silw"][i] == older["silw"]
+    assert read["silw"][0] != out["silw"][0]
+
+
 def test_overrides_reach_the_integrator():
     # CP-R6: a held insolation must survive the evolving spin-up sun and linear interpolation
     for kw, age_hi, age, spinup in (({"spinup_sun": "evolving"}, 551, 550.5, True),
@@ -171,7 +207,7 @@ def test_marine_cp_law_endmembers():
     assert m.steady_state_residuals(printed)["P"] == pytest.approx(4.58, abs=0.01)
 
 
-PAPER = {"forcing_source": "fig2", "ocdeg_taper": False, "t_amend": "atm"}  # R11(a), eq. (11), R3(b): the defaults before CP-R86
+PAPER = {"forcing_source": "fig2", "ocdeg_taper": False, "t_amend": "atm"} | m.R5A  # the defaults before CP-R86
 PRODUCT = replace(m.FAITHFUL, anox="printed", spinup_sun="held", **PAPER)  # R1(a) and R4(a), defaults at the freeze
 HELD = replace(m.FAITHFUL, spinup_sun="held", **PAPER)  # the quotient, the spin-up Sun held: the default before CP-R56
 
@@ -227,6 +263,23 @@ def test_the_public_default_takes_r3e_and_the_frozen_cases_keep_r3b():
             assert r.t_amend == next((v for k, v in named.items() if k in name), "atm"), name
     assert {sup.Q.t_amend, sup.P.t_amend, sup.reading("9").t_amend, ft.FREEZE.t_amend} == {"atm"}
     assert sup.R82["t_amend"] == "atm"
+
+
+def test_the_frozen_cases_bind_r5a_by_value():
+    # R5(c) is a named reading (CP-R111); every frozen family and the supplement's historical readings already bind
+    # R5(a), so a later R5 default leaves them as scored
+    from terra_prisca.carbon_cycle import copse2004_archive as arc
+    from terra_prisca.carbon_cycle import copse2004_fig4 as f4
+    from terra_prisca.carbon_cycle import copse2004_forcing_table as ft
+    from terra_prisca.carbon_cycle import copse2004_supplement as sup
+    switches = ("sun_step", "cpland_step", "b_step")
+    assert all(getattr(m.FAITHFUL, k) == "older" for k in switches) and m.FAITHFUL.forcing_steps == "held"
+    for family in (fid.cases(), f4.cases(), {k: ("1", r) for k, r in arc.cases().items()}):
+        for name, (_, r) in family.items():
+            assert r.forcing_steps == ("linear" if "R5(b)" in name else "held"), name
+            assert {getattr(r, k) for k in switches} == {"older"}, name
+    for r in (sup.Q, sup.reading("1"), ft.FREEZE, replace(m.FAITHFUL, **sup.SINCE_R105)):
+        assert {getattr(r, k) for k in switches} == {"older"} and r.forcing_steps == "held"
 
 
 def test_the_table_is_read_verbatim():
