@@ -178,7 +178,8 @@ def synthetic(tmp_path_factory):
     tab, curves = truth()
     write_reader(root, "claude", 1, curves)
     write_reader(root, "codex", 2, curves)
-    return root, tab, {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, tab, fig2=None)}
+    return root, tab, {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, tab, fig2=None,
+                                                                                    with_bridged=False)}
 
 
 def test_the_scoring_finds_a_construction_the_traces_were_drawn_from(synthetic):
@@ -210,7 +211,8 @@ def test_the_controls_and_exclusions_are_applied(synthetic):
 def test_a_departing_forcing_is_graded_departs(synthetic):
     root, tab, _ = synthetic
     shifted = dict(tab, D=np.asarray(tab["D"]) + 0.05)
-    rows = {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, shifted, fig2=None)}
+    rows = {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, shifted, fig2=None,
+                                                                       with_bridged=False)}
     for per in ("Engebretson period", "Gaffin period"):
         assert rows[("Q1", "verdict", per)]["value"] == "departs"
 
@@ -218,11 +220,12 @@ def test_a_departing_forcing_is_graded_departs(synthetic):
 def test_the_seals_are_checked(synthetic):
     root, tab, _ = synthetic
     with pytest.raises(ValueError):
-        up.score(root, tab, fig2=None, seals={"claude": {"points.csv": "0" * 64}})
+        up.score(root, tab, fig2=None, seals={"claude": {"points.csv": "0" * 64}}, with_bridged=False)
 
 
-def rows_of(root, tab, fig2=None):
-    return {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, tab, fig2=fig2)}
+def rows_of(root, tab, fig2=None, with_bridged=False):
+    return {(r["item"], r["quantity"], r["case"]): r for r in up.score(root, tab, fig2=fig2,
+                                                                       with_bridged=with_bridged)}
 
 
 def test_an_unresolved_uplift_verdict_is_attributed(synthetic):
@@ -292,3 +295,24 @@ def test_coverage_may_list_either_bound_first(synthetic, tmp_path):
     out = rows_of(tmp_path, tab)
     for key in (("Q1", "verdict", "Gaffin period"), ("Q4", "verdict", "Burke period")):
         assert out[key]["value"] == rows[key]["value"]
+
+
+def test_the_amendment_bridges_only_narrow_gaps(synthetic, tmp_path):
+    root, tab, _ = synthetic
+    for name in ("claude", "codex"):
+        (tmp_path / name).mkdir()
+        for f in up.SEALED_FILES:
+            (tmp_path / name / f).write_bytes((root / name / f).read_bytes())
+    pts = (tmp_path / "claude" / "points.csv").read_text().splitlines()
+    keep = [pts[0]] + [x for x in pts[1:] if not (x.startswith("gaffin_fig4_rate,")
+                                                  and 399.7 < float(x.split(",")[5]) < 400.3)]
+    (tmp_path / "claude" / "points.csv").write_text("\n".join(keep) + "\n")
+    cov = (tmp_path / "claude" / "coverage.csv").read_text().replace(
+        "gaffin_fig4_rate,-,0,550,read", "gaffin_fig4_rate,-,0,399.7,read\ngaffin_fig4_rate,-,399.7,400.3,undrawn\n"
+        "gaffin_fig4_rate,-,400.3,550,read")
+    (tmp_path / "claude" / "coverage.csv").write_text(cov)
+    out = rows_of(tmp_path, tab, with_bridged=True)
+    case = "Gaffin period: f_G minus Gaffin / 3.0"
+    assert int(out[("Q2", "graded ages", case)]["value"]) == 39
+    assert int(out[("bridged Q2", "graded ages", case)]["value"]) == 40
+    assert up.bridged(((0.0, 10.0), (10.5, 20.0), (25.0, 30.0)), 1.0) == ((0.0, 20.0), (25.0, 30.0))

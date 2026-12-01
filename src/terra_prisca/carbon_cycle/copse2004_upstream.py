@@ -200,6 +200,14 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
 
 * Order. (1) This commit: the rules, PAGES, CURVES, the trace format and the strontium integration. (2) Both
   readers trace and post their seals. (3) The scoring code, before the reveal. (4) The reveal. (5) The scores.
+
+* Amendment, 1 December 2026, after both seals and before the reveal, proposed to Codex for review. It is a
+  sensitivity reported apart; the rules above stay primary. A gap in a line's coverage no wider than BRIDGE_PX
+  (8 px), with read coverage on both sides, is bridged by linear interpolation between the points that bound it,
+  and every score is reported again under that reading, labelled "bridged". The reason: at pixel scale, literal
+  coverage leaves unscorable the nodes that sit in 1-px dropouts at a printed polyline's vertices or under a
+  gridline crossing, where the stroke runs on unbroken either side. No residual had been computed when this was
+  written.
 """
 
 from __future__ import annotations
@@ -411,6 +419,7 @@ PERIODS = {"Engebretson period": (10, 150), "Gaffin period": (160, 550)}  # the 
 Q3_NODES = np.arange(550.0, 9.0, -10.0)  # 570 and 560 lie in the start window; 0 Ma is imposed by the anchors
 STARTS = {"b": 570.0, "a": 550.0}
 WINDOW = 20.0
+BRIDGE_PX = 8.0  # the dated amendment's widest bridged gap
 
 
 def rms(x) -> float:
@@ -526,7 +535,18 @@ def _allow_px(marker: bool, obstructed: np.ndarray, stroke: float) -> np.ndarray
     return np.where(obstructed, base + 1.0, base)
 
 
-def load(reader_dir: Path, meta: list | None = None) -> dict[str, dict[str, Series]]:
+def bridged(reads: tuple, width: float) -> tuple:
+    """Read intervals joined across gaps no wider than ``width`` Ma (the dated amendment)."""
+    out: list[list[float]] = []
+    for lo, hi in sorted(reads):
+        if out and lo - out[-1][1] <= width + 1e-9:
+            out[-1][1] = max(out[-1][1], hi)
+        else:
+            out.append([lo, hi])
+    return tuple((a, b) for a, b in out)
+
+
+def load(reader_dir: Path, meta: list | None = None, bridge: float = 0.0) -> dict[str, dict[str, Series]]:
     """A reader's three sealed files as Series by curve and panel; ``meta`` collects the scales and strokes used."""
     rows, cov = _rows(reader_dir / "points.csv"), _rows(reader_dir / "coverage.csv")
     cal = json.loads((reader_dir / "calibration.json").read_text())
@@ -556,8 +576,10 @@ def load(reader_dir: Path, meta: list | None = None) -> dict[str, dict[str, Seri
         allow = _allow_px(marker, obstructed, stroke)
         if meta is not None:
             meta.append((curve, panel, v_px, a_px, stroke, float(np.median(allow)), len(uniq)))
-        out.setdefault(curve, {})[panel] = Series(uniq, value, allow * v_px, np.full(len(uniq), a_px),
-                                                  tuple(sorted(read.get((curve, panel), ()))), marker)
+        reads = tuple(sorted(read.get((curve, panel), ())))
+        if bridge and not marker:
+            reads = bridged(reads, bridge * a_px)
+        out.setdefault(curve, {})[panel] = Series(uniq, value, allow * v_px, np.full(len(uniq), a_px), reads, marker)
     return out
 
 
@@ -1057,7 +1079,16 @@ def check_seals(trace_dir: Path, seals: dict) -> None:
 
 
 def score(trace_dir: Path = TRACE_DIR, tab: dict | None = None, fig2: Path | None = FIG2_FORCINGS,
-          seals: dict | None = None) -> list[dict]:
+          seals: dict | None = None, with_bridged: bool = True) -> list[dict]:
+    """The rows for OUT: every score under the frozen rules, then again under the dated amendment, "bridged"."""
+    rows = _score(trace_dir, tab, fig2, seals, 0.0)
+    if with_bridged:
+        rows += [r | {"item": f"bridged {r['item']}"} for r in _score(trace_dir, tab, fig2, None, BRIDGE_PX)]
+    return rows
+
+
+def _score(trace_dir: Path = TRACE_DIR, tab: dict | None = None, fig2: Path | None = FIG2_FORCINGS,
+          seals: dict | None = None, bridge: float = 0.0) -> list[dict]:
     """Every question's comparisons, verdicts and reported values, as rows for OUT."""
     if seals:
         check_seals(trace_dir, seals)
@@ -1067,7 +1098,7 @@ def score(trace_dir: Path = TRACE_DIR, tab: dict | None = None, fig2: Path | Non
     readers, spreads, metas = {}, {}, {}
     for k in READERS:
         metas[k] = []
-        readers[k], spreads[k] = inputs(load(trace_dir / k, metas[k]))
+        readers[k], spreads[k] = inputs(load(trace_dir / k, metas[k], bridge))
     fig2_d = fig2_fn(fig2, "D") if fig2 is not None and Path(fig2).exists() else None
     fig2_u = fig2_fn(fig2, "U") if fig2 is not None and Path(fig2).exists() else None
     rows = [row("traces", "McArthur repeat spread", k, s, "ratio") for k, s in spreads.items()]
