@@ -1002,8 +1002,8 @@ def test_the_bridge_keeps_every_literal_value():  # CP-R182
     assert rows[(item, "the 150-Ma join, Gaffin / 3.0", "claude")]["note"] == (
         "sensitivity only: Gaffin interpolated across a bridged gap at 150 Ma; the literal join is unavailable")
     d1b = [r for r in raw if "D1(b)" in r["case"]]
-    assert d1b and all("rests on a 150-Ma join interpolated across a bridged gap: claude's Gaffin; codex's Gaffin"
-                       in r["note"] for r in d1b)
+    assert d1b and all("rests on a 150-Ma join a bridge supplies: claude's Gaffin as recorded; codex's Gaffin as "
+                       "recorded" in r["note"] for r in d1b)
     case = "Engebretson period: control: table D minus Gaffin / 3.0"
     assert rows[(item, "graded ages", case)]["value"] == 15
     assert rows[(f"{item}, shared ages only", "graded ages", case)]["value"] == 13
@@ -1023,6 +1023,20 @@ def test_the_bridge_keeps_every_literal_value():  # CP-R182
     kept = rows[(item, "added ages the literal reading loses only to a pixel movement", case)]
     assert (kept["value"], kept["note"]) == (1, "110")  # added, though no node is promoted: reported apart
     assert rows[(f"{item}, added ages only", "graded ages", case)]["value"] == 1
+    jcov = [(0.0, 149.9, "read"), (149.9, 150.0, "obscured"), (150.0, 550.0, "read")]  # the literal join is read,
+    xy = pixels(pm, kages + 40.0, np.full(kages.size, 6.0))  # but the 1-px move loses it
+    (lit_j, _), (br_j, jinfo) = (up.build(pm, xy[:, 0], xy[:, 1], kages + 40.0, 6.0, 2.0, jcov, False, b)
+                                 for b in (None, gaf))
+    lit = {k: q12_reader(gaf=lit_j, eng=eng) for k in up.READERS}
+    grids = up.q2_grids(lit)
+    runs, fulls = evaluate(up.q2(tab, grids), lit)
+    raw = up.bridged_rows(tab, lit, {k: q12_reader(gaf=br_j, eng=eng) for k in up.READERS},
+                          {k: [jinfo | {"curve": "gaffin_fig4_rate"}] for k in up.READERS}, runs, fulls, grids)
+    d1b = [r for r in raw if "D1(b)" in r["case"]]
+    assert d1b and all("rests on a 150-Ma join a bridge supplies: claude's Gaffin once moved right; codex's Gaffin "
+                       "once moved right" in r["note"] for r in d1b)
+    assert keyed(raw)[(item, "the 150-Ma join, Gaffin / 3.0", "claude")]["note"] == (
+        "the literal join is read, but a bridge supplies Gaffin's rate once moved right")
 
 
 def test_the_repeat_spread_moves_each_value_by_exactly_the_spread():  # CP-R183

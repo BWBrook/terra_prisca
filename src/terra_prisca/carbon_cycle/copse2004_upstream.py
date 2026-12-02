@@ -271,7 +271,7 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
     native columns two apart, one column missing (DROPOUT_PX is retired); no gap at 550 Ma is bridged. A bridge fills
     only where the literal line is unsupported, so every literal value, moved or not, stands. A 150-Ma join exists in
     the sensitivity only where both rates qualify there; the interpolated rate is named, the literal join stays
-    unavailable, and every D1(b) row resting on it says so. Results are given on all graded ages, on the ages the
+    unavailable, and every D1(b) row resting on a rate a bridge supplies, as recorded or only once moved, says so. Results are given on all graded ages, on the ages the
     literal reading shares, and on the ages the bridge adds; an added age the literal reading reads but loses only to a
     movement is counted apart.
   - The McArthur repeat spread (R183) becomes the vertical moves, up and down, that change each point's value by exactly
@@ -1710,10 +1710,27 @@ def trace_rows(k: str, meta: list[dict], spread: float | None, n: int) -> list[d
     return rows
 
 
+def bridge_supplies(literal: Series, bridged: Series, t: float) -> str:
+    """Whether a bridge supplies a rate the literal line lacks at t: "as recorded", "once moved ..." (only after a
+    movement the floor makes), or "" (CP-R182)."""
+    if np.isnan(literal.at(t)[0]) and np.isfinite(bridged.at(t)[0]):
+        return "as recorded"
+    moved = [m for m in MODES if np.isnan(literal.moved(m).at(t)[0]) and np.isfinite(bridged.moved(m).at(t)[0])]
+    return f"once moved {'/'.join(moved)}" if moved else ""
+
+
+def joins_supplied(literal: dict, bridged: dict) -> dict:
+    """Per reader, each 150-Ma rate a bridge supplies and how, recorded or only once moved (CP-R182)."""
+    return {k: [(s, how) for s, r in (("Engebretson", "eng"), ("Gaffin", "gaf"))
+                if (how := bridge_supplies(literal[k][r], bridged[k][r], 150.0))] for k in bridged}
+
+
 def q2_rows(readers: dict, item: str = "Q2", literal: dict | None = None) -> list[dict]:
     """The denominators and the 150-Ma join, unavailable where either source is not read there (CP-R164, R177). For
-    the sensitivity, ``literal`` holds the literal readers, and a join that needs a bridged rate names it (CP-R182)."""
+    the sensitivity, ``literal`` holds the literal readers, and a join that a bridge supplies names the rate and how
+    (CP-R182)."""
     rows = []
+    supplied = {} if literal is None else joins_supplied(literal, readers)
     for k, i in readers.items():
         e, g = i["eng"], i["gaf"]
         rows += [row(item, "Engebretson's youngest drawn age, the denominator's point", k, e.young, "Ma"),
@@ -1722,10 +1739,13 @@ def q2_rows(readers: dict, item: str = "Q2", literal: dict | None = None) -> lis
                      "Ma; km2/yr")]
         e150, g150 = float(en(i, [150.0])[0]), float(gn(i, [150.0])[0])
         if np.isfinite(e150) and np.isfinite(g150):
-            filled = [] if literal is None else [s for s, r in (("Engebretson", "eng"), ("Gaffin", "gaf"))
-                                                 if not np.isfinite(literal[k][r].at(150.0)[0])]
-            note = (f"sensitivity only: {' and '.join(filled)} interpolated across a bridged gap at 150 Ma; the "
-                    "literal join is unavailable" if filled else "")
+            got = supplied.get(k, [])
+            recorded = [s for s, how in got if how == "as recorded"]
+            unread = (f"sensitivity only: {' and '.join(recorded)} interpolated across a bridged gap at 150 Ma; the "
+                      "literal join is unavailable")
+            lost = [unread] if recorded else []
+            note = "; ".join(lost + [f"the literal join is read, but a bridge supplies {s}'s rate {how}"
+                                     for s, how in got if how != "as recorded"])
             rows += [row(item, "the 150-Ma join, Engebretson / youngest", k, e150, note=note),
                      row(item, "the 150-Ma join, Gaffin / 3.0", k, g150, note=note),
                      row(item, "the 150-Ma join, step (Gaffin minus Engebretson)", k, g150 - e150, note=note)]
@@ -1840,15 +1860,12 @@ def bridged_rows(tab: dict, readers: dict, bridged: dict, bmetas: dict, runs: di
                                 "outside every bridged gap" if g is None else
                                 f"{g['status']} gap, {g['width_px']:.3g} px between the observations either side"
                                 + ("; one native column missing, a vertex-dropout assumption" if g["columns"] else "")))
-    filled = {k: [s for s, r in (("Engebretson", "eng"), ("Gaffin", "gaf"))
-                  if np.isfinite(bridged[k][r].at(150.0)[0]) and not np.isfinite(readers[k][r].at(150.0)[0])]
-              for k in READERS}
-    label = "; ".join(f"{k}'s {' and '.join(v)}" for k, v in filled.items() if v)
+    label = "; ".join(f"{k}'s {s} {how}" for k, v in joins_supplied(readers, bridged).items() for s, how in v)
     comps = q2(tab, grids)
     bruns = {c.key: run(c, bridged) for c in comps}
     bfulls = {key: summarise(r) for key, r in bruns.items()}
     for c in comps:
-        note = f"rests on a 150-Ma join interpolated across a bridged gap: {label}" if label and "D1(b)" in c.case else ""
+        note = f"rests on a 150-Ma join a bridge supplies: {label}" if label and "D1(b)" in c.case else ""
         e, lit = bfulls[c.key], fulls[c.key]["used"]
         rows += ev_rows(e, item, note)
         for name, keep in (("shared", e["used"] & lit), ("added", e["used"] & ~lit)):
