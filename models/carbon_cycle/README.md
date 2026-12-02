@@ -3024,14 +3024,14 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   - **Normalised to the present**, as Bergman et al. (2004, p. 401)
     describe. Both periods depart. Over McArthur's period the RMS is 0.0097
     and 0.0096 against P = 0.0022, with U now below the uplift by 0.009 on
-    average; over
-    Burke's it is 0.014 and 0.015 against 0.0026. COPSE's U thus lies between
-    the raw and the normalised uplift, and matches neither within the
+    average; over Burke's it is 0.014 and 0.015 against 0.0026. COPSE's U lies
+    between the raw and the normalised uplift at 119 and 120 of McArthur's 137
+    ages and at 15 and 14 of Burke's 25, and matches neither within the
     tracing precision.
   - **Controls.** U = 1, B held at 0.709175 and B held at its own present
-    value all depart. Holding B at its present value raises the RMS over
-    McArthur's period about elevenfold, to 0.088: B's variation through time
-    carries most of the fit.
+    value all depart, on the ages each shares with the primary. Holding B at
+    its present value raises the RMS over McArthur's period about elevenfold,
+    to 0.088: B's variation through time carries most of the fit.
   - **Beside.** B as the instantaneous equilibrium fits worse than the
     integrated B over McArthur's period (RMS 0.0093 and 0.0091) and better
     over Burke's (0.0092 and 0.0088); it is unresolved in both. U2(a),
