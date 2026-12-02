@@ -2968,7 +2968,7 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   - **Q2.** f_G and D both follow Engebretson's normalised rate over
     150–10 Ma: identified on the 11 nodes both readers read, with Gaffin's
     alternative excluded on the 6 nodes graded for both and the flat control
-    on 11. Both depart from Gaffin's plotted rate over 3.0: D runs above it at
+    on 11 (10 and 15 in the Q2 sensitivity). Both depart from Gaffin's plotted rate over 3.0: D runs above it at
     20 of the 21 graded nodes, by 0.05 on average. This tests a direct
     numerical reproduction of his plotted rate. Berner (1994, p. 70) credits
     the older forcing to Gaffin's sea-level inversion method, which a
@@ -3012,30 +3012,51 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
     literal graded age.
 - **CP-R16 post hoc: U against the unanchored baseline (2 December 2026).**
   After Q3 failed, Codex's ruling CP-R204 cleared one post hoc test of U. Its
-  cases were posted before it ran (message 4336), and its results are in
-  `copse2004_scores/upstream_posthoc.csv`, apart from the registered scores.
-  B is U1(a) under U2(b): the printed constants, integrated and unshifted. Its
-  raw uplift at the present is 0.981 and 0.982 for the two readers, where
-  COPSE prints 1.
-  - **Raw.** Over McArthur's period COPSE's U is unresolved against eq. 16's
-    uplift, on the 137 whole Ma both readers' traces support: RMS 0.0077 and
-    0.0076 against P = 0.0023, with U above the uplift by 0.006 on average.
-    Over Burke's 25 ages it departs: RMS 0.017 against P = 0.0025.
-  - **Normalised to the present**, as Bergman et al. (2004, p. 401)
-    describe. Both periods depart. Over McArthur's period the RMS is 0.0097
-    and 0.0096 against P = 0.0022, with U now below the uplift by 0.009 on
-    average; over Burke's it is 0.014 and 0.015 against 0.0026. COPSE's U lies
-    between the raw and the normalised uplift at 119 and 120 of McArthur's 137
-    ages and at 15 and 14 of Burke's 25, and matches neither within the
-    tracing precision.
+  cases were posted before it ran (message 4336), its results are in
+  `copse2004_scores/upstream_posthoc.csv`, apart from the registered scores,
+  and Codex reproduced every grade (CP-R205). B is U1(a) under U2(b): the
+  printed constants, integrated and unshifted. Its raw uplift at the present
+  is 0.981 and 0.982 for the two readers.
+  - **Four outcomes, none consistent** (CP-R206). On McArthur's 137 graded
+    ages the raw uplift is unresolved: RMS 0.0077 and 0.0076, between
+    2P = 0.0046 and 4P = 0.0091. Normalised, it departs: RMS 0.0097 and 0.0096
+    against 4P = 0.0087. On Burke's 25 ages both forms depart: raw RMS 0.017,
+    normalised 0.014 and 0.015, against 4P = 0.010.
+  - **The normalisation.** Bergman et al. (2004, p. 401) set U(0) = 1.
+    Dividing every past value by the reconstructed raw present value was our
+    declared reading of how to meet that endpoint; the paper leaves the
+    operation open.
+  - **Where U lies**, counted after scoring from the primaries' signed
+    residuals (descriptive). Over McArthur's period U lies between the raw and
+    the normalised uplift at 119 and 120 of the 137 ages, and below both at the
+    rest. Over Burke's period the residual changes sign with age: U is below
+    both at 510–515 Ma, between them at 516–529 Ma and above both at 530 and
+    532–534 Ma; the readers differ at 531 Ma (CP-R209). One constant rescaling
+    therefore cannot close the older gap. Even the best scale for each reader,
+    fitted to the same ages after the fact, leaves Burke's RMS at 0.0114 and
+    0.0115, above 4P. Over McArthur's period it lowers the RMS to 0.0045, but
+    implies U(0) = 0.989, not 1.
   - **Controls.** U = 1, B held at 0.709175 and B held at its own present
-    value all depart, on the ages each shares with the primary. Holding B at
-    its present value raises the RMS over McArthur's period about elevenfold,
-    to 0.088: B's variation through time carries most of the fit.
+    value all depart, on the ages each shares with the primary. Given the
+    traced seawater history, holding B at its present value raises the RMS
+    from 0.0077 to 0.088 over McArthur's period and from 0.017 to 0.18 over
+    Burke's. B's variation contributes, conditional on that history; the
+    control cannot rank the two histories (CP-R207). A post hoc control that
+    varies B but holds seawater at 0.709175 gives 0.31 over McArthur's period,
+    worse than holding both (0.24), and 0.017 over Burke's, as good as the full
+    calculation.
   - **Beside.** B as the instantaneous equilibrium fits worse than the
     integrated B over McArthur's period (RMS 0.0093 and 0.0091) and better
     over Burke's (0.0092 and 0.0088); it is unresolved in both. U2(a),
     conditional on COPSE's own D, gives the same verdicts as U2(b).
+  - **A source check outside the traces** (CP-R210). McArthur et al. (2001,
+    p. 162) give the table's ages of 17.98 Ma for 0.708598 and 18.04 Ma for
+    0.708593, so the fitted ratio at 18 Ma lies within 0.7085925–0.7085985.
+    COPSE's U there is 0.868. With that ratio and either reader's baseline the
+    raw uplift is 0.8546–0.8560 and the normalised 0.8708–0.8722, and no f_G
+    movement brings either to 0.868. The four rounded values on p. 161, at
+    65, 55, 46 and 40 Ma, favour the raw form: RMS 0.0037–0.0039 against
+    0.0120–0.0122.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
@@ -3088,4 +3109,17 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   missing entries, and this copy dates from 2013 (CP-R86).
 - How the original code assigned run 10's aragonite switches. Under R5(c) they
   still carry 99.5% of run 10's δ¹³C error in Fig. 8D (CP-R131).
-- The upstream checks of U and D.
+- How the older D curve derives from Gaffin's inversion. COPSE's D departs
+  from his plotted rate over 550–160 Ma, while Berner (1994, p. 70) credits the
+  older forcing to Gaffin's method (CP-R16, Q2).
+- How COPSE constructed and normalised U. No tested construction reproduces
+  it: the registered test stopped at Q3, and in the post hoc test only the raw
+  uplift over McArthur's period escapes a departure, as unresolved.
+- What McArthur et al.'s October 1999 table (V3:10/99) gives at the 372 ages
+  of 1–509 Ma that the two traces leave ungraded. Barry asked McArthur for it
+  by email on 2 December 2026. If it arrives, its version and the published
+  lookup examples are checked first; the fixed constructions are then scored
+  on the same 137 ages and on every available age (CP-R211).
+
+The reconstruction runs on the archived forcing table, so these provenance
+questions change no simulated run or default (CP-R212).
