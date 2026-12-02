@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from terra_prisca.carbon_cycle import copse2004_posthoc as ph
 from terra_prisca.carbon_cycle import copse2004_upstream as up
 
 WIGGLE_AGE = np.arange(570, -1, -10)
@@ -1336,3 +1337,74 @@ def test_the_committed_sealed_sets_are_the_posted_ones_and_give_the_committed_sc
     assert sorted(files) == sorted(up.READERS)
     assert all(up.check_format(up.TRACE_DIR / k)[0] == [] for k in up.READERS)
     assert up.write(up.score(), tmp_path / "upstream.csv").read_bytes() == up.OUT.read_bytes()
+
+
+# Post hoc (CP-R204): the uplift test with U1(a), run after the reveal and reported apart.
+
+def posthoc_rows(tab, reader):
+    readers = {"claude": reader, "codex": reader}
+    comps = ph.q4(tab, up.burke_support(readers))
+    runs, fulls = evaluate(comps, readers)
+    return keyed(ph.verdict_rows(comps, runs, fulls)), fulls
+
+
+def test_the_post_hoc_uplift_test_grades_the_raw_forcing_then_the_normalised_one():  # CP-R204
+    a = np.arange(0.0, 601.0)
+    i = q4_reader()  # f_G = 1, and McArthur and Burke both at 0.709175
+    tab = {"age": a, "D": np.ones_like(a), "U": np.ones_like(a)}
+    b0 = ph.b_today(i, "b", tab)
+    assert b0 == pytest.approx(up.equilibrium(1.0), abs=1e-9)  # a flat forcing leaves U1(a) at its equilibrium
+    tab["U"] = np.full_like(a, ph.present(i, "b", tab))  # COPSE's U made from U1(a)'s raw uplift
+    assert tab["U"][0] == pytest.approx(1.0 - 2.0 * (b0 - up.MCARTHUR_MODERN) / (b0 - 0.7))
+    rows, _ = posthoc_rows(tab, i)
+    for per in ("McArthur period", "Burke period"):
+        case = f"{per}, U2(b)"
+        assert rows[(ph.RAW, "verdict", case)]["value"] == "consistent"  # U = 1 and B at 0.709175 both depart
+        assert rows[(ph.NORM, "verdict", case)]["value"] == "departs"  # divided by itself, f_R is 1 throughout
+        assert rows[(ph.RAW, "B held at its own B(0), beside the verdict", case)]["value"].startswith(
+            "consistent on the")  # B never varies here, so holding it adds nothing
+    moved = i | {"fG": i["fG"].moved("up")}
+    assert ph.present(moved, "b", tab) != ph.present(i, "b", tab)  # the denominator follows each reader's movement
+
+
+def test_the_constant_b_control_shows_what_bs_variation_adds():  # CP-R204
+    a = np.arange(0.0, 601.0)
+    n = np.arange(570.0, -1.0, -10.0)
+    i = q4_reader()
+    i["fG"] = markers(n, 1.0 + 0.5 * np.sin(n / 40.0) ** 2, 1e-4)
+    tab = {"age": a, "D": np.ones_like(a), "U": np.ones_like(a)}
+    tab["U"] = up.uplift(ph.baseline(i, "b", tab)(a), up.m_curve(i, a))
+    rows, fulls = posthoc_rows(tab, i)
+    case = "McArthur period, U2(b)"
+    assert rows[(ph.RAW, "verdict", case)]["value"] == "consistent"
+    assert rows[(ph.RAW, "B held at its own B(0), beside the verdict", case)]["value"].startswith("departs on the")
+    instant = "beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)"
+    beside = fulls[(ph.RAW, "McArthur period", instant)]
+    assert beside["n"] == 509 and beside["grade"] in ("consistent", "unresolved", "departs")
+
+
+def test_the_post_hoc_q3_control_and_the_shapes_of_the_anchors():  # CP-R202
+    a = np.arange(0.0, 601.0)
+    n = np.arange(570.0, -1.0, -10.0)
+    i = q4_reader()
+    f = 1.0 + 0.3 * np.sin(n / 60.0) ** 2
+    i["fG"] = markers(n, f, 1e-4)
+    i["tri"] = markers(n, up.equilibrium(f))  # triangles drawn at the instantaneous equilibrium
+    tab = {"age": a, "D": np.ones_like(a), "U": np.ones_like(a)}
+    comp = ph.q3(tab)[0]
+    ev = up.summarise(up.run(comp, {"claude": i, "codex": i}))
+    assert ev["n"] == 55 and ev["grade"] == "consistent" and max(s["rms"] for s in ev["stats"].values()) < 1e-6
+    rows = keyed(ph.level_rows({"claude": i, "codex": i}, tab))
+    shape = rows[(ph.Q3, "RMS with the mean residual removed, claude", f"550-10 Ma: {comp.case}")]
+    assert float(shape["value"]) < 1e-6 and shape["note"].endswith("on 55 nodes; descriptive")
+
+
+def test_the_post_hoc_table_runs_end_to_end(synthetic):
+    root, tab, _ = synthetic
+    out = keyed(ph.posthoc({k: {f: (root / k / f).read_bytes() for f in up.SEALED_FILES} for k in up.READERS}, tab))
+    held = "B held at its own B(0), beside the verdict"
+    assert {k[1] for k in out if k[0] == ph.RAW} >= {"verdict", "graded ages", held}
+    assert (ph.NORM, "verdict", "Burke period, U2(a)") in out
+    assert ("Q4 post hoc, the present", "raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175",
+            "codex: U2(b), U1(a)") in out
+    assert ph.main(["extra"]) == 2

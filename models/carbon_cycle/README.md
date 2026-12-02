@@ -1190,8 +1190,9 @@ The tests are in
 [`tests/test_copse2004_figures.py`](../../tests/test_copse2004_figures.py),
 [`tests/test_copse2004_fig4.py`](../../tests/test_copse2004_fig4.py),
 [`tests/test_copse2004_supplement.py`](../../tests/test_copse2004_supplement.py),
-[`tests/test_copse2004_archive.py`](../../tests/test_copse2004_archive.py) and
-[`tests/test_copse2004_forcing_table.py`](../../tests/test_copse2004_forcing_table.py).
+[`tests/test_copse2004_archive.py`](../../tests/test_copse2004_archive.py),
+[`tests/test_copse2004_forcing_table.py`](../../tests/test_copse2004_forcing_table.py) and
+[`tests/test_copse2004_upstream.py`](../../tests/test_copse2004_upstream.py).
 
 ```
 uv run python -m terra_prisca.carbon_cycle.copse2004_vector      # Figs 2, 3, 5-9 -> digitised/ (needs the scan)
@@ -1210,9 +1211,11 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score  # CP-R16 ->
 
 Rescoring needs only the repository. From a fresh clone, every score file and
 the summary figure regenerate byte for byte, and the tests pass except the
-four that re-extract the drawings (CP-R117). Re-extracting the drawings, the
-first two commands, needs the paper's scan in `local/sources/copse/`, which is
-not redistributed. Their output, the digitised figures, is in the repository.
+five that need sources outside it: the four that re-extract the drawings
+(CP-R117) and the one that checks CP-R16's page images against the PDFs.
+Re-extracting the drawings, the first two commands, needs the paper's scan in
+`local/sources/copse/`, which is not redistributed. Their output, the
+digitised figures, is in the repository.
 
 `copse2004.run(reading)` integrates 600 → 0 Ma and returns every reservoir,
 flux and isotope ratio at each whole Ma. A run in which a reservoir falls to
@@ -2956,26 +2959,56 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   coordinate or reading; it exits nonzero on failure.
 - **CP-R16 results (2 December 2026).** The sets were exchanged at the posted
   scorer `2e7c896`. Both are in `digitised/cp_r16/`, matching their posted
-  hashes, and every score is in `copse2004_scores/upstream.csv`. The literal
-  results:
-  - **Q1.** COPSE's D follows Fig. 3's f_G over 150–10 Ma (identified); over
-    550–160 Ma it is unresolved.
+  hashes, and every registered score is in `copse2004_scores/upstream.csv`,
+  which Codex rebuilt byte for byte from an empty directory (CP-R198). The
+  literal results:
+  - **Q1.** COPSE's D follows Fig. 3's f_G over 150–10 Ma (identified, 15
+    nodes); over 550–160 Ma it is unresolved (40 nodes).
   - **Q2.** f_G and D both follow Engebretson's normalised rate over
-    150–10 Ma (identified on the 11 nodes both readers read). Both depart from
-    Gaffin's rate over 3.0: D runs above it at 20 of the 21 graded nodes, by
-    0.05 on average.
+    150–10 Ma: identified on the 11 nodes both readers read, with Gaffin's
+    alternative excluded on the 6 nodes graded for both and the flat control
+    on 11. Both depart from Gaffin's plotted rate over 3.0: D runs above it at
+    20 of the 21 graded nodes, by 0.05 on average. This tests a direct
+    numerical reproduction of his plotted rate. Berner (1994, p. 70) credits
+    the older forcing to Gaffin's sea-level inversion method, which a
+    historical derivation could still have used (CP-R199).
   - **Q3.** The baseline fails as registered. The three anchored candidates
-    sit about 0.0002 below Berner's Fig. 2 triangles at all 54 graded nodes.
-    The printed constants unanchored, U1(a), held as a reference, fit them.
-    Berner's 0-Ma triangle reads 0.70926 (Claude) and 0.70931 (Codex), the
-    unanchored equilibrium is 0.709256, and the measured value the candidates
-    impose is 0.70907.
-  - **Q4.** The test of U therefore does not run, as the frozen rules require.
-    Its triangle diagnostic, shifted to McArthur's 0.709175, is consistent on
-    the 7 nodes both readers' McArthur traces support. Claude's trace of
-    McArthur's centre line covers 159 of 509 whole Ma and Codex's 338.
+    sit 0.00007–0.00032 below Berner's Fig. 2 triangles at all 54 graded
+    nodes. U1(c) and U1(d) impose the measured 0.70907 on the integrated
+    present B. U1(b) sets the present equilibrium at f = 1 to it, and its
+    integrated endpoint is 0.709076 (Claude) and 0.709074 (Codex). The printed
+    constants unanchored, U1(a), held as a reference, are consistent with the
+    drawing: their equilibrium is 0.709256 and their integrated endpoint
+    0.709262 and 0.709260. At 0 Ma both readers place the triangle above the
+    circle, 17.8 and 21.2 px apart against a 3-px allowance, although p. 62
+    says the calculation reaches the measured value today (CP-R201). The
+    failures concern the absolute level: with each curve's mean removed, all
+    four anchors leave an RMS of 3.1–3.4e-5. A post hoc control that takes the
+    instantaneous equilibrium at each node also fits the triangles, with RMS
+    2.1e-5 and 4.5e-5 against P = 3.0e-5. The figure therefore cannot tell
+    which calculation Berner ran (CP-R202).
+  - **Q4.** The registered test of U does not run, as the frozen rules
+    require, and no attribution rule fires. Its triangle diagnostic, shifted
+    to McArthur's 0.709175, is consistent on 7 nodes: four from McArthur
+    (460, 410, 320 and 290 Ma) and three from Burke (530, 520 and 510 Ma).
+    Both readers read 8 of its 55 nodes, and a 1-px movement of Claude's
+    McArthur line loses 150 Ma. The two traces of McArthur's centre line cover
+    159 and 338 of 509 whole Ma, 145 in common. No discrimination control was
+    registered for this diagnostic (CP-R203).
 
-  The Q2 sensitivity of Amendment 1 changes no verdict.
+  The Q2 sensitivity of Amendment 1 changes no verdict. It grades the young
+  primaries on 15 nodes and the old on 25 (CP-R200).
+  - The four young nodes it adds (150, 120, 60 and 30 Ma) rest on Claude's
+    interpolated Engebretson line.
+  - In the old period, 530 Ma gains a reading. 350, 340 and 310 Ma, read
+    already, become gradable under the movements, in the two Gaffin primaries
+    and the versions using his traced denominator.
+  - Codex's eight added Gaffin readings add no graded node.
+  - The 150-Ma join exists only here, through Claude's interpolated Engebretson
+    reading; Codex's join is read directly.
+  - In `upstream.csv`, the "largest change on the literal ages" of the two
+    D1(b) comparisons is 0 only as an empty-set placeholder: D1(b) has no
+    literal graded age.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
