@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from terra_prisca.carbon_cycle import copse2004_descriptive as cd
 from terra_prisca.carbon_cycle import copse2004_posthoc as ph
 from terra_prisca.carbon_cycle import copse2004_upstream as up
 
@@ -1413,3 +1414,9 @@ def test_the_post_hoc_table_runs_end_to_end(synthetic):
 def test_the_committed_post_hoc_table_regenerates(tmp_path):  # CP-R204: from the sealed sets, apart from upstream.csv
     rows = ph.posthoc(up.sealed_files(up.TRACE_DIR, up.SEALS))
     assert up.write(rows, tmp_path / "upstream_posthoc.csv").read_bytes() == ph.OUT.read_bytes()
+
+
+def test_the_committed_descriptive_table_regenerates(tmp_path):  # CP-R201 to R210: the page's post-review numbers
+    rows = cd.descriptive(up.sealed_files(up.TRACE_DIR, up.SEALS))
+    assert up.write(rows, tmp_path / "upstream_descriptive.csv").read_bytes() == cd.OUT.read_bytes()
+    assert cd.main(["extra"]) == 2

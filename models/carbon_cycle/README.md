@@ -1211,6 +1211,7 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_upstream pages  # CP-R16 so
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream check <folder>  # CP-R16: can the scorer use a reader's files?
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score  # CP-R16 -> copse2004_scores/upstream.csv (needs all six seals)
 uv run python -m terra_prisca.carbon_cycle.copse2004_posthoc  # CP-R16 post hoc -> copse2004_scores/upstream_posthoc.csv
+uv run python -m terra_prisca.carbon_cycle.copse2004_descriptive  # CP-R16 descriptive -> copse2004_scores/upstream_descriptive.csv
 ```
 
 Rescoring needs only the repository. From a fresh clone, every score file and
@@ -3060,6 +3061,10 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
     movement brings either to 0.868. The four rounded values on p. 161, at
     65, 55, 46 and 40 Ma, favour the raw form: RMS 0.0037–0.0039 against
     0.0120–0.0122.
+
+  The numbers above that Codex's review gave after the reveal (CP-R201 to
+  R210) are computed by `copse2004_descriptive.py` into
+  `copse2004_scores/upstream_descriptive.csv`, which grades nothing.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
@@ -3105,14 +3110,16 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   LW2's Table 5 gives run 6's strong-fire law with COPSE's ignition, and
   Kump & Garrels (1986), Fig. 6, gives the sulfur weathering fluxes and
   reservoirs.
-- **The archive is the published run 1.** At drawing precision, all 17 of
-  run 1's curves and Fig. 4's CO₂ agree with `base_514_namechange.txt`, at
-  their labelled ages rather than a Myr shifted (Tier 2, CP-R55, R67). It is
-  the numerical reference from Tier 2 on. Both later distributions ship the
-  same file, byte for byte apart from line endings (CP-R104); that shows the
-  copies agree, not which executable wrote them. In the reconstruction,
-  Fig. 4's three runs are within drawing precision too: 10.4, 9.1 and
-  13.6 ppmv RMS for runs 1, 7 and 9, against a bound of 26.9.
+- **The archive is consistent with the published run 1 at drawing
+  precision.** All 17 of run 1's curves and Fig. 4's CO₂ agree with
+  `base_514_namechange.txt` within drawing precision, at their labelled ages
+  rather than a Myr shifted (Tier 2, CP-R55, R67). The drawings cannot
+  authenticate the executable that wrote it. It is the numerical reference
+  from Tier 2 on. Both later distributions ship the same file, byte for byte
+  apart from line endings (CP-R104); that shows the copies agree, not which
+  executable wrote them. In the reconstruction, Fig. 4's three runs are within
+  drawing precision too: 10.4, 9.1 and 13.6 ppmv RMS for runs 1, 7 and 9,
+  against a bound of 26.9.
 - **Two readings fixed before the later codes were opened held there**
   (Tier 3, CP-R62, R72). The archive's first ten rows predicted starting rock
   isotopes of +1‰ and −26‰, and both later codes seed those values; the mean
@@ -3125,13 +3132,17 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   and 0.0006 (E), at the same timing, and W's plateau is the printed 0.750
   (R11, R12; CP-R86 to R88). With the table's forcings the reconstruction
   comes closer to the archive on 24 of its 26 columns (CP-R89).
-- **The archive fixes the readings the paper leaves open, and the
-  reconstruction then reaches its last printed digit at nearly every age.**
-  The Sun evolves through the spin-up (R4(b), CP-R56). Organic degassing
-  tapers below 0.1 PAL (R17(b), CP-R78, R90). The climate law is the later
-  codes', with CO₂ read in bar (R3(e), CP-R77, R105). Within each Myr the Sun
-  and CP_land follow the solver's age, and B takes the Myr's younger end
-  (R5(c), CP-R111, R116). O₂, CO₂ and temperature then reach the last printed
+- **The archive and the later codes fix readings the paper leaves open, and
+  the reconstruction then reaches the archive's last printed digit at nearly
+  every age.** On the archive's evidence, the Sun evolves through the spin-up
+  (R4(b), CP-R56). Within each Myr the Sun and CP_land follow the solver's
+  age, and B takes the Myr's younger end (R5(c), CP-R111, R116). The climate
+  law takes the later codes' 0.194 K, with CO₂ scaled by 1.013, a factor
+  inferred from the archive that neither code applies (R3(e), CP-R77, R105,
+  R106). Organic degassing tapers below 0.1 PAL as both later codes say the
+  original did. Run 1 never falls that low; the taper's evidence is run 9's
+  drawings, whose early-Paleozoic O₂ error falls from 0.019 to 0.0008 PAL
+  (R17(b), CP-R78, R90). O₂, CO₂ and temperature then reach the last printed
   digit at 551, 541 and 549 of the 551 forward ages, and 23 of the 26 columns
   at 541 or more (CP-R139). The timing was found on the archive, so this fit
   is not an independent test. Read out as the archive reports its fluxes,
@@ -3169,10 +3180,6 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   effect on carbon-isotope fractionation from the marine term only. The text
   under eq. (49) and on p. 427 removes it generally, and only that reading
   fits the drawn response: 0.0089‰ RMS, against 0.192‰ (CP-R31, R44).
-- **P. 400 describes the spin-up and the timing differently from the
-  archived run.** It holds the forcings through the spin-up and updates them
-  every Myr. The archive evolves the Sun through the spin-up (CP-R56), and its
-  timing within each Myr is R5(c)'s (CP-R116).
 - **Two printed values the figures contradict** (CP-R26, R28, R46). The text
   calls run 12's δ³⁴S amplitude "the smallest, ~9‰". Fig. 9 draws it at
   10.82‰, and run 8's drawn amplitude, 9.78‰, is smaller, so the ranking
