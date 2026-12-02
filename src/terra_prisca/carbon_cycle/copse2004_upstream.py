@@ -289,6 +289,34 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
   - The format check (R180, R187) checks each declared decoded-pixel and source-PDF digest, known by its key, against
     its page and PDF; it lets other digests and non-text flags stand and names the keys it used. It checks recorded ages and values
     against a complete mapping as it stands, and allows only tick-derived offsets one common offset, which it reports.
+
+* Amendment 4, dated 2 December 2026, before the reveal: Codex's rulings on Amendment 3's eight open choices and its
+  last corrections (CP-R188 to R197), each tested on synthetic traces. Where it differs from the text above, it rules.
+  - Attribution (R188). The native result leads. A period whose consistent candidates' controls do not depart is
+    control-limited even where the common reference changes a candidate's grade; the evidence gives each candidate's
+    native grade and its grade on the common reference. The references are the cause only where the period's
+    verdict on the common reference, judged against controls on that reference (U = 1, and B held at m0), differs
+    from its native verdict on the same ages. The registered order above put the references before control-limited.
+  - Burke's missing ages (R189). The registered clause named them for any Burke period left unresolved or unscorable
+    alone. They are now the cause only of an unscorable Burke period where McArthur's period is resolved, the two
+    readers share no Burke age, and some candidate's baseline B is supported, through every movement, where Burke's
+    line would be graded. An unscorable period with Burke ages gives the ages both readers read and, for each
+    candidate, its ages after the start window and how many lack Burke's line, lack the forcing or are lost to a
+    movement. A graded period keeps its grade, and the ages Burke's line lacks are reported as untested.
+  - Drawn endpoints (R190). A line's youngest and oldest drawn ages are its extreme points where they lie inside their
+    read intervals, and otherwise the first and last ages that interval and the points' pixel cells jointly support.
+    The denominator keeps the points and weights fixed there.
+  - Ties (R191) are judged within 1e-9 Ma, as before. A flank names its column within 0.01 px inclusive, whatever the
+    column's number (R192). No bridge supplies the value at 550 Ma, recorded or moved; a literal observation there
+    stands (R195). A join resting on two bridged rates states the literal join's availability once and names each rate
+    and how a bridge supplies it (R196). A repeat spread that no finite move attains through a reader's value map fails
+    the format check (R197).
+  - Identities (R193). Digest roles from key names are verified for the two sealed schemas only. Claude's:
+    ``decoded_pixels_sha256_verified`` on the Burke, Engebretson and Gaffin pages, ``-.pixels_sha256_checked`` on both
+    GEOCARB II pages, ``a`` to ``h.decoded_pixel_sha256`` on McArthur's Fig. 1 and ``-.decoded_pixel_sha256`` on his
+    Fig. 2. Codex's: ``-.pixels_sha256`` on each single-panel page and ``a`` to ``h.pixels_sha256`` on McArthur's
+    Fig. 1. Neither declares a source-PDF digest. The tick-derived common offset stays for the marker form alone,
+    reported with its age and value components and the residual after it (R194).
 """
 
 from __future__ import annotations
@@ -494,9 +522,9 @@ def implied_seawater(b, u, L: float = L_STANDARD):
 
 
 # Scoring: step (3) of the order, written before the reveal and tested only on synthetic traces. ``score`` reads both
-# readers' sealed files once, checks those bytes against SEALS and builds every result from them. Amendments 2 and 3
-# above record what changed after Codex's reviews of 464255d and 9962194; comments cite the rule or review item each
-# part applies.
+# readers' sealed files once, checks those bytes against SEALS and builds every result from them. Amendments 2 to 4
+# above record what changed after Codex's reviews of 464255d, 9962194 and f1ea102; comments cite the rule or review item
+# each part applies.
 
 READERS = ("claude", "codex")
 OUT = Path("models/carbon_cycle/copse2004_scores/upstream.csv")
@@ -674,9 +702,10 @@ class Series:
     (``half``). ``iv`` holds each read interval's declared bounds. A line is linear between the points of one interval
     and held over the half-pixel cells of its outermost points, always inside the interval as declared, moved or not
     (CP-R177). A marker is linear only between adjacent nodes whose markers are both present. ``fills`` names the pairs
-    of observations whose hole the Q2 sensitivity bridges, read only where the literal line is unsupported (CP-R182).
-    ``young`` and ``old`` are a line's drawn endpoints, and ``anchor`` the points and weights that give its ordinate at
-    ``young`` on the recorded trace; a movement carries those points (CP-R181).
+    of observations whose hole the Q2 sensitivity bridges, read only where the literal line is unsupported and never at
+    NO_BRIDGE_AT, moved or not (CP-R182, R195). ``young`` and ``old`` are a line's drawn endpoints, and ``anchor`` the
+    points and weights that give its ordinate at ``young`` on the recorded trace; a movement carries those points
+    (CP-R181, R190).
     """
 
     x: np.ndarray
@@ -752,7 +781,7 @@ class Series:
                     out[m] = np.interp(np.clip(t[m], first[j], last[j]), self.table[j][2], self.table[j][3])
         for i0, i1 in self.fills:
             a0, a1 = self.age[i0], self.age[i1]
-            m = np.isnan(out) & (t >= a0) & (t <= a1)
+            m = np.isnan(out) & (t >= a0) & (t <= a1) & (np.abs(t - NO_BRIDGE_AT) > 1e-9)
             if a1 > a0 and m.any():
                 out[m] = self.value[i0] + (t[m] - a0) * (self.value[i1] - self.value[i0]) / (a1 - a0)
         return out
@@ -867,10 +896,11 @@ def _reads(ivs: list) -> list[list[float]]:
 
 def flank_columns(pmap: PixelMap, x, y) -> int | None:
     """How many native columns apart two flank observations lie (rows, where age runs down the page), if both sit on
-    whole pixel centres; otherwise their columns cannot be identified (CP-R178)."""
+    whole pixel centres, within COLUMN_TOL inclusive whatever the column's number; otherwise their columns cannot be
+    identified (CP-R178, R192)."""
     dadx, dady = (float(np.mean(np.abs(v))) for v in pmap.jacobian(x, y)[:2])
     c = np.asarray(x if dadx >= dady else y, float)
-    if np.any(np.abs(c - np.round(c)) > COLUMN_TOL):
+    if np.any(np.abs(c - np.round(c)) > COLUMN_TOL + 1e-9):
         return None
     return int(abs(round(float(c[1])) - round(float(c[0]))))
 
@@ -884,7 +914,9 @@ def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = Fal
     interval (CP-R177). A point as near one interval as another is ambiguous; it and every other point outside are
     left out and counted. ``bridge`` names the gap statuses the Q2 sensitivity may bridge (CP-R169, R178): an obscured
     gap whose flank observations lie at most BRIDGE_PX apart along the age axis, and on Gaffin's curve an undrawn one
-    whose flanks sit on native columns two apart, one column missing; never a gap at NO_BRIDGE_AT.
+    whose flanks sit on native columns two apart, one column missing; never a gap at NO_BRIDGE_AT. A line's drawn
+    endpoints are its youngest and oldest points where they lie inside their read intervals, and otherwise the first
+    and last ages that interval and the points' pixel cells jointly support (CP-R190).
     """
     x, y, age = (np.atleast_1d(np.asarray(v, float)) for v in (x, y, age))
     value, allow = (np.broadcast_to(np.asarray(v, float), x.shape).astype(float) for v in (value, allow))
@@ -932,10 +964,11 @@ def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = Fal
             if not why:
                 fills.append((i0, i1))
     s = Series(x, y, age, value, allow, down, seg, iv, half, pmap, marker, tuple(fills))
-    if not marker and seg.size:
-        ky, ko = int(seg.min()), int(seg.max())
-        young = max(float(age[seg == ky].min()), float(iv[ky, 0]))
-        old = min(float(age[seg == ko].max()), float(iv[ko, 1]))
+    if not marker and s.table:
+        (lo0, _, u0, _, j0), (_, hi1, u1, _, j1) = s.table[0], s.table[-1]
+        k0, k1 = int(seg[j0[0]]), int(seg[j1[0]])
+        young = float(u0[0]) if iv[k0, 0] <= u0[0] <= iv[k0, 1] else float(lo0)
+        old = float(u1[-1]) if iv[k1, 0] <= u1[-1] <= iv[k1, 1] else float(hi1)
         s = replace(s, young=young, old=old, anchor=s.weights(young))
     dvdy = np.abs(pmap.jacobian(x, y)[3])
     info = {"form": pmap.form, "points": int(inside.sum()), "outside": int((~inside & ~tied).sum()),
@@ -1015,6 +1048,9 @@ def spread_px(pmap: PixelMap, x, y, spread: float) -> tuple[np.ndarray, np.ndarr
     with np.errstate(divide="ignore", invalid="ignore"):
         moves = [c * den / (n[2] - (v + c) * dd[2]) for c in (spread, -spread)]
     lo, hi = np.minimum(*moves), np.maximum(*moves)
+    if not (np.all(np.isfinite(lo)) and np.all(np.isfinite(hi))):  # CP-R197: at an asymptote of the value map
+        raise FormatError("a McArthur value mapping cannot attain the repeat spread: no finite move changes a value "
+                          "by it")
     if not (np.all(lo < 0.0) and np.all(hi > 0.0)):
         raise FormatError("a McArthur value mapping is not monotonic in y over the repeat spread")
     return -lo, hi
@@ -1351,6 +1387,16 @@ def q4(tab: dict, burke: dict, carried: list[str], fig2_u: Callable | None, q3_f
                            lambda i, t=t: U(t) - uplift(m0, m_curve(i, t)), TABLE_RMS, "control", grp),
                       Comp("Q4", per, f"control U2({u2}): U = 1", (), t, lambda i, t=t: U(t) - 1.0, TABLE_RMS,
                            "control", grp)]
+            if per == "Burke period":  # CP-R188: the control the common-reference verdict needs
+                comps.append(Comp("Q4", per, f"beside: control U2({u2}): B held at m0, Burke on the common reference",
+                                  ("mc", "bk"), t, lambda i, t=t: U(t) - uplift(m0, m_curve(i, t, common=True)),
+                                  TABLE_RMS, "beside"))
+        if burke["oldest"] is None:  # CP-R189: is each baseline usable where Burke's line would be graded?
+            w = whole(510, int(min(550.0, STARTS[u2] - WINDOW)))
+            for rd in carried:
+                comps.append(Comp("Q4", "Burke period", f"baseline: B alone where Burke's line would be graded, "
+                                  f"U2({u2}), U1({rd})", traced, w,
+                                  lambda i, w=w, u2=u2, rd=rd: b_curve(i, u2, rd, m0, tab)[0](w), role="baseline"))
     blank = np.array([a for a in nodes(510, 550) if a not in burke["common"]])
     for rd in carried:
         uses = ("mc", "bk", "fG")
@@ -1528,12 +1574,13 @@ def limiting_input(ev: dict) -> tuple[str | None, str]:
 
 
 def attribution(per: str, cands: list[dict], crun: list[dict], limited: list[str], burke: dict,
-                commons: list) -> tuple[str, list[str]]:
-    """The frozen order of causes for an unresolved Q4 period (CP-R158), each needing its evidence (CP-R168, R184,
-    R185): the McArthur trace; the baseline, only if the candidates' grades differ on the ages all of them grade; the
-    references; otherwise control-limited, where a consistent candidate's controls do not depart, or undetermined.
-    Burke's missing ages are reported here with their effect undetermined; ``q4_verdict_rows`` names them as the cause
-    only of a Burke period left with no graded age."""
+                reference: tuple | None) -> tuple[str, list[str]]:
+    """The cause of an unresolved Q4 period, each needing its evidence (CP-R158, R168, R184, R185, R188): the McArthur
+    trace; the baseline, only if the candidates' grades differ on the ages all of them grade; control-limited, where a
+    consistent candidate's controls do not depart; the references, only if the period's verdict on the common reference
+    differs from its native verdict on the same ages; otherwise undetermined. ``reference`` holds that verdict and each
+    candidate's native and common-reference grades (the Burke period only), reported whatever the cause. Burke's
+    missing ages are reported here as untested, their effect undetermined (CP-R189)."""
     evidence, tops = [], []
     for e in cands:
         if e["grade"] == "unresolved":
@@ -1542,11 +1589,16 @@ def attribution(per: str, cands: list[dict], crun: list[dict], limited: list[str
             evidence.append(f"{e['comp'].case}: {name or 'no single input'} ({why})")
     if limited:
         evidence.append("control-limited: " + "; ".join(limited))
+    if reference is not None:
+        evidence.append("on the common reference: " + "; ".join(f"{n} {g0} natively, {g1} there"
+                                                                 for n, g0, g1 in reference[1])
+                        + f"; the period's verdict there: {reference[0]}")
     if tops and not limited and all(t == "mc" for t in tops):
         return "the McArthur trace", evidence
     if per == "Burke period" and (burke["holes"].size or burke["tail"].size):
-        evidence.append(f"Burke's line lacks {burke['holes'].size} interior and {burke['tail'].size} older whole Ma "
-                        "that both readers read; their effect on the graded ages is undetermined")
+        evidence.append(f"Burke's line lacks {burke['holes'].size} interior ({span(burke['holes'])}) and "
+                        f"{burke['tail'].size} older ({span(burke['tail'])}) whole Ma that both readers read: untested, "
+                        "so their effect on the graded ages is undetermined")
     if len({e["grade"] for e in cands}) > 1:
         graded = [(e, rn) for e, rn in zip(cands, crun, strict=True) if e["stats"]]
         common = np.zeros(0)
@@ -1563,9 +1615,70 @@ def attribution(per: str, cands: list[dict], crun: list[dict], limited: list[str
                                                     f"them grade ({span(common)})")]
             evidence.append(f"the candidates' grades differ only where their graded ages differ: on the {common.size} "
                             f"ages all of them grade ({span(common)}) each is {same.pop()}")
-    if any(c is not None and c["grade"] != e["grade"] for e, c in commons):
+    if limited:
+        return "control-limited", evidence
+    if reference is not None and reference[0] != "unresolved":
         return "the references", evidence
-    return ("control-limited" if limited else "undetermined"), evidence
+    return "undetermined", evidence
+
+
+def period_verdict(good: list, grades: list[str]) -> str:
+    """A Q4 period's verdict (CP-R159): consistent if a candidate is consistent and its controls depart; departs if
+    every candidate departs; unscorable if none is graded; otherwise unresolved."""
+    return ("consistent" if good else "departs" if all(g == "departs" for g in grades) else
+            "unscorable" if all(g == "unscorable" for g in grades) else "unresolved")
+
+
+def reference_verdict(per: str, cands: list[Comp], runs: dict, fulls: dict) -> tuple[str, list[tuple]]:
+    """The period's verdict with Burke's line on the common reference, on the ages each native candidate grades and
+    against the controls on that reference (U = 1, and B held at m0), and each candidate's native and common-reference
+    grades (CP-R188)."""
+    good, pairs = [], []
+    for c in cands:
+        name, u2 = c.case.split("minus f_R, ")[1], c.group[-2]
+        key = ("Q4", per, f"beside: Burke on the common reference, {name}")
+        e = summarise(runs[key], fulls[c.key]["used"])
+        ctrls = [("Q4", per, f"control U2({u2}): U = 1"),
+                 ("Q4", per, f"beside: control U2({u2}): B held at m0, Burke on the common reference")]
+        if e["grade"] == "consistent" and all(discriminate(runs[key], runs[x], e, fulls[x])["ok"] for x in ctrls):
+            good.append(name)
+        pairs.append((name, fulls[c.key]["grade"], e["grade"]))
+    return period_verdict(good, [g for _, _, g in pairs]), pairs
+
+
+def unscorable_rows(per: str, comps: list[Comp], runs: dict, fulls: dict, burke: dict, resolved: bool) -> list[dict]:
+    """Why a Q4 period is unscorable (CP-R185, R189). Burke's missing ages are the cause only where McArthur's period is
+    resolved, the two readers share no Burke age, and some candidate's baseline B is supported, through every movement,
+    where Burke's line would be graded. A Burke period with common ages reports instead, for each candidate, its ages
+    after the start window and how many lack Burke's line, lack the forcing or are lost to a pixel movement."""
+    if per != "Burke period":
+        return [row("Q4", "attribution", per, "none: the period is unscorable (no candidate has a graded age)")]
+    if burke["oldest"] is None:
+        viable = [x for x in comps if x.role == "baseline" and fulls[x.key]["n"]]
+        if resolved and viable:
+            return [row("Q4", "attribution", per, "Burke's missing ages"),
+                    row("Q4", "attribution, evidence", per,
+                        "McArthur's period is resolved; the readers share no Burke age in 510-550 Ma; the baseline B is "
+                        "supported through every pixel movement at " + "; ".join(
+                            f"{fulls[x.key]['n']} of {x.ages.size} whole Ma under {x.case[x.case.index('U2('):]} "
+                            f"({span(x.ages[fulls[x.key]['used']])})" for x in viable))]
+        why = "no Burke age that both readers read" + (
+            "" if viable else "; no candidate's baseline B is supported where Burke's line would be graded")
+        return [row("Q4", "attribution", per, f"none: the period is unscorable ({why})")]
+    parts = []
+    for c in comps:
+        if c.period == per and c.role == "candidate":
+            read = np.isin(c.ages, burke["common"])
+            base = np.logical_and.reduce([np.isfinite(r) for r in runs[c.key]["base"].values()])
+            gap, lost = c.ages[read & ~base], fulls[c.key]["lost"]
+            parts.append(f"{c.case.split('minus f_R, ')[1]}: {c.ages.size} whole Ma ({span(c.ages)}); "
+                         f"{int((~read).sum())} lack Burke's line, {gap.size} lack the forcing"
+                         + (f" ({span(gap)})" if gap.size else "") + f", {lost.size} are lost to a pixel movement"
+                         + (f" ({span(lost)})" if lost.size else ""))
+    seen = (f"Burke's line: both readers read {burke['common'].size} whole Ma ({span(burke['common'])}); "
+            f"{burke['holes'].size} interior and {burke['tail'].size} older are untested")
+    return [row("Q4", "attribution", per, "none: the period is unscorable (no candidate keeps a graded age)"),
+            row("Q4", "attribution, evidence", per, " | ".join([seen, *parts]))]
 
 
 def verdict_text(v: str, good: list[str], flagged: dict) -> str:
@@ -1580,8 +1693,8 @@ def verdict_text(v: str, good: list[str], flagged: dict) -> str:
 def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_fail: bool,
                     status: dict | None = None) -> list[dict]:
     """Q4's verdict per period (CP-R159, R160), with the Q3 status of every carried anchor it rests on (CP-R179), and
-    the attribution of an unresolved or unscorable one (CP-R168, R185). ``status`` maps each carried U1 reading to
-    "fit", "unresolved" or "not tested"; by default every one fit."""
+    the attribution of an unresolved or unscorable one (CP-R168, R185, R188, R189). ``status`` maps each carried U1
+    reading to "fit", "unresolved" or "not tested"; by default every one fit."""
     flagged = {rd: s for rd, s in (status or {}).items() if s != "fit"}
     rows, verdict, info = [], {}, {}
     for per in ("McArthur period", "Burke period"):
@@ -1599,9 +1712,7 @@ def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_
                 rows += disc_rows("Q4", f"{per}: {c.case} | {x.case}", d)
             if fulls[c.key]["grade"] == "consistent":
                 (good if all(d["ok"] for d in ds) else limited).append(c.case.split("minus f_R, ")[1])
-        grades = [fulls[c.key]["grade"] for c in cands]
-        v = ("consistent" if good else "departs" if all(g == "departs" for g in grades) else
-             "unscorable" if all(g == "unscorable" for g in grades) else "unresolved")
+        v = period_verdict(good, [fulls[c.key]["grade"] for c in cands])
         verdict[per], info[per] = v, (cands, limited)
         rows.append(row("Q4", "verdict", per, verdict_text(v, good, flagged)))
         if flagged:
@@ -1611,24 +1722,13 @@ def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_
                                  "test, so it is no support for the basalt baseline or the full source chain"))
     for per, v in verdict.items():
         if v == "unscorable":
-            missing = burke["holes"].size or burke["tail"].size
-            if per == "Burke period" and missing and verdict.get("McArthur period", "").startswith(
-                    ("consistent", "departs")):
-                rows += [row("Q4", "attribution", per, "Burke's missing ages"),
-                         row("Q4", "attribution, evidence", per,
-                             f"McArthur's period is resolved; no Burke candidate has a graded age; Burke's line lacks "
-                             f"{burke['holes'].size} interior and {burke['tail'].size} older whole Ma that both "
-                             "readers read")]
-                continue
-            why = ("no Burke age that both readers read" if per == "Burke period" and burke["oldest"] is None
-                   else "no candidate has a graded age")
-            rows.append(row("Q4", "attribution", per, f"none: the period is unscorable ({why})"))
+            rows += unscorable_rows(per, comps, runs, fulls, burke,
+                                    verdict.get("McArthur period", "") in ("consistent", "departs"))
         elif v == "unresolved":
             cands, limited = info[per]
-            commons = [(fulls[c.key], fulls.get(("Q4", per, "beside: Burke on the common reference, "
-                                                 + c.case.split("minus f_R, ")[1]))) for c in cands]
+            reference = reference_verdict(per, cands, runs, fulls) if per == "Burke period" else None
             cause, evidence = attribution(per, [fulls[c.key] for c in cands], [runs[c.key] for c in cands], limited,
-                                          burke, commons)
+                                          burke, reference)
             rows += [row("Q4", "attribution", per, cause),
                      row("Q4", "attribution, evidence", per, " | ".join(evidence) or "none")]
     return rows
@@ -1727,8 +1827,8 @@ def joins_supplied(literal: dict, bridged: dict) -> dict:
 
 def q2_rows(readers: dict, item: str = "Q2", literal: dict | None = None) -> list[dict]:
     """The denominators and the 150-Ma join, unavailable where either source is not read there (CP-R164, R177). For
-    the sensitivity, ``literal`` holds the literal readers, and a join that a bridge supplies names the rate and how
-    (CP-R182)."""
+    the sensitivity, ``literal`` holds the literal readers; a join that a bridge supplies says once whether the
+    literal join is read, and names each rate the bridge supplies and how (CP-R182, R196)."""
     rows = []
     supplied = {} if literal is None else joins_supplied(literal, readers)
     for k, i in readers.items():
@@ -1740,12 +1840,11 @@ def q2_rows(readers: dict, item: str = "Q2", literal: dict | None = None) -> lis
         e150, g150 = float(en(i, [150.0])[0]), float(gn(i, [150.0])[0])
         if np.isfinite(e150) and np.isfinite(g150):
             got = supplied.get(k, [])
-            recorded = [s for s, how in got if how == "as recorded"]
-            unread = (f"sensitivity only: {' and '.join(recorded)} interpolated across a bridged gap at 150 Ma; the "
-                      "literal join is unavailable")
-            lost = [unread] if recorded else []
-            note = "; ".join(lost + [f"the literal join is read, but a bridge supplies {s}'s rate {how}"
-                                     for s, how in got if how != "as recorded"])
+            note = ""
+            if got:
+                literal_join = ("sensitivity only: the literal join is unavailable"
+                                if any(how == "as recorded" for _, how in got) else "the literal join is read as recorded")
+                note = f"{literal_join}; a bridge supplies " + " and ".join(f"{s}'s rate {how}" for s, how in got)
             rows += [row(item, "the 150-Ma join, Engebretson / youngest", k, e150, note=note),
                      row(item, "the 150-Ma join, Gaffin / 3.0", k, g150, note=note),
                      row(item, "the 150-Ma join, step (Gaffin minus Engebretson)", k, g150 - e150, note=note)]
@@ -1908,7 +2007,8 @@ def _score(files: dict, tab: dict | None = None, fig2: Path | None = None) -> li
         fulls[c.key] = summarise(runs[c.key])
     rows += inverse_rows(readers, tab, carried) + denominator_rows(readers, grids["eng"])
     for c in comps + comps4:
-        rows += ev_rows(fulls[c.key])
+        if c.role != "baseline":  # a baseline's support is a fact for the attribution, not a graded comparison
+            rows += ev_rows(fulls[c.key])
     rows += identify_rows(comps, runs, fulls) + q4_verdict_rows(comps4, runs, fulls, burke, q3_fail, status)
     return rows + bridged_rows(tab, readers, bridged, bmetas, runs, fulls, grids)
 

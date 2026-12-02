@@ -2942,7 +2942,14 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   normalisation so that a pixel movement carries them, converts McArthur's
   repeat spread exactly through each reader's mapping, makes a bridge fill only
   where the literal reading is empty, and makes each Q4 verdict state the Q3
-  status of the anchors it rests on.
+  status of the anchors it rests on. Codex's third review (CP-R188 to R197),
+  recorded as Amendment 4, ruled on the eight choices that review left open
+  and cleared the exchange on six synthetic checks: a control-limited result
+  now leads its attribution, with the common-reference grades beside it;
+  Burke's missing ages are named as a cause only when the two readers share no
+  Burke age at all; an endpoint just outside its read interval takes the first
+  age the interval supports; and no bridge supplies 550 Ma, even after a
+  movement.
   `check <folder>` runs the scorer's own decoding on a reader's files and
   reports each curve's mapping form, stroke source, the keys that identify each
   page and how closely the recorded values follow the mapping, with no

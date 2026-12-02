@@ -785,9 +785,10 @@ def test_burke_ages_neither_reader_reads_are_unscorable(tmp_path):
     write_reader(tmp_path, "codex", 2, curves)
     out = rows_of(tmp_path, tab)
     assert out[("Q4", "verdict", "Burke period")]["value"] == "unscorable"
-    assert out[("Q4", "attribution", "Burke period")]["value"] == "Burke's missing ages"  # CP-R185: McArthur's
-    assert out[("Q4", "attribution, evidence", "Burke period")]["value"].startswith(  # period is resolved
-        "McArthur's period is resolved; no Burke candidate has a graded age")
+    assert out[("Q4", "attribution", "Burke period")]["value"] == "Burke's missing ages"  # CP-R189: McArthur's
+    assert out[("Q4", "attribution, evidence", "Burke period")]["value"].startswith(  # period is resolved, the
+        "McArthur's period is resolved; the readers share no Burke age in 510-550 Ma; the baseline B is supported")
+    assert not any(r[2].startswith("Burke period: baseline:") for r in out)  # evidence, not a graded comparison
     assert out[("exclusions", "whole Ma", "Q4: Burke's older blank tail (unscorable)")]["value"] == 41
     assert out[("Q4", "the 509-Ma splice, Burke minus McArthur", "claude")]["value"].startswith("not reported")
 
@@ -1000,7 +1001,7 @@ def test_the_bridge_keeps_every_literal_value():  # CP-R182
     assert keyed(up.q2_rows(lit))[("Q2", "the 150-Ma join", "claude")]["value"] == (
         "unavailable: Gaffin not read at 150 Ma")
     assert rows[(item, "the 150-Ma join, Gaffin / 3.0", "claude")]["note"] == (
-        "sensitivity only: Gaffin interpolated across a bridged gap at 150 Ma; the literal join is unavailable")
+        "sensitivity only: the literal join is unavailable; a bridge supplies Gaffin's rate as recorded")
     d1b = [r for r in raw if "D1(b)" in r["case"]]
     assert d1b and all("rests on a 150-Ma join a bridge supplies: claude's Gaffin as recorded; codex's Gaffin as "
                        "recorded" in r["note"] for r in d1b)
@@ -1036,7 +1037,7 @@ def test_the_bridge_keeps_every_literal_value():  # CP-R182
     assert d1b and all("rests on a 150-Ma join a bridge supplies: claude's Gaffin once moved right; codex's Gaffin "
                        "once moved right" in r["note"] for r in d1b)
     assert keyed(raw)[(item, "the 150-Ma join, Gaffin / 3.0", "claude")]["note"] == (
-        "the literal join is read, but a bridge supplies Gaffin's rate once moved right")
+        "the literal join is read as recorded; a bridge supplies Gaffin's rate once moved right")
 
 
 def test_the_repeat_spread_moves_each_value_by_exactly_the_spread():  # CP-R183
@@ -1068,7 +1069,7 @@ def test_a_split_within_the_rounding_limits_nothing():  # CP-R184
     assert set(ev["grades"].values()) == {"consistent", "unresolved"}  # the readers straddle a grade boundary
     name, why = up.limiting_input(ev)
     assert name is None and why.startswith("S: mc is the source of the readers' split, but its part (2e-07) is within")
-    assert up.attribution("McArthur period", [ev], [rn], [], {}, [])[0] == "undetermined"
+    assert up.attribution("McArthur period", [ev], [rn], [], {}, None)[0] == "undetermined"
 
 
 def test_the_baseline_needs_a_difference_on_the_same_ages():  # CP-R185
@@ -1085,11 +1086,13 @@ def test_the_baseline_needs_a_difference_on_the_same_ages():  # CP-R185
     burke = up.burke_support({"claude": i, "codex": i})
     runs = {c: up.run(fulls[c]["comp"], {"claude": i, "codex": i}) for c in cands}
     assert up.attribution("Burke period", [fulls[c] for c in cands], [runs[c] for c in cands], ["U2(a), U1(d)"],
-                          burke, [])[0] == "control-limited"
+                          burke, None)[0] == "control-limited"
     one = {"grade": "consistent", "stats": {}, "comp": up.Comp("Q4", "Burke period", "C", (), np.zeros(1), lambda _: 0)}
     cause, evidence = up.attribution("Burke period", [one], [{}], ["C"], {"holes": np.array([513.0]),
-                                                                          "tail": np.zeros(0)}, [])
-    assert cause == "control-limited" and any("their effect on the graded ages is undetermined" in e for e in evidence)
+                                                                          "tail": np.zeros(0)}, None)
+    assert cause == "control-limited" and ("Burke's line lacks 1 interior (513) and 0 older (none) whole Ma that both "
+                                           "readers read: untested, so their effect on the graded ages is "
+                                           "undetermined") in evidence
 
 
 def test_engebretsons_grid_and_exclusions_share_his_drawn_endpoints():  # CP-R186
@@ -1188,3 +1191,120 @@ def test_the_format_check_reads_a_complete_mapping_as_it_stands(synthetic, tmp_p
                for s in said)
     assert any(s.startswith("burke_p517 -: recorded ages and values within") and s.endswith("with no offset")
                for s in said)
+
+
+def test_a_control_limit_leads_and_a_reference_cause_needs_a_new_verdict():  # CP-R188
+    a = np.arange(0.0, 601.0)
+    i = q4_reader()  # flat: the candidates and both native controls fit, and the common reference moves Burke
+    rows, _ = q4_rows({"age": a, "D": np.ones_like(a), "U": np.ones_like(a)}, {"claude": i, "codex": i})
+    per = "Burke period"
+    assert rows[("Q4", "verdict", per)]["value"] == "unresolved"
+    assert rows[("Q4", "attribution", per)]["value"] == "control-limited"  # was "the references"
+    evidence = rows[("Q4", "attribution, evidence", per)]["value"].split(" | ")
+    assert evidence == ["control-limited: U2(b), U1(d); U2(a), U1(d)",
+                        ("on the common reference: U2(b), U1(d) consistent natively, departs there; U2(a), U1(d) "
+                         "consistent natively, departs there; the period's verdict there: departs")]
+    one = {"grade": "departs", "stats": {}, "comp": up.Comp("Q4", per, "C", (), np.zeros(1), lambda _: 0)}
+    none = {"holes": np.zeros(0), "tail": np.zeros(0)}
+    moved = [("U2(b), U1(d)", "unresolved", "departs")]
+    assert up.attribution(per, [one], [{}], [], none, ("departs", moved))[0] == "the references"
+    assert up.attribution(per, [one], [{}], [], none, ("unresolved", moved))[0] == "undetermined"  # a grade, not
+    assert up.attribution(per, [one], [{}], ["C"], none, ("departs", moved))[0] == "control-limited"  # the verdict
+
+
+def test_burkes_missing_ages_need_an_empty_record_and_a_usable_baseline():  # CP-R189
+    a = np.arange(0.0, 601.0)
+    reader = q4_reader()
+    reader["fG"] = markers(np.arange(0.0, 570.0, 10.0), 1.0, 1e-6)  # no 570-Ma node: no baseline under U2(b)
+    tab = {"age": a, "D": 1.0 + 0.4 * np.sin(a / 40.0) ** 2, "U": np.ones_like(a)}
+    tab["U"] = up.uplift(up.b_curve(reader, "a", "d", up.MCARTHUR_MODERN, tab)[0](a), up.MCARTHUR_MODERN)
+    ages = np.arange(510.0, 550.0)
+    dots = [(t - 0.02, t + 0.02, "read") for t in ages]  # each age read alone, so a 1-px move loses it
+    lost = "none: the period is unscorable (no candidate keeps a graded age)"
+    out = {}
+    for name, points, cover, cause in (("40", ages, dots, lost),
+                                       ("41", np.r_[ages, 549.7, 550.3], [*dots, (549.66, 550.34, "read")], lost),
+                                       ("none", None, None, "Burke's missing ages")):
+        bk = up.empty(False) if points is None else line(points, up.MCARTHUR_MODERN, cover, affine(0.25, 2.25e-6))
+        rows, _ = q4_rows(tab, {"claude": reader | {"bk": bk}, "codex": reader | {"bk": bk}})
+        assert rows[("Q4", "verdict", "McArthur period")]["value"].startswith("consistent")
+        assert rows[("Q4", "verdict", "Burke period")]["value"] == "unscorable"
+        assert rows[("Q4", "attribution", "Burke period")]["value"] == cause  # the 41st age changes nothing
+        out[name] = rows[("Q4", "attribution, evidence", "Burke period")]["value"]
+    assert out["40"].split(" | ") == [
+        "Burke's line: both readers read 40 whole Ma (549-510); 0 interior and 1 older are untested",
+        ("U2(b), U1(d): 40 whole Ma (549-510); 0 lack Burke's line, 40 lack the forcing (549-510), 0 are lost to a "
+         "pixel movement"),
+        ("U2(a), U1(d): 21 whole Ma (530-510); 0 lack Burke's line, 0 lack the forcing, 21 are lost to a pixel "
+         "movement (530-510)")]
+    assert out["none"] == ("McArthur's period is resolved; the readers share no Burke age in 510-550 Ma; the baseline "
+                           "B is supported through every pixel movement at 21 of 21 whole Ma under U2(a), U1(d) "
+                           "(530-510)")
+    blank = {"common": np.zeros(0), "oldest": None, "holes": np.zeros(0), "tail": up.whole(510, 550)}
+    base = up.Comp("Q4", "Burke period", "baseline: B alone where Burke's line would be graded, U2(a), U1(d)", (),
+                   up.whole(510, 530), lambda i: 0.0, role="baseline")
+    assert up.unscorable_rows("Burke period", [base], {}, {base.key: {"n": 0}}, blank, True)[0]["value"] == (
+        "none: the period is unscorable (no Burke age that both readers read; no candidate's baseline B is supported "
+        "where Burke's line would be graded)")
+
+
+def test_an_endpoint_outside_its_interval_takes_the_supported_boundary():  # CP-R190
+    pm = up.PixelMap((200.2, -0.5, 0.0), up.UNIT, (0.0, 0.0, 0.01), up.UNIT)  # Codex's: age runs right to left
+    x = np.r_[390.0, np.arange(381.0, 98.0, -1.0)]
+    y = np.where(x == 390.0, 200.0, 300.0)
+    age, value = pm(x, y)
+    eng = up.build(pm, x, y, age, value, 2.0, [(0.0, 5.0, "undrawn"), (5.0, 5.1, "read"), (5.1, 9.7, "obscured"),
+                                               (9.7, 150.7, "read")])[0]
+    assert age[0] > 5.1 and (eng.young, up.denominator(eng)) == (5.0, 2.0)  # one point, outside its island
+    assert eng.old == pytest.approx(150.7)  # the oldest point lies inside its interval and stays
+    readers = {k: {"eng": eng} for k in up.READERS}
+    tab = {"age": np.arange(551.0), "D": np.full(551, 1.5), "U": np.ones(551)}
+    comp = next(c for c in up.q2(tab, up.q2_grids(readers))
+                if c.case == "table D minus Engebretson / its youngest drawn rate")
+    ev = up.summarise(up.run(comp, readers))
+    assert (ev["n"], ev["grade"]) == (15, "consistent")  # was no graded node: no denominator
+    old = line([150.0, 160.0, 189.8], 1.0, [(150.0, 160.0, "read"), (160.0, 189.9, "obscured"),
+                                           (189.9, 190.0, "read")], affine(0.5, 0.01))
+    assert old.old == 190.0 and old.at([190.0])[0] == pytest.approx(1.0)  # the mirror at the oldest end
+
+
+def test_a_flank_column_is_identified_inclusively_at_any_number():  # CP-R192
+    pm = up.PixelMap((0.0, 1.0, 0.0), up.UNIT, (0.0, 0.0, 1.0), up.UNIT)
+    assert [up.flank_columns(pm, [c + 0.01, c + 2.01], [1.0, 1.0]) for c in (8, 12, 100, 1000)] == [2, 2, 2, 2]
+    assert up.flank_columns(pm, [100.011, 102.011], [1.0, 1.0]) is None
+
+
+def test_no_bridge_supplies_550_ma_even_once_moved():  # CP-R195
+    cov = [(549.1, 549.78, "read"), (549.78, 549.9, "obscured"), (549.9, 550.0, "read")]
+    literal, bridged = (line([549.15, 549.75, 549.95, 550.0], [3.0, 3.0, 4.0, 4.0], cov, affine(0.2, 0.01), bridge=b)
+                        for b in (None, up.BRIDGES["gaffin_fig4_rate"]))
+    t = np.array([550.0])
+    assert bridged.fills and literal.at(t)[0] == bridged.at(t)[0] == 4.0  # the gap qualifies; 550 Ma is read
+    assert np.isnan(bridged.moved("right").at(t)[0])  # was 3.25 from the moved bridge
+    assert bridged.moved("right").at([549.97])[0] == pytest.approx(3.1)  # which still fills short of 550 Ma
+    comp = up.Comp("Q2", "Gaffin period", "550 Ma", ("gaf",), t, lambda i: 4.0 / 3.0 - up.gn(i, t))
+    assert [up.summarise(up.run(comp, {k: {"gaf": s} for k in up.READERS}))["n"] for s in (literal, bridged)] == [0, 0]
+
+
+def test_a_join_with_two_dependencies_names_each():  # CP-R196
+    def pair(rate, tail, edge, bridge):
+        ages = [5.0, 100.0, 148.5, 149.78, tail, 151.0, 170.0, 195.0]
+        cov = [(5.0, 149.9, "read"), (149.9, edge, "obscured"), (edge, 195.0, "read")]
+        return tuple(line(ages, rate, cov, affine(0.2, 0.01), bridge=b) for b in (None, bridge))
+
+    eng = pair(2.0, 150.24, 150.1, up.BRIDGES["engebretson_fig5_subduction"])  # unread at 150 Ma as recorded
+    gaf = pair(3.0, 150.04, 150.0, up.BRIDGES["gaffin_fig4_rate"])  # read there, lost once moved right
+    literal, bridged = ({k: {"eng": eng[j], "gaf": gaf[j]} for k in up.READERS} for j in (0, 1))
+    item = "Q2 sensitivity, bridged"
+    rows = keyed(up.q2_rows(bridged, item, literal))
+    assert rows[(item, "the 150-Ma join, step (Gaffin minus Engebretson)", "claude")]["note"] == (
+        "sensitivity only: the literal join is unavailable; a bridge supplies Engebretson's rate as recorded and "
+        "Gaffin's rate once moved right")
+
+
+def test_a_repeat_spread_no_finite_move_attains_fails():  # CP-R197
+    pm = up.PixelMap((0.0, 1.0, 0.0), up.UNIT, (0.0, 0.0, 1.0), (1.0, 0.0, 1.0), "rational")  # value y / (1 + y)
+    x, y = np.array([10.0]), np.array([1.0])  # value 0.5, against the map's asymptote of 1
+    with pytest.raises(up.FormatError, match="cannot attain the repeat spread"):
+        up.spread_px(pm, x, y, 0.5)
+    assert all(np.isfinite(m).all() and m[0] > 0.0 for m in up.spread_px(pm, x, y, 0.1))
