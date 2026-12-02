@@ -272,7 +272,8 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
     only where the literal line is unsupported, so every literal value, moved or not, stands. A 150-Ma join exists in
     the sensitivity only where both rates qualify there; the interpolated rate is named, the literal join stays
     unavailable, and every D1(b) row resting on it says so. Results are given on all graded ages, on the ages the
-    literal reading shares, and on the ages the bridge adds.
+    literal reading shares, and on the ages the bridge adds; an added age the literal reading reads but loses only to a
+    movement is counted apart.
   - The McArthur repeat spread (R183) becomes the vertical moves, up and down, that change each point's value by exactly
     the spread through the reader's own mapping; each direction uses the larger of that move and the base allowance.
   - Q2's grids (R186). Engebretson's nodes run from 150 Ma to the youngest node no younger than both readers' youngest
@@ -286,7 +287,7 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
     while McArthur's period is resolved; otherwise they are reported with their effect undetermined. A period whose
     consistent candidates' controls do not depart, with no other cause, is control-limited.
   - The format check (R180, R187) checks each declared decoded-pixel and source-PDF digest, known by its key, against
-    its page and PDF; it lets other digests stand and names the keys it used. It checks recorded ages and values
+    its page and PDF; it lets other digests and non-text flags stand and names the keys it used. It checks recorded ages and values
     against a complete mapping as it stands, and allows only tick-derived offsets one common offset, which it reports.
 """
 
@@ -1853,6 +1854,9 @@ def bridged_rows(tab: dict, readers: dict, bridged: dict, bmetas: dict, runs: di
         for name, keep in (("shared", e["used"] & lit), ("added", e["used"] & ~lit)):
             if keep.any():
                 rows += ev_rows(summarise(bruns[c.key], keep), f"{item}, {name} ages only", note)
+        kept = e["used"] & np.isin(c.ages, fulls[c.key]["lost"])  # read literally, but lost there to a movement
+        rows.append(row(item, "added ages the literal reading loses only to a pixel movement", f"{c.period}: {c.case}",
+                        int(kept.sum()), note=span(c.ages[kept]) + (f"; {note}" if note else "")))
         same = e["used"] & lit
         change = max((float(np.max(np.abs(bruns[c.key]["base"][k][same] - runs[c.key]["base"][k][same])))
                       if same.any() else 0.0) for k in READERS)
@@ -1942,7 +1946,8 @@ def identities(entry) -> list[tuple[str, str | None, str, object]]:
                 walk(v, path)
         elif any("sha256" in p.lower() for p in path):
             text = ".".join(path).lower()
-            role = "pdf" if "pdf" in text else "pixels" if ("pixel" in text or "decoded" in text) else "other"
+            role = ("other" if not isinstance(x, str) else "pdf" if "pdf" in text else
+                    "pixels" if ("pixel" in text or "decoded" in text) else "other")  # a flag such as true is no digest
             panel = path[0] if path[0] in (*MCARTHUR_PANELS, "-") else None
             found.append((".".join(path), panel, role, x))
 

@@ -878,6 +878,11 @@ def test_ragged_traces_score_end_to_end(tmp_path):  # every count reconciles on 
         counts = [int(out[(item, q, case)]["value"]) for q in ("graded ages", "ages without both readers",
                                                                 "ages lost to a pixel movement")]
         assert sum(counts) == int(out[(item, "ages in the grid", case)]["value"]), (item, case)
+    assert sum(int(r["value"]) for k, r in out.items() if k[1] == "ages lost to a pixel movement") > 0  # at gaps
+    for (item, quantity, case), r in out.items():  # the bridge's additions, promoted or kept from a movement
+        if quantity == "added ages the literal reading loses only to a pixel movement" and r["value"]:
+            assert r["value"] <= out[(f"{item}, added ages only", "graded ages", case)]["value"]
+    assert any(k[1] == "node promoted" and "one native column missing" in r["note"] for k, r in out.items())
     inverse = [r["value"] for k, r in out.items() if k[1].startswith("inverse: ")]
     assert inverse and all(sum(map(int, v.split(" / ")[1:])) == 509 for v in inverse)
     for per in ("Engebretson period", "Gaffin period"):
@@ -1005,6 +1010,19 @@ def test_the_bridge_keeps_every_literal_value():  # CP-R182
     assert rows[(f"{item}, added ages only", "graded ages", case)]["note"].endswith("; 150-110 by 40")
     assert all(r["value"] == "0" for r in raw if r["quantity"] == "largest change on the literal ages")
     assert sorted(r["value"] for r in raw if r["quantity"] == "node promoted") == ["110", "110", "150", "150"]
+    kcov = [(0.0, 109.9, "read"), (109.9, 110.0, "obscured"), (110.0, 550.0, "read")]  # 110 Ma read, but the 1-px
+    kages = np.array([0.0, 100.0, 109.8, 110.05, 110.25, 200.0, 550.0])  # move takes its cell past it
+    xy = pixels(pm, kages, np.full(kages.size, 6.0))
+    (lit_k, _), (br_k, kinfo) = (up.build(pm, xy[:, 0], xy[:, 1], kages, 6.0, 2.0, kcov, False, b) for b in (None, gaf))
+    assert lit_k.at([110.0])[0] == 6.0 and np.isnan(lit_k.moved("right").at([110.0])[0])
+    lit = {k: q12_reader(gaf=lit_k) for k in up.READERS}
+    grids = up.q2_grids(lit)
+    runs, fulls = evaluate(up.q2(tab, grids), lit)
+    rows = keyed(up.bridged_rows(tab, lit, {k: q12_reader(gaf=br_k) for k in up.READERS},
+                                 {k: [kinfo | {"curve": "gaffin_fig4_rate"}] for k in up.READERS}, runs, fulls, grids))
+    kept = rows[(item, "added ages the literal reading loses only to a pixel movement", case)]
+    assert (kept["value"], kept["note"]) == (1, "110")  # added, though no node is promoted: reported apart
+    assert rows[(f"{item}, added ages only", "graded ages", case)]["value"] == 1
 
 
 def test_the_repeat_spread_moves_each_value_by_exactly_the_spread():  # CP-R183
@@ -1128,6 +1146,8 @@ def test_the_format_check_binds_each_digest_to_its_artefact(synthetic, tmp_path)
                               "-.pdf_sha256; 1 other digests not checked") in crop[1]
     assert variant("bad", lambda p: p["burke_p517"]["-"].update(pdf_sha256="abc"))[0] == [
         "1 declared page or PDF digests that are not a 64-digit hex string"]
+    flag = variant("flag", lambda p: p["burke_p517"]["-"].update(decoded_pixels_sha256_verified=True))
+    assert flag[0] == [] and any(s.startswith("burke_p517:") and "1 other digests not checked" in s for s in flag[1])
 
     def lift(pages):  # one page-level digest serves every panel
         for p in up.MCARTHUR_PANELS:
