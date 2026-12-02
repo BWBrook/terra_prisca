@@ -1308,3 +1308,24 @@ def test_a_repeat_spread_no_finite_move_attains_fails():  # CP-R197
     with pytest.raises(up.FormatError, match="cannot attain the repeat spread"):
         up.spread_px(pm, x, y, 0.5)
     assert all(np.isfinite(m).all() and m[0] > 0.0 for m in up.spread_px(pm, x, y, 0.1))
+
+
+def test_the_references_need_the_verdict_on_the_common_reference_to_change():  # CP-R188, both branches
+    a = np.arange(0.0, 601.0)
+    reader = q4_reader(bk_value=up.MCARTHUR_MODERN - up.SRM987_SHIFT)  # Burke one reference shift low
+    reader["fG"] = markers(np.arange(0.0, 570.0, 10.0), 1.0, 1e-6)  # U2(b) unscorable, U2(a) departs: unresolved
+    per, out = "Burke period", {}
+    for name, d in (("shaped", 1.0 + 0.4 * np.sin(a / 40.0) ** 2), ("flat", np.ones_like(a))):
+        tab = {"age": a, "D": d, "U": np.ones_like(a)}
+        tab["U"] = up.uplift(up.b_curve(reader, "a", "d", up.MCARTHUR_MODERN, tab)[0](a), up.MCARTHUR_MODERN)
+        rows, fulls = q4_rows(tab, {"claude": reader, "codex": reader})
+        assert rows[("Q4", "verdict", per)]["value"] == "unresolved"
+        assert fulls[("Q4", per, "beside: Burke on the common reference, U2(a), U1(d)")]["grade"] == "consistent"
+        out[name] = (rows[("Q4", "attribution", per)]["value"], rows[("Q4", "attribution, evidence", per)]["value"])
+        common_control = fulls[("Q4", per, "beside: control U2(a): B held at m0, Burke on the common reference")]
+        assert common_control["grade"] == ("departs" if name == "shaped" else "consistent")
+    assert out["shaped"][0] == "the references"  # the period is consistent there, with both controls departing
+    assert ("U2(a), U1(d) departs natively, consistent there; the period's verdict there: consistent"
+            in out["shaped"][1])
+    assert out["flat"][0] == "undetermined"  # consistent there, but its controls fit too: the verdict is unchanged
+    assert "the period's verdict there: unresolved" in out["flat"][1]

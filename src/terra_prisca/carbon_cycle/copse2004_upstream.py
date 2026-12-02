@@ -421,7 +421,14 @@ COVERAGE_COLUMNS = ("curve", "panel", "from_Ma", "to_Ma", "status")
 FLAGS = ("clear", "obstructed")
 STATUSES = ("read", "merged", "clipped", "obscured", "undrawn")
 SEALED_FILES = ("points.csv", "coverage.csv", "calibration.json")
-SEALS: dict[str, dict[str, str]] = {}
+SEALS: dict[str, dict[str, str]] = {  # the SHA-256 each reader posted before the exchange (messages 4271 and 4268)
+    "claude": {"points.csv": "89aab2fbd548b7ba7a60c943fd112aa01eec8b9c45454dac54ef82b6ba42730b",
+               "coverage.csv": "4c0a251611a0ef8c053dbc8807eb59f8642f3bcefb26e8eb2c68b03155de7ec9",
+               "calibration.json": "1a5d1f5057ef19a68e83010eb90276dfcd51f917565d2a059bcab5025bbc02fd"},
+    "codex": {"points.csv": "da0a38a87815e3d1182de7824eb699dceebb49e6302056ec3d3b5f7d43558403",
+              "coverage.csv": "63c5191c9d4114a85025ae1bb25ee6262a367795fa21752c86fa129340ab7d66",
+              "calibration.json": "04bd6ca0fcd6ca8dc44beba7f78a582ded17dce477cea01a7adb4ca7cb219097"},
+}
 
 F_RIV, R_RIV, F_BAS0, R_BAS, M_SR = 3.3e16, 0.711, 0.92e16, 0.703, 12.5e16
 L_STANDARD, R_ZERO = 2.0, 0.7000
