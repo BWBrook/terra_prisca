@@ -7,7 +7,8 @@ flag_terms = ["password", "token", "credential", "student", "ssh", "hostname", "
 # Messages 4274 and 4293 give macOS temporary-folder paths (/private/tmp/...) for Codex's sealed traces and its
 # synthetic test scripts; no confidential material.
 # Message 4317 says "token searching" for matching digest key names in a parser; no credential.
-cleared = [3196, 3311, 3945, 4207, 4274, 4293, 4317]
+# Message 4348 quotes Barry saying he sent the email asking McArthur for the V3:10/99 table; no address or content.
+cleared = [3196, 3311, 3945, 4207, 4274, 4293, 4317, 4348]
 # Message 4128 quotes the Python argument that once tripped gitleaks' generic-api-key rule;
 # the snapshot spaces its "=" so the quote reads the same and the scanner stays as it is.
 redact = [['\bmini\b', '[host]'], ['j_o2_land=m\.J_O2', 'j_o2_land = m.J_O2']]
