@@ -1329,3 +1329,10 @@ def test_the_references_need_the_verdict_on_the_common_reference_to_change():  #
             in out["shaped"][1])
     assert out["flat"][0] == "undetermined"  # consistent there, but its controls fit too: the verdict is unchanged
     assert "the period's verdict there: unresolved" in out["flat"][1]
+
+
+def test_the_committed_sealed_sets_are_the_posted_ones_and_give_the_committed_scores(tmp_path):  # CP-R171, R172
+    files = up.sealed_files(up.TRACE_DIR, up.SEALS)  # the six SHA-256 of messages 4268 and 4271
+    assert sorted(files) == sorted(up.READERS)
+    assert all(up.check_format(up.TRACE_DIR / k)[0] == [] for k in up.READERS)
+    assert up.write(up.score(), tmp_path / "upstream.csv").read_bytes() == up.OUT.read_bytes()

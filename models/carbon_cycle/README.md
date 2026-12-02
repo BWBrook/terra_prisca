@@ -2954,6 +2954,28 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   reports each curve's mapping form, stroke source, the keys that identify each
   page and how closely the recorded values follow the mapping, with no
   coordinate or reading; it exits nonzero on failure.
+- **CP-R16 results (2 December 2026).** The sets were exchanged at the posted
+  scorer `2e7c896`. Both are in `digitised/cp_r16/`, matching their posted
+  hashes, and every score is in `copse2004_scores/upstream.csv`. The literal
+  results:
+  - **Q1.** COPSE's D follows Fig. 3's f_G over 150–10 Ma (identified); over
+    550–160 Ma it is unresolved.
+  - **Q2.** f_G and D both follow Engebretson's normalised rate over
+    150–10 Ma (identified on the 11 nodes both readers read). Both depart from
+    Gaffin's rate over 3.0: D runs above it at 20 of the 21 graded nodes, by
+    0.05 on average.
+  - **Q3.** The baseline fails as registered. The three anchored candidates
+    sit about 0.0002 below Berner's Fig. 2 triangles at all 54 graded nodes.
+    The printed constants unanchored, U1(a), held as a reference, fit them.
+    Berner's 0-Ma triangle reads 0.70926 (Claude) and 0.70931 (Codex), the
+    unanchored equilibrium is 0.709256, and the measured value the candidates
+    impose is 0.70907.
+  - **Q4.** The test of U therefore does not run, as the frozen rules require.
+    Its triangle diagnostic, shifted to McArthur's 0.709175, is consistent on
+    the 7 nodes both readers' McArthur traces support. Claude's trace of
+    McArthur's centre line covers 159 of 509 whole Ma and Codex's 338.
+
+  The Q2 sensitivity of Amendment 1 changes no verdict.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
