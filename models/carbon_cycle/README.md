@@ -3108,9 +3108,11 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
 - **The archive is the published run 1.** At drawing precision, all 17 of
   run 1's curves and Fig. 4's CO₂ agree with `base_514_namechange.txt`, at
   their labelled ages rather than a Myr shifted (Tier 2, CP-R55, R67). It is
-  the numerical reference from Tier 2 on. Fig. 4's three runs are also within
-  drawing precision in the reconstruction: 10.4, 9.1 and 13.6 ppmv RMS for
-  runs 1, 7 and 9, against a bound of 26.9.
+  the numerical reference from Tier 2 on. Both later distributions ship the
+  same file, byte for byte apart from line endings (CP-R104); that shows the
+  copies agree, not which executable wrote them. In the reconstruction,
+  Fig. 4's three runs are within drawing precision too: 10.4, 9.1 and
+  13.6 ppmv RMS for runs 1, 7 and 9, against a bound of 26.9.
 - **Two readings fixed before the later codes were opened held there**
   (Tier 3, CP-R62, R72). The archive's first ten rows predicted starting rock
   isotopes of +1‰ and −26‰, and both later codes seed those values; the mean
@@ -3155,10 +3157,18 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
 
 ### What the source got wrong or left inconsistent
 
-- **Printed forms that the paper's own curves contradict.** Table 5 and
-  p. 412 give the anoxic fraction as a product; the curves, the archive's
-  states and both later codes need the quotient (CP-R24, R65). Eq. (33)
-  prints the C:P dependency reversed (CP-R41).
+- **Printed forms that the paper's own budgets or curves contradict.**
+  - Eqs (31)–(32) multiply marine organic burial by the C:N and C:P ratios;
+    only division closes today's P and N budgets, and LW1 divides (R2).
+  - Table 5 and p. 412 give the anoxic fraction as a product; the curves,
+    the archive's states and both later codes need the quotient (CP-R24,
+    R65).
+  - Eq. (33) reverses run 2's C:P endmembers against its own prose (R14,
+    CP-R41).
+- **Table 3 and the text disagree on run 11.** Table 3 removes oxygen's
+  effect on carbon-isotope fractionation from the marine term only. The text
+  under eq. (49) and on p. 427 removes it generally, and only that reading
+  fits the drawn response: 0.0089‰ RMS, against 0.192‰ (CP-R31, R44).
 - **P. 400 describes the spin-up and the timing differently from the
   archived run.** It holds the forcings through the spin-up and updates them
   every Myr. The archive evolves the Sun through the spin-up (CP-R56), and its
@@ -3173,6 +3183,12 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   the cutoff, a tie rule or the drawing's precision (CP-R28).
 - **Fig. 2 draws W's plateau 0.006 low.** The table and the text give 0.750
   (CP-R87).
+- **Smaller slips.** Eq. (1) gives B(0) = 0.997, though p. 401 normalises the
+  forcings to 1 today (R13). Table 5 labels new production's 225.96 in
+  mol kg⁻¹ yr⁻¹, where it is a concentration in µmol C/kg; only its ratio to
+  today enters (CP-R20). P. 420 calls the Paleozoic fall in pCO₂ an order of
+  magnitude; Fig. 4 draws a 5.66-fold fall, and the printed levels imply 4.7-
+  to 6-fold (CP-R42).
 - **The archive's reported fluxes and its vegetation disagree by a Myr.** Its
   weathering and burial columns carry plant evolution one Myr older than its
   vegetation column, so they cannot come from one evaluation with a common E
@@ -3236,7 +3252,8 @@ questions change no simulated run or default (CP-R212).
     each adopted reading, R3(e), R5(c) and R17(b), with the frozen cases
     pinned;
   - CP-R16: the forcings against their sources on two blind traces
-    (`2e7c896`), and the post hoc test of U (`bc092cb`).
+    (`2e7c896`); its registered test of U did not run once Q3 failed, and a
+    post hoc test of U took its place (`bc092cb`).
 - **Spot-checked:**
   - the later codes, read but not run: their initial isotopes, coal ramps,
     anoxic fraction, Sun, forcing interpolation and climate constant
@@ -3244,9 +3261,16 @@ questions change no simulated run or default (CP-R212).
   - McArthur et al.'s printed lookup at 18 Ma and the four rounded values on
     p. 161, outside the traces (CP-R210);
   - phosphate against the archive, after the timing was adopted (CP-R139 to
-    R141).
-- **Deferred:**
+    R141);
+  - the Friend law against its printed vegetation losses, and Fig. 2's
+    extraction against eq. (1) and the printed ranges (CP-R5).
+- **Deferred or retired:**
   - COPSE reloaded (Lenton, Daines & Mills 2018), held but not read;
+  - R9 and R10, which no run exercises: none enters nitrate surplus, and
+    Δ_B never reaches the 33‰ cap in run 1, so their alternatives change
+    nothing (CP-R83);
+  - the forward-Euler comparison, retired once Radau and BDF agreed to 10⁻⁷
+    in every stock (R6);
   - McArthur et al.'s V3:10/99 table, requested on 2 December 2026;
   - the proxy points on Fig. 4, and the dots and fragments of its dashed
     curves, which the trace does not read.
