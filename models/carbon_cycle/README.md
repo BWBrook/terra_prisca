@@ -1207,6 +1207,7 @@ uv run python -m terra_prisca.carbon_cycle.figures_copse2004     # the summary f
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream pages  # CP-R16 source pages -> local/ (needs the PDFs)
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream check <folder>  # CP-R16: can the scorer use a reader's files?
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score  # CP-R16 -> copse2004_scores/upstream.csv (needs all six seals)
+uv run python -m terra_prisca.carbon_cycle.copse2004_posthoc  # CP-R16 post hoc -> copse2004_scores/upstream_posthoc.csv
 ```
 
 Rescoring needs only the repository. From a fresh clone, every score file and
@@ -3009,6 +3010,32 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   - In `upstream.csv`, the "largest change on the literal ages" of the two
     D1(b) comparisons is 0 only as an empty-set placeholder: D1(b) has no
     literal graded age.
+- **CP-R16 post hoc: U against the unanchored baseline (2 December 2026).**
+  After Q3 failed, Codex's ruling CP-R204 cleared one post hoc test of U. Its
+  cases were posted before it ran (message 4336), and its results are in
+  `copse2004_scores/upstream_posthoc.csv`, apart from the registered scores.
+  B is U1(a) under U2(b): the printed constants, integrated and unshifted. Its
+  raw uplift at the present is 0.981 and 0.982 for the two readers, where
+  COPSE prints 1.
+  - **Raw.** Over McArthur's period COPSE's U is unresolved against eq. 16's
+    uplift, on the 137 whole Ma both readers' traces support: RMS 0.0077 and
+    0.0076 against P = 0.0023, with U above the uplift by 0.006 on average.
+    Over Burke's 25 ages it departs: RMS 0.017 against P = 0.0025.
+  - **Normalised to the present**, as Bergman et al. (2004, p. 401)
+    describe. Both periods depart. Over McArthur's period the RMS is 0.0097
+    and 0.0096 against P = 0.0022, with U now below the uplift by 0.009 on
+    average; over
+    Burke's it is 0.014 and 0.015 against 0.0026. COPSE's U thus lies between
+    the raw and the normalised uplift, and matches neither within the
+    tracing precision.
+  - **Controls.** U = 1, B held at 0.709175 and B held at its own present
+    value all depart. Holding B at its present value raises the RMS over
+    McArthur's period about elevenfold, to 0.088: B's variation through time
+    carries most of the fit.
+  - **Beside.** B as the instantaneous equilibrium fits worse than the
+    integrated B over McArthur's period (RMS 0.0093 and 0.0091) and better
+    over Burke's (0.0092 and 0.0088); it is unresolved in both. U2(a),
+    conditional on COPSE's own D, gives the same verdicts as U2(b).
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported

@@ -1,0 +1,982 @@
+item,quantity,case,value,unit,note
+"Q4 post hoc, the present",B(0),"claude: U2(b), U1(a)",0.70926177,ratio,
+"Q4 post hoc, the present","raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175","claude: U2(b), U1(a)",0.98126321,,COPSE prints U(0) = 1; the normalised sensitivity divides by this value; 0 Ma is not graded
+"Q4 post hoc, the present",B(0),"claude: U2(a), U1(a)",0.7092629,ratio,
+"Q4 post hoc, the present","raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175","claude: U2(a), U1(a)",0.9810215,,COPSE prints U(0) = 1; the normalised sensitivity divides by this value; 0 Ma is not graded
+"Q4 post hoc, the present",B(0),"codex: U2(b), U1(a)",0.70926043,ratio,
+"Q4 post hoc, the present","raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175","codex: U2(b), U1(a)",0.98155017,,COPSE prints U(0) = 1; the normalised sensitivity divides by this value; 0 Ma is not graded
+"Q4 post hoc, the present",B(0),"codex: U2(a), U1(a)",0.7092629,ratio,
+"Q4 post hoc, the present","raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175","codex: U2(a), U1(a)",0.9810215,,COPSE prints U(0) = 1; the normalised sensitivity divides by this value; 0 Ma is not graded
+Q3 post hoc,"RMS with the mean residual removed, claude","550-10 Ma: triangles minus B, U2(b), U1(b)",3.252137e-05,,mean 0.000191678 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, codex","550-10 Ma: triangles minus B, U2(b), U1(b)",3.3441135e-05,,mean 0.000220423 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, claude","550-10 Ma: triangles minus B, U2(b), U1(c)",3.1163962e-05,,mean 0.00020929 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, codex","550-10 Ma: triangles minus B, U2(b), U1(c)",3.1083602e-05,,mean 0.000236731 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, claude","550-10 Ma: triangles minus B, U2(b), U1(d)",3.2586426e-05,,mean 0.000196984 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, codex","550-10 Ma: triangles minus B, U2(b), U1(d)",3.3512828e-05,,mean 0.000224511 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, claude","550-10 Ma: triangles minus B, U2(b), U1(a), unanchored",3.1163962e-05,,mean 1.7522e-05 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, codex","550-10 Ma: triangles minus B, U2(b), U1(a), unanchored",3.1083602e-05,,mean 4.63047e-05 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.4221032e-05,,mean 1.51997e-05 on 54 nodes; descriptive
+Q3 post hoc,"RMS with the mean residual removed, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.1269993e-05,,mean 4.39691e-05 on 54 nodes; descriptive
+Q3 post hoc,ages in the grid,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",55,,beside
+Q3 post hoc,graded ages,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",54,,beside; 540-10 by 10
+Q3 post hoc,ages without both readers,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1,,beside
+Q3 post hoc,ages lost to a pixel movement,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",0,,beside
+Q3 post hoc,"RMS, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",2.0815074e-05,,beside
+Q3 post hoc,"mean, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.5199656e-05,,beside
+Q3 post hoc,"largest, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",6.5944865e-05,,beside; at 130 Ma
+Q3 post hoc,"RMS, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",4.5390462e-05,,beside
+Q3 post hoc,"mean, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",4.3969095e-05,,beside
+Q3 post hoc,"largest, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",9.705752e-05,,beside; at 130 Ma
+Q3 post hoc,S,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",2.9950468e-05,,beside
+Q3 post hoc,"F part, claude, fG","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",5.9896387e-06,,beside
+Q3 post hoc,"F part, claude, tri","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.2336411e-05,,beside
+Q3 post hoc,"F part, codex, fG","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",5.451191e-06,,beside
+Q3 post hoc,"F part, codex, tri","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.2390654e-05,,beside
+Q3 post hoc,"S part, fG: codex's in claude's chain","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.564411e-06,,beside
+Q3 post hoc,"S part, fG: claude's in codex's chain","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.564411e-06,,beside
+Q3 post hoc,"S part, tri: codex's in claude's chain","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",2.8722999e-05,,beside
+Q3 post hoc,"S part, tri: claude's in codex's chain","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",2.8722999e-05,,beside
+Q3 post hoc,"F, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.3713599e-05,,beside
+Q3 post hoc,"F, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",1.3536757e-05,,beside
+Q3 post hoc,P,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",2.9950468e-05,,beside
+Q3 post hoc,"grade, claude","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",consistent,,beside
+Q3 post hoc,"grade, codex","550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",consistent,,beside
+Q3 post hoc,grade,"550-10 Ma: beside: triangles minus B as the instantaneous equilibrium, U2(b), the printed constants (CP-R202)",consistent,,beside
+"Q4 post hoc, raw",ages in the grid,"McArthur period: table U minus f_R, U2(b), U1(a)",509,,primary
+"Q4 post hoc, raw",graded ages,"McArthur period: table U minus f_R, U2(b), U1(a)",137,,primary; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,"McArthur period: table U minus f_R, U2(b), U1(a)",364,,primary
+"Q4 post hoc, raw",ages lost to a pixel movement,"McArthur period: table U minus f_R, U2(b), U1(a)",8,,primary; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.0077444816,,primary
+"Q4 post hoc, raw","mean, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.0058991255,,primary
+"Q4 post hoc, raw","largest, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.016593281,,primary; at 460 Ma
+"Q4 post hoc, raw","RMS, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.007604311,,primary
+"Q4 post hoc, raw","mean, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.0057526828,,primary
+"Q4 post hoc, raw","largest, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.016245034,,primary; at 460 Ma
+"Q4 post hoc, raw",S,"McArthur period: table U minus f_R, U2(b), U1(a)",0.0012847484,,primary
+"Q4 post hoc, raw","F part, claude, mc","McArthur period: table U minus f_R, U2(b), U1(a)",0.0018333529,,primary
+"Q4 post hoc, raw","F part, claude, bk","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","F part, claude, fG","McArthur period: table U minus f_R, U2(b), U1(a)",0.0012336459,,primary
+"Q4 post hoc, raw","F part, codex, mc","McArthur period: table U minus f_R, U2(b), U1(a)",0.0019810791,,primary
+"Q4 post hoc, raw","F part, codex, bk","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","F part, codex, fG","McArthur period: table U minus f_R, U2(b), U1(a)",0.0010839008,,primary
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.0012762848,,primary
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.0012764771,,primary
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.00030221505,,primary
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.00030219607,,primary
+"Q4 post hoc, raw","F, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.0022285418,,primary
+"Q4 post hoc, raw","F, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.002276587,,primary
+"Q4 post hoc, raw",P,"McArthur period: table U minus f_R, U2(b), U1(a)",0.002276587,,primary
+"Q4 post hoc, raw","grade, claude","McArthur period: table U minus f_R, U2(b), U1(a)",unresolved,,primary
+"Q4 post hoc, raw","grade, codex","McArthur period: table U minus f_R, U2(b), U1(a)",unresolved,,primary
+"Q4 post hoc, raw",grade,"McArthur period: table U minus f_R, U2(b), U1(a)",unresolved,,primary
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(b): U = 1,509,,control
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(b): U = 1,509,,control; 509-1
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(b): U = 1,0.25735875,,control
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(b): U = 1,-0.20678585,,control
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(b): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(b): U = 1,0.25735875,,control
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(b): U = 1,-0.20678585,,control
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(b): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw",P,McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(b): B held at 0.709175,509,,control
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(b): B held at 0.709175,137,,control; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(b): B held at 0.709175,364,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(b): B held at 0.709175,8,,control; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(b): B held at 0.709175,0.074257599,,control
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(b): B held at 0.709175,0.058468572,,control
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(b): B held at 0.709175,0.15794332,,control; at 506 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(b): B held at 0.709175,0.074278117,,control
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(b): B held at 0.709175,0.058586502,,control
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(b): B held at 0.709175,0.15795459,,control; at 506 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","F part, claude, mc",McArthur period: control U2(b): B held at 0.709175,0.0017934677,,control
+"Q4 post hoc, raw","F part, claude, bk",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, codex, mc",McArthur period: control U2(b): B held at 0.709175,0.0019338914,,control
+"Q4 post hoc, raw","F part, codex, bk",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(b): B held at 0.709175,0.0018165516,,control
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(b): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, raw",P,McArthur period: control U2(b): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(b): B held at its own U1(a) B(0),509,,level
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(b): B held at its own U1(a) B(0),137,,level; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(b): B held at its own U1(a) B(0),364,,level
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(b): B held at its own U1(a) B(0),8,,level; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.087712878,,level
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.07454753,,level
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.17640896,,level; at 506 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.087537761,,level
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.074418118,,level
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.17613732,,level; at 506 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012558492,,level
+"Q4 post hoc, raw","F part, claude, mc",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0017766658,,level
+"Q4 post hoc, raw","F part, claude, bk",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, claude, fG",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0014368583,,level
+"Q4 post hoc, raw","F part, codex, mc",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0019160514,,level
+"Q4 post hoc, raw","F part, codex, bk",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, codex, fG",McArthur period: control U2(b): B held at its own U1(a) B(0),0.001438694,,level
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012537049,,level
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012538865,,level
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.00024670789,,level
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.00024669154,,level
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0023031362,,level
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0024133849,,level
+"Q4 post hoc, raw",P,McArthur period: control U2(b): B held at its own U1(a) B(0),0.0024133849,,level
+"Q4 post hoc, raw","grade, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw","grade, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",grade,McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",ages in the grid,"McArthur period: table U minus f_R, U2(b), U1(a)",509,,primary
+"Q4 post hoc, normalised to the present",graded ages,"McArthur period: table U minus f_R, U2(b), U1(a)",137,,primary; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,"McArthur period: table U minus f_R, U2(b), U1(a)",364,,primary
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,"McArthur period: table U minus f_R, U2(b), U1(a)",8,,primary; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.0096667503,,primary
+"Q4 post hoc, normalised to the present","mean, claude","McArthur period: table U minus f_R, U2(b), U1(a)",-0.0087820591,,primary
+"Q4 post hoc, normalised to the present","largest, claude","McArthur period: table U minus f_R, U2(b), U1(a)",-0.019072133,,primary; at 95 Ma
+"Q4 post hoc, normalised to the present","RMS, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.0095994278,,primary
+"Q4 post hoc, normalised to the present","mean, codex","McArthur period: table U minus f_R, U2(b), U1(a)",-0.0087021815,,primary
+"Q4 post hoc, normalised to the present","largest, codex","McArthur period: table U minus f_R, U2(b), U1(a)",-0.019608727,,primary; at 95 Ma
+"Q4 post hoc, normalised to the present",S,"McArthur period: table U minus f_R, U2(b), U1(a)",0.0013004815,,primary
+"Q4 post hoc, normalised to the present","F part, claude, mc","McArthur period: table U minus f_R, U2(b), U1(a)",0.00186836,,primary
+"Q4 post hoc, normalised to the present","F part, claude, bk","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","F part, claude, fG","McArthur period: table U minus f_R, U2(b), U1(a)",0.00079734225,,primary
+"Q4 post hoc, normalised to the present","F part, codex, mc","McArthur period: table U minus f_R, U2(b), U1(a)",0.0020183167,,primary
+"Q4 post hoc, normalised to the present","F part, codex, bk","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","F part, codex, fG","McArthur period: table U minus f_R, U2(b), U1(a)",0.00073677466,,primary
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.0013006549,,primary
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.0013004705,,primary
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","S part, fG: codex's in claude's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.00015441478,,primary
+"Q4 post hoc, normalised to the present","S part, fG: claude's in codex's chain","McArthur period: table U minus f_R, U2(b), U1(a)",0.00015442664,,primary
+"Q4 post hoc, normalised to the present","F, claude","McArthur period: table U minus f_R, U2(b), U1(a)",0.0020517936,,primary
+"Q4 post hoc, normalised to the present","F, codex","McArthur period: table U minus f_R, U2(b), U1(a)",0.0021678958,,primary
+"Q4 post hoc, normalised to the present",P,"McArthur period: table U minus f_R, U2(b), U1(a)",0.0021678958,,primary
+"Q4 post hoc, normalised to the present","grade, claude","McArthur period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present","grade, codex","McArthur period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present",grade,"McArthur period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(b): U = 1,509,,control
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(b): U = 1,509,,control; 509-1
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(b): U = 1,0.25735875,,control
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(b): U = 1,-0.20678585,,control
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(b): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(b): U = 1,0.25735875,,control
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(b): U = 1,-0.20678585,,control
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(b): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(b): B held at 0.709175,509,,control
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(b): B held at 0.709175,137,,control; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(b): B held at 0.709175,364,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(b): B held at 0.709175,8,,control; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(b): B held at 0.709175,0.074257599,,control
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(b): B held at 0.709175,0.058468572,,control
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(b): B held at 0.709175,0.15794332,,control; at 506 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(b): B held at 0.709175,0.074278117,,control
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(b): B held at 0.709175,0.058586502,,control
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(b): B held at 0.709175,0.15795459,,control; at 506 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","F part, claude, mc",McArthur period: control U2(b): B held at 0.709175,0.0017934677,,control
+"Q4 post hoc, normalised to the present","F part, claude, bk",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, codex, mc",McArthur period: control U2(b): B held at 0.709175,0.0019338914,,control
+"Q4 post hoc, normalised to the present","F part, codex, bk",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",McArthur period: control U2(b): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",McArthur period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(b): B held at 0.709175,0.0018165516,,control
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(b): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(b): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(b): B held at its own U1(a) B(0),509,,level
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(b): B held at its own U1(a) B(0),137,,level; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(b): B held at its own U1(a) B(0),364,,level
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(b): B held at its own U1(a) B(0),8,,level; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.076150193,,level
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.061177156,,level
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.15821965,,level; at 506 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.07614536,,level
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.061253932,,level
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.15822672,,level; at 506 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012736397,,level
+"Q4 post hoc, normalised to the present","F part, claude, mc",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0018105904,,level
+"Q4 post hoc, normalised to the present","F part, claude, bk",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, claude, fG",McArthur period: control U2(b): B held at its own U1(a) B(0),0.00026186905,,level
+"Q4 post hoc, normalised to the present","F part, codex, mc",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0019520667,,level
+"Q4 post hoc, normalised to the present","F part, codex, bk",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, codex, fG",McArthur period: control U2(b): B held at its own U1(a) B(0),0.00026218168,,level
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012776439,,level
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0012774553,,level
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, fG: codex's in claude's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),4.5026205e-05,,level
+"Q4 post hoc, normalised to the present","S part, fG: claude's in codex's chain",McArthur period: control U2(b): B held at its own U1(a) B(0),4.5045871e-05,,level
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0018520655,,level
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),0.0019906373,,level
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(b): B held at its own U1(a) B(0),0.0019906373,,level
+"Q4 post hoc, normalised to the present","grade, claude",McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present","grade, codex",McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",grade,McArthur period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",ages in the grid,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",509,,beside
+"Q4 post hoc, raw",graded ages,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",137,,beside; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",364,,beside
+"Q4 post hoc, raw",ages lost to a pixel movement,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",8,,beside; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0093152746,,beside
+"Q4 post hoc, raw","mean, claude","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0071179857,,beside
+"Q4 post hoc, raw","largest, claude","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.018853436,,beside; at 502 Ma
+"Q4 post hoc, raw","RMS, codex","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00909622,,beside
+"Q4 post hoc, raw","mean, codex","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0069763659,,beside
+"Q4 post hoc, raw","largest, codex","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.018498301,,beside; at 502 Ma
+"Q4 post hoc, raw",S,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0012825597,,beside
+"Q4 post hoc, raw","F part, claude, mc","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0018326405,,beside
+"Q4 post hoc, raw","F part, claude, bk","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","F part, claude, fG","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0012252465,,beside
+"Q4 post hoc, raw","F part, codex, mc","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0019796963,,beside
+"Q4 post hoc, raw","F part, codex, bk","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","F part, codex, fG","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0010826851,,beside
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0012773621,,beside
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0012775753,,beside
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00030495737,,beside
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00030493253,,beside
+"Q4 post hoc, raw","F, claude","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0022233159,,beside
+"Q4 post hoc, raw","F, codex","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.002274805,,beside
+"Q4 post hoc, raw",P,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.002274805,,beside
+"Q4 post hoc, raw","grade, claude","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",departs,,beside
+"Q4 post hoc, raw","grade, codex","McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",unresolved,,beside
+"Q4 post hoc, raw",grade,"McArthur period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",unresolved,,beside
+"Q4 post hoc, raw",ages in the grid,"Burke period: table U minus f_R, U2(b), U1(a)",25,,primary
+"Q4 post hoc, raw",graded ages,"Burke period: table U minus f_R, U2(b), U1(a)",25,,primary; 534-510
+"Q4 post hoc, raw",ages without both readers,"Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw",ages lost to a pixel movement,"Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","RMS, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.017181292,,primary
+"Q4 post hoc, raw","mean, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.012935418,,primary
+"Q4 post hoc, raw","largest, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.023611172,,primary; at 534 Ma
+"Q4 post hoc, raw","RMS, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.016835648,,primary
+"Q4 post hoc, raw","mean, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.012372847,,primary
+"Q4 post hoc, raw","largest, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.023468166,,primary; at 534 Ma
+"Q4 post hoc, raw",S,"Burke period: table U minus f_R, U2(b), U1(a)",0.00082027796,,primary
+"Q4 post hoc, raw","F part, claude, mc","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","F part, claude, bk","Burke period: table U minus f_R, U2(b), U1(a)",0.002061502,,primary
+"Q4 post hoc, raw","F part, claude, fG","Burke period: table U minus f_R, U2(b), U1(a)",0.0010186056,,primary
+"Q4 post hoc, raw","F part, codex, mc","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","F part, codex, bk","Burke period: table U minus f_R, U2(b), U1(a)",0.0023019458,,primary
+"Q4 post hoc, raw","F part, codex, fG","Burke period: table U minus f_R, U2(b), U1(a)",0.0010187983,,primary
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00061173888,,primary
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00061184941,,primary
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00033255489,,primary
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00033260711,,primary
+"Q4 post hoc, raw","F, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.0023174731,,primary
+"Q4 post hoc, raw","F, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.0025338188,,primary
+"Q4 post hoc, raw",P,"Burke period: table U minus f_R, U2(b), U1(a)",0.0025338188,,primary
+"Q4 post hoc, raw","grade, claude","Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, raw","grade, codex","Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, raw",grade,"Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(b): U = 1,25,,control
+"Q4 post hoc, raw",graded ages,Burke period: control U2(b): U = 1,25,,control; 534-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(b): U = 1,0.14458478,,control
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(b): U = 1,0.14364,,control
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(b): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(b): U = 1,0.14458478,,control
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(b): U = 1,0.14364,,control
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(b): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, raw","F, claude",Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","F, codex",Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw",P,Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(b): B held at 0.709175,25,,control
+"Q4 post hoc, raw",graded ages,Burke period: control U2(b): B held at 0.709175,25,,control; 534-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(b): B held at 0.709175,0.16523923,,control
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(b): B held at 0.709175,0.16434616,,control
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(b): B held at 0.709175,0.18819074,,control; at 518 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(b): B held at 0.709175,0.1650025,,control
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(b): B held at 0.709175,0.16412926,,control
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(b): B held at 0.709175,0.18806294,,control; at 518 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, raw","F part, claude, mc",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, claude, bk",Burke period: control U2(b): B held at 0.709175,0.0019137941,,control
+"Q4 post hoc, raw","F part, codex, mc",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, codex, bk",Burke period: control U2(b): B held at 0.709175,0.0021396471,,control
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, raw","F, claude",Burke period: control U2(b): B held at 0.709175,0.0019354434,,control
+"Q4 post hoc, raw","F, codex",Burke period: control U2(b): B held at 0.709175,0.0021590329,,control
+"Q4 post hoc, raw",P,Burke period: control U2(b): B held at 0.709175,0.0021590329,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(b): B held at its own U1(a) B(0),25,,level
+"Q4 post hoc, raw",graded ages,Burke period: control U2(b): B held at its own U1(a) B(0),25,,level; 534-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.18369107,,level
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.18288896,,level
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.20671964,,level; at 518 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.18317566,,level
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.18239008,,level
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.20630925,,level; at 518 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(b): B held at its own U1(a) B(0),0.00071806413,,level
+"Q4 post hoc, raw","F part, claude, mc",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, claude, bk",Burke period: control U2(b): B held at its own U1(a) B(0),0.001895865,,level
+"Q4 post hoc, raw","F part, claude, fG",Burke period: control U2(b): B held at its own U1(a) B(0),0.0016539877,,level
+"Q4 post hoc, raw","F part, codex, mc",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, codex, bk",Burke period: control U2(b): B held at its own U1(a) B(0),0.002119909,,level
+"Q4 post hoc, raw","F part, codex, fG",Burke period: control U2(b): B held at its own U1(a) B(0),0.0016563919,,level
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.00055945426,,level
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.00055953529,,level
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.0002839889,,level
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.00028401999,,level
+"Q4 post hoc, raw","F, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.0025324519,,level
+"Q4 post hoc, raw","F, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.0027057313,,level
+"Q4 post hoc, raw",P,Burke period: control U2(b): B held at its own U1(a) B(0),0.0027057313,,level
+"Q4 post hoc, raw","grade, claude",Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw","grade, codex",Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",grade,Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",ages in the grid,"Burke period: table U minus f_R, U2(b), U1(a)",25,,primary
+"Q4 post hoc, normalised to the present",graded ages,"Burke period: table U minus f_R, U2(b), U1(a)",25,,primary; 534-510
+"Q4 post hoc, normalised to the present",ages without both readers,"Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,"Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","RMS, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.014351551,,primary
+"Q4 post hoc, normalised to the present","mean, claude","Burke period: table U minus f_R, U2(b), U1(a)",-0.0086548914,,primary
+"Q4 post hoc, normalised to the present","largest, claude","Burke period: table U minus f_R, U2(b), U1(a)",-0.029824881,,primary; at 514 Ma
+"Q4 post hoc, normalised to the present","RMS, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.014587429,,primary
+"Q4 post hoc, normalised to the present","mean, codex","Burke period: table U minus f_R, U2(b), U1(a)",-0.0088911596,,primary
+"Q4 post hoc, normalised to the present","largest, codex","Burke period: table U minus f_R, U2(b), U1(a)",-0.030305082,,primary; at 515 Ma
+"Q4 post hoc, normalised to the present",S,"Burke period: table U minus f_R, U2(b), U1(a)",0.00065007319,,primary
+"Q4 post hoc, normalised to the present","F part, claude, mc","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","F part, claude, bk","Burke period: table U minus f_R, U2(b), U1(a)",0.0021008655,,primary
+"Q4 post hoc, normalised to the present","F part, claude, fG","Burke period: table U minus f_R, U2(b), U1(a)",0.00099615636,,primary
+"Q4 post hoc, normalised to the present","F part, codex, mc","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","F part, codex, bk","Burke period: table U minus f_R, U2(b), U1(a)",0.0023452146,,primary
+"Q4 post hoc, normalised to the present","F part, codex, fG","Burke period: table U minus f_R, U2(b), U1(a)",0.00099714781,,primary
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",0,,primary
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00062341976,,primary
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",0.00062335011,,primary
+"Q4 post hoc, normalised to the present","S part, fG: codex's in claude's chain","Burke period: table U minus f_R, U2(b), U1(a)",5.8346795e-05,,primary
+"Q4 post hoc, normalised to the present","S part, fG: claude's in codex's chain","Burke period: table U minus f_R, U2(b), U1(a)",5.8317923e-05,,primary
+"Q4 post hoc, normalised to the present","F, claude","Burke period: table U minus f_R, U2(b), U1(a)",0.0023429248,,primary
+"Q4 post hoc, normalised to the present","F, codex","Burke period: table U minus f_R, U2(b), U1(a)",0.0025646966,,primary
+"Q4 post hoc, normalised to the present",P,"Burke period: table U minus f_R, U2(b), U1(a)",0.0025646966,,primary
+"Q4 post hoc, normalised to the present","grade, claude","Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present","grade, codex","Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present",grade,"Burke period: table U minus f_R, U2(b), U1(a)",departs,,primary
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(b): U = 1,25,,control
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(b): U = 1,25,,control; 534-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(b): U = 1,0.14458478,,control
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(b): U = 1,0.14364,,control
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(b): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(b): U = 1,0.14458478,,control
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(b): U = 1,0.14364,,control
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(b): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(b): U = 1,0,,control
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(b): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(b): U = 1,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(b): B held at 0.709175,25,,control
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(b): B held at 0.709175,25,,control; 534-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(b): B held at 0.709175,0.16523923,,control
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(b): B held at 0.709175,0.16434616,,control
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(b): B held at 0.709175,0.18819074,,control; at 518 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(b): B held at 0.709175,0.1650025,,control
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(b): B held at 0.709175,0.16412926,,control
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(b): B held at 0.709175,0.18806294,,control; at 518 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, normalised to the present","F part, claude, mc",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, claude, bk",Burke period: control U2(b): B held at 0.709175,0.0019137941,,control
+"Q4 post hoc, normalised to the present","F part, codex, mc",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, codex, bk",Burke period: control U2(b): B held at 0.709175,0.0021396471,,control
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",Burke period: control U2(b): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",Burke period: control U2(b): B held at 0.709175,0.00056474502,,control
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(b): B held at 0.709175,0.0019354434,,control
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(b): B held at 0.709175,0.0021590329,,control
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(b): B held at 0.709175,0.0021590329,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(b): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(b): B held at its own U1(a) B(0),25,,level
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(b): B held at its own U1(a) B(0),25,,level; 534-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.1654368,,level
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.16454384,,level
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.1884026,,level; at 518 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.16519476,,level
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.16432182,,level
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.1882703,,level; at 518 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(b): B held at its own U1(a) B(0),0.00057140352,,level
+"Q4 post hoc, normalised to the present","F part, claude, mc",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, claude, bk",Burke period: control U2(b): B held at its own U1(a) B(0),0.0019320657,,level
+"Q4 post hoc, normalised to the present","F part, claude, fG",Burke period: control U2(b): B held at its own U1(a) B(0),1.8167755e-05,,level
+"Q4 post hoc, normalised to the present","F part, codex, mc",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, codex, bk",Burke period: control U2(b): B held at its own U1(a) B(0),0.0021597562,,level
+"Q4 post hoc, normalised to the present","F part, codex, fG",Burke period: control U2(b): B held at its own U1(a) B(0),1.7976284e-05,,level
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.0005701368,,level
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),0.00057005267,,level
+"Q4 post hoc, normalised to the present","S part, fG: codex's in claude's chain",Burke period: control U2(b): B held at its own U1(a) B(0),3.1237944e-06,,level
+"Q4 post hoc, normalised to the present","S part, fG: claude's in codex's chain",Burke period: control U2(b): B held at its own U1(a) B(0),3.0885351e-06,,level
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(b): B held at its own U1(a) B(0),0.001953597,,level
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(b): B held at its own U1(a) B(0),0.0021790372,,level
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(b): B held at its own U1(a) B(0),0.0021790372,,level
+"Q4 post hoc, normalised to the present","grade, claude",Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present","grade, codex",Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",grade,Burke period: control U2(b): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",ages in the grid,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",25,,beside
+"Q4 post hoc, raw",graded ages,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",25,,beside; 534-510
+"Q4 post hoc, raw",ages without both readers,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw",ages lost to a pixel movement,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","RMS, claude","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0092357785,,beside
+"Q4 post hoc, raw","mean, claude","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0067528904,,beside
+"Q4 post hoc, raw","largest, claude","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.01801818,,beside; at 516 Ma
+"Q4 post hoc, raw","RMS, codex","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00878862,,beside
+"Q4 post hoc, raw","mean, codex","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0061853434,,beside
+"Q4 post hoc, raw","largest, codex","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.01769428,,beside; at 516 Ma
+"Q4 post hoc, raw",S,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00082334101,,beside
+"Q4 post hoc, raw","F part, claude, mc","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","F part, claude, bk","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0020673809,,beside
+"Q4 post hoc, raw","F part, claude, fG","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0010091116,,beside
+"Q4 post hoc, raw","F part, codex, mc","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","F part, codex, bk","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0023100482,,beside
+"Q4 post hoc, raw","F part, codex, fG","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0010092992,,beside
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0,,beside
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00061325668,,beside
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00061337229,,beside
+"Q4 post hoc, raw","S part, fG: codex's in claude's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00033803229,,beside
+"Q4 post hoc, raw","S part, fG: claude's in codex's chain","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.00033808453,,beside
+"Q4 post hoc, raw","F, claude","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0023185563,,beside
+"Q4 post hoc, raw","F, codex","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0025373886,,beside
+"Q4 post hoc, raw",P,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",0.0025373886,,beside
+"Q4 post hoc, raw","grade, claude","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",unresolved,,beside
+"Q4 post hoc, raw","grade, codex","Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",unresolved,,beside
+"Q4 post hoc, raw",grade,"Burke period: beside: B as the instantaneous equilibrium at each age (CP-R202), U2(b)",unresolved,,beside
+"Q4 post hoc, raw",ages in the grid,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",509,,primary
+"Q4 post hoc, raw",graded ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",137,,primary; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",364,,primary
+"Q4 post hoc, raw",ages lost to a pixel movement,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",8,,primary; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.006889152,,primary
+"Q4 post hoc, raw","mean, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0053412995,,primary
+"Q4 post hoc, raw","largest, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.01264535,,primary; at 303 Ma
+"Q4 post hoc, raw","RMS, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0069271136,,primary
+"Q4 post hoc, raw","mean, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0054599561,,primary
+"Q4 post hoc, raw","largest, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.012680401,,primary; at 303 Ma
+"Q4 post hoc, raw",S,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0012764287,,primary
+"Q4 post hoc, raw","F part, claude, mc","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0018340884,,primary
+"Q4 post hoc, raw","F part, claude, bk","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","F part, codex, mc","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0019816236,,primary
+"Q4 post hoc, raw","F part, codex, bk","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0012764287,,primary
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0012764287,,primary
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","F, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0018566674,,primary
+"Q4 post hoc, raw","F, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020025397,,primary
+"Q4 post hoc, raw",P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020025397,,primary
+"Q4 post hoc, raw","grade, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",unresolved,,primary
+"Q4 post hoc, raw","grade, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",unresolved,,primary
+"Q4 post hoc, raw",grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",unresolved,,primary
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(a): U = 1,509,,control
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(a): U = 1,509,,control; 509-1
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(a): U = 1,0.25735875,,control
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(a): U = 1,-0.20678585,,control
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(a): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(a): U = 1,0.25735875,,control
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(a): U = 1,-0.20678585,,control
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(a): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw",P,McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(a): B held at 0.709175,509,,control
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(a): B held at 0.709175,137,,control; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(a): B held at 0.709175,364,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(a): B held at 0.709175,8,,control; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(a): B held at 0.709175,0.074257599,,control
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(a): B held at 0.709175,0.058468572,,control
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(a): B held at 0.709175,0.15794332,,control; at 506 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(a): B held at 0.709175,0.074278117,,control
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(a): B held at 0.709175,0.058586502,,control
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(a): B held at 0.709175,0.15795459,,control; at 506 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","F part, claude, mc",McArthur period: control U2(a): B held at 0.709175,0.0017934677,,control
+"Q4 post hoc, raw","F part, claude, bk",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, codex, mc",McArthur period: control U2(a): B held at 0.709175,0.0019338914,,control
+"Q4 post hoc, raw","F part, codex, bk",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(a): B held at 0.709175,0.0018165516,,control
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(a): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, raw",P,McArthur period: control U2(a): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw",ages in the grid,McArthur period: control U2(a): B held at its own U1(a) B(0),509,,level
+"Q4 post hoc, raw",graded ages,McArthur period: control U2(a): B held at its own U1(a) B(0),137,,level; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",ages without both readers,McArthur period: control U2(a): B held at its own U1(a) B(0),364,,level
+"Q4 post hoc, raw",ages lost to a pixel movement,McArthur period: control U2(a): B held at its own U1(a) B(0),8,,level; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, raw","RMS, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.087892286,,level
+"Q4 post hoc, raw","mean, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.074754952,,level
+"Q4 post hoc, raw","largest, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.17664717,,level; at 506 Ma
+"Q4 post hoc, raw","RMS, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.087930405,,level
+"Q4 post hoc, raw","mean, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.074871763,,level
+"Q4 post hoc, raw","largest, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.17665834,,level; at 506 Ma
+"Q4 post hoc, raw",S,McArthur period: control U2(a): B held at its own U1(a) B(0),0.001253552,,level
+"Q4 post hoc, raw","F part, claude, mc",McArthur period: control U2(a): B held at its own U1(a) B(0),0.001776449,,level
+"Q4 post hoc, raw","F part, claude, bk",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, codex, mc",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0019155402,,level
+"Q4 post hoc, raw","F part, codex, bk",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0.001253552,,level
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0.001253552,,level
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0017997512,,level
+"Q4 post hoc, raw","F, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.00193717,,level
+"Q4 post hoc, raw",P,McArthur period: control U2(a): B held at its own U1(a) B(0),0.00193717,,level
+"Q4 post hoc, raw","grade, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw","grade, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",grade,McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",ages in the grid,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",509,,primary
+"Q4 post hoc, normalised to the present",graded ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",137,,primary; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",364,,primary
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",8,,primary; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.010181869,,primary
+"Q4 post hoc, normalised to the present","mean, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.0095437315,,primary
+"Q4 post hoc, normalised to the present","largest, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.019109898,,primary; at 95 Ma
+"Q4 post hoc, normalised to the present","RMS, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.010052698,,primary
+"Q4 post hoc, normalised to the present","mean, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.0094227795,,primary
+"Q4 post hoc, normalised to the present","largest, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.019539274,,primary; at 95 Ma
+"Q4 post hoc, normalised to the present",S,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.001301122,,primary
+"Q4 post hoc, normalised to the present","F part, claude, mc","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0018695701,,primary
+"Q4 post hoc, normalised to the present","F part, claude, bk","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","F part, codex, mc","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020199594,,primary
+"Q4 post hoc, normalised to the present","F part, codex, bk","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.001301122,,primary
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.001301122,,primary
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","F, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0018917255,,primary
+"Q4 post hoc, normalised to the present","F, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020404826,,primary
+"Q4 post hoc, normalised to the present",P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020404826,,primary
+"Q4 post hoc, normalised to the present","grade, claude","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present","grade, codex","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present",grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(a): U = 1,509,,control
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(a): U = 1,509,,control; 509-1
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(a): U = 1,0.25735875,,control
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(a): U = 1,-0.20678585,,control
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(a): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(a): U = 1,0.25735875,,control
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(a): U = 1,-0.20678585,,control
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(a): U = 1,-0.474,,control; at 155 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(a): B held at 0.709175,509,,control
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(a): B held at 0.709175,137,,control; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(a): B held at 0.709175,364,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(a): B held at 0.709175,8,,control; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(a): B held at 0.709175,0.074257599,,control
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(a): B held at 0.709175,0.058468572,,control
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(a): B held at 0.709175,0.15794332,,control; at 506 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(a): B held at 0.709175,0.074278117,,control
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(a): B held at 0.709175,0.058586502,,control
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(a): B held at 0.709175,0.15795459,,control; at 506 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","F part, claude, mc",McArthur period: control U2(a): B held at 0.709175,0.0017934677,,control
+"Q4 post hoc, normalised to the present","F part, claude, bk",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, codex, mc",McArthur period: control U2(a): B held at 0.709175,0.0019338914,,control
+"Q4 post hoc, normalised to the present","F part, codex, bk",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",McArthur period: control U2(a): B held at 0.709175,0.0012655612,,control
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",McArthur period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(a): B held at 0.709175,0.0018165516,,control
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(a): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(a): B held at 0.709175,0.0019553182,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",McArthur period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,McArthur period: control U2(a): B held at its own U1(a) B(0),509,,level
+"Q4 post hoc, normalised to the present",graded ages,McArthur period: control U2(a): B held at its own U1(a) B(0),137,,level; 506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",ages without both readers,McArthur period: control U2(a): B held at its own U1(a) B(0),364,,level
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,McArthur period: control U2(a): B held at its own U1(a) B(0),8,,level; 408-392 by 16; 391-294 by 97; 259-176 by 83; 150-139 by 11
+"Q4 post hoc, normalised to the present","RMS, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.076175495,,level
+"Q4 post hoc, normalised to the present","mean, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.061212774,,level
+"Q4 post hoc, normalised to the present","largest, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.15822328,,level; at 506 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.076200805,,level
+"Q4 post hoc, normalised to the present","mean, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.061331845,,level
+"Q4 post hoc, normalised to the present","largest, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.15823467,,level; at 506 Ma
+"Q4 post hoc, normalised to the present",S,McArthur period: control U2(a): B held at its own U1(a) B(0),0.0012778027,,level
+"Q4 post hoc, normalised to the present","F part, claude, mc",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0018108156,,level
+"Q4 post hoc, normalised to the present","F part, claude, bk",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, codex, mc",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0019525976,,level
+"Q4 post hoc, normalised to the present","F part, codex, bk",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0012778027,,level
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0012778027,,level
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",McArthur period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0018336811,,level
+"Q4 post hoc, normalised to the present","F, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),0.0019738213,,level
+"Q4 post hoc, normalised to the present",P,McArthur period: control U2(a): B held at its own U1(a) B(0),0.0019738213,,level
+"Q4 post hoc, normalised to the present","grade, claude",McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present","grade, codex",McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",grade,McArthur period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",ages in the grid,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",21,,primary
+"Q4 post hoc, raw",graded ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",21,,primary; 530-510
+"Q4 post hoc, raw",ages without both readers,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw",ages lost to a pixel movement,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","RMS, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.01477858,,primary
+"Q4 post hoc, raw","mean, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.010563111,,primary
+"Q4 post hoc, raw","largest, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.018862901,,primary; at 520 Ma
+"Q4 post hoc, raw","RMS, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.014565747,,primary
+"Q4 post hoc, raw","mean, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.010245045,,primary
+"Q4 post hoc, raw","largest, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.017634572,,primary; at 521 Ma
+"Q4 post hoc, raw",S,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00065823562,,primary
+"Q4 post hoc, raw","F part, claude, mc","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","F part, claude, bk","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0020840283,,primary
+"Q4 post hoc, raw","F part, codex, mc","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","F part, codex, bk","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023216734,,primary
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00065823562,,primary
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00065823562,,primary
+"Q4 post hoc, raw","F, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0021039266,,primary
+"Q4 post hoc, raw","F, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023395514,,primary
+"Q4 post hoc, raw",P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023395514,,primary
+"Q4 post hoc, raw","grade, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, raw","grade, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, raw",grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(a): U = 1,21,,control
+"Q4 post hoc, raw",graded ages,Burke period: control U2(a): U = 1,21,,control; 530-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(a): U = 1,0.14882012,,control
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(a): U = 1,0.14819048,,control
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(a): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(a): U = 1,0.14882012,,control
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(a): U = 1,0.14819048,,control
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(a): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, raw","F, claude",Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","F, codex",Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw",P,Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(a): B held at 0.709175,21,,control
+"Q4 post hoc, raw",graded ages,Burke period: control U2(a): B held at 0.709175,21,,control; 530-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(a): B held at 0.709175,0.17015423,,control
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(a): B held at 0.709175,0.16966631,,control
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(a): B held at 0.709175,0.18819074,,control; at 518 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(a): B held at 0.709175,0.16985187,,control
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(a): B held at 0.709175,0.16937277,,control
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(a): B held at 0.709175,0.18806294,,control; at 518 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, raw","F part, claude, mc",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, claude, bk",Burke period: control U2(a): B held at 0.709175,0.0019281986,,control
+"Q4 post hoc, raw","F part, codex, mc",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","F part, codex, bk",Burke period: control U2(a): B held at 0.709175,0.0021510308,,control
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, raw","F, claude",Burke period: control U2(a): B held at 0.709175,0.001949688,,control
+"Q4 post hoc, raw","F, codex",Burke period: control U2(a): B held at 0.709175,0.0021703149,,control
+"Q4 post hoc, raw",P,Burke period: control U2(a): B held at 0.709175,0.0021703149,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, raw",ages in the grid,Burke period: control U2(a): B held at its own U1(a) B(0),21,,level
+"Q4 post hoc, raw",graded ages,Burke period: control U2(a): B held at its own U1(a) B(0),21,,level; 530-510
+"Q4 post hoc, raw",ages without both readers,Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw",ages lost to a pixel movement,Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","RMS, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.18888075,,level
+"Q4 post hoc, raw","mean, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.18844102,,level
+"Q4 post hoc, raw","largest, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.20695866,,level; at 518 Ma
+"Q4 post hoc, raw","RMS, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.18858206,,level
+"Q4 post hoc, raw","mean, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.18815027,,level
+"Q4 post hoc, raw","largest, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.20683208,,level; at 518 Ma
+"Q4 post hoc, raw",S,Burke period: control U2(a): B held at its own U1(a) B(0),0.00060141094,,level
+"Q4 post hoc, raw","F part, claude, mc",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, claude, bk",Burke period: control U2(a): B held at its own U1(a) B(0),0.0019099015,,level
+"Q4 post hoc, raw","F part, codex, mc",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","F part, codex, bk",Burke period: control U2(a): B held at its own U1(a) B(0),0.0021306191,,level
+"Q4 post hoc, raw","S part, mc: codex's in claude's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, mc: claude's in codex's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, raw","S part, bk: codex's in claude's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0.00060141094,,level
+"Q4 post hoc, raw","S part, bk: claude's in codex's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0.00060141094,,level
+"Q4 post hoc, raw","F, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.0019315944,,level
+"Q4 post hoc, raw","F, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.0021500863,,level
+"Q4 post hoc, raw",P,Burke period: control U2(a): B held at its own U1(a) B(0),0.0021500863,,level
+"Q4 post hoc, raw","grade, claude",Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw","grade, codex",Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",grade,Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",ages in the grid,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",21,,primary
+"Q4 post hoc, normalised to the present",graded ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",21,,primary; 530-510
+"Q4 post hoc, normalised to the present",ages without both readers,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","RMS, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.015421087,,primary
+"Q4 post hoc, normalised to the present","mean, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.011445033,,primary
+"Q4 post hoc, normalised to the present","largest, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.029245858,,primary; at 514 Ma
+"Q4 post hoc, normalised to the present","RMS, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.015677548,,primary
+"Q4 post hoc, normalised to the present","mean, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.011769252,,primary
+"Q4 post hoc, normalised to the present","largest, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",-0.029457852,,primary; at 515 Ma
+"Q4 post hoc, normalised to the present",S,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00067096962,,primary
+"Q4 post hoc, normalised to the present","F part, claude, mc","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","F part, claude, bk","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0021243452,,primary
+"Q4 post hoc, normalised to the present","F part, codex, mc","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","F part, codex, bk","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023665877,,primary
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0,,primary
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00067096962,,primary
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.00067096962,,primary
+"Q4 post hoc, normalised to the present","F, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0021438694,,primary
+"Q4 post hoc, normalised to the present","F, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023841289,,primary
+"Q4 post hoc, normalised to the present",P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",0.0023841289,,primary
+"Q4 post hoc, normalised to the present","grade, claude","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present","grade, codex","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present",grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D",departs,,primary
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(a): U = 1,21,,control
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(a): U = 1,21,,control; 530-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(a): U = 1,0.14882012,,control
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(a): U = 1,0.14819048,,control
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(a): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(a): U = 1,0.14882012,,control
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(a): U = 1,0.14819048,,control
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(a): U = 1,0.166,,control; at 519 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(a): U = 1,0,,control
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(a): U = 1,0.00028867513,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(a): U = 1,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(a): B held at 0.709175,21,,control
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(a): B held at 0.709175,21,,control; 530-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(a): B held at 0.709175,0.17015423,,control
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(a): B held at 0.709175,0.16966631,,control
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(a): B held at 0.709175,0.18819074,,control; at 518 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(a): B held at 0.709175,0.16985187,,control
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(a): B held at 0.709175,0.16937277,,control
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(a): B held at 0.709175,0.18806294,,control; at 518 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, normalised to the present","F part, claude, mc",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, claude, bk",Burke period: control U2(a): B held at 0.709175,0.0019281986,,control
+"Q4 post hoc, normalised to the present","F part, codex, mc",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","F part, codex, bk",Burke period: control U2(a): B held at 0.709175,0.0021510308,,control
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",Burke period: control U2(a): B held at 0.709175,0,,control
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",Burke period: control U2(a): B held at 0.709175,0.00060717255,,control
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(a): B held at 0.709175,0.001949688,,control
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(a): B held at 0.709175,0.0021703149,,control
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(a): B held at 0.709175,0.0021703149,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), claude",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages), codex",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present","grade, full period against its own P (the verdict uses the paired ages)",Burke period: control U2(a): B held at 0.709175,departs,,control
+"Q4 post hoc, normalised to the present",ages in the grid,Burke period: control U2(a): B held at its own U1(a) B(0),21,,level
+"Q4 post hoc, normalised to the present",graded ages,Burke period: control U2(a): B held at its own U1(a) B(0),21,,level; 530-510
+"Q4 post hoc, normalised to the present",ages without both readers,Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present",ages lost to a pixel movement,Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","RMS, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.17036104,,level
+"Q4 post hoc, normalised to the present","mean, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.16987404,,level
+"Q4 post hoc, normalised to the present","largest, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.18840538,,level; at 518 Ma
+"Q4 post hoc, normalised to the present","RMS, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.17005575,,level
+"Q4 post hoc, normalised to the present","mean, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.16957767,,level
+"Q4 post hoc, normalised to the present","largest, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.18827635,,level; at 518 Ma
+"Q4 post hoc, normalised to the present",S,Burke period: control U2(a): B held at its own U1(a) B(0),0.00061304563,,level
+"Q4 post hoc, normalised to the present","F part, claude, mc",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, claude, bk",Burke period: control U2(a): B held at its own U1(a) B(0),0.0019468498,,level
+"Q4 post hoc, normalised to the present","F part, codex, mc",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","F part, codex, bk",Burke period: control U2(a): B held at its own U1(a) B(0),0.0021718373,,level
+"Q4 post hoc, normalised to the present","S part, mc: codex's in claude's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, mc: claude's in codex's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0,,level
+"Q4 post hoc, normalised to the present","S part, bk: codex's in claude's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0.00061304563,,level
+"Q4 post hoc, normalised to the present","S part, bk: claude's in codex's chain",Burke period: control U2(a): B held at its own U1(a) B(0),0.00061304563,,level
+"Q4 post hoc, normalised to the present","F, claude",Burke period: control U2(a): B held at its own U1(a) B(0),0.0019681355,,level
+"Q4 post hoc, normalised to the present","F, codex",Burke period: control U2(a): B held at its own U1(a) B(0),0.0021909383,,level
+"Q4 post hoc, normalised to the present",P,Burke period: control U2(a): B held at its own U1(a) B(0),0.0021909383,,level
+"Q4 post hoc, normalised to the present","grade, claude",Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present","grade, codex",Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, normalised to the present",grade,Burke period: control U2(a): B held at its own U1(a) B(0),departs,,level
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",unresolved,,P 0.00227659
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.000288675
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",unresolved,,P 0.00227659
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.00195532
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",unresolved,,P 0.00227659
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.00241338
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, raw",verdict,"McArthur period, U2(b)",unresolved,,
+"Q4 post hoc, raw","B held at its own B(0), beside the verdict","McArthur period, U2(b)","departs on the 137 ages both grade, where the candidate is unresolved",,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.0021679
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.000288675
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.0021679
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.00195532
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.0021679
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.00199064
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, normalised to the present",verdict,"McArthur period, U2(b)",departs,,
+"Q4 post hoc, normalised to the present","B held at its own B(0), beside the verdict","McArthur period, U2(b)","departs on the 137 ages both grade, where the candidate is departs",,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",25,,534-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.00253382
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.000288675
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",25,,534-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.00253382
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.00215903
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",25,,534-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.00253382
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.00270573
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, raw",verdict,"Burke period, U2(b)",departs,,
+"Q4 post hoc, raw","B held at its own B(0), beside the verdict","Burke period, U2(b)","departs on the 25 ages both grade, where the candidate is departs",,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",25,,534-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.0025647
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,P 0.000288675
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): U = 1",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",25,,534-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.0025647
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,P 0.00215903
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at 0.709175",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",25,,534-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.0025647
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,P 0.00217904
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(b), U1(a) | control U2(b): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, normalised to the present",verdict,"Burke period, U2(b)",departs,,
+"Q4 post hoc, normalised to the present","B held at its own B(0), beside the verdict","Burke period, U2(b)","departs on the 25 ages both grade, where the candidate is departs",,
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",unresolved,,P 0.00200254
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.000288675
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",unresolved,,P 0.00200254
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00195532
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,
+"Q4 post hoc, raw",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, raw",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",unresolved,,P 0.00200254
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00193717
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, raw",verdict,"McArthur period, U2(a)",unresolved,,
+"Q4 post hoc, raw","B held at its own B(0), beside the verdict","McArthur period, U2(a)","departs on the 137 ages both grade, where the candidate is unresolved",,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.00204048
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.000288675
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00204048
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00195532
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",137,,506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-191 by 3; 185-184; 179-177; 172-167 by 5; 166-153 by 13; 152-151; 143-141; 135-127 by 8; 125-123 by 2; 122-111 by 11; 107-104 by 3; 98-95; 93-92; 89-88; 64-62; 59-56; 53-51; 49-46; 43-41 by 2; 27
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00204048
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00197382
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","McArthur period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, normalised to the present",verdict,"McArthur period, U2(a)",departs,,
+"Q4 post hoc, normalised to the present","B held at its own B(0), beside the verdict","McArthur period, U2(a)","departs on the 137 ages both grade, where the candidate is departs",,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",21,,530-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.00233955
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.000288675
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",21,,530-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00233955
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00217031
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,
+"Q4 post hoc, raw",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",21,,530-510
+"Q4 post hoc, raw",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00233955
+"Q4 post hoc, raw",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00215009
+"Q4 post hoc, raw","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, raw",verdict,"Burke period, U2(a)",departs,,
+"Q4 post hoc, raw","B held at its own B(0), beside the verdict","Burke period, U2(a)","departs on the 21 ages both grade, where the candidate is departs",,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",21,,530-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.00238413
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,P 0.000288675
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): U = 1",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",21,,530-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00238413
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,P 0.00217031
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at 0.709175",departs,,
+"Q4 post hoc, normalised to the present",paired ages,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",21,,530-510
+"Q4 post hoc, normalised to the present",primary on the paired ages: grade,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00238413
+"Q4 post hoc, normalised to the present",control on the paired ages: grade against its own P,"Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,P 0.00219094
+"Q4 post hoc, normalised to the present","control on the paired ages: grade against the primary's P (power, not used)","Burke period: table U minus f_R, U2(a), U1(a), conditional on COPSE's D | control U2(a): B held at its own U1(a) B(0)",departs,,
+"Q4 post hoc, normalised to the present",verdict,"Burke period, U2(a)",departs,,
+"Q4 post hoc, normalised to the present","B held at its own B(0), beside the verdict","Burke period, U2(a)","departs on the 21 ages both grade, where the candidate is departs",,

@@ -1408,3 +1408,8 @@ def test_the_post_hoc_table_runs_end_to_end(synthetic):
     assert ("Q4 post hoc, the present", "raw uplift at 0 Ma, eq. 16 with B(0) and 0.709175",
             "codex: U2(b), U1(a)") in out
     assert ph.main(["extra"]) == 2
+
+
+def test_the_committed_post_hoc_table_regenerates(tmp_path):  # CP-R204: from the sealed sets, apart from upstream.csv
+    rows = ph.posthoc(up.sealed_files(up.TRACE_DIR, up.SEALS))
+    assert up.write(rows, tmp_path / "upstream_posthoc.csv").read_bytes() == ph.OUT.read_bytes()
