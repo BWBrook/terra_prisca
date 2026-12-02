@@ -255,6 +255,39 @@ scores will go to ``copse2004_scores/upstream.csv``. No default changes on this 
     protocol, and B(0) with the U it gives is reported for each anchor as a diagnostic.
   - Advisory (R175, R176). Engebretson's denominator moved alone is reported as a sensitivity. Q1's whole-Ma grids
     are 150-1 and 550-151 Ma, and every comparison names its graded ages.
+
+* Amendment 3, dated 2 December 2026, before the reveal: the scorer's corrections from Codex's review of
+  ``9962194`` (CP-R177 to R187), each tested on synthetic traces. Where it differs from the text above, it rules.
+  - Declared support (R177). A line is read only inside a read interval as declared, moved or not. A point up to half
+    a native pixel outside joins the nearest interval and shapes the line only inside it; a point as near one interval
+    as another is ambiguous and unused. No part of an obscured interval is read. An edge age counts if its interval
+    includes it and the trace supports it, and is graded only if it survives every movement.
+  - Fixed points (R181). Engebretson's denominator is his rate at his youngest drawn age: his youngest point, or the
+    start of its read interval where that point lies just outside. McArthur's traced 0-Ma centre is panel a's ordinate
+    at 0 Ma where the recorded trace supports 0 Ma, and is otherwise unavailable. Each is fixed on the recorded trace as
+    points and weights, which every movement and swap carries; Gaffin's traced denominator likewise. The printed
+    0.709175 stays the primary present reference.
+  - The Q2 sensitivity (R178, R182). Gaffin's undrawn gap qualifies only where its flank observations sit on whole
+    native columns two apart, one column missing (DROPOUT_PX is retired); no gap at 550 Ma is bridged. A bridge fills
+    only where the literal line is unsupported, so every literal value, moved or not, stands. A 150-Ma join exists in
+    the sensitivity only where both rates qualify there; the interpolated rate is named, the literal join stays
+    unavailable, and every D1(b) row resting on it says so. Results are given on all graded ages, on the ages the
+    literal reading shares, and on the ages the bridge adds.
+  - The McArthur repeat spread (R183) becomes the vertical moves, up and down, that change each point's value by exactly
+    the spread through the reader's own mapping; each direction uses the larger of that move and the base allowance.
+  - Q2's grids (R186). Engebretson's nodes run from 150 Ma to the youngest node no younger than both readers' youngest
+    drawn ages, and the old-period overlap from 160 Ma to the oldest node no older than both readers' oldest drawn
+    ages. The exclusions are counted from the same endpoints. No separate study limit was declared; an empty overlap
+    discriminates nothing.
+  - Verdicts (R179, R184, R185). A Q4 verdict resting on anchors Q3 did not fit is conditional on them, and names
+    each one's Q3 status. An input that splits the readers' grades by less than the table's rounding is reported as the
+    split's source, not as limiting the reconstruction. The baseline is the cause only if the candidates' grades differ
+    on the ages all of them grade. Burke's missing ages are the cause only of a Burke period left with no graded age
+    while McArthur's period is resolved; otherwise they are reported with their effect undetermined. A period whose
+    consistent candidates' controls do not depart, with no other cause, is control-limited.
+  - The format check (R180, R187) checks each declared decoded-pixel and source-PDF digest, known by its key, against
+    its page and PDF; it lets other digests stand and names the keys it used. It checks recorded ages and values
+    against a complete mapping as it stands, and allows only tick-derived offsets one common offset, which it reports.
 """
 
 from __future__ import annotations
@@ -460,8 +493,9 @@ def implied_seawater(b, u, L: float = L_STANDARD):
 
 
 # Scoring: step (3) of the order, written before the reveal and tested only on synthetic traces. ``score`` reads both
-# readers' sealed files once, checks those bytes against SEALS and builds every result from them. Amendment 2 above
-# records what changed after Codex's review of 464255d; comments cite the rule or review item each part applies.
+# readers' sealed files once, checks those bytes against SEALS and builds every result from them. Amendments 2 and 3
+# above record what changed after Codex's reviews of 464255d and 9962194; comments cite the rule or review item each
+# part applies.
 
 READERS = ("claude", "codex")
 OUT = Path("models/carbon_cycle/copse2004_scores/upstream.csv")
@@ -475,9 +509,9 @@ WINDOW = 20.0
 MODES = ("up", "alt", "right")
 HALF_CELL = 0.5  # px: a traced line point stands for its native pixel cell (CP-R164)
 BRIDGE_PX = 8.0  # px along the age axis: the widest obscured gap the Q2 sensitivity bridges (CP-R169)
-DROPOUT_PX = 2.5  # px: Gaffin's observations either side of one missing column, with sub-pixel tolerance
-BRIDGES = {"engebretson_fig5_subduction": {"obscured": BRIDGE_PX},
-           "gaffin_fig4_rate": {"obscured": BRIDGE_PX, "undrawn": DROPOUT_PX}}
+COLUMN_TOL = 0.01  # px: how near a whole pixel centre a flank observation must lie to name its column (CP-R178)
+BRIDGES = {"engebretson_fig5_subduction": ("obscured",), "gaffin_fig4_rate": ("obscured", "undrawn")}
+NO_BRIDGE_AT = 550.0  # Ma: a gap at Gaffin's 550-Ma edge stays open (CP-R169, R178)
 MAP_TOL_PX = 0.5  # px: the format check's limit on a recorded age or value against the reader's own mapping
 HW_CLIP = 50.0  # Fig. 2a's printed clip, in its units of 1e-6
 STROKE_KEYS = ("median_stroke_width_px_by_curve", "stroke_width_px_median", "median_stroke_width_px")
@@ -628,16 +662,20 @@ def allowance(marker: bool, obstructed, stroke: float | None) -> np.ndarray:
     return np.where(np.asarray(obstructed, bool), base + 1.0, base)
 
 
-# A reader's curves (CP-R164).
+# A reader's curves (CP-R164, R177, R181, R182).
 
 @dataclass(frozen=True, eq=False)
 class Series:
     """One reader's curve in one panel.
 
-    Each point keeps its recorded pixel, age (a marker's nominal node), value, vertical allowance in px and its
-    continuous read interval, ``seg``. ``ext`` holds, per interval, how far beyond its youngest and oldest points the
-    line is read: half a native pixel, never past the interval. A line is linear between the points of one interval;
-    a marker is linear only between adjacent nodes whose markers are both present.
+    Each point keeps its recorded pixel, its age (a marker's nominal node), its value, its vertical allowances up and
+    down in px, the read interval it belongs to (``seg``) and half its native pixel along the age axis in Ma
+    (``half``). ``iv`` holds each read interval's declared bounds. A line is linear between the points of one interval
+    and held over the half-pixel cells of its outermost points, always inside the interval as declared, moved or not
+    (CP-R177). A marker is linear only between adjacent nodes whose markers are both present. ``fills`` names the pairs
+    of observations whose hole the Q2 sensitivity bridges, read only where the literal line is unsupported (CP-R182).
+    ``young`` and ``old`` are a line's drawn endpoints, and ``anchor`` the points and weights that give its ordinate at
+    ``young`` on the recorded trace; a movement carries those points (CP-R181).
     """
 
     x: np.ndarray
@@ -645,34 +683,53 @@ class Series:
     age: np.ndarray
     value: np.ndarray
     allow: np.ndarray
+    down: np.ndarray
     seg: np.ndarray
-    ext: np.ndarray
+    iv: np.ndarray
+    half: np.ndarray
     pmap: PixelMap
     marker: bool
+    fills: tuple = ()
+    young: float = float("nan")
+    old: float = float("nan")
+    anchor: tuple | None = None
 
     @cached_property
     def table(self):
-        """Ages (duplicates averaged) and values; for a line also each interval's first, last, from and to ages."""
-        order = np.argsort(self.age, kind="stable")
-        age, value, seg = self.age[order], self.value[order], self.seg[order]
-        u, start, count = np.unique(age, return_index=True, return_counts=True)
-        v = np.add.reduceat(value, start) / count if u.size else u
-        if self.marker or not u.size:
-            return u, v, None
-        s = seg[start]
-        cut = np.flatnonzero(np.diff(s)) + 1
-        first_i, last_i = np.r_[0, cut], np.r_[cut, u.size] - 1
-        ids = s[first_i]
-        first, last = u[first_i], u[last_i]
-        return u, v, (first, last, first - self.ext[ids, 0], last + self.ext[ids, 1])
+        """A marker curve's ages (duplicates averaged) and values. A line's read intervals with support, youngest
+        first, each as (from, to, unique ages, values, its points' indices in age order)."""
+        if self.marker:
+            order = np.argsort(self.age, kind="stable")
+            u, start, count = np.unique(self.age[order], return_index=True, return_counts=True)
+            return u, (np.add.reduceat(self.value[order], start) / count if u.size else u)
+        rows = []
+        for k in np.unique(self.seg):
+            idx = np.flatnonzero(self.seg == k)
+            idx = idx[np.argsort(self.age[idx], kind="stable")]
+            a = self.age[idx]
+            u, start, count = np.unique(a, return_index=True, return_counts=True)
+            lo = max(self.iv[k, 0], u[0] - self.half[idx][a == u[0]].max())
+            hi = min(self.iv[k, 1], u[-1] + self.half[idx][a == u[-1]].max())
+            if lo <= hi:
+                rows.append((lo, hi, u, np.add.reduceat(self.value[idx], start) / count, idx))
+        return sorted(rows, key=lambda r: r[0])
+
+    @cached_property
+    def _lines(self):
+        rows = self.table
+        lo, hi = np.array([r[0] for r in rows]), np.array([r[1] for r in rows])
+        first, last = np.array([r[2][0] for r in rows]), np.array([r[2][-1] for r in rows])
+        a = np.concatenate([r[2] for r in rows]) if rows else np.zeros(0)
+        v = np.concatenate([r[3] for r in rows]) if rows else np.zeros(0)
+        return lo, hi, first, last, a, v, all(p[2][-1] < q[2][0] for p, q in pairwise(rows))
 
     def at(self, t) -> np.ndarray:
         t = np.atleast_1d(np.asarray(t, float))
         out = np.full(t.shape, np.nan)
-        u, v, runs = self.table
-        if not u.size:
-            return out
         if self.marker:
+            u, v = self.table
+            if not u.size:
+                return out
             j = np.clip(np.searchsorted(u, t), 0, u.size - 1)
             exact = np.abs(u[j] - t) < 1e-9
             out[exact] = v[j[exact]]
@@ -681,11 +738,42 @@ class Series:
                 inner = ~exact & (t > u[k - 1]) & (t < u[k]) & (u[k] - u[k - 1] <= 10.0 + 1e-9)
                 out[inner] = np.interp(t[inner], u, v)
             return out
-        first, last, lo, hi = runs
-        k = np.clip(np.searchsorted(lo, t, side="right") - 1, 0, lo.size - 1)
-        inside = (t >= lo[k]) & (t <= hi[k])
-        out[inside] = np.interp(np.clip(t, first[k], last[k])[inside], u, v)
+        lo, hi, first, last, a, v, ordered = self._lines
+        if lo.size:
+            k = np.searchsorted(lo, t, side="right") - 1
+            ok = k >= 0
+            ok[ok] = t[ok] <= hi[k[ok]]
+            if ordered:  # every interval's ages lie apart from the next one's: one interpolation serves all
+                out[ok] = np.interp(np.clip(t[ok], first[k[ok]], last[k[ok]]), a, v)
+            else:
+                for j in np.unique(k[ok]):
+                    m = ok & (k == j)
+                    out[m] = np.interp(np.clip(t[m], first[j], last[j]), self.table[j][2], self.table[j][3])
+        for i0, i1 in self.fills:
+            a0, a1 = self.age[i0], self.age[i1]
+            m = np.isnan(out) & (t >= a0) & (t <= a1)
+            if a1 > a0 and m.any():
+                out[m] = self.value[i0] + (t[m] - a0) * (self.value[i1] - self.value[i0]) / (a1 - a0)
         return out
+
+    def weights(self, t: float) -> tuple | None:
+        """The recorded points and weights whose values give this line's ordinate at t, or None where the line does
+        not support t (CP-R181). Points tied at one age share its weight."""
+        if self.marker or not self.table:
+            return None
+        lo, hi = self._lines[:2]
+        k = int(np.searchsorted(lo, t, side="right")) - 1
+        if k < 0 or t > hi[k]:
+            return None
+        _, _, u, _, idx = self.table[k]
+        tc = min(max(float(t), float(u[0])), float(u[-1]))
+        j = int(np.searchsorted(u, tc, side="right")) - 1
+        parts = ([(j, 1.0)] if u[j] == tc or j == u.size - 1 else
+                 [(j, (u[j + 1] - tc) / (u[j + 1] - u[j])), (j + 1, (tc - u[j]) / (u[j + 1] - u[j]))])
+        a = self.age[idx]
+        pts = [idx[a == u[g]] for g, _ in parts]
+        return (np.concatenate(pts), np.concatenate([np.full(p.size, w / p.size) for p, (_, w) in zip(pts, parts,
+                                                                                                         strict=True)]))
 
     def shift(self, dx, dy) -> Series:
         """The points moved by (dx, dy) px and carried through the reader's own mapping; a marker keeps its node."""
@@ -697,12 +785,12 @@ class Series:
 
     def moved(self, mode: str) -> Series:
         """The floor's movements: every point up by its allowance; successive points, youngest first, up and down
-        by it; or every point 1 px to the right."""
+        by their allowances in each direction; or every point 1 px to the right."""
         if mode == "up":
             return self.shift(0.0, -self.allow)
         if mode == "alt":
             rank = np.argsort(np.argsort(self.age, kind="stable"), kind="stable")
-            return self.shift(0.0, -self.allow * (-1.0) ** rank)
+            return self.shift(0.0, np.where(rank % 2 == 0, -self.allow, self.down))
         if mode == "right":
             return self.shift(1.0, 0.0)
         raise ValueError(f"no movement {mode!r}")
@@ -711,28 +799,43 @@ class Series:
 def empty(marker: bool) -> Series:
     """A curve with no point in read coverage: unsupported at every age."""
     z = np.zeros(0)
-    return Series(z, z, z, z, z, np.zeros(0, int), np.zeros((0, 2)), PixelMap(UNIT, UNIT, UNIT, UNIT), marker)
+    return Series(z, z, z, z, z, z, np.zeros(0, int), np.zeros((0, 2)), z, PixelMap(UNIT, UNIT, UNIT, UNIT), marker)
 
 
-def youngest(s: Series) -> tuple[float, float]:
-    """A curve's youngest supported point: (age, value)."""
-    u, v, _ = s.table
-    return (float(u[0]), float(v[0])) if u.size else (float("nan"), float("nan"))
+def ordinate(s: Series, fixed: tuple | None) -> float:
+    """A line's ordinate from points fixed on its recorded trace, as this series, moved or not, carries them."""
+    if fixed is None:
+        return float("nan")
+    idx, w = fixed
+    return float(np.dot(w, s.value[idx]))
+
+
+def denominator(s: Series) -> float:
+    """A rate at its youngest drawn age, from the points fixed there on the recorded trace (CP-R181)."""
+    return ordinate(s, s.anchor)
 
 
 def centre_today(i: dict) -> float:
-    """McArthur's traced 0-Ma centre: the youngest point of panel a's centre line, where the reader drew that line
-    to 0 Ma. A movement carries the point with its line, as it carries Engebretson's denominator."""
-    a = i["mc"].panels.get("a") if isinstance(i["mc"], Owned) else None
-    drawn = i.get("mc0_drawn", a is not None and bool(np.isfinite(a.at(0.0)[0])))
-    return youngest(a)[1] if drawn and a is not None else float("nan")
+    """McArthur's traced 0-Ma centre: panel a's ordinate at 0 Ma from the points fixed on the recorded trace, which
+    every movement carries (CP-R181); unavailable where the recorded trace does not support 0 Ma."""
+    mc = i["mc"]
+    if not isinstance(mc, Owned) or mc.zero is None or "a" not in mc.panels:
+        return float("nan")
+    return ordinate(mc.panels["a"], mc.zero)
 
 
 @dataclass(frozen=True, eq=False)
 class Owned:
-    """McArthur's Fig. 1 read at whole Ma from each age's owning panel (MCARTHUR_PANELS)."""
+    """McArthur's Fig. 1 read at whole Ma from each age's owning panel (MCARTHUR_PANELS). ``zero`` holds the points
+    and weights that give panel a's ordinate at 0 Ma on the recorded trace, where it supports 0 Ma (CP-R181)."""
 
     panels: dict
+    zero: tuple | None = None
+
+    @classmethod
+    def of(cls, panels: dict) -> Owned:
+        a = panels.get("a")
+        return cls(panels, None if a is None else a.weights(0.0))
 
     def at(self, t) -> np.ndarray:
         t = np.atleast_1d(np.asarray(t, float))
@@ -745,7 +848,7 @@ class Owned:
         return out
 
     def moved(self, mode: str) -> Owned:
-        return Owned({p: s.moved(mode) for p, s in self.panels.items()})
+        return replace(self, panels={p: s.moved(mode) for p, s in self.panels.items()})
 
 
 def _reads(ivs: list) -> list[list[float]]:
@@ -761,59 +864,84 @@ def _reads(ivs: list) -> list[list[float]]:
     return out
 
 
+def flank_columns(pmap: PixelMap, x, y) -> int | None:
+    """How many native columns apart two flank observations lie (rows, where age runs down the page), if both sit on
+    whole pixel centres; otherwise their columns cannot be identified (CP-R178)."""
+    dadx, dady = (float(np.mean(np.abs(v))) for v in pmap.jacobian(x, y)[:2])
+    c = np.asarray(x if dadx >= dady else y, float)
+    if np.any(np.abs(c - np.round(c)) > COLUMN_TOL):
+        return None
+    return int(abs(round(float(c[1])) - round(float(c[0]))))
+
+
 def build(pmap: PixelMap, x, y, age, value, allow, ivs: list, marker: bool = False,
-          bridge: dict | None = None) -> tuple[Series, dict]:
+          bridge=None, down=None) -> tuple[Series, dict]:
     """A Series as the loader builds it, from one curve's points and its coverage intervals (lo, hi, status).
 
-    A point belongs to the read interval its age (a marker's node) lies in; a line's point outside every interval
-    belongs to the nearest one if it lies within half a native pixel of it. Any other point is left out and counted.
-    ``bridge`` maps a gap status to the widest gap of that status, in native pixels along the age axis between the
-    observations either side, that the Q2 sensitivity joins (CP-R169).
+    A point belongs to the read interval its age (a marker's node) lies in. A line's point outside every interval
+    belongs to the nearest one if it lies within half a native pixel of it, and shapes the line only inside that
+    interval (CP-R177). A point as near one interval as another is ambiguous; it and every other point outside are
+    left out and counted. ``bridge`` names the gap statuses the Q2 sensitivity may bridge (CP-R169, R178): an obscured
+    gap whose flank observations lie at most BRIDGE_PX apart along the age axis, and on Gaffin's curve an undrawn one
+    whose flanks sit on native columns two apart, one column missing; never a gap at NO_BRIDGE_AT.
     """
-    x, y, age, value = (np.atleast_1d(np.asarray(v, float)) for v in (x, y, age, value))
-    allow = np.broadcast_to(np.asarray(allow, float), x.shape).astype(float)
+    x, y, age = (np.atleast_1d(np.asarray(v, float)) for v in (x, y, age))
+    value, allow = (np.broadcast_to(np.asarray(v, float), x.shape).astype(float) for v in (value, allow))
+    down = allow.copy() if down is None else np.broadcast_to(np.asarray(down, float), x.shape).astype(float)
     ax = np.abs(pmap.jacobian(x, y)[0])
     half = np.zeros(x.shape) if marker else HALF_CELL * ax
     reads = _reads(ivs)
-    seg = np.full(x.shape, -1)
+    seg, tied = np.full(x.shape, -1), np.zeros(x.shape, bool)
     if reads:
         lo, hi = (np.array([r[j] for r in reads])[:, None] for j in (0, 1))
         dist = np.where(age < lo, lo - age, np.where(age > hi, age - hi, 0.0))
         near = np.argmin(dist, axis=0)
-        seg = np.where(dist[near, np.arange(age.size)] <= half + 1e-9, near, -1)
+        best = dist[near, np.arange(age.size)]
+        close = best <= half + 1e-9
+        tied = close & (best > 0.0) & ((np.abs(dist - best) <= 1e-9).sum(axis=0) > 1)
+        seg = np.where(close & ~tied, near, -1)
     inside = seg >= 0
-    x, y, age, value, allow, half, ax, seg = (v[inside] for v in (x, y, age, value, allow, half, ax, seg))
-    label = np.arange(len(reads))
-    gaps = []
+    x, y, age, value, allow, down, half, ax, seg = (
+        v[inside] for v in (x, y, age, value, allow, down, half, ax, seg))
+    iv = np.array(reads, float).reshape(-1, 2)
+    gaps, fills = [], []
     if bridge and not marker:
-        present = [k for k in range(len(reads)) if (seg == k).any()]
+        present = sorted(set(seg.tolist()))
         for k0, k1 in pairwise(present):
             if k1 != k0 + 1:
                 continue
             g0, g1 = reads[k0][1], reads[k1][0]
-            statuses = sorted({st for lo, hi, st in ivs if st != "read" and lo >= g0 - 1e-6 and hi <= g1 + 1e-6})
-            i0 = np.flatnonzero(seg == k0)[np.argmax(age[seg == k0])]
-            i1 = np.flatnonzero(seg == k1)[np.argmin(age[seg == k1])]
-            width = float((age[i1] - age[i0]) / ((ax[i0] + ax[i1]) / 2.0))
+            statuses = sorted({st for lo_, hi_, st in ivs if st != "read" and lo_ >= g0 - 1e-6 and hi_ <= g1 + 1e-6})
+            m0, m1 = np.flatnonzero(seg == k0), np.flatnonzero(seg == k1)
+            i0, i1 = int(m0[np.argmax(age[m0])]), int(m1[np.argmin(age[m1])])
             status = "+".join(statuses) or "none"
-            ok = len(statuses) == 1 and width <= bridge.get(status, -1.0) + 1e-9
-            gaps.append({"from": float(age[i0]), "to": float(age[i1]), "status": status, "width_px": width,
-                         "bridged": bool(ok)})
-            if ok:
-                label[k1] = label[k0]
-    seg = label[seg] if seg.size else seg
-    ext = np.zeros((len(reads), 2))
-    for k in np.unique(seg):
-        members = np.flatnonzero(label == k)
-        lo, hi = reads[members.min()][0], reads[members.max()][1]
-        pts = np.flatnonzero(seg == k)
-        i0, i1 = pts[np.argmin(age[pts])], pts[np.argmax(age[pts])]
-        ext[k] = (max(0.0, min(half[i0], age[i0] - lo)), max(0.0, min(half[i1], hi - age[i1])))
+            g = {"from": float(age[i0]), "to": float(age[i1]), "status": status, "columns": None,
+                 "width_px": float((age[i1] - age[i0]) / ((ax[i0] + ax[i1]) / 2.0))}
+            if len(statuses) != 1 or status not in bridge:
+                why = "its status is not bridged"
+            elif min(g0, age[i0]) <= NO_BRIDGE_AT <= max(g1, age[i1]):
+                why = f"it lies at {NO_BRIDGE_AT:g} Ma"
+            elif status == "obscured":
+                why = "" if g["width_px"] <= BRIDGE_PX + 1e-9 else f"wider than {BRIDGE_PX:g} px"
+            else:
+                g["columns"] = flank_columns(pmap, x[[i0, i1]], y[[i0, i1]])
+                why = ("" if g["columns"] == 2 else "its flank columns cannot be identified" if g["columns"] is None
+                       else f"{g['columns'] - 1} columns are missing, not one")
+            gaps.append(g | {"bridged": not why, "why": why})
+            if not why:
+                fills.append((i0, i1))
+    s = Series(x, y, age, value, allow, down, seg, iv, half, pmap, marker, tuple(fills))
+    if not marker and seg.size:
+        ky, ko = int(seg.min()), int(seg.max())
+        young = max(float(age[seg == ky].min()), float(iv[ky, 0]))
+        old = min(float(age[seg == ko].max()), float(iv[ko, 1]))
+        s = replace(s, young=young, old=old, anchor=s.weights(young))
     dvdy = np.abs(pmap.jacobian(x, y)[3])
-    info = {"form": pmap.form, "points": int(inside.sum()), "outside": int((~inside).sum()),
-            "runs": int(np.unique(seg).size), "ma_per_px": float(np.median(ax)) if ax.size else float("nan"),
+    info = {"form": pmap.form, "points": int(inside.sum()), "outside": int((~inside & ~tied).sum()),
+            "ambiguous": int(tied.sum()), "runs": int(np.unique(seg).size),
+            "ma_per_px": float(np.median(ax)) if ax.size else float("nan"),
             "value_per_px": float(np.median(dvdy)) if dvdy.size else float("nan"), "gaps": gaps}
-    return Series(x, y, age, value, allow, seg, ext, pmap, marker), info
+    return s, info
 
 
 def _parse(files: dict) -> tuple[list, list, dict, tuple, tuple]:
@@ -832,7 +960,7 @@ def _parse(files: dict) -> tuple[list, list, dict, tuple, tuple]:
 def load(files: dict, bridge: bool = False) -> tuple[dict, list[dict]]:
     """One reader's three files, as bytes, to Series by curve and panel, and what each used.
 
-    ``bridge`` gives Gaffin's and Engebretson's rate curves the Q2 sensitivity's bridges (CP-R169).
+    ``bridge`` gives Gaffin's and Engebretson's rate curves the Q2 sensitivity's bridges (CP-R169, R178).
     """
     rows, cov, cal, _, _ = _parse(files)
     ivs: dict = {}
@@ -873,19 +1001,38 @@ def repeat_spread(panels: dict) -> tuple[float | None, int]:
     return (rms(d) if d.size else None), int(d.size)
 
 
+def spread_px(pmap: PixelMap, x, y, spread: float) -> tuple[np.ndarray, np.ndarray]:
+    """The vertical moves, up and down in px, that change each point's value by exactly ``spread`` through the
+    reader's own mapping (CP-R183). At fixed x the value is (A + n2 y) / (B + d2 y), so a move d changes it by c
+    where d = c (B + d2 y) / (n2 - (V + c) d2)."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    if not spread > 0.0:
+        return np.zeros(x.shape), np.zeros(x.shape)
+    n, dd = pmap.val_num, pmap.val_den
+    den = dd[0] + dd[1] * x + dd[2] * y
+    v = (n[0] + n[1] * x + n[2] * y) / den
+    with np.errstate(divide="ignore", invalid="ignore"):
+        moves = [c * den / (n[2] - (v + c) * dd[2]) for c in (spread, -spread)]
+    lo, hi = np.minimum(*moves), np.maximum(*moves)
+    if not (np.all(lo < 0.0) and np.all(hi > 0.0)):
+        raise FormatError("a McArthur value mapping is not monotonic in y over the repeat spread")
+    return -lo, hi
+
+
 def inputs(raw: dict) -> tuple[dict, tuple]:
-    """One reader's chain inputs. Where its repeat spread exceeds a McArthur Fig. 1 point's vertical allowance, the
-    spread replaces it, converted to px through the reader's mapping."""
+    """One reader's chain inputs. Where its repeat spread moves a McArthur Fig. 1 point's value further than its
+    vertical allowance does, the move that changes the value by exactly the spread replaces it, up and down
+    separately, through the reader's own mapping (CP-R183)."""
     spread, n = repeat_spread(raw.get(OWNED["mc"], {}))
 
     def raised(s: Series) -> Series:
         if spread is None or not s.x.size:
             return s
-        return replace(s, allow=np.maximum(s.allow, spread / np.abs(s.pmap.jacobian(s.x, s.y)[3])))
+        up_px, down_px = spread_px(s.pmap, s.x, s.y, spread)
+        return replace(s, allow=np.maximum(s.allow, up_px), down=np.maximum(s.down, down_px))
 
     inp = {k: raw[c]["-"] if "-" in raw.get(c, {}) else empty(CURVES[c].kind == "markers") for k, c in INPUTS.items()}
-    inp |= {k: Owned({p: raised(s) for p, s in raw.get(c, {}).items()}) for k, c in OWNED.items()}
-    inp["mc0_drawn"] = bool(np.isfinite(inp["mc"].at(0.0)[0]))
+    inp |= {k: Owned.of({p: raised(s) for p, s in raw.get(c, {}).items()}) for k, c in OWNED.items()}
     return inp, (spread, n)
 
 
@@ -1028,8 +1175,8 @@ def discriminate(rp: dict, rc: dict, fp: dict, fc: dict) -> dict:
 # The questions.
 
 def en(i: dict, t) -> np.ndarray:
-    """Engebretson's rate over its youngest supported point (CP-R164)."""
-    return i["eng"].at(t) / youngest(i["eng"])[1]
+    """Engebretson's rate over his rate at his youngest drawn age, from the points fixed there (CP-R164, R181)."""
+    return i["eng"].at(t) / denominator(i["eng"])
 
 
 def gn(i: dict, t) -> np.ndarray:
@@ -1054,11 +1201,23 @@ def q1(tab: dict, fig2_d: Callable | None) -> list[Comp]:
     return comps
 
 
-def q2(tab: dict) -> list[Comp]:
-    """Q2: f_G and D against Engebretson / his youngest drawn rate and Gaffin / 3.0, with controls (CP-R154). Each
-    grid is cut to what both readers' traces support, so Engebretson's runs from 150 Ma to his youngest drawn node."""
+def q2_grids(readers: dict) -> dict:
+    """Q2's Engebretson nodes, from 150 Ma to the youngest node no younger than every reader's youngest drawn age, and
+    the old-period overlap, from 160 Ma to the oldest node no older than every reader's oldest drawn age (CP-R186). A
+    reader without the curve leaves both empty, and an empty grid discriminates nothing."""
+    young = np.array([i["eng"].young for i in readers.values()])
+    old = np.array([i["eng"].old for i in readers.values()])
+    ne, nx = nodes(0, 150), nodes(160, 550)
+    full = young.size and np.all(np.isfinite(young)) and np.all(np.isfinite(old))
+    return {"eng": ne[ne >= young.max() - 1e-9] if full else ne[:0],
+            "overlap": nx[nx <= old.min() + 1e-9] if full else nx[:0]}
+
+
+def q2(tab: dict, grids: dict) -> list[Comp]:
+    """Q2: f_G and D against Engebretson / his youngest drawn rate and Gaffin / 3.0, with controls (CP-R154), on the
+    grids ``q2_grids`` builds from both readers' drawn endpoints (CP-R186)."""
     D = table_fn(tab, "D")
-    ne, ng, nx = nodes(0, 150), nodes(160, 550), nodes(160, 180)
+    ne, ng, nx = grids["eng"], nodes(160, 550), grids["overlap"]
     comps = []
     for tname, T, tuses, rnd in (("f_G", lambda i, t: i["fG"].at(t), ("fG",), 0.0),
                                  ("table D", lambda i, t: D(t), (), TABLE_RMS)):
@@ -1076,7 +1235,7 @@ def q2(tab: dict) -> list[Comp]:
                  lambda i, T=T: T(i, nx) - en(i, nx), rnd, "control", gg),
             Comp("Q2", g, f"control: {tname} minus 1", tuses, ng, lambda i, T=T: T(i, ng) - 1.0, rnd, "control", gg),
             Comp("Q2", g, f"beside: {tname} minus Gaffin / his youngest traced value", (*tuses, "gaf"), ng,
-                 lambda i, T=T: T(i, ng) - i["gaf"].at(ng) / youngest(i["gaf"])[1], rnd, "beside"),
+                 lambda i, T=T: T(i, ng) - i["gaf"].at(ng) / denominator(i["gaf"]), rnd, "beside"),
             Comp("Q2", g, f"beside D1(b): {tname} minus Gaffin scaled to meet Engebretson at 150 Ma",
                  (*tuses, "eng", "gaf"), ng,
                  lambda i, T=T: T(i, ng) - gn(i, ng) * en(i, [150.0])[0] / gn(i, [150.0])[0], rnd, "beside")]
@@ -1252,10 +1411,10 @@ def row(item, quantity, case, value, unit="", note=""):
     return {"item": item, "quantity": quantity, "case": case, "value": value, "unit": unit, "note": note}
 
 
-def ev_rows(ev: dict, item: str | None = None) -> list[dict]:
+def ev_rows(ev: dict, item: str | None = None, extra: str = "") -> list[dict]:
     c = ev["comp"]
     item = item or c.question
-    case, note = f"{c.period}: {c.case}", c.role
+    case, note = f"{c.period}: {c.case}", c.role + (f"; {extra}" if extra else "")
     out = [row(item, "ages in the grid", case, ev["grid"], "", note),
            row(item, "graded ages", case, ev["n"], "", f"{note}; {span(c.ages[ev['used']])}"),
            row(item, "ages without both readers", case, ev["without"], "", note),
@@ -1330,11 +1489,13 @@ def _top(parts: dict, floor_: float = 0.0) -> tuple[str | None, str]:
 
 
 def limiting_input(ev: dict) -> tuple[str | None, str]:
-    """The traced input that sets a comparison's P, when the evidence names one (CP-R168).
+    """The traced input that sets a comparison's P, when the evidence names one (CP-R168, R184).
 
     S sets P when it exceeds F or when the readers' grades differ; then one input must be the largest part in both
-    reader orders, and swapping it alone must bring the readers closer. Otherwise F sets P, and one input must be the
-    largest part of the larger floor, above the table's rounding.
+    reader orders, swapping it alone must bring the readers closer, and its part must exceed the table's rounding in
+    both orders. One that splits the readers by less is reported as the split's source, not as limiting the
+    reconstruction. Otherwise F sets P, and one input must be the largest part of the larger floor, above the
+    table's rounding.
     """
     if not ev["stats"]:
         return None, "unscorable"
@@ -1350,6 +1511,10 @@ def limiting_input(ev: dict) -> tuple[str | None, str]:
         sp = parts[name]
         if not (sp["closer_ab"] < sp["s"] and sp["closer_ba"] < sp["s"]):
             return None, f"S: swapping {name} alone does not bring the readers closer"
+        part, r = min(sp["ab"], sp["ba"]), ev["comp"].rounding
+        if part <= r:
+            return None, (f"S: {name} is the source of the readers' split, but its part ({part:.3g}) is within the "
+                          f"table's rounding ({r:.3g}), so it does not limit the reconstruction")
         return name, "S"
     names = set()
     for k, fk in ev["F"].items():
@@ -1361,9 +1526,13 @@ def limiting_input(ev: dict) -> tuple[str | None, str]:
     return (names.pop(), "F") if len(names) == 1 else (None, "F: the readers' floors name different inputs")
 
 
-def attribution(per: str, verdict: dict, cands: list[dict], limited: list[str], burke: dict,
+def attribution(per: str, cands: list[dict], crun: list[dict], limited: list[str], burke: dict,
                 commons: list) -> tuple[str, list[str]]:
-    """The frozen order of causes for an unresolved Q4 period (CP-R158), each needing its evidence (CP-R168)."""
+    """The frozen order of causes for an unresolved Q4 period (CP-R158), each needing its evidence (CP-R168, R184,
+    R185): the McArthur trace; the baseline, only if the candidates' grades differ on the ages all of them grade; the
+    references; otherwise control-limited, where a consistent candidate's controls do not depart, or undetermined.
+    Burke's missing ages are reported here with their effect undetermined; ``q4_verdict_rows`` names them as the cause
+    only of a Burke period left with no graded age."""
     evidence, tops = [], []
     for e in cands:
         if e["grade"] == "unresolved":
@@ -1374,19 +1543,45 @@ def attribution(per: str, verdict: dict, cands: list[dict], limited: list[str], 
         evidence.append("control-limited: " + "; ".join(limited))
     if tops and not limited and all(t == "mc" for t in tops):
         return "the McArthur trace", evidence
-    if per == "Burke period" and not verdict.get("McArthur period", "").startswith("unresolved"):
-        if burke["holes"].size or burke["tail"].size:
-            return "Burke's missing ages", evidence
-        evidence.append("both readers read Burke's line at every whole Ma 510-550: not missing ages")
+    if per == "Burke period" and (burke["holes"].size or burke["tail"].size):
+        evidence.append(f"Burke's line lacks {burke['holes'].size} interior and {burke['tail'].size} older whole Ma "
+                        "that both readers read; their effect on the graded ages is undetermined")
     if len({e["grade"] for e in cands}) > 1:
-        return "the baseline", evidence
+        graded = [(e, rn) for e, rn in zip(cands, crun, strict=True) if e["stats"]]
+        common = np.zeros(0)
+        if len(graded) > 1:
+            common = graded[0][0]["comp"].ages[graded[0][0]["used"]]
+            for e, _ in graded[1:]:
+                common = np.intersect1d(common, e["comp"].ages[e["used"]])
+        if not common.size:
+            evidence.append("the candidates share no graded age, so their grades cannot be compared on the same ages")
+        else:
+            same = {summarise(rn, np.isin(rn["comp"].ages, common))["grade"] for _, rn in graded}
+            if len(same) > 1:
+                return "the baseline", [*evidence, (f"the candidates' grades differ on the {common.size} ages all of "
+                                                    f"them grade ({span(common)})")]
+            evidence.append(f"the candidates' grades differ only where their graded ages differ: on the {common.size} "
+                            f"ages all of them grade ({span(common)}) each is {same.pop()}")
     if any(c is not None and c["grade"] != e["grade"] for e, c in commons):
         return "the references", evidence
-    return "undetermined", evidence
+    return ("control-limited" if limited else "undetermined"), evidence
 
 
-def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_fail: bool) -> list[dict]:
-    """Q4's verdict per period (CP-R159, R160) and the attribution of an unresolved one (CP-R168)."""
+def verdict_text(v: str, good: list[str], flagged: dict) -> str:
+    """A Q4 verdict with each named anchor's Q3 status where Q3 did not fit it: conditional agreement (CP-R179)."""
+    if v != "consistent":
+        return v + (", conditional on anchors Q3 did not fit" if flagged and v != "unscorable" else "")
+    named = [f"{g} (Q3: {flagged[g[-2]]})" if g[-2] in flagged else g for g in good]
+    cond = any(g[-2] in flagged for g in good)
+    return ("consistent, conditional on anchors Q3 did not fit: " if cond else "consistent: ") + "; ".join(named)
+
+
+def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_fail: bool,
+                    status: dict | None = None) -> list[dict]:
+    """Q4's verdict per period (CP-R159, R160), with the Q3 status of every carried anchor it rests on (CP-R179), and
+    the attribution of an unresolved or unscorable one (CP-R168, R185). ``status`` maps each carried U1 reading to
+    "fit", "unresolved" or "not tested"; by default every one fit."""
+    flagged = {rd: s for rd, s in (status or {}).items() if s != "fit"}
     rows, verdict, info = [], {}, {}
     for per in ("McArthur period", "Burke period"):
         cands = [c for c in comps if c.question == "Q4" and c.period == per and c.role == "candidate"]
@@ -1404,18 +1599,26 @@ def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_
             if fulls[c.key]["grade"] == "consistent":
                 (good if all(d["ok"] for d in ds) else limited).append(c.case.split("minus f_R, ")[1])
         grades = [fulls[c.key]["grade"] for c in cands]
-        if good:
-            v = "consistent: " + "; ".join(good)
-        elif all(g == "departs" for g in grades):
-            v = "departs"
-        elif all(g == "unscorable" for g in grades):
-            v = "unscorable"
-        else:
-            v = "unresolved"
+        v = ("consistent" if good else "departs" if all(g == "departs" for g in grades) else
+             "unscorable" if all(g == "unscorable" for g in grades) else "unresolved")
         verdict[per], info[per] = v, (cands, limited)
-        rows.append(row("Q4", "verdict", per, v))
+        rows.append(row("Q4", "verdict", per, verdict_text(v, good, flagged)))
+        if flagged:
+            rows.append(row("Q4", "verdict, the carried anchors' Q3 status", per,
+                            "; ".join(f"U1({rd}) {s}" for rd, s in flagged.items()),
+                            note="conditional: the verdict tests U given these anchors; Q3 gave them no passing triangle "
+                                 "test, so it is no support for the basalt baseline or the full source chain"))
     for per, v in verdict.items():
         if v == "unscorable":
+            missing = burke["holes"].size or burke["tail"].size
+            if per == "Burke period" and missing and verdict.get("McArthur period", "").startswith(
+                    ("consistent", "departs")):
+                rows += [row("Q4", "attribution", per, "Burke's missing ages"),
+                         row("Q4", "attribution, evidence", per,
+                             f"McArthur's period is resolved; no Burke candidate has a graded age; Burke's line lacks "
+                             f"{burke['holes'].size} interior and {burke['tail'].size} older whole Ma that both "
+                             "readers read")]
+                continue
             why = ("no Burke age that both readers read" if per == "Burke period" and burke["oldest"] is None
                    else "no candidate has a graded age")
             rows.append(row("Q4", "attribution", per, f"none: the period is unscorable ({why})"))
@@ -1423,26 +1626,29 @@ def q4_verdict_rows(comps: list[Comp], runs: dict, fulls: dict, burke: dict, q3_
             cands, limited = info[per]
             commons = [(fulls[c.key], fulls.get(("Q4", per, "beside: Burke on the common reference, "
                                                  + c.case.split("minus f_R, ")[1]))) for c in cands]
-            cause, evidence = attribution(per, verdict, [fulls[c.key] for c in cands], limited, burke, commons)
+            cause, evidence = attribution(per, [fulls[c.key] for c in cands], [runs[c.key] for c in cands], limited,
+                                          burke, commons)
             rows += [row("Q4", "attribution", per, cause),
-                     row("Q4", "attribution, evidence", per, "; ".join(evidence) or "none")]
+                     row("Q4", "attribution, evidence", per, " | ".join(evidence) or "none")]
     return rows
 
 
-def q3_carry(readers: dict, tab: dict, runs: dict, fulls: dict) -> tuple[list[dict], list[str], bool]:
-    """Which U1 readings Q4 takes (CP-R156, R167), and the ties judged on the nodes both candidates grade."""
+def q3_carry(readers: dict, tab: dict, runs: dict, fulls: dict) -> tuple[list[dict], list[str], dict, bool]:
+    """Which U1 readings Q4 takes and each one's Q3 status, "fit", "unresolved" or "not tested" (CP-R156, R167, R179),
+    and the ties judged on the nodes both candidates grade."""
     key = {rd: ("Q3", "550-10 Ma", f"triangles minus B, U2(b), U1({rd})") for rd in "bcd"}
     g = {rd: fulls[key[rd]]["grade"] for rd in "bcd"}
     fits = [rd for rd in "bcd" if g[rd] == "consistent"]
     rest = [rd for rd in "bcd" if g[rd] in ("unresolved", "unscorable")]
+    status = {rd: "unresolved" if g[rd] == "unresolved" else "not tested" for rd in rest}
     if fits:
-        carried, note = fits, "fit"
+        carried, status, note = fits, dict.fromkeys(fits, "fit"), "fit"
     elif rest:
         carried = rest
         note = "flagged: " + "; ".join(f"({rd}) " + ("unresolved" if g[rd] == "unresolved" else
                                                      "not tested, no triangle graded for both readers") for rd in rest)
     else:
-        carried, note = [], "the baseline reconstruction failed: every candidate is graded and departs"
+        carried, status, note = [], {}, "the baseline reconstruction failed: every candidate is graded and departs"
     rows = [row("Q3", "carried to Q4", "U1", ", ".join(f"({r})" for r in carried) or "none", note=note)]
     for a, b in (("b", "c"), ("b", "d"), ("c", "d")):
         case = f"U1({a}) and U1({b})"
@@ -1456,7 +1662,7 @@ def q3_carry(readers: dict, tab: dict, runs: dict, fulls: dict) -> tuple[list[di
         rows.append(row("Q3", "indistinguishable", case, "yes" if all(x <= lim for x in d) else "no",
                         note=f"B differ by RMS {', '.join(f'{x:.3g}' for x in d)} against 2P = {lim:.3g} on "
                              f"{span(ages)}"))
-    return rows, carried, not carried
+    return rows, carried, status, not carried
 
 
 def anchor_rows(readers: dict, tab: dict) -> list[dict]:
@@ -1467,8 +1673,8 @@ def anchor_rows(readers: dict, tab: dict) -> list[dict]:
             rows += [row("Q3", f"R_riv, U2(b), U1({rd})", k, b_curve(i, "b", rd, BURKE_MODERN, tab)[1]),
                      row("Q4", f"R_riv, U2(b), U1({rd})", k, b_curve(i, "b", rd, MCARTHUR_MODERN, tab)[1])]
         mc0 = centre_today(i)
-        rows.append(row("Q4 present", "McArthur's traced 0-Ma centre", k, mc0 if np.isfinite(mc0) else "not drawn",
-                        "ratio"))
+        rows.append(row("Q4 present", "McArthur's traced 0-Ma centre", k, mc0 if np.isfinite(mc0) else
+                        "unavailable: panel a's centre is not read at 0 Ma", "ratio"))
         for u2, m0, label in (("b", MCARTHUR_MODERN, "anchored to McArthur's 0.709175"),
                               ("a", MCARTHUR_MODERN, "anchored to McArthur's 0.709175"),
                               ("b", BURKE_MODERN, "GEOCARB II's baseline kept, anchored to 0.70907")):
@@ -1498,43 +1704,52 @@ def trace_rows(k: str, meta: list[dict], spread: float | None, n: int) -> list[d
                  row("traces", "median vertical allowance, before any repeat spread", case, m["allow_px"], "px"),
                  row("traces", "points used", case, m["points"]),
                  row("traces", "points outside read coverage, not used", case, m["outside"]),
+                 row("traces", "points as near one read interval as another, not used", case, m["ambiguous"]),
                  row("traces", "continuous read intervals", case, m["runs"])]
     return rows
 
 
-def q2_rows(readers: dict, item: str = "Q2") -> list[dict]:
-    """The denominators and the 150-Ma join, unavailable where either source is not read there (CP-R164)."""
+def q2_rows(readers: dict, item: str = "Q2", literal: dict | None = None) -> list[dict]:
+    """The denominators and the 150-Ma join, unavailable where either source is not read there (CP-R164, R177). For
+    the sensitivity, ``literal`` holds the literal readers, and a join that needs a bridged rate names it (CP-R182)."""
     rows = []
     for k, i in readers.items():
-        e_age, e_val = youngest(i["eng"])
-        g_age, g_val = youngest(i["gaf"])
-        rows += [row(item, "Engebretson's youngest drawn age, the denominator's point", k, e_age, "Ma"),
-                 row(item, "Engebretson's youngest drawn rate, the denominator", k, e_val, "km2/yr"),
-                 row(item, "Gaffin's youngest traced age and rate", k, f"{g_age:.4g}; {g_val:.4g}", "Ma; km2/yr")]
+        e, g = i["eng"], i["gaf"]
+        rows += [row(item, "Engebretson's youngest drawn age, the denominator's point", k, e.young, "Ma"),
+                 row(item, "Engebretson's youngest drawn rate, the denominator", k, denominator(e), "km2/yr"),
+                 row(item, "Gaffin's youngest traced age and rate", k, f"{g.young:.4g}; {denominator(g):.4g}",
+                     "Ma; km2/yr")]
         e150, g150 = float(en(i, [150.0])[0]), float(gn(i, [150.0])[0])
         if np.isfinite(e150) and np.isfinite(g150):
-            rows += [row(item, "the 150-Ma join, Engebretson / youngest", k, e150),
-                     row(item, "the 150-Ma join, Gaffin / 3.0", k, g150),
-                     row(item, "the 150-Ma join, step (Gaffin minus Engebretson)", k, g150 - e150)]
+            filled = [] if literal is None else [s for s, r in (("Engebretson", "eng"), ("Gaffin", "gaf"))
+                                                 if not np.isfinite(literal[k][r].at(150.0)[0])]
+            note = (f"sensitivity only: {' and '.join(filled)} interpolated across a bridged gap at 150 Ma; the "
+                    "literal join is unavailable" if filled else "")
+            rows += [row(item, "the 150-Ma join, Engebretson / youngest", k, e150, note=note),
+                     row(item, "the 150-Ma join, Gaffin / 3.0", k, g150, note=note),
+                     row(item, "the 150-Ma join, step (Gaffin minus Engebretson)", k, g150 - e150, note=note)]
         else:
             short = " and ".join(s for s, v in (("Engebretson", e150), ("Gaffin", g150)) if not np.isfinite(v))
             rows.append(row(item, "the 150-Ma join", k, f"unavailable: {short} not read at 150 Ma"))
     return rows
 
 
-def denominator_rows(readers: dict) -> list[dict]:
-    """Engebretson's denominator moved alone by its allowance, a sensitivity (CP-R175)."""
-    n = nodes(10, 150)
+def denominator_rows(readers: dict, n: np.ndarray) -> list[dict]:
+    """Engebretson's denominator alone moved up by its allowance: the points fixed at his youngest drawn age, which
+    the registered movements carry with the rest of the line, on Q2's Engebretson grid (CP-R175, R181)."""
     rows = []
     for k, i in readers.items():
         s = i["eng"]
-        if not s.x.size:
+        if s.anchor is None:
             continue
-        moved = s.shift(0.0, np.where(s.age == s.age.min(), -s.allow, 0.0))
+        idx = s.anchor[0]
+        dy = np.zeros(s.y.shape)
+        dy[idx] = -s.allow[idx]
+        moved = s.shift(0.0, dy)
         r = s.at(n)
         ok = np.isfinite(r)
         rows.append(row("Q2", "sensitivity: Engebretson's denominator alone moved up by its allowance, RMS change of "
-                              "the normalised rate", k, rms(r[ok] / youngest(s)[1] - r[ok] / youngest(moved)[1]),
+                              "the normalised rate", k, rms(r[ok] / denominator(s) - r[ok] / denominator(moved)),
                         note=f"at {span(n[ok])}; the registered movements carry the denominator with the segment"))
     return rows
 
@@ -1548,7 +1763,7 @@ def burke_rows(burke: dict) -> list[dict]:
             row("Q4", "Burke: older blank tail", "Burke period", burke["tail"].size, note=span(burke["tail"]))]
 
 
-def exclusion_rows(readers: dict, burke: dict) -> list[dict]:
+def exclusion_rows(readers: dict, burke: dict, grids: dict) -> list[dict]:
     window = int(sum(a >= 531 for a in burke["common"]))
     rows = [row("exclusions", "nodes", "Q1: 0 Ma, where D and f_G are both 1 by definition", 1),
             row("exclusions", "nodes", "Q3: 570 and 560 Ma, the start window", 2),
@@ -1560,11 +1775,18 @@ def exclusion_rows(readers: dict, burke: dict) -> list[dict]:
                 note=span(burke["tail"])),
             row("exclusions", "whole Ma", "Q4: Burke's interior holes (unscorable)", burke["holes"].size,
                 note=span(burke["holes"]))]
-    for k, i in readers.items():
-        young = youngest(i["eng"])[0]
+    for k, i in readers.items():  # the same endpoint q2_grids cuts the grid at (CP-R186)
+        young = i["eng"].young
         rows.append(row("exclusions", "nodes", f"Q2: Engebretson nodes younger than {k}'s youngest drawn age",
-                        int(sum(a < young for a in nodes(0, 150))), note=f"youngest drawn age {young:.4g} Ma"))
-    return rows
+                        int(np.sum(nodes(0, 150) < young - 1e-9)) if np.isfinite(young) else nodes(0, 150).size,
+                        note=f"youngest drawn age {young:.4g} Ma"))
+    return [*rows,
+            row("Q2", "grid", "Engebretson period: 150 Ma to the youngest node no younger than both readers' youngest "
+                              "drawn ages", grids["eng"].size, note=span(grids["eng"])),
+            row("Q2", "grid", "Gaffin period, the overlap control: 160 Ma to the oldest node no older than both "
+                              "readers' oldest drawn Engebretson ages", grids["overlap"].size,
+                note=span(grids["overlap"]) + ("" if grids["overlap"].size else
+                                               "; empty, so Engebretson cannot discriminate there"))]
 
 
 def splice_rows(readers: dict) -> list[dict]:
@@ -1597,11 +1819,13 @@ def inverse_rows(readers: dict, tab: dict, carried: list[str]) -> list[dict]:
     return rows
 
 
-def bridged_rows(tab: dict, readers: dict, bridged: dict, bmetas: dict, runs: dict, fulls: dict) -> list[dict]:
-    """The Q2 sensitivity of Amendment 1 (CP-R169): what it bridged, its results on all ages and on the added ages
-    alone, and a check that it leaves every literal residual unchanged."""
+def bridged_rows(tab: dict, readers: dict, bridged: dict, bmetas: dict, runs: dict, fulls: dict,
+                 grids: dict) -> list[dict]:
+    """The Q2 sensitivity of Amendment 1 (CP-R169, R178, R182): what it bridged; its results on all graded ages, on
+    the ages the literal reading also grades and on the ages it adds, each apart; a label on every row that rests on a
+    150-Ma join only a bridge makes; and a check that it leaves every literal residual unchanged."""
     item = "Q2 sensitivity, bridged"
-    rows = q2_rows(bridged, item)
+    rows = q2_rows(bridged, item, readers)
     grid = nodes(0, 550)
     for k in READERS:
         for r in ("eng", "gaf"):
@@ -1612,21 +1836,27 @@ def bridged_rows(tab: dict, readers: dict, bridged: dict, bmetas: dict, runs: di
             for a in grid[now]:
                 g = next((g for g in gaps if g["bridged"] and g["from"] <= a <= g["to"]), None)
                 rows.append(row(item, "node promoted", f"{k}: {INPUTS[r]}", a, "Ma",
+                                "outside every bridged gap" if g is None else
                                 f"{g['status']} gap, {g['width_px']:.3g} px between the observations either side"
-                                if g else "within a bridged gap's half-pixel cells"))
-    comps = q2(tab)
+                                + ("; one native column missing, a vertex-dropout assumption" if g["columns"] else "")))
+    filled = {k: [s for s, r in (("Engebretson", "eng"), ("Gaffin", "gaf"))
+                  if np.isfinite(bridged[k][r].at(150.0)[0]) and not np.isfinite(readers[k][r].at(150.0)[0])]
+              for k in READERS}
+    label = "; ".join(f"{k}'s {' and '.join(v)}" for k, v in filled.items() if v)
+    comps = q2(tab, grids)
     bruns = {c.key: run(c, bridged) for c in comps}
     bfulls = {key: summarise(r) for key, r in bruns.items()}
     for c in comps:
+        note = f"rests on a 150-Ma join interpolated across a bridged gap: {label}" if label and "D1(b)" in c.case else ""
         e, lit = bfulls[c.key], fulls[c.key]["used"]
-        rows += ev_rows(e, item)
-        added = e["used"] & ~lit
-        if added.any():
-            rows += ev_rows(summarise(bruns[c.key], added), f"{item}, added ages only")
+        rows += ev_rows(e, item, note)
+        for name, keep in (("shared", e["used"] & lit), ("added", e["used"] & ~lit)):
+            if keep.any():
+                rows += ev_rows(summarise(bruns[c.key], keep), f"{item}, {name} ages only", note)
         same = e["used"] & lit
         change = max((float(np.max(np.abs(bruns[c.key]["base"][k][same] - runs[c.key]["base"][k][same])))
                       if same.any() else 0.0) for k in READERS)
-        rows.append(row(item, "largest change on the literal ages", f"{c.period}: {c.case}", change))
+        rows.append(row(item, "largest change on the literal ages", f"{c.period}: {c.case}", change, note=note))
     return rows + identify_rows(comps, bruns, bfulls, item)
 
 
@@ -1644,22 +1874,22 @@ def _score(files: dict, tab: dict | None = None, fig2: Path | None = None) -> li
         braw, bmetas[k] = load(files[k], bridge=True)
         bridged[k] = readers[k] | {r: braw[INPUTS[r]]["-"] for r in ("eng", "gaf") if "-" in braw.get(INPUTS[r], {})}
         rows += trace_rows(k, meta, spread, n)
-    burke = burke_support(readers)
-    rows += splice_rows(readers) + q2_rows(readers) + burke_rows(burke) + exclusion_rows(readers, burke)
-    comps = q1(tab, fig2_d) + q2(tab) + q3(tab)
+    burke, grids = burke_support(readers), q2_grids(readers)
+    rows += splice_rows(readers) + q2_rows(readers) + burke_rows(burke) + exclusion_rows(readers, burke, grids)
+    comps = q1(tab, fig2_d) + q2(tab, grids) + q3(tab)
     runs = {c.key: run(c, readers) for c in comps}
     fulls = {key: summarise(r) for key, r in runs.items()}
-    carry, carried, q3_fail = q3_carry(readers, tab, runs, fulls)
+    carry, carried, status, q3_fail = q3_carry(readers, tab, runs, fulls)
     rows += carry + anchor_rows(readers, tab)
     comps4 = q4(tab, burke, carried, fig2_u, q3_fail)
     for c in comps4:
         runs[c.key] = run(c, readers)
         fulls[c.key] = summarise(runs[c.key])
-    rows += inverse_rows(readers, tab, carried) + denominator_rows(readers)
+    rows += inverse_rows(readers, tab, carried) + denominator_rows(readers, grids["eng"])
     for c in comps + comps4:
         rows += ev_rows(fulls[c.key])
-    rows += identify_rows(comps, runs, fulls) + q4_verdict_rows(comps4, runs, fulls, burke, q3_fail)
-    return rows + bridged_rows(tab, readers, bridged, bmetas, runs, fulls)
+    rows += identify_rows(comps, runs, fulls) + q4_verdict_rows(comps4, runs, fulls, burke, q3_fail, status)
+    return rows + bridged_rows(tab, readers, bridged, bmetas, runs, fulls, grids)
 
 
 # Seals, the production entry point and the format check (CP-R171, R172).
@@ -1696,21 +1926,52 @@ def score_synthetic(trace_dir: Path, tab: dict | None = None, fig2: Path | None 
     return _score({k: {n: (Path(trace_dir) / k / n).read_bytes() for n in SEALED_FILES} for k in READERS}, tab, fig2)
 
 
-def _hashes(d) -> set[str]:
-    found: set[str] = set()
+def identities(entry) -> list[tuple[str, str | None, str, object]]:
+    """Every SHA-256 a page's calibration entry declares, as (key path, panel or None for the page, role, value)
+    (CP-R180). The role comes from the key path: "pdf" names the source PDF; "pixel" or "decoded" the decoded page
+    pixels; any other is another file's digest, such as a crop's, which is neither checked nor refused. A panel's own
+    identity sits under the panel's key; one outside every panel applies to all of them."""
+    found = []
 
-    def walk(x, keyed):
+    def walk(x, path):
         if isinstance(x, dict):
             for k, v in x.items():
-                walk(v, keyed or "sha256" in str(k).lower())
+                walk(v, (*path, str(k)))
         elif isinstance(x, list):
             for v in x:
-                walk(v, keyed)
-        elif keyed and isinstance(x, str) and re.fullmatch(r"[0-9a-fA-F]{64}", x):
-            found.add(x.lower())
+                walk(v, path)
+        elif any("sha256" in p.lower() for p in path):
+            text = ".".join(path).lower()
+            role = "pdf" if "pdf" in text else "pixels" if ("pixel" in text or "decoded" in text) else "other"
+            panel = path[0] if path[0] in (*MCARTHUR_PANELS, "-") else None
+            found.append((".".join(path), panel, role, x))
 
-    walk(d, False)
+    walk(entry if isinstance(entry, dict) else {}, ())
     return found
+
+
+def identity_problems(page: str, entry, panels: set) -> tuple[Counter, str]:
+    """What a page's declared digests get wrong, and which keys identify it (CP-R180): every declared decoded-pixel
+    digest must be the manifest's and every declared PDF digest the PDF's, each a 64-digit hex string, and the page,
+    or each panel used, must declare its decoded pixels."""
+    bad: Counter = Counter()
+    ids = identities(entry)
+    want = {"pixels": PAGES[page].pixels_sha256, "pdf": PAGES[page].pdf_sha256}
+    for _, _, role, value in ids:
+        if role == "other":
+            continue
+        if not (isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{64}", value)):
+            bad["declared page or PDF digests that are not a 64-digit hex string"] += 1
+        elif value.lower() != want[role]:
+            bad[f"declared {'decoded-pixel' if role == 'pixels' else 'source-PDF'} digests that are not the "
+                f"manifest's"] += 1
+    for p in panels:
+        if not any(role == "pixels" and panel in (None, p) for _, panel, role, _ in ids):
+            bad["pages or panels that declare no decoded-pixel digest"] += 1
+    keys = {role: sorted({path for path, _, r, _ in ids if r == role}) for role in ("pixels", "pdf", "other")}
+    said = (f"{page}: decoded pixels identified by {', '.join(keys['pixels']) or 'nothing'}; source PDF by "
+            f"{', '.join(keys['pdf']) or 'nothing declared'}; {len(keys['other'])} other digests not checked")
+    return bad, said
 
 
 def check_format(reader_dir: Path) -> tuple[list[str], list[str]]:
@@ -1788,12 +2049,11 @@ def check_format(reader_dir: Path) -> tuple[list[str], list[str]]:
     bad["curves or panels with read coverage but no points"] += len(with_reads - with_points)
     bad["curves or panels with points but no read coverage"] += len(with_points - with_reads)
     pages = cal.get("pages") if isinstance(cal.get("pages"), dict) else cal
+    said = []
     for page in sorted({CURVES[c].page for c, _ in with_points}):
-        found = _hashes(pages.get(page))
-        if PAGES[page].pixels_sha256 not in found:
-            bad["pages without the manifest's decoded-pixel SHA-256"] += 1
-        if found - {PAGES[page].pixels_sha256, PAGES[page].pdf_sha256}:
-            bad["pages declaring a SHA-256 that is neither the manifest's image nor its PDF"] += 1
+        wrong, line = identity_problems(page, pages.get(page), {p for c, p in with_points if CURVES[c].page == page})
+        bad += wrong
+        said.append(line)
     problems += [f"{n} {what}" for what, n in bad.items() if n]
     if problems:
         return problems, []
@@ -1806,26 +2066,33 @@ def check_format(reader_dir: Path) -> tuple[list[str], list[str]]:
         return [f"the scorer cannot load the files: {type(err).__name__}"], []
     grouped: dict = {}
     for r in rows:
-        grouped.setdefault((r["curve"], r["panel"]), []).append(r)
+        grouped.setdefault((CURVES[r["curve"]].page, r["panel"]), []).append(r)
     far = 0
-    for (curve, panel), rs in grouped.items():
-        pmap = decode_map(cal_entry(cal, CURVES[curve].page, panel))
+    for (page, panel), rs in sorted(grouped.items()):  # CP-R187: a complete mapping is checked as it stands
+        pmap = decode_map(cal_entry(cal, page, panel))
         x, y, a, v = (np.array([float(r[k]) for r in rs]) for k in ("x_px", "y_px", "age_Ma", "value"))
         ma, mv = pmap(x, y)
         dadx, _, _, dvdy = pmap.jacobian(x, y)
         ea, ev = (ma - a) / np.abs(dadx), (mv - v) / np.abs(dvdy)
-        if not (np.all(np.isfinite(ea)) and np.all(np.isfinite(ev))) or max(
-                np.max(np.abs(ea - np.median(ea))), np.max(np.abs(ev - np.median(ev)))) > MAP_TOL_PX:
+        ticks = pmap.form.startswith("affine with shear")  # offsets derived from the ticks: one common offset
+        oa, ov = (float(np.median(ea)), float(np.median(ev))) if ticks else (0.0, 0.0)
+        err = max(float(np.max(np.abs(ea - oa))), float(np.max(np.abs(ev - ov))))
+        if not (np.all(np.isfinite(ea)) and np.all(np.isfinite(ev))) or not err <= MAP_TOL_PX:
             far += 1
+        said.append(f"{page} {panel}: recorded ages and values within {err:.2g} px of the mapping" +
+                    (f", after the common tick offset of {oa:+.2g} px in age and {ov:+.2g} px in value" if ticks else
+                     ", with no offset"))
     if far:
-        problems.append(f"{far} curves or panels whose recorded ages or values depart from the reader's own mapping by "
-                        f"more than {MAP_TOL_PX:g} px, after a common offset")
-    outside = sum(m["outside"] for m in meta)
+        problems.append(f"{far} pages or panels whose recorded ages or values depart from the reader's own mapping by "
+                        f"more than {MAP_TOL_PX:g} px")
+    outside, tied = sum(m["outside"] for m in meta), sum(m["ambiguous"] for m in meta)
     if outside:
         problems.append(f"{outside} points outside read coverage, beyond half a pixel")
+    if tied:
+        problems.append(f"{tied} points as near one read interval as another")
     described = [f"{m['curve']} {m['panel']}: {m['form']}; stroke {m['stroke_source']}; {m['points']} points in "
                  f"{m['runs']} continuous read intervals" for m in meta]
-    return problems, described
+    return problems, described + said
 
 
 def write(rows: list[dict], path: Path = OUT) -> Path:

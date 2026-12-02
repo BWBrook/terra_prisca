@@ -2937,9 +2937,16 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
   reader's own documented mapping; a line is read only inside its own read
   interval. Amendment 2 in the module records every change. Amendment 1, a
   narrow-gap bridge, is a Q2-only sensitivity reported after the literal result.
+  Codex's second review (CP-R177 to R187), recorded as Amendment 3, keeps every
+  reading inside its declared interval, fixes the points behind each
+  normalisation so that a pixel movement carries them, converts McArthur's
+  repeat spread exactly through each reader's mapping, makes a bridge fill only
+  where the literal reading is empty, and makes each Q4 verdict state the Q3
+  status of the anchors it rests on.
   `check <folder>` runs the scorer's own decoding on a reader's files and
-  reports each curve's mapping form and stroke source, with no coordinate or
-  reading; it exits nonzero on failure.
+  reports each curve's mapping form, stroke source, the keys that identify each
+  page and how closely the recorded values follow the mapping, with no
+  coordinate or reading; it exits nonzero on failure.
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
