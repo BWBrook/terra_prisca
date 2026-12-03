@@ -1118,7 +1118,7 @@ not redistributed. The citations were checked against Crossref.
 | `engebretson_etal1992.pdf` | Engebretson, D. C., Kelley, K. P., Cashman, H. J. & Richards, M. A. (1992). 180 million years of subduction. *GSA Today* 2(5), 93–95 and 100. No DOI. | `07acfc9f32dca6187f8b42f4d6bd504e1e596924bc94c01b5fe23578a248d4a0` |
 | `mcarthur_etal2001.pdf` | McArthur, J. M., Howarth, R. J. & Bailey, T. R. (2001). *J. Geol.* 109, 155–170. [doi:10.1086/319243](https://doi.org/10.1086/319243). UCL Discovery's deposit: the publisher's typeset PDF, not the accepted manuscript that message 4061 called it. | `2f49c64f703205726323a9026c33b35d19eaec4e94c363d34c8307dda5fcf290` |
 | `mcarthur_etal2001_300dpi.pdf` | The same article from UCL Discovery record 8838, with native 300-dpi artwork for Figs 1 and 2, twice the resolution of the copy above (CP-R153). CP-R16 traces from it. | `dd3d0ef80686931ed770a5b2370216b71f4bbb55cb9870420641142cb7d17e77` |
-| `mcarthur2001_lookup_v3_10-99.xls` | McArthur, Howarth & Bailey's LOWESS look-up table, Version 3:10/99, the workbook `Look V3 10 99.xls` (created 22 October 1999). Supplied by J. M. McArthur on request, December 2026; copyright R. J. Howarth and J. M. McArthur, not redistributed. CP-R211 scores against its age-to-ratio sheet. | `80fae8e0ec9032588bc5cc91868c46525600099d350ca0eb6e23c68113b199dd` |
+| `mcarthur2001_lookup_v3_10-99.xls` | McArthur, Howarth & Bailey's LOWESS look-up table, Version 3:10/99, the workbook `Look V3 10 99.xls` (created 22 October 1999, last saved 1 September 2002). Its guide asks that it be cited with the 2001 paper and with Howarth, R. J. & McArthur, J. M. (1997). *J. Geol.* 105, 441–456. [doi:10.1086/515938](https://doi.org/10.1086/515938). Supplied by J. M. McArthur on request, December 2026; copyright R. J. Howarth and J. M. McArthur, not redistributed. CP-R211 scores against its age-to-ratio sheet. | `80fae8e0ec9032588bc5cc91868c46525600099d350ca0eb6e23c68113b199dd` |
 | `burke_etal1982.pdf` | Burke, W. H. et al. (1982). Variation of seawater ⁸⁷Sr/⁸⁶Sr throughout Phanerozoic time. *Geology* 10, 516–519. [doi:10.1130/0091-7613(1982)10<516:VOSSTP>2.0.CO;2](https://doi.org/10.1130/0091-7613(1982)10%3C516:VOSSTP%3E2.0.CO;2) | `24ce85b74f2bc08fc6fb74136862cfde6ebfbebcb156662911c5c7408b70fe75` |
 | `lenton_daines_mills2018.pdf` | Lenton, T. M., Daines, S. J. & Mills, B. J. W. (2018). COPSE reloaded. *Earth-Sci. Rev.* 178, 1–28. [doi:10.1016/j.earscirev.2017.12.004](https://doi.org/10.1016/j.earscirev.2017.12.004). Tier 3: held, not yet read. | `71572499882ab52f8e1fb5b520dd065ec749e757917c5a2c6fce66903d17cec7` |
 
@@ -3088,8 +3088,9 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
     U's rounding. The trace had set 76% of the raw form's P² (CP-R211);
     without it P falls from 0.0023 to 0.0013. The table's main block leaves
     230–241 Ma blank as too sparse to be of use, so the 137 ages become 132.
-    Fig. 1 draws the appended rows that fill the gap, which the workbook
-    labels a dubious fit removed from the compilation.
+    An appended block fills the gap, labelled a dubious fit removed from the
+    compilation. Both readers traced Fig. 1's line there and follow those
+    rows: on average 5.3 and 1.5 × 10⁻⁶ below them, on 5 and 9 ages.
     - **Every construction departs.** On the 132 ages the raw uplift's RMS is
       0.0072 and 0.0070, against 4P = 0.0050. The normalised RMS is 0.0100 and
       0.0101, against 0.0034. On all 497 ages the table gives, the raw RMS is

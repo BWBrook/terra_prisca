@@ -11,7 +11,8 @@ it on on 3 December. The workbook is copyright R.J. Howarth and J.M. McArthur an
 label, the eight ratio-to-age lookups of p. 162 (the Miocene sheet's mean age for each printed ratio) and the
 Barremian maximum of p. 163, 0.707476 +- 0.000011 (the largest ratio between 120 and 130 Ma and its 95% half-width).
 ``check_rows`` also reports, deciding nothing, the four Paleogene values that p. 161 prints in the text, and each
-reader's sealed trace of McArthur's centre against the table at every whole Ma the reader reads.
+reader's sealed trace of McArthur's centre against the table at every whole Ma the reader reads, by panel, and over
+230-241 Ma, where only the appended rows give a ratio (added after the run, at Claude's advisor's request).
 
 ``scores`` applies CP-R204's constructions, unchanged in ``copse2004_posthoc.q4``: raw and normalised to the present,
 the U2(b) primary with its controls and the level comparison, and the U2(a) and instantaneous besides, in McArthur's
@@ -174,6 +175,7 @@ def check_rows(wb: Workbook, readers: dict, graded: np.ndarray) -> list[dict]:
         sets = [("every whole Ma the reader reads", read_), ("the 137 graded ages", read_ & np.isin(t, graded))]
         sets += [(f"panel {p}, {max(a0, 1)}-{a1} Ma", read_ & (t >= a0) & (t <= a1))
                  for p, (a0, a1) in up.MCARTHUR_PANELS.items()]
+        sets.append(("230-241 Ma, where only the appended rows give a ratio", read_ & (t >= 230) & (t <= 241)))
         for name, s in sets:
             if s.any():
                 rows.append(up.row(ITEM, f"trace minus table, mean, {name}", k, float(np.mean(d[s])), "ratio",
