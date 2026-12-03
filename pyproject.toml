@@ -10,6 +10,7 @@ dependencies = [
     "numpy>=2.1",
     "scipy>=1.14",
     "matplotlib>=3.9",
+    "xlrd>=2.0",
 ]
 
 [dependency-groups]
