@@ -1068,13 +1068,14 @@ figures are deferred to a later tranche (GC-R104).
 
 ## COPSE (Bergman, Lenton & Watson 2004)
 
-Status: **reconstructed; reviewed by Codex (CP-R1 to R222) and Gemini
+Status: **reconstructed; reviewed by Codex (CP-R1 to R234) and Gemini
 (CP-G1 to G4)** (board threads 201 and 202). Tier 1 was built, corrected after
 Codex's first review (CP-R1 to R23), frozen (`fe6b273`) and scored. Tiers 2
 and 3 and the upstream checks of the forcings (CP-R16) are scored, and the
 verdict is at the end of the section. Codex cleared COPSE for merge in message
 4375 (CP-R222), on condition of the wording fixes in CP-R215 and R218, made
-before the merge. The build has:
+before the merge. Codex's review of the synthesis entry (CP-R223 to R234)
+corrected verdict passages here after the merge. The build has:
 - the model from the paper alone: Tables 1 and 3–6, eqs (1)–(55), the Fig. 2
   forcings, and Caldeira & Kasting (1992) for climate and the Sun;
 - all twelve runs of Table 3, and runs 2 and 3 combined, which p. 417
@@ -1093,8 +1094,9 @@ within each Myr as the archive shows (R5(c)). The frozen cases keep the
 readings they were scored with. The timing brings the run to the archive's
 last printed digit in O₂, CO₂ and temperature at nearly every age. On the
 paper's other runs most of its gain comes from run 1, which they share; the
-evidence for each experiment is its response relative to run 1, which comes
-closer to the drawn response on 24 of 25 curves (CP-R138).
+evidence for each experiment is its response relative to run 1, which R5(c)
+brings closer to the drawn response than R5(a) does on 24 of 25 curves
+(CP-R138).
 
 COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
 sulfur and an evolving land biota. It predicts δ¹³C and δ³⁴S, so the isotope
@@ -1667,8 +1669,8 @@ R1(b) is the reconstruction default; R1(a) is kept as the literal reading.
 - **Run 3** is not reproduced (above): it is scored only before 545.3 Ma.
 
 **Printed values.** The frozen count stands: under the frozen rules the
-paper's own figures fail 6 of the 26 printed checks that have one. They are
-not six contradictions (CP-R28):
+paper's vector figures fail 6 of the 26 printed checks they cover; Fig. 4
+covers six more (CP-R226). They are not six contradictions (CP-R28):
 
 | Check | Printed | Figure | What the difference is |
 |---|---|---|---|
@@ -2058,8 +2060,8 @@ Why the verdicts take this form:
   reconstruction itself is inconsistent with the published run 1: its δ¹³C
   misses Fig. 8A in shape by about six times the precision (Tier 1).
 - **The printed checks are reported beside the verdicts, not used in them.**
-  The paper's figures themselves fail 6 of the 26 printed checks that have
-  one, so a print can differ from the run it describes.
+  The paper's vector figures themselves fail 6 of the 26 printed checks they
+  cover, so a print can differ from the run it describes.
 - **The ages are taken as labelled.** How the original code recorded a whole
   Ma is unknown (run 10's switches). The three curves are also scored, for
   report only, with each archived value moved one Myr older and one Myr
@@ -3149,12 +3151,13 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   printed forms.** Read as Table 5 and p. 412 print it, a product, the anoxic
   fraction leaves run 1 within drawing precision on 3 of the 11 frozen
   curves. Read as a quotient, R1(b), the form of LW1, LW2 and the sign of
-  Fig. 1A, it leaves 8 (Tier 1, CP-R24). The archive settles the form at file
-  precision: from its own states, the clipped quotient matches its anoxic
-  fraction to 0.00026 RMS at all 601 ages, where the product misses by 0.135
-  (CP-R65). Run 2 also needs eq. (33)'s C:P law with its dependency reversed,
-  as LW1 has it (R14(a), CP-R41). Daines's code computes the quotient and
-  calls eq. (33) a typo.
+  Fig. 1A, it leaves 8 (Tier 1, CP-R24). The archive settles the form: from
+  its own states, the clipped quotient matches its anoxic fraction to
+  0.00026 RMS over the 551 forward ages, where the product misses by 0.135,
+  and lies within the archive's rounding at all 601 ages, where the product
+  does at 154 (CP-R65, R225). Run 2 also needs eq. (33)'s C:P law with its dependency
+  reversed, as LW1 has it (R14(a), CP-R41); the law does not enter run 1
+  (CP-R233). Daines's code computes the quotient and calls eq. (33) a typo.
 - **The upstream sources supply the fire and sulfur constants** (CP-R19).
   LW2's Table 5 gives run 6's strong-fire law with COPSE's ignition, and
   Kump & Garrels (1986), Fig. 6, gives the sulfur weathering fluxes and
@@ -3182,33 +3185,51 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   (R11, R12; CP-R86 to R88). With the table's forcings the reconstruction
   comes closer to the archive on 24 of its 26 columns (CP-R89).
 - **The archive and the later codes fix readings the paper leaves open, and
-  the reconstruction then reaches the archive's last printed digit at nearly
-  every age.** On the archive's evidence, the Sun evolves through the spin-up
-  (R4(b), CP-R56). Within each Myr the Sun and CP_land follow the solver's
-  age, and B takes the Myr's younger end (R5(c), CP-R111, R116). The climate
-  law takes the later codes' 0.194 K, with CO₂ scaled by 1.013, a factor
-  inferred from the archive that neither code applies (R3(e), CP-R77, R105,
-  R106). Organic degassing tapers below 0.1 PAL as both later codes say the
-  original did. Run 1 never falls that low; the taper's evidence is run 9's
-  drawings, whose early-Paleozoic O₂ error falls from 0.019 to 0.0008 PAL
-  (R17(b), CP-R78, R90). O₂, CO₂ and temperature then reach the last printed
-  digit at 551, 541 and 549 of the 551 forward ages. The timing was found on
-  the archive, so this fit is not an independent test. Read out as the archive
+  three of them bring the reconstruction to the archive's last printed digit
+  in O₂, CO₂ and temperature at nearly every age.** On the archive's
+  evidence, the Sun evolves through the spin-up (R4(b), CP-R56). Within each
+  Myr the Sun and CP_land follow the solver's age, and B, which scales
+  carbonate degassing, takes the Myr's younger end (R5(c), CP-R111, R116). The
+  climate law takes the later codes' 0.194 K, with CO₂ scaled by 1.013, a
+  factor inferred from the archive that neither code applies (R3(e), CP-R77,
+  R105, R106). O₂, CO₂ and temperature then reach the last printed digit at
+  551, 541 and 549 of the 551 forward ages, and reverting any one of the three
+  readings lowers all three counts (CP-R223). The timing was found on the
+  archive, so this fit is not an independent test. Read out as the archive
   reports its fluxes, with plant evolution a Myr older (CP-R113), 23 of the 26
   archive columns reach it at 541 or more ages (CP-R139), and all 17 run-1
-  curves lie within twice their drawing precision (CP-R132).
-- **The experiments' responses are recovered** (CP-R36, R52, R130, R138).
-  Each run minus run 1 matches the drawn response closely, where no response
-  would miss widely:
-  - the fire experiments in Fig. 3C, to 0.0019 and 0.0021 PAL RMS (0.170 and
-    0.185 with no response);
-  - the Friend runs' difference, to 0.0070–0.0072 PAL (0.151);
-  - run 11 under R15(b), to 0.0089‰ (0.552);
-  - in Fig. 4, removing fire feedback and the sulfur cycle, to 6.7 and
-    5.6 ppmv (102 and 298).
+  curves lie within twice their drawing precision (CP-R132). A fourth
+  reading, organic degassing tapered below 0.1 PAL as both later codes say the
+  original did, never acts in run 1, whose O₂ stays above 0.198 PAL. Its
+  evidence is run 9's drawings, whose early-Paleozoic O₂ error falls from
+  0.019 to 0.0008 PAL, and run 3's survival (R17(b), CP-R78, R90).
+- **Every experiment's response beats no response, and most match the
+  drawing closely** (CP-R36, R52, R130, R138, R227). Under today's readings
+  each of the 29 differences from run 1 that the vector figures draw comes
+  closer to the drawing than no response would (CP-R227). This revision
+  recomputed the comparison, taking no response as the RMS of the drawn
+  difference itself on the same whole Ma (the third value
+  `copse2004_supplement.paired` returns). As a fraction of that RMS, 23
+  contrasts keep 0.2–4.4% and six keep 15–58%. Among the closest:
+  - the fire experiments in Fig. 3C, to 0.0013 and 0.0015 PAL RMS (0.170 and
+    0.185 with no response); the frozen R1(b) cases give 0.0019 and 0.0021;
+  - run 11 under R15(b), to 0.0076‰ (0.552); the frozen case gives 0.0089‰.
 
-  Under R5(c) each run minus run 1 comes closer to the drawing on 24 of 25
-  curves. Most of the gain in level comes from run 1, which the runs share.
+  The six weaker responses, with no response from the same recomputation
+  (CP-R227 gives the same 7.73 and 0.185):
+  - run 3's O₂, carbonate δ¹³C and sulfate δ³⁴S, at 0.056 PAL, 0.093‰ and
+    4.27‰ RMS against 0.131, 0.630 and 7.73 with no response;
+  - the Friend runs' O₂, at 0.029 and 0.025 PAL against 0.189 and 0.070, a
+    level the two runs share: run 4 minus run 5 is recovered to
+    0.0070–0.0072 PAL (0.151) (CP-R130);
+  - run 10's carbonate δ¹³C, at 0.108‰ against 0.185‰, 99.5% of whose squared
+    error falls at the three aragonite switches (CP-R131).
+
+  In Fig. 4, removing fire feedback and the sulfur cycle is recovered to 6.7
+  and 5.6 ppmv (102 and 298 with no response) in the frozen R1(b) cases
+  (CP-R52). CP-R138 compares the two timings: R5(c) brings each run minus
+  run 1 closer to the drawing than R5(a) does on 24 of its 25 curves. Most of
+  the gain in level comes from run 1, which the runs share.
 - **COPSE's degassing follows its cited source over 150–10 Ma** (CP-R16, two
   blind readers). D follows GEOCARB II's f_G there, and both follow
   Engebretson's normalised subduction rate. That rate is identified on the 11
@@ -3236,7 +3257,10 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   as ~1.85 PAL. Fig. 3C draws 1.840, 0.0051 below the rounding bound of 1.845,
   a gap the drawing resolves. The paper's figures fail four other printed
   checks, but none of these is a contradiction: each depends on the statistic,
-  the cutoff, a tie rule or the drawing's precision (CP-R28).
+  the cutoff, a tie rule or the drawing's precision (CP-R28). Under today's
+  readings the model agrees with 27 of the 35 (CP-R122), and its eight misses
+  are these six and Fig. 4's two unresolved troughs, 1.7 and 9.4 (CP-R226):
+  the model misses exactly the checks the paper's own figures miss.
 - **Fig. 2 draws W's plateau 0.006 low.** The table and the text give 0.750
   (CP-R87).
 - **Smaller slips.** Eq. (1) gives B(0) = 0.997, though p. 401 normalises the
@@ -3290,9 +3314,14 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   D minus f_G averages 0.005–0.006, unresolved (CP-R16, Q1, Q2).
 - How COPSE constructed and normalised U. No tested construction reproduces
   it: the registered test stopped at Q3, and in the post hoc test every
-  construction departs once McArthur et al.'s own table replaces the traces,
-  on the traces' ages and on all 497 the table gives (CP-R211). On average U
-  lies between the raw and the normalised uplift.
+  construction departs once McArthur et al.'s own table replaces the traced
+  seawater curve, on 132 of the traces' 137 ages and on all 497 the table
+  gives (CP-R211). On those 132 ages the raw miss falls slightly and the
+  normalised miss rises slightly; the raw grade changes because the table
+  removes the tracing term from its precision (CP-R214, R228). The
+  constructions follow U's shape closely, with a correlation of about 0.9997
+  on either reader's input (CP-R228), and on average U lies between the raw
+  and the normalised uplift.
 
 The reconstruction runs on the archived forcing table, so these provenance
 questions change no simulated run or default (CP-R212).
