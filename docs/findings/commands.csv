@@ -1,0 +1,39 @@
+id,family,command,needs,purpose
+C01,daisyworld,uv run python -m terra_prisca.daisyworld.figures_1983,repo,Reconstructed figures and the sweep table
+C02,daisyworld,uv run python -m terra_prisca.daisyworld.fidelity_1983,sources,Calibrates and traces the scan; every Daisyworld score
+C03,daisyworld,uv run pytest tests/test_wl1983.py tests/test_wl1983_readings.py,sources,Daisyworld tests
+C04,budyko_sellers,uv run python -m terra_prisca.budyko_sellers.figures_budyko1969,repo,Budyko figures and curve tables
+C05,budyko_sellers,uv run python -m terra_prisca.budyko_sellers.fidelity_budyko1969,sources,"Budyko scores, numbers and traced curves"
+C06,budyko_sellers,uv run python -m terra_prisca.budyko_sellers.figures_sellers1969,repo,Sellers figures and tables
+C07,budyko_sellers,uv run python -m terra_prisca.budyko_sellers.fidelity_sellers1969,sources,Sellers scores and numbers
+C08,budyko_sellers,uv run pytest tests/test_budyko1969.py tests/test_sellers1969.py tests/test_budyko_sellers_nulls.py,sources,Budyko–Sellers tests
+C09,walker_hays_kasting,uv run python -m terra_prisca.walker_hays_kasting.figures_whk1981,repo,WHK Fig. 2 and its table
+C10,walker_hays_kasting,uv run python -m terra_prisca.walker_hays_kasting.fidelity_whk1981 local/sources/walker_hays_kasting/whk1981.pdf,sources,"WHK scores, numbers and claims"
+C11,walker_hays_kasting,uv run python -m terra_prisca.walker_hays_kasting.owen1979,repo,Eq. (5) against Owen et al. (1979)
+C12,walker_hays_kasting,uv run pytest tests/test_whk1981.py tests/test_owen1979.py,sources,WHK tests
+C13,biosphere_lifespan,uv run python -m terra_prisca.biosphere_lifespan.figures_lw1982,repo,L&W Fig. 2
+C14,biosphere_lifespan,uv run python -m terra_prisca.biosphere_lifespan.fidelity_lw1982,sources,"L&W scores, lifespans, band and claims"
+C15,biosphere_lifespan,uv run python -m terra_prisca.biosphere_lifespan.figures_ck1992,repo,C&K Fig. 2
+C16,biosphere_lifespan,uv run python -m terra_prisca.biosphere_lifespan.fidelity_ck1992,sources,"C&K scores, events and claims"
+C17,biosphere_lifespan,uv run python -m terra_prisca.biosphere_lifespan.ingredient_swap,repo,The ingredient swap
+C18,biosphere_lifespan,uv run pytest tests/test_lw1982.py tests/test_ck1992.py tests/test_ingredient_swap.py,sources,Biosphere tests
+C19,goldblatt_lenton_watson,uv run python -m terra_prisca.goldblatt_lenton_watson.fidelity_glw2006,repo,"GLW scores, tables and claims from the committed vertices"
+C20,goldblatt_lenton_watson,uv run pytest tests/test_glw2006.py,repo,GLW tests
+C21,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.geocarb1991,repo,GEOCARB table-only outputs
+C22,carbon_cycle,mkdir -p local/digitise/b91 local/digitise/b90 && for p in 7 8 12 31 33; do pdfimages -f $p -l $p -png local/sources/geocarb/berner1991.pdf local/digitise/b91/p$p; done && pdfimages -f 5 -l 5 -png local/sources/geocarb/berner1990.pdf local/digitise/b90/p5,sources,"GEOCARB page images for the digitiser, as on the page"
+C23,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.digitise,sources,GEOCARB traces from the page images
+C24,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.geocarb1991_fidelity,repo,"GEOCARB scores, residuals and checks"
+C25,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.figures_geocarb1991,repo,GEOCARB summary figure
+C26,carbon_cycle,uv run pytest tests/test_geocarb1991.py,sources,GEOCARB tests
+C27,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity,repo,COPSE Tier 1 cases
+C28,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_fig4,repo,COPSE Fig. 4 cases
+C29,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_archive,repo,COPSE Tier 2
+C30,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_forcing_table,repo,COPSE Tier 3 forcing table
+C31,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_supplement,repo,COPSE diagnostics after the freezes
+C32,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.figures_copse2004,repo,COPSE summary figure
+C33,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_upstream pages,sources,CP-R16 source pages
+C34,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score,repo,CP-R16 registered scores
+C35,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_posthoc,repo,CP-R16 post hoc test
+C36,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_descriptive,repo,CP-R16 descriptive numbers
+C37,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_mcarthur,sources,"CP-R211, McArthur et al.'s table"
+C38,carbon_cycle,uv run pytest tests/test_copse2004.py tests/test_copse2004_archive.py tests/test_copse2004_fig4.py tests/test_copse2004_figures.py tests/test_copse2004_forcing_table.py tests/test_copse2004_mcarthur.py tests/test_copse2004_supplement.py tests/test_copse2004_upstream.py,sources,COPSE tests
