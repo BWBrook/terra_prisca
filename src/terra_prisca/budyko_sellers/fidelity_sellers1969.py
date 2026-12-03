@@ -222,6 +222,21 @@ READINGS = {"ocean band mean": dict(ocean="band"), "Tetens vapour pressure": dic
             "vT in deg C": dict(vt_kelvin=False), "|dT| per hemisphere": dict(grad_mean="hemisphere")}
 
 
+def near_threshold(ex, alternatives) -> list[tuple[str, str, float]]:
+    """The state just above the jump to ice under the faithful reading and the two
+    supplied inputs that tie elsewhere (added for the uniform snapshot, review BSP-5,
+    board thread 203). critical_s brackets the jump to 1e-4 in S."""
+    out = [("0.009 law: T-bar at S = 1.96 (deg C)", "about 1.6 (Fig. 6 circle)",
+            float(interp_s(1.96, ex["fig6"]["0.009"])))]
+    for name in ("ocean band mean", "Tetens vapour pressure"):
+        exr = alternatives.get(name)
+        if exr is not None:
+            out.append((f"{name}: S at the jump to ice cover (ly/min, bracket 1e-4)", "1.9544 (Fig. 6 vertical)", exr["Sc"]))
+            out.append((f"{name}: T-bar at S = 1.96 (deg C)", "about 1.6 (Fig. 6 circle)",
+                        float(interp_s(1.96, exr["fig6"]["0.009"]))))
+    return out
+
+
 def key_numbers(ex, scan):
     p = ex["present"]
     f7, fx = ex["fig7"], ex["fixed -10%"]["Tc"] - p["Tc"]
@@ -402,9 +417,11 @@ def main(pdf: Path, outdir: Path) -> None:
     ex = experiments(model())
     rows = summarise(scan_targets(scan, ex) + table_targets(ex), "faithful")
     rows += null_rows(scan, ex)
+    alternatives = {}
     for name, kw in READINGS.items():
         try:
             exr = experiments(model(**kw))
+            alternatives[name] = exr
             rows += summarise(scan_targets(scan, exr) + table_targets(exr), name)
         except RuntimeError as err:
             rows.append(dict(reading=name, figure="all", curve=str(err), n=0, rmse=np.nan, max_abs=np.nan))
@@ -416,7 +433,7 @@ def main(pdf: Path, outdir: Path) -> None:
     with (outdir / "sellers1969_numbers.csv").open("w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["quantity", "paper", "reconstruction"])
-        for q, paper, val in key_numbers(ex, scan):
+        for q, paper, val in key_numbers(ex, scan) + near_threshold(ex, alternatives):
             w.writerow([q, paper, val if isinstance(val, str) else round(float(val), 4)])
     overlay(scan, ex, outdir / "sellers1969_overlay.png")
 

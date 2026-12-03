@@ -52,6 +52,26 @@ def test_long_fixed_time_steps_reach_the_equilibrium():
     np.testing.assert_allclose(up["a_b"], eq["a_b"][on], atol=2e-3)
 
 
+def test_slow_neutral_ramp_matches_the_scalar_solution():
+    # Neutral daisies obey a scalar logistic equation with the bare planet's temperature.
+    # With u = 1/a, du/dt = -(beta - gamma) u + beta, solved here by quadrature. A
+    # population that falls far below the solver's tolerance must still recover (DWP-1).
+    from scipy.integrate import cumulative_trapezoid
+
+    from terra_prisca.daisyworld.wl1983 import growth_rate
+
+    p, rate = EXPERIMENTS["fig1a_neutral"], 0.001
+    up, _ = R.ramp("fig1a_neutral", rate)
+    t = np.linspace(0.0, (1.3 - R.SWEEP_START) / rate, 400001)
+    lum = R.SWEEP_START + rate * t
+    beta = growth_rate(lifeless_temperature(lum, p), p)
+    g = cumulative_trapezoid(beta - p.death_rate, t, initial=0.0)
+    u = np.exp(-g) * (1 / p.seed + cumulative_trapezoid(beta * np.exp(g), t, initial=0.0))
+    on = up["lum"] <= 1.3
+    np.testing.assert_allclose(up["a_b"][on], np.interp(up["lum"][on], lum, 1 / u), atol=2e-5)
+    assert up["a_b"].max() > 0.69
+
+
 def test_ramp_is_monotone_in_luminosity():
     up, down = R.ramp("fig1b_black", 0.005)
     assert np.all(np.diff(up["lum"]) > 0) and np.all(np.diff(down["lum"]) < 0)
@@ -65,26 +85,39 @@ def test_every_curve_that_carries_regulation_rejects_the_nulls(scores):
                  ("fig2_cloud", "area black"), ("fig2_cloud", "temperature")]
     for panel, curve in regulated:
         ok = float(scores[(panel, curve, "faithful")]["median_abs"])
-        assert float(scores[(panel, curve, "null: lifeless")]["median_abs"]) > 10 * ok, (panel, curve)
+        for null in ("null: lifeless", "null: no albedo contrast"):
+            assert float(scores[(panel, curve, null)]["median_abs"]) > 18 * ok, (panel, curve, null)
         rmse = float(scores[(panel, curve, "faithful")]["rmse"])
         for null in ("null: shifted +0.05", "null: shifted -0.05"):
             assert float(scores[(panel, curve, null)]["rmse"]) > 2.5 * rmse or panel == "fig2_cloud", (panel, curve, null)
 
 
+def test_no_contrast_daisies_occupy_part_of_the_range():
+    up, _ = R.no_contrast("fig1d_both")
+    total = up["a_w"] + up["a_b"]
+    assert total.max() > 0.5 and (total == 0).any()
+
+
 def test_a_shift_ties_on_flat_regulated_temperature(scores):
     # The regulated temperature of Fig. 1d is nearly flat, so a shift in L moves it
     # little: on the median the +0.05 shift beats the faithful reading, which wins on
-    # RMSE only through the transitions.
+    # RMSE mostly through the transitions (review DWP-6).
     key = ("fig1d_both", "temperature")
     assert float(scores[(*key, "null: shifted +0.05")]["median_abs"]) < float(scores[(*key, "faithful")]["median_abs"])
     assert float(scores[(*key, "null: shifted +0.05")]["rmse"]) > 5 * float(scores[(*key, "faithful")]["rmse"])
 
 
-def test_lifeless_branches_tie_with_the_lifeless_null(scores):
-    for panel, curve in (("fig1a_neutral", "temperature"), ("fig1c_white", "temperature, upper")):
-        a = float(scores[(panel, curve, "faithful")]["median_abs"])
-        b = float(scores[(panel, curve, "null: lifeless")]["median_abs"])
-        assert abs(a - b) < 0.05
+def test_lifeless_branches_and_the_lifeless_null(scores):
+    # Fig. 1a's temperature is the bare planet's, so the lifeless null ties exactly.
+    key = ("fig1a_neutral", "temperature")
+    for col in ("median_abs", "rmse"):
+        assert float(scores[(*key, "faithful")][col]) == pytest.approx(float(scores[(*key, "null: lifeless")][col]), abs=1e-3)
+    # Fig. 1c's upper branch is lifeless where both are, so the medians agree, but the
+    # printed branch stays lifeless down to 1.188 while the model's white daisies return
+    # at 1.225, and on RMSE the lifeless null wins (review DWP-5).
+    key = ("fig1c_white", "temperature, upper")
+    assert abs(float(scores[(*key, "faithful")]["median_abs"]) - float(scores[(*key, "null: lifeless")]["median_abs"])) < 0.05
+    assert float(scores[(*key, "null: lifeless")]["rmse"]) < float(scores[(*key, "faithful")]["rmse"]) / 5
 
 
 def test_fig2_rejects_both_alternative_cloud_readings(scores):
@@ -106,25 +139,27 @@ def test_no_1a_hypothesis_fits_1a_while_keeping_1b(scores):
 @pytest.mark.skipif(not PDF.exists() or shutil.which("pdftoppm") is None,
                     reason="needs the scan in local/sources/ and Poppler")
 def test_traces_keep_their_identity_where_curves_cross(tmp_path):
+    # Black falls and white rises through their crossing near L = 0.95. If either trace
+    # switched curves there, black would lie above white on the far side. Values read
+    # off the traces at L = 0.88 and 1.04 (review DWP-3).
     import subprocess
 
     import matplotlib.image as mpimg
 
-    from terra_prisca.daisyworld.fidelity_1983 import (
-        INK,
-        PANELS,
-        calibrate,
-        trace_panel,
-    )
+    from terra_prisca.daisyworld.fidelity_1983 import INK, PANELS, calibrate, trace_panel
 
     subprocess.run(["pdftoppm", "-r", "300", "-f", "4", "-l", "4", "-png", str(PDF), f"{tmp_path}/p"], check=True)
     img = mpimg.imread(next(tmp_path.glob("p-*4.png")))
     ink = img[..., :3].mean(axis=2) < INK
     traces = {t["curve"]: t for t in trace_panel(ink, "fig1d_both", calibrate(ink, PANELS["fig1d_both"]))}
     black, white = traces["area black"], traces["area white"]
-    after_peak = black["lum"] > 0.78
-    assert np.all(np.diff(black["value"][after_peak]) < 1.0)  # black only falls past its peak
-    rising = white["lum"] < 1.4
-    assert np.all(np.diff(white["value"][rising]) > -1.0)  # white only rises before its plateau
-    cross = (black["lum"] > 0.9) & (black["lum"] < 1.0)
-    assert black["value"][cross].max() > 25 and white["value"][(white["lum"] > 0.9) & (white["lum"] < 1.0)].min() > 25
+
+    def at(tr, lum):
+        return float(np.interp(lum, tr["lum"], tr["value"]))
+
+    assert at(black, 0.88) == pytest.approx(42.7, abs=1.0) and at(white, 0.88) == pytest.approx(25.1, abs=1.0)
+    assert at(black, 1.04) == pytest.approx(23.7, abs=1.0) and at(white, 1.04) == pytest.approx(44.0, abs=1.0)
+    for tr, sign in ((black, -1), (white, 1)):
+        span = (tr["lum"] > 0.85) & (tr["lum"] < 1.10)
+        assert sign * np.polyfit(tr["lum"][span], tr["value"][span], 1)[0] > 50
+        assert np.max(np.abs(np.diff(tr["value"][span]))) < 2.0

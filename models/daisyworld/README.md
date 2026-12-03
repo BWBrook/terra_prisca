@@ -83,7 +83,7 @@ The paper leaves these open; each is our choice, with the reason.
 | Extinction | a < 10⁻⁶ at steady state is set to 0, and then reseeded at 0.01 at the next L | The paper's "or 0.01 if these were zero" needs a definition of zero |
 | Invasion check | If a species set to 0 could grow in the returned environment (x β − γ > 10⁻⁹), it is reseeded at 0.01 at the same L and integration repeated | A species can dwindle below 10⁻⁶ while the other establishes, leaving a boundary equilibrium that is unstable to invasion (review, 8 Nov 2026) |
 | Luminosity grid | 0.6 to 1.7 in steps of 0.002 (to 1.8 in the scored readings, so that a shifted curve still covers the axis) | Fine enough that transitions are resolved to ±0.002; the paper's step is not stated |
-| Fig. 2 clouds | Cloud albedo 0.8 replaces the black daisies' albedo in the planetary albedo (eqs 4–5) only; their local temperature still uses A_b = 0.25 in eq. (7) | The paper retains "the condition that black daisies are warmer than white". The scores below reject the alternative by a factor of 70 or more |
+| Fig. 2 clouds | Cloud albedo 0.8 replaces the black daisies' albedo in the planetary albedo (eqs 4–5) only; their local temperature still uses A_b = 0.25 in eq. (7) | The paper retains "the condition that black daisies are warmer than white". The scores below reject both alternatives by factors of 69–116 on the median |
 | Temperature offset | 273, not 273.15 | As printed |
 
 ## Readings and nulls
@@ -106,8 +106,10 @@ curve they apply to
   - a loose criterion, steady state declared when max |da/dt| < ε, with
     ε = 10⁻², 3 × 10⁻³, 10⁻³, 3 × 10⁻⁴ and 10⁻⁴, in steps of 0.01;
   - a continuous ramp, L rising at dL/dt = r from 0.6 with no reseeding, for
-    15 rates from 0.001 to 0.05. The rate is fitted to Fig. 1a, so its scores
-    are post hoc.
+    15 rates from 0.001 to 0.05. Each ramp starts from a 1% seed at L = 0.6
+    and is integrated in log abundance, so a population that falls far below
+    the solver's tolerance in the cold interval still recovers as the
+    equations say. The rate is fitted to Fig. 1a, so its scores are post hoc.
 
 ## Results
 
@@ -135,14 +137,21 @@ curves are traced: the area and temperature curves of each panel, with Fig. 1c's
 temperature split into its lower branch (increasing L, by the printed arrows)
 and its upper branch (decreasing L). Before tracing, the dotted lifeless line,
 isolated specks, the "BLACK" and "WHITE" lettering, and the hand-drawn line and
-marks on Fig. 1b are removed. Area within 5% of the axis is not traced,
-because it lies on the printed axis line. Temperature within 3 °C of the 0 °C
-axis and of the panel top is not traced either.
+marks on Fig. 1b are removed. Area within 5% of the axis is masked. The cut
+is conservative: the printed axis line and its ticks lie there, but part of
+Fig. 1a's low foot rises clear of the axis below it. Each area score is also
+reported with the cut at 10% (`rmse_area_above_10`). Temperature within 3 °C
+of the 0 °C axis and of the panel top is not traced.
 
 Each reading is scored on each trace two ways
 ([`wl1983_readings.csv`](fidelity/wl1983_readings.csv)):
 - **column error**, in % area or °C: the traced value minus the reading at the
-  same L, over the luminosities the reading computed;
+  same L, over the luminosities the reading computed. Where the reading jumps
+  between two of its luminosities (by more than 5 points or 5 °C per 0.002 in
+  L), it does not say where in that interval the jump lies, so traced columns
+  inside the interval are left out and counted (`in_jump`). The ramps are
+  continuous and reported every 0.0005 in L, so none of their columns is left
+  out;
 - **ink-to-model distance**, in pixels, from each traced point to the reading's
   curve drawn with its jumps.
 
@@ -161,46 +170,52 @@ points and temperature in °C.
 |---|---|---|---|---|---|
 | 1a area | **12.7** (26.9) | 50.7 (49.7) | – | 7.0 (19.4) | 25.7 (34.9) |
 | 1a temperature | 0.18 (0.35) | 0.18 (0.35) | – | 3.5 (3.7) | 3.2 (3.3) |
-| 1b area | 0.66 (0.86) | 41.2 (44.4) | 42.7 (43.6) | 10.3 (24.9) | 11.2 (10.6) |
-| 1b temperature | 0.19 (0.35) | 0.30 (8.4) | 0.30 (8.4) | 3.0 (6.0) | 2.6 (2.5) |
-| 1c area | 0.51 (0.60) | 58.7 (55.1) | 58.7 (55.9) | 4.9 (6.0) | 3.9 (18.1) |
-| 1c temperature, lower | 0.27 (0.34) | 22.8 (23.2) | 22.8 (23.2) | 0.96 (2.1) | 1.5 (8.3) |
-| 1c temperature, upper | 0.30 (6.4) | 0.30 (0.40) | 0.30 (0.40) | 2.7 (11.8) | 3.2 (3.2) |
-| 1d area, black | 0.44 (0.55) | 26.7 (35.4) | 8.3 (23.4) | 5.2 (17.9) | 5.3 (6.3) |
-| 1d area, white | 0.29 (0.47) | 55.1 (53.3) | 55.1 (48.6) | 4.4 (5.0) | 3.8 (17.3) |
-| 1d temperature | 0.46 (0.52) | 18.9 (21.8) | 18.9 (21.8) | 0.35 (5.8) | 1.2 (8.6) |
-| 2 area, black | 0.50 (7.3) | 58.2 (55.0) | 42.0 (48.3) | 4.7 (5.7) | 3.5 (20.0) |
-| 2 temperature | 0.13 (5.4) | 37.1 (36.1) | 37.1 (36.1) | 1.1 (1.5) | 1.3 (15.3) |
+| 1b area | 0.66 (0.86) | 41.2 (44.4) | 42.4 (43.4) | 10.3 (24.6) | 11.2 (10.6) |
+| 1b temperature | 0.19 (0.35) | 0.30 (8.4) | 0.30 (8.4) | 3.0 (5.9) | 2.6 (2.5) |
+| 1c area | 0.51 (0.60) | 58.7 (55.1) | 58.7 (55.9) | 4.9 (6.0) | 3.9 (17.9) |
+| 1c temperature, lower | 0.27 (0.34) | 22.8 (23.2) | 22.8 (23.2) | 0.96 (2.1) | 1.5 (8.2) |
+| 1c temperature, upper | 0.30 (6.4) | 0.30 (0.41) | 0.30 (0.41) | 2.6 (11.7) | 3.2 (3.2) |
+| 1d area, black | 0.45 (0.55) | 26.7 (35.4) | 8.3 (23.4) | 5.2 (17.9) | 5.3 (6.3) |
+| 1d area, white | 0.29 (0.47) | 55.0 (53.3) | 55.0 (48.6) | 4.4 (5.0) | 3.8 (17.2) |
+| 1d temperature | 0.46 (0.52) | 18.9 (21.8) | 18.9 (21.8) | 0.35 (5.8) | 1.2 (8.5) |
+| 2 area, black | 0.50 (7.2) | 58.2 (55.0) | 42.0 (48.3) | 4.7 (5.7) | 3.5 (20.0) |
+| 2 temperature | 0.13 (5.3) | 37.1 (36.1) | 37.1 (36.1) | 1.1 (1.5) | 1.3 (15.2) |
 
 - **On Figs 1b–d and 2 the faithful reading follows every printed curve to a
   median of 0.13–0.66** (% area or °C) and an RMSE below 1 wherever no
   transition offset falls inside the trace. The traced ink lies a median of
   0.5–1.8 px from the model curve.
 - **The lifeless and no-contrast nulls miss every curve that carries regulation
-  by factors of 19 to 290 on the median.** No albedo contrast is the closest
-  null, on Fig. 1d's black daisies, at 8.3 points against 0.44. Fig. 1b's
+  by factors of 19 to 280 on the median.** No albedo contrast is the closest
+  null, on Fig. 1d's black daisies, at 8.3 points against 0.45. Fig. 1b's
   temperature trace runs mostly along the lifeless line above L = 1.07, so it
   separates the nulls on RMSE (8.4 against 0.35 °C) rather than on the median
   (0.30 against 0.19 °C).
-- **Two curves tie with the lifeless null by construction.** Fig. 1a's
-  temperature is the bare planet's, because neutral daisies leave the albedo
-  unchanged. Fig. 1c's upper temperature branch is the lifeless state the
-  down-sweep passes through before white daisies return. Neither curve can
-  discriminate.
+- **Fig. 1a's temperature ties with the lifeless null by construction.** It is
+  the bare planet's temperature, because neutral daisies leave the albedo
+  unchanged, so it cannot discriminate.
+- **Fig. 1c's upper temperature branch agrees with the lifeless null where both
+  are lifeless, and the lifeless null wins on RMSE.** The down-sweep stays
+  lifeless until white daisies return, so the two medians agree (0.30 °C). The
+  printed branch stays lifeless down to 1.188, while the model's white daisies
+  return at 1.225, so the lifeless null scores 0.41 °C RMSE against the
+  faithful 6.4.
 - **A shift of 0.05 in L misses the area curves by 3.5–11 points**, against
   0.29–0.66. On the nearly flat regulated temperatures it discriminates less: on
   Fig. 1d's temperature the +0.05 shift has the smaller median (0.35 against
-  0.46 °C), and loses on RMSE (5.8 against 0.52 °C) only through the
-  transitions.
+  0.46 °C), and loses on RMSE (5.8 against 0.52 °C) mostly through the
+  transitions, where its error reaches 26 °C; the faithful reading's never
+  exceeds 1.1 °C.
 - **Where a printed transition lies inside a trace, the RMSE measures the
   transition offset, not the curve.** Fig. 2's collapse comes at 1.517 on the
-  scan and 1.495 in the model, so the trace keeps 5 columns past 1.495
-  (the trace ends at 1.503) where the model has collapsed: maximum errors of 70 points and 42 °C, RMSE 7.3 and
-  5.4, against medians of 0.50 and 0.13. The +0.05 shift moves the model's
-  collapse past the printed one and has the lower RMSE (5.7 and 1.5) but medians
-  9 times larger. Fig. 1c's upper branch has the same effect at the
-  re-establishment, 1.188 printed against 1.225: 18 traced columns lie below
-  1.225, and the maximum error is 26.5 °C.
+  scan and 1.495 in the model. One traced column falls inside the model's jump
+  and is left out; the next 5, to the end of the trace at 1.503, lie where the
+  model has collapsed: maximum errors of 70 points and 42 °C, RMSE 7.2 and 5.3,
+  against medians of 0.50 and 0.13. The +0.05 shift moves the model's collapse
+  past the printed one and has the lower RMSE (5.7 and 1.5) but medians 9.4
+  and 8.5 times larger. Fig. 1c's upper branch has the same effect at the re-establishment,
+  1.188 printed against 1.225: 18 traced columns lie below 1.225, one inside
+  the model's jump, and the error reaches 26.5 °C.
 - **Fig. 2's cloud reading is fixed by the figure.** With no cloud, the medians
   are 47.6 points and 12.7 °C; with the cloud in the local temperature as well,
   58.2 points and 9.1 °C; the faithful reading gives 0.50 and 0.13.
@@ -228,7 +243,7 @@ up, and white re-establishes 0.037 later on the way down.
 
 **Fig. 1a does not show the steady state of the stated model.** For neutral
 daisies, local temperature equals T_e. Daisies can therefore persist only where
-β(T_e) > γ, which gives 0.770 < L < 1.144 with a peak of 70% at L = 0.943. This
+β(T_e) > γ, which gives 0.769 < L < 1.144 with a peak of 70% at L = 0.943. This
 follows analytically and is tested. The printed hump peaks at 69.8% at
 L = 0.977, rises above 5% at 0.847 and falls below it at 1.217. It is shifted
 and skewed against the model, which misses it by a median of 12.7 points (RMSE
@@ -242,14 +257,22 @@ full table is in `wl1983_readings.csv`):
 | Hypothesis | Best on 1a | 1b area at that setting | Best 1b area in the family |
 |---|---|---|---|
 | Faithful equilibrium | 26.9 | 0.86 | – |
-| Fixed time per step | 13.3 (τ = 1) | 37.3 | 1.4 (τ = 50, where 1a is 26.7) |
-| Loose criterion | 13.3 (ε = 10⁻²) | 34.5 | 28.0 |
-| Continuous ramp (fitted, post hoc) | 8.3 (r = 0.0053) | 35.7 | 33.2 |
+| Fixed time per step | 13.3 (τ = 1) | 37.3 | 0.82 (τ = 50, where 1a is 26.7) |
+| Loose criterion | 13.0 (ε = 10⁻²) | 34.6 | 27.6 (ε = 3 × 10⁻³, where 1a is 22.0) |
+| Continuous ramp (fitted, post hoc) | 8.3 (r = 0.0053) | 35.7 | 33.2 (r = 0.001, where 1a is 15.8) |
 
 Every setting that brings Fig. 1a's RMSE below 20 leaves Fig. 1b's area RMSE
-above 25 (tested). None of the three explains Fig. 1a while keeping the other
-panels. The fitted ramp is the closest on 1a; it captures the steep rise but not
-the long low foot or the tail.
+above 25 (tested). With the area cut at 10% instead of 5%, the order on 1a is
+unchanged: the fitted ramp 8.5, the loose criterion 13.6, fixed time 13.8,
+the faithful equilibrium 23.2. Under the protocols tested, none of the three
+explains Fig. 1a while keeping the other panels. The fitted ramp is the
+closest on 1a; it captures the steep rise but not the long low foot or the
+tail.
+
+The stepped results depend on the protocol: both stepped families move L in
+steps of 0.01, and Fig. 1b's area RMSE is 0.82 at τ = 50 but 6.7 at τ = 100.
+Finer steps, and ramps seeded on the warm side of the cold interval (above
+L = 0.769) rather than at 0.6, were not tested.
 
 ## What holds
 
@@ -257,7 +280,7 @@ the long low foot or the tail.
   occupied branches each printed curve lies within a median of 0.13–0.66 (% area
   or °C) of the reconstruction, and the traces lie a median of 0.5–1.8 px from
   it. The lifeless and no-contrast nulls miss the curves that carry regulation
-  by factors of 19–290, and a shift of 0.05 in L misses the area curves by
+  by factors of 19–280, and a shift of 0.05 in L misses the area curves by
   3.5–11 points.
 - **Establishment comes where the paper draws it.** Black establishes at 0.713
   in Figs 1b and 1d, against 0.714 and 0.713 printed.
@@ -271,14 +294,14 @@ the long low foot or the tail.
 - **Fig. 2's cloud acts on the planetary albedo only.** Cloud over the black
   stands with their local temperature unchanged fits Fig. 2 to a median of 0.50
   points and 0.13 °C. With no cloud, or with the cloud in the local temperature
-  too, it misses by 47–58 points and 9–13 °C.
+  too, it misses by 48–58 points and 9–13 °C.
 - **Fig. 1c's hysteresis is real in the model.** On the way down, white daisies
   return at 1.225, against 1.563 on the way up; the scan draws 1.188 and 1.570.
 
 ## What the source got wrong or left inconsistent
 
 - **Fig. 1a does not show the steady state of the model it describes.** Neutral
-  daisies can persist only for 0.770 < L < 1.144, peaking at 70% at 0.943. The
+  daisies can persist only for 0.769 < L < 1.144, peaking at 70% at 0.943. The
   printed hump peaks at 69.8% at 0.977 and is above 5% from 0.847 to 1.217,
   where T_e reaches 42 °C and β = 0. No equilibrium of the stated model holds
   daisies there. The model misses the hump by a median of 12.7 points; the
@@ -296,20 +319,24 @@ the long low foot or the tail.
 - **The cause of the Fig. 1a discrepancy.** Three numerical hypotheses were
   run on every panel: a fixed integration time per step, a loose steady-state
   criterion, and a continuous ramp fitted to 1a. The best brings 1a's RMSE from
-  26.9 to 8.3 points (the ramp, post hoc) or 13.3 (the other two), but each
-  setting that improves 1a below 20 leaves Fig. 1b's area above 25 points,
-  against 0.86. The candidates left are incomplete settling in a separate run,
-  a model or procedure the paper does not state, and a coding or plotting error
-  in the original. A bounded literature search (Codex, 8 November 2026,
+  26.9 to 8.3 points (the ramp, post hoc) or 13.0–13.3 (the other two), but
+  each setting that improves 1a below 20 leaves Fig. 1b's area above 25
+  points, against 0.86. That rules them out only as tested: steps of 0.01 in L
+  for the stepped families, on which their scores depend, and ramps seeded at
+  L = 0.6. Finer steps and later ramp seeds are untested. The other candidates
+  are incomplete settling in a separate run, a model or procedure the paper
+  does not state, and a coding or plotting error in the original. A bounded
+  literature search (Codex, 8 November 2026,
   including Wood et al. 2008,
   [doi:10.1029/2006RG000217](https://doi.org/10.1029/2006RG000217)) found no
   earlier discussion of the discrepancy. That is a negative result from a
   limited search.
 - **The paper's luminosity step and steady-state criterion.** Neither is
   stated; both would bear on the transition offsets and on Fig. 1a.
-- **The low feet of the printed curves.** Area below 5% lies on the printed
-  axis and cannot be traced, so Fig. 1a's long low foot from about 0.78 is
-  described from the scan but not scored.
+- **The low feet of the printed curves.** Area below 5% is masked, so Fig. 1a's
+  long low foot from about 0.78 is described from the scan but not scored.
+  Parts of it rise clear of the axis and could be traced on their own. Moving
+  the cut to 10% leaves the order of the Fig. 1a hypotheses unchanged.
 
 ## Variants
 

@@ -317,7 +317,7 @@ south pole closed.
 | Fixed albedo (Fig. 6) | Today's computed α_s, held in every belt | "Held fixed at its current values (Fig. 4)". |
 | Fig. 5 cases | Listed albedos imposed in the treated polar belts; every other belt free under eq. (5) | The inset lists computed values for the untreated poles. The reconstruction reproduces them (key numbers below). |
 | K changes (Figs 6, 7) | a, K_h, K_w and K₀ multiplied together | "Exchange coefficients and eddy diffusivities". |
-| Curve i (−3%, K×2) | The middle of three equilibria | Three steady states exist: T̄ = 13.0, 3.1 and −99.1 °C. The paper's text (equator 16 °C colder, NH equator–pole difference 26 °C), its Fig. 6 square (3.8 °C) and its Fig. 7 curve all match the 3.1 °C root. We reach it from a uniform 250 K start. |
+| Curve i (−3%, K×2) | The middle of at least three equilibria | At least three steady states exist: T̄ = 13.0, 3.1 and −99.1 °C. The paper's text (equator 16 °C colder, NH equator–pole difference 26 °C), its Fig. 6 square (3.8 °C) and its Fig. 7 curve all match the 3.1 °C root. We reach it from a uniform 250 K start. |
 | Year, T̄ | 365.25 days; T̄ is the area-weighted belt mean | The table's Q_s averages to S/4 at 365.25 days. |
 
 ### Results
@@ -327,7 +327,7 @@ Today's state reproduces the paper's circled values. T̄ is 14.06 °C (Sellers:
 in the south. Poleward transport peaks at 475 kcal cm⁻¹ s⁻¹ near 45N and 569
 near 50S.
 
-Under the 0.009 law, cutting S by 2.15% (to 1.9573) sends the planet to the
+Under the 0.009 law, cutting S by 2.1% (to 1.9573) sends the planet to the
 ice-covered state at T̄ ≈ −100 °C. Sellers' Fig. 6 drop is at 1.9544, a cut
 of 2.3%. At −2% the T = −10 °C ice edge is at 52.4N (text: 50°).
 
@@ -403,20 +403,23 @@ observed temperature line is traced only for the observed-T control.
 The full table, including maxima, is
 [`fidelity/sellers1969_fidelity.csv`](fidelity/sellers1969_fidelity.csv).
 
-**Controls.** Every scored item has at least one null. For each item the
-strongest null misses by a factor of 6 to 150, with one tie and three weak
-cases. The tie was declared in advance (board thread 164) and is informative:
-Fig. 4's solid line is the observed temperature, and Sellers' computed circles
-lie on it. Offered as the solution, the observed line scores as well as the
-model. The present-state temperature fit therefore shows that the
+**Controls.** Every scored item has at least one null that fails; the table
+below gives every null on every item. On the present-day items (Figs 2–4 and
+Fig. 7 a) no transport misses by factors of 11 to 150. On the perturbation
+items (Figs 5 and 6, Fig. 7 b–i and Table 3) the null that misses most does so
+by factors of 2.4 to 77. Two nulls tie with the model. The first was declared
+in advance (board thread 164) and is informative: Fig. 4's solid line is the
+observed temperature, and Sellers' computed circles lie on it. Offered as the
+solution, the observed line scores as well as the model (0.55 against
+0.58 °C). The present-state temperature fit therefore shows that the
 reconstruction reproduces today's climate as Sellers' model did, and no more;
 it cannot separate the two. The evidence that the reconstruction is Sellers'
 model comes from the transports and fluxes of Figs 2–3 and from the perturbed
 states of Figs 5–7 and Table 3.
 
-The weak cases are perturbations that move the profile little. On Fig. 5
-curve 1 the strongest null misses by 2.4 times (no change, 1.40 °C against
-0.59), and holding the albedo fixed where the paper let it vary ties (0.58).
+The second tie and the weak cases are perturbations that move the profile
+little. On Fig. 5 curve 1, holding the albedo fixed where the paper let it vary
+ties (0.58 against 0.59 °C), and no change misses by only 2.4 times (1.40 °C).
 On Fig. 7 the no-change null misses curves b and f by 3.6 and 5.9 times. Fixed
 albedo misses the other Fig. 5 curves by 3–15 times.
 
@@ -451,9 +454,12 @@ today's T̄ for Fig. 6) as the perturbed one.
   Fig. 5 curves 2–4 1.4–2.6 °C.
 - Tetens' vapour-pressure formula ties with the faithful reading: no score
   moves by more than 0.2.
-- Ocean band means tie everywhere except Figs 2 and 3, where they are slightly
-  worse (ΔC 1.34 against 0.90 kly yr⁻¹).
-- No conclusion depends on either choice.
+- Ocean band means tie everywhere except the transports of Figs 2 and 3, where
+  they are worse: by 45–48% on Fig. 2's ΔC and ΔF (ΔC 1.34 against
+  0.90 kly yr⁻¹) and by 15% on Fig. 3's C. The transport scores carry that
+  sensitivity to the unknown ocean fractions.
+- No verdict depends on either choice: with band means the no-transport null
+  still misses every transport by 7.8 times or more (Fig. 2's ΔF).
 
 **Key numbers** (from [`fidelity/sellers1969_numbers.csv`](fidelity/sellers1969_numbers.csv)):
 
@@ -461,6 +467,8 @@ today's T̄ for Fig. 6) as the perturbed one.
 |---|---|---|
 | Present T̄ | about 14.0 °C | 14.06 °C |
 | 0.009 law, S at the jump to ice | 1.9544 (Fig. 6) | 1.9573 |
+| 0.009 law, T̄ at S = 1.96 | about 1.6 °C (Fig. 6 circle) | 3.53 °C |
+| The same with ocean band means / Tetens' formula: S at the jump (search bracket 10⁻⁴); T̄ at S = 1.96 | – | 1.9572 / 1.9573; 3.57 / 3.52 °C |
 | Ice-covered T̄ | −100 °C | −102.4 to −98.7 °C (S = 1.80 to 1.955) |
 | −2%: ice edge (T = −10 °C) | 50° | 52.4N |
 | 0.005 law, steepest fall | 1.87 (Fig. 6); "5–6%" | 1.87 |
@@ -498,32 +506,40 @@ today's T̄ for Fig. 6) as the perturbed one.
   no-change nulls miss the same curves by factors of 3 to 18.
 - **The global balance closes only under the reading the paper derives.**
   Budyko's eqs (4)–(5) follow from zero net transport for the Earth as a whole,
-  which holds exactly with the insolation-weighted planetary albedo (tested).
-  A reading that fits two curves better leaves 0.6 °C of imbalance and is
-  rejected on that ground.
+  which holds exactly for today's profile with the insolation-weighted
+  planetary albedo (tested). A reading that fits two curves better leaves
+  0.6 °C of imbalance and is rejected on that ground. The perturbed states do
+  not close exactly, because eq. (6) does not count the albedo the local
+  profile adds at 72–80° (see the choices table).
 - **The stated sensitivity holds:** 1.54 °C per 1% of radiation at fixed albedo
   0.33, against the text's 1.5 °C.
 
 ### Sellers (1969)
 
-- **The present state follows from Tables 1–2 alone, with nothing fitted.**
-  Fig. 4's temperatures lie within 0.58 °C RMSE (1.16 °C at worst), the
-  transports of Fig. 3 within 2.2–4.6 kcal cm⁻¹ s⁻¹ on a range of ±600, and the
-  Fig. 2 terms within 0.69–0.90 kly yr⁻¹. With no transport the same items miss
-  by factors of 11 to 140. T̄ is 14.06 °C, against "about 14.0C". Two inputs
-  had to be supplied, the ocean fraction l′ and a vapour-pressure formula, and
-  neither changes any score materially.
+- **The present state follows from Tables 1–2 and two supplied inputs, with
+  nothing fitted to the plotted values.** Fig. 4's temperatures lie within
+  0.58 °C RMSE (1.16 °C at worst), the transports of Fig. 3 within
+  2.2–4.6 kcal cm⁻¹ s⁻¹ on a range of ±600, and the Fig. 2 terms within
+  0.69–0.90 kly yr⁻¹. With no transport the same items miss by factors of 11 to
+  140. T̄ is 14.06 °C, against "about 14.0C". The supplied inputs are the ocean
+  fraction l′ and a vapour-pressure formula. Tetens' formula moves no score by
+  more than 0.2. Ocean band means for l′ move no temperature score by more
+  than 0.06 °C but worsen the transports of Figs 2 and 3, by up to 48% (Fig. 2's
+  ΔC, 1.34 against 0.90 kly yr⁻¹); the no-transport null still misses every
+  transport by 7.8 times or more.
 - **The present-state temperatures cannot separate the model from its
   calibration target.** Fig. 4's observed line, offered as the solution, scores
   0.55 °C against the model's 0.58. The transports and the perturbed states
   carry the evidence.
 - **The perturbation experiments reproduce.** The traced and circled curves of
   Figs 5–7 lie within 0.17–1.48 °C RMSE except Fig. 7 f (2.45 °C), and
-  Table 3 within 0.24 and 0.45 °C. For each item the strongest null misses by
-  2.4 to 150 times; the weakest discrimination is on the smallest perturbations
-  (Fig. 5 curve 1, Fig. 7 b).
+  Table 3 within 0.24 and 0.45 °C. On each of these items at least one null
+  misses, by 2.4 to 77 times. The weakest discrimination is on the smallest
+  perturbations: on Fig. 5 curve 1 fixed albedo ties (0.58 against 0.59 °C)
+  and no change misses by 2.4 times, and on Fig. 7 b no change misses by 3.6
+  times.
 - **The ice-covered planet comes where Sellers puts it.** Under the 0.009 law
-  the model jumps to ice cover at S = 1.9573 (−2.15%), against 1.9544 on
+  the model jumps to ice cover at S = 1.9573 (−2.1%), against 1.9544 on
   Fig. 6, 0.15% of S apart, and the frozen planet sits at −102 to −99 °C,
   against −100 °C. At −2% the −10 °C ice edge is at 52.4N, against 50°.
 - **The 0.005 law falls most steeply at S = 1.87**, as Fig. 6 does, a cut of
@@ -557,8 +573,9 @@ today's T̄ for Fig. 6) as the perturbed one.
   the paper's own figure.** The text gives 28 °C. Fig. 7 curve g gives 20.9 °C
   from the equator to its end at 88.8N, and 20.3 °C between the belt centres;
   the model gives 20.8 and 19.7 °C and matches curve g to 0.33 °C RMSE.
-- **Curve i is one of three equilibria, and the paper does not say so.** For
-  S − 3% with doubled exchange the model has three steady states: T̄ = 13.0 °C
+- **Curve i is one of at least three equilibria, and the paper does not say
+  so.** For S − 3% with doubled exchange the model has at least three steady
+  states, found from today's state and from uniform starts: T̄ = 13.0 °C
   with ice near today's positions, 3.1 °C, and an ice-covered planet at
   −99.1 °C. Sellers' text and figures describe the 3.1 °C root, which his
   shooting procedure found; continuation from today finds the warm one. If
@@ -588,8 +605,10 @@ today's T̄ for Fig. 6) as the perturbed one.
 - **Why Sellers' states near the jump to ice are colder.** At S = 1.96 his
   Fig. 6 circle reads 1.6 °C against the model's 3.5 °C, and his curve f (−2%)
   is about 2.5 °C colder than the model's. The model is steep there, so a small
-  difference in an input moves both. The ocean band means and Tetens' formula
-  leave the S = 1.96 state near 3.5 °C and move the jump by at most 0.0001.
+  difference in an input moves both, but neither supplied input does: with
+  ocean band means or Tetens' formula, T̄ at S = 1.96 is 3.57 or 3.52 °C
+  (faithful 3.53), and the jump comes at S = 1.9572 or 1.9573, the same as the
+  faithful 1.9573 within the threshold search's bracket of 10⁻⁴.
 - **The ocean fractions Sellers used**, probably from Sellers (1965), *Physical
   Climatology*, which is not in hand. They would remove the last free input
   and test whether l′ causes the near-threshold offset.

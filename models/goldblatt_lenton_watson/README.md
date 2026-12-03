@@ -398,7 +398,7 @@ the Fig. 3d β unless stated:
 | Methane re-adjustment, case a | about 50 Myr | 54 Myr for escape to come within 10% of r |
 | Organic carbon, case c | +3% over ~500 Myr | +2.8% after 400 Myr, heading to 3% |
 | Reverse switch | 3–7 Myr | 6.6 Myr (r → 7.5 × 10¹¹); 4.1 Myr (r → 10¹²); 1.1 Myr (r → 3 × 10¹²); 12.3 Myr (r → 6 × 10¹¹); 25.3 Myr (r → 5.6 × 10¹¹) |
-| Respiration and methanotrophy thresholds | 0.01 and 2 × 10⁻⁴ PAL | half-saturation at 0.366 and 0.00735 PAL; each pathway is 2.7% saturated at the stated level |
+| Respiration and methanotrophy thresholds | 0.01 and 2 × 10⁻⁴ PAL | half-saturation at 0.366 and 0.00735 PAL; respiration 2.7% and methanotrophy 2.6% saturated at the stated levels |
 | δ¹³C of carbonate | f = 0.206, +0.23‰ | f = 0.2060, +0.227‰ |
 | Simplified eq. (6) equivalent to the full eq. (12) | "when oxygen exceeds 1 × 10⁹ PAL" | above 1.9 × 10⁻⁸ PAL to 1% in r; above 4.3 × 10⁻⁹ PAL to 10% |
 
@@ -467,8 +467,10 @@ the Fig. 3d β unless stated:
 - **The escape coefficient is about half the value its cited source gives.**
   The SI scales s = 2.03 × 10⁻⁵ yr⁻¹ from Catling et al. (2001), and the
   figures were drawn with it: under 3.7 × 10⁻⁵, all four Fig. 2 curves miss by
-  2.2–2.6 pt and the Fig. 3 traces by up to 3.6 pt. Catling et al.'s eq. (1)
-  gives 3.77 × 10⁻⁵ yr⁻¹, and Goldblatt's later note states 3.7 × 10⁻⁵. The
+  2.2–2.6 pt, the Fig. 3 oxygen and methane traces miss by up to 3.6 pt, and
+  the Fig. 3 escape and net-flux traces leave the frame, so 8.2–32 pt of
+  printed trace go unmatched. Catling et al.'s eq. (1) gives
+  3.77 × 10⁻⁵ yr⁻¹, and Goldblatt's later note states 3.7 × 10⁻⁵. The
   published figures therefore carry escape at 54% of the cited
   diffusion-limited rate. The corrected value moves the bistable range at
   modern productivity to 2.44 × 10¹¹–1.01 × 10¹² mol yr⁻¹, against
@@ -525,7 +527,8 @@ the Fig. 3d β unless stated:
 - **What the biological thresholds mean.** The text places the Pasteur point
   at 0.01 PAL and methanotrophy at 2 × 10⁻⁴ PAL. The constants put
   half-saturation at 0.366 and 0.00735 PAL (d_δ does correspond to the stated
-  2 µM), so each pathway is 2.7% saturated at the stated level. The two match
+  2 µM), so respiration is 2.7% and methanotrophy 2.6% saturated at the
+  stated levels. The two match
   as half-saturation only if 1 PAL were 1.36 × 10²¹ mol. The text calls the
   levels the points where each pathway is inhibited or becomes effective,
   without an operational definition, so which reading the authors intended

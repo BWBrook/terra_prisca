@@ -60,7 +60,7 @@ PAPER_HEADINGS = [("Budyko", "BU"), ("Sellers", "SE"), ("Lovelock", "LW"), ("Cal
                   ("GEOCARB", "GC"), ("COPSE", "CP")]
 SINGLE_PAPER = {"daisyworld": "DW", "walker_hays_kasting": "WHK", "goldblatt_lenton_watson": "GLW"}
 KINDS = {"computed", "uncommitted", "page_reading", "source_not_in_hand", "open_question"}
-COVERAGE = {"full", "partial", "none", ""}
+COVERAGE = {"full", "partial", "none", "na"}
 IGNORED_NEW = ("local/", ".venv/", ".pytest_cache/", ".ruff_cache/", "docs/findings/run_")
 
 

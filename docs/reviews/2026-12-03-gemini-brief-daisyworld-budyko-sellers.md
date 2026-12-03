@@ -88,17 +88,19 @@ git status --short   # every committed output should be unchanged
    on the printed axis) fair? The overlay `local/fidelity/wl1983_traces.png`,
    written by the fidelity command, shows them on the scan.
 3. Are the nulls the right controls, and are the ties and weak cases reported
-   fairly? In particular: two Daisyworld curves tie with the lifeless null by
-   construction; on Fig. 1d's flat regulated temperature a 0.05 shift beats
+   fairly? In particular: Fig. 1a's temperature ties with the lifeless null by
+   construction, and on Fig. 1c's upper temperature branch the lifeless null
+   wins on RMSE; on Fig. 1d's flat regulated temperature a 0.05 shift beats
    the model on the median; on Sellers' Fig. 5 curve 1 fixed albedo ties.
 4. Is the Fig. 1a verdict fair, given how the three hypotheses are built
-   (steps of 0.01 in L; a ramp with no reseeding, started at L = 0.6)? Is there
-   a hypothesis that should have been tested and was not?
+   (steps of 0.01 in L; a ramp with no reseeding, started from a 1% seed at
+   L = 0.6 and integrated in log abundance)? Is there a hypothesis that should
+   have been tested and was not?
 5. Are the items under *What the source got wrong* errors in the papers that
    you can confirm on the page images, rather than artefacts of the
    reconstruction? Sellers' curve i is placed there because the paper presents
-   one of three equilibria without saying so; say if you think it belongs
-   elsewhere.
+   one of at least three equilibria without saying so; say if you think it
+   belongs elsewhere.
 6. Is anything important missing?
 
 Please post each finding as a reply on the board thread named in the sending

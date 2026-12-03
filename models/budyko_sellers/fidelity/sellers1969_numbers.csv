@@ -38,3 +38,8 @@ cases 5 and 6: warming 80-90N (deg C),7-10 (text),7.28 / 10.74
 cases 5 and 6: warming 80-90S (deg C),13-17 (text),13.53 / 17.14
 "cases 5 and 6: largest tropical warming, 0-20 (deg C)",never exceeds 2 (text),2.0615
 "Table 3 dT1, area mean (deg C)",about 15 (text); 14.8 (table),14.6502
+0.009 law: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.529
+"ocean band mean: S at the jump to ice cover (ly/min, bracket 1e-4)",1.9544 (Fig. 6 vertical),1.9572
+ocean band mean: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.5711
+"Tetens vapour pressure: S at the jump to ice cover (ly/min, bracket 1e-4)",1.9544 (Fig. 6 vertical),1.9573
+Tetens vapour pressure: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.5221

@@ -46,13 +46,18 @@ code, the section letter and the bullet's position in that section, so
 - `command_id`, `command`, `needs`: the command in
   [`commands.csv`](commands.csv) that writes or tests the evidence, run from
   the repository root, and whether it needs only the repository (`repo`) or
-  also the source files in `local/sources/` (`sources`). A few rows need two
-  commands, such as a scorer and the test that checks its result; they are
-  listed in run order and joined by `&&`.
+  also the source files in `local/sources/` (`sources`). Some rows need more
+  than one command, such as the step that traces a figure, the scorer that
+  reads the trace and the test that checks the score; they are listed in run
+  order and joined by `&&`. Every evidence file is written by one of the row's
+  commands, or, for a test file, run by one.
 - `coverage`: whether every number the bullet reports as a result is held by a
   committed file, as found by an independent audit (Codex, gpt-6.2-sol, 3
-  December 2026): `full`, `partial` (the numbers not found are named in
-  `note`), `none`, or `na` when the bullet reports no result of its own.
+  December 2026) and updated for the bullets corrected after it: `full`,
+  `partial` or `none` (the numbers not held are named in `note`), or `na` when
+  the bullet reports no result of its own. A number can be held by a
+  committed file that no command writes, such as a board snapshot; the `kind`
+  and `note` say so.
 - `note`: what a reader should know about the row.
 
 [`anchors.csv`](anchors.csv) gives, for most computed rows, up to three of
@@ -69,6 +74,7 @@ copyrighted and are not in the repository. [`sources.csv`](sources.csv) lists
 each one with its size and SHA-256; `same_file_as` marks byte-identical copies
 held under a second name. The GEOCARB digitiser also needs page images, which
 command C22 extracts from the PDFs exactly as the carbon-cycle page describes.
+COPSE's two tracing commands (C27, C28) read the PDF directly.
 
 ## Checking and running
 

@@ -29,6 +29,7 @@ from .wl1983 import (
     EXPERIMENTS,
     Params,
     derivatives,
+    growth_rate,
     hysteresis_sweep,
     lifeless_temperature,
     state,
@@ -41,6 +42,7 @@ TAUS = (1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0)
 EPSILONS = (1e-2, 3e-3, 1e-3, 3e-4, 1e-4)
 RATES = tuple(float(r) for r in np.round(np.geomspace(0.001, 0.05, 15), 6))
 COARSE = 0.01
+RAMP_STEP = 0.0005  # the ramps are continuous, so they are reported on a finer grid
 
 
 def _pack(lum, a_w, a_b, p: Params) -> dict:
@@ -125,22 +127,33 @@ def loose(name: str, eps: float, chunk: float = 0.5, t_max: float = 1e4) -> tupl
     return _stepped_sweeps(name, settle)
 
 
-def _ramp(p: Params, start: np.ndarray, lum0: float, lum1: float, rate: float) -> dict:
+def _ramp(p: Params, y0: np.ndarray, lum0: float, lum1: float, rate: float) -> tuple[dict, np.ndarray]:
+    """Integrate eq. (1) while L moves at `rate`, in log abundance, so that a population
+    decaying through a cold interval stays resolved however small it gets and recovers as
+    the equations say (review DWP-1, board thread 203). Returns the sweep and the final
+    log abundances."""
+    present = np.array([p.white, p.black])
     sign = 1.0 if lum1 > lum0 else -1.0
-    lums = np.round(np.arange(lum0, lum1 + sign * STEP / 2, sign * STEP), 6)
+    lums = np.round(np.arange(lum0, lum1 + sign * RAMP_STEP / 2, sign * RAMP_STEP), 7)
     t_eval = (lums - lum0) / (sign * rate)
-    sol = solve_ivp(lambda t, y: derivatives(y, lum0 + sign * rate * t, p), (0.0, t_eval[-1]), start,
-                    t_eval=t_eval, method="LSODA", rtol=1e-10, atol=1e-14)
-    a = np.clip(sol.y.T, 0.0, None)
-    return _pack(lums, a[:, 0], a[:, 1], p)
+
+    def rhs(t, y):
+        a = np.where(present, np.exp(np.minimum(y, 0.0)), 0.0)  # trial stages only ever exceed a = 1
+        s = state(a[0], a[1], lum0 + sign * rate * t, p)
+        g = s["x"] * growth_rate(np.array([s["t_w"], s["t_b"]]), p) - p.death_rate
+        return np.where(present, g, 0.0)
+
+    sol = solve_ivp(rhs, (0.0, t_eval[-1]), y0, t_eval=t_eval, method="DOP853", rtol=1e-10, atol=1e-10,
+                    max_step=STEP / rate)
+    a = np.where(present[:, None], np.exp(sol.y), 0.0).T
+    return _pack(lums, a[:, 0], a[:, 1], p), sol.y[:, -1]
 
 
 def ramp(name: str, rate: float) -> tuple[dict, dict]:
     p = EXPERIMENTS[name]
-    seed = np.where([p.white, p.black], p.seed, 0.0)
-    up = _ramp(p, seed, SWEEP_START, LUM_MAX, rate)
-    start = np.where([p.white, p.black], np.maximum([up["a_w"][-1], up["a_b"][-1]], 0.0), 0.0)
-    down = _ramp(p, start, LUM_MAX, SWEEP_START, rate)
+    y0 = np.full(2, np.log(p.seed))
+    up, y_end = _ramp(p, y0, SWEEP_START, LUM_MAX, rate)
+    down, _ = _ramp(p, y_end, LUM_MAX, SWEEP_START, rate)
     return up, down
 
 

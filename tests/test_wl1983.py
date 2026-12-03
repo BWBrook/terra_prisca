@@ -52,7 +52,7 @@ def test_neutral_daisies_occupy_analytic_window(sweeps):
     alive = up["lum"][up["a_b"] > 0]
     assert alive.min() == pytest.approx(lo, abs=STEP)
     assert alive.max() == pytest.approx(hi, abs=STEP)
-    assert (lo, hi) == pytest.approx((0.770, 1.144), abs=1e-3)
+    assert (lo, hi) == pytest.approx((0.7695, 1.1442), abs=1e-4)
 
 
 def test_temperature_falls_as_sun_brightens_with_both_species(sweeps):

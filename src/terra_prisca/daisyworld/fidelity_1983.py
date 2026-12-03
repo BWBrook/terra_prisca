@@ -231,21 +231,45 @@ def _model_branch(r: dict, label: str, sub: str) -> tuple[np.ndarray, np.ndarray
     return r["lum"][o], v[o]
 
 
-def score_trace(tr: dict, up: dict, down: dict, cal: dict) -> dict:
-    lum_m, v_m = _model_branch(up if tr["direction"] == "up" else down, tr["curve"], tr["sub"])
-    keep = (tr["lum"] >= lum_m[0]) & (tr["lum"] <= lum_m[-1])
-    err = tr["value"][keep] - np.interp(tr["lum"][keep], lum_m, v_m)
-    y = cal["y_area"](v_m) if tr["sub"] == "area" else cal["y_temp"](v_m)
-    poly = np.column_stack([cal["x"](lum_m), y])
+# A change of more than 5 (% area or deg C) per 0.002 in L, the faithful grid, is a jump. As
+# a slope it also applies to the stepped hypotheses on their grid of 0.01, whose steep but
+# continuous rises it leaves alone.
+JUMP_SLOPE = 5.0 / 0.002
+AREA_CUT_CHECK = 10.0  # second area cut, a sensitivity check on the 5 % mask (review DWP-8)
+
+
+def score_trace(tr: dict, up: dict, down: dict, cal: dict, continuous: bool = False) -> dict:
+    """Column error and ink-to-model distance of one trace against one reading.
+
+    Printed columns that fall between two luminosities of the reading across which it
+    jumps (by more than JUMP_SLOPE) are left out of the column error and counted in `in_jump`: the reading does
+    not say where in that interval the jump lies (review DWP-2). The pixel distance
+    keeps the jump as a vertical segment of the drawn curve. A continuous reading (the
+    ramps, reported on a fine grid) has no jumps, however steep its rise."""
     from scipy.spatial import cKDTree
 
     from terra_prisca.budyko_sellers.digitise import densify
 
-    d = cKDTree(densify(poly)).query(tr["px"][keep])[0]
-    return {"columns": int(keep.sum()), "uncovered": int((~keep).sum()),
-            "rmse": round(float(np.sqrt(np.mean(err ** 2))), 3) if err.size else "",
-            "median_abs": round(float(np.median(np.abs(err))), 3) if err.size else "",
-            "max_abs": round(float(np.max(np.abs(err))), 3) if err.size else "",
+    lum_m, v_m = _model_branch(up if tr["direction"] == "up" else down, tr["curve"], tr["sub"])
+    covered = (tr["lum"] >= lum_m[0]) & (tr["lum"] <= lum_m[-1])
+    k = np.clip(np.searchsorted(lum_m, tr["lum"]), 1, len(lum_m) - 1)
+    steep = np.abs(v_m[k] - v_m[k - 1]) > JUMP_SLOPE * (lum_m[k] - lum_m[k - 1])
+    in_jump = covered & steep & (tr["lum"] > lum_m[k - 1]) & (tr["lum"] < lum_m[k]) & (not continuous)
+    keep = covered & ~in_jump
+    err = tr["value"][keep] - np.interp(tr["lum"][keep], lum_m, v_m)
+    cut = tr["value"][keep] >= AREA_CUT_CHECK if tr["sub"] == "area" else np.zeros(err.size, dtype=bool)
+    y = cal["y_area"](v_m) if tr["sub"] == "area" else cal["y_temp"](v_m)
+    poly = np.column_stack([cal["x"](lum_m), y])
+    d = cKDTree(densify(poly)).query(tr["px"][covered])[0]
+
+    def r3(v):
+        return round(float(v), 3)
+
+    return {"columns": int(keep.sum()), "uncovered": int((~covered).sum()), "in_jump": int(in_jump.sum()),
+            "rmse": r3(np.sqrt(np.mean(err ** 2))) if err.size else "",
+            "median_abs": r3(np.median(np.abs(err))) if err.size else "",
+            "max_abs": r3(np.max(np.abs(err))) if err.size else "",
+            "rmse_area_above_10": r3(np.sqrt(np.mean(err[cut] ** 2))) if cut.any() else "",
             "ink_to_model_median_px": round(float(np.median(d)), 2) if d.size else "",
             "ink_to_model_p95_px": round(float(np.percentile(d, 95)), 2) if d.size else ""}
 
@@ -317,7 +341,8 @@ def main(pdf: Path = DEFAULT_PDF, outdir: Path = OUTDIR, overlays: Path = OVERLA
                 jumps = sorted(model_jumps(r_up) + (model_jumps(r_down) if "down" in DIRECTIONS[name] else []))
                 scored.append({"panel": name, "curve": tr["curve"], "direction": tr["direction"],
                                "unit": "% area" if tr["sub"] == "area" else "deg C",
-                               "reading": reading, "role": role, **score_trace(tr, r_up, r_down, cal),
+                               "reading": reading, "role": role,
+                               **score_trace(tr, r_up, r_down, cal, continuous=reading.startswith("1a hypothesis: ramp")),
                                "model_jumps_L": " ".join(f"{v:.3f}" for v in jumps)})
         jumps_model = sorted(model_jumps(up) + (model_jumps(down) if "down" in DIRECTIONS[name] else []))
         rows.append({"panel": name, "curve": "transitions", "scan_jumps_L": [round(v, 3) for v in scan_jumps(ink, frame, cal)],
