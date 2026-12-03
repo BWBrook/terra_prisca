@@ -1,0 +1,2792 @@
+{
+ "reader": "claude",
+ "made_by": "Claude Opus 5.5: GEOCARB II Figs 2 and 3 in the main session; McArthur et al. Figs 1 and 2a, and Burke et al., Engebretson et al. and Gaffin, by two Claude Opus 5.5 subagents under the same rules, reviewed in the main session",
+ "conventions": {
+  "coordinates": "zero-based pixel centres in the extracted page image, x right, y down",
+  "age": "Ma, positive into the past",
+  "value": "the figure's printed units",
+  "rules": "copse2004_upstream.py at 34758b5"
+ },
+ "pages": {
+  "burke_p517": {
+   "image": "burke_p517-000.png",
+   "figure": "Burke et al. (1982) Fig. 1",
+   "curve": "burke_fig1_line",
+   "decoded_pixels_sha256_verified": "53b00965190bb33c8929df1a9aa4fcb378508bd7078cb6521f69834984509c2a",
+   "ink": "grey < 150 counts as ink (8-bit grey JPEG, ink dark)",
+   "ink_threshold": 150,
+   "other_thresholds": {
+    "dot_core": 130,
+    "faint_pass": 200
+   },
+   "dot_mask": "data dots: pixels whose 5x5 neighbourhood is >= 84% darker than 130, dilated to the 6x6 dot; gridlines: +-2 px about each fitted line",
+   "ticks": {
+    "x": [
+     {
+      "label": 0,
+      "x_px": 400.21,
+      "y_px": 1269.0,
+      "resid_px": 0.87
+     },
+     {
+      "label": 100,
+      "x_px": 714.34,
+      "y_px": 1266.0,
+      "resid_px": 1.14
+     },
+     {
+      "label": 200,
+      "x_px": 1026.5,
+      "y_px": 1264.0,
+      "resid_px": -0.57
+     },
+     {
+      "label": 300,
+      "x_px": 1339.95,
+      "y_px": 1261.0,
+      "resid_px": -0.97
+     },
+     {
+      "label": 400,
+      "x_px": 1652.0,
+      "y_px": 1258.0,
+      "resid_px": -2.78
+     },
+     {
+      "label": 500,
+      "x_px": 1968.51,
+      "y_px": 1256.0,
+      "resid_px": -0.14
+     },
+     {
+      "label": 600,
+      "x_px": 2284.96,
+      "y_px": 1253.0,
+      "resid_px": 2.45
+     }
+    ],
+    "y": [
+     {
+      "label": 0.71,
+      "x_px": 384.0,
+      "y_px": 250.0,
+      "resid_px": 1.33
+     },
+     {
+      "label": 0.7095,
+      "x_px": 385.0,
+      "y_px": 366.77,
+      "resid_px": -0.7
+     },
+     {
+      "label": 0.709,
+      "x_px": 386.5,
+      "y_px": 485.2,
+      "resid_px": -1.07
+     },
+     {
+      "label": 0.7085,
+      "x_px": 388.0,
+      "y_px": 604.19,
+      "resid_px": -0.87
+     },
+     {
+      "label": 0.708,
+      "x_px": 388.5,
+      "y_px": 724.51,
+      "resid_px": 0.65
+     },
+     {
+      "label": 0.7075,
+      "x_px": 389.0,
+      "y_px": 843.28,
+      "resid_px": 0.61
+     },
+     {
+      "label": 0.707,
+      "x_px": 390.5,
+      "y_px": 961.5,
+      "resid_px": 0.03
+     },
+     {
+      "label": 0.7065,
+      "x_px": 391.0,
+      "y_px": 1080.83,
+      "resid_px": 0.56
+     },
+     {
+      "label": 0.706,
+      "x_px": 393.5,
+      "y_px": 1198.51,
+      "resid_px": -0.55
+     }
+    ]
+   },
+   "tick_residuals_px": {
+    "x": [
+     0.87,
+     1.14,
+     -0.57,
+     -0.97,
+     -2.78,
+     -0.14,
+     2.45
+    ],
+    "y": [
+     1.33,
+     -0.7,
+     -1.07,
+     -0.87,
+     0.65,
+     0.61,
+     0.03,
+     0.56,
+     -0.55
+    ]
+   },
+   "mapping": {
+    "form": "u = x - q*y; v = y - s*x; age_Ma = a0 + a1*u; value = b0 + b1*v (x right, y down, zero-based pixel centres)",
+    "q": 0.0072226875,
+    "s": -0.010026833333333334,
+    "a0": -124.30512853341756,
+    "a1": 0.3185911335756417,
+    "b0": 0.7110627065128908,
+    "b1": -4.208399769583034e-06,
+    "px_per_Myr": 3.138819303527712,
+    "px_per_value_unit": 237620.01110913462,
+    "direction_note": "q and s are the mean slopes of the fitted frame lines and gridlines (dx/dy of the near-vertical ones, dy/dx of the near-horizontal ones), so iso-age and iso-value lines run parallel to them; a0, a1 and b0, b1 are least-squares fits to the labelled ticks only. Ages are the printed labels (MILLIONS OF YEARS, positive)."
+   },
+   "median_stroke_width_px": 1.99,
+   "last_identifiable": {
+    "x_px": 2072.0,
+    "y_px": 446.0,
+    "age_Ma": 534.789,
+    "value": 0.7090983,
+    "note": "the line's last column darker than the ink threshold; a lighter tail (grey 154-167) reaches x = 2074 (535.4 Ma) and is not counted; read coverage ends at this column's older edge, 534.949 Ma; older ages are undrawn"
+   },
+   "narrow_crossings": [
+    {
+     "from_Ma": 259.918,
+     "to_Ma": 259.43,
+     "unread_px": 2.0,
+     "causes": [
+      "thin:faint_line"
+     ]
+    },
+    {
+     "from_Ma": 319.099,
+     "to_Ma": 318.81,
+     "unread_px": 4.0,
+     "causes": [
+      "rule:gridline"
+     ]
+    }
+   ],
+   "notes": [
+    "Reading: one point per pixel column the stroke occupies, or per pixel row where the stroke is steeper than 45 degrees; the choice at each place is the shorter of the stroke's vertical and horizontal cross-sections (measured with known obstructions removed), falling back to the traced path's direction where an obstruction cuts the cross-section; at sharp vertices, where neither test keeps a reading, the reading with the shorter run is kept.",
+    "Centre: midpoint of the ink run (1-bit pages) or darkness-weighted centroid of the run (Burke). Where an obstruction (frame, gridline, tick, data dot, other ink) forms one end of the run and the run is longer than the stroke, the centre is taken from the other end and the local stroke run length; such points are flagged obstructed, as is every point with obstruction pixels within 1 px of its run.",
+    "Coverage: intervals run from the older bound (from_Ma) to the younger (to_Ma), oldest first, and tile the plotted range. Each point stands for its pixel (the ages of x - 0.5 and x + 0.5 px at its row); overlapping pixel footprints, and footprints less than 1 px apart with no failed reading between them (a switch between column and row reading), form the read intervals. Every other stretch takes the status of what stopped the reading there: 'undrawn' where the printed line has a white gap, 'merged' where the line runs along a rule line (gridline or frame) for longer than a crossing and cannot be separated from it, 'obscured' where data dots, ticks or labels cover it, where it is too faint to read, and also where a thin rule line merely crosses it. Those narrow crossings (unread span no wider than the stroke, or than the 5-px masked gridline for Burke, with the line visibly continuous and read on both sides) are listed under narrow_crossings so a scorer may choose, by a stated rule, to interpolate across them; no point was interpolated here.",
+    "age_Ma and value in points.csv are computed from the rounded (0.1 px) coordinates with this mapping. Points are listed in tracing order along the curve, from its oldest end to its youngest.",
+    "x ticks are the marks below the period strip at 0 (the left axis line continued) ... 600 (the right frame continued); y ticks are the longer marks left of the axis at .7100 ... .7060 (every .0005). The x ticks are unevenly spaced (312 to 316.5 px per 100 Myr), hence residuals up to 2.8 px.",
+    "Check of the value mapping on the drawn gridlines (.7100, .7090, .7080, .7070, .7060) at x = 420, 1240 and 2070: offsets of -1.8 to +1.5 px; the gridlines are not exactly parallel (hand ruled), which an affine model cannot follow.",
+    "The JPEG appears to be a 2x enlargement of a coarser scan (pixel values come in pairs), so detail finer than about 2 px is not real.",
+    "From 0 Ma (the left axis) to 13.22 Ma the line runs through the dense column of Neogene data dots and cannot be separated: obscured. Along the rest of the line, data dots touching or overlying it, faint stretches and gridline crossings make 125 further stretches obscured (209.4 Myr in all with the first), most of them short (median 2.4 px) and heaviest from 0 to 150 Ma, where the samples are densest. Where the line runs alongside a gridline the two make a dark band at least 5 px wide that the dot detector flags, so such stretches are mostly recorded obscured; one is merged (236.1-236.3 Ma).",
+    "The line is read without a break from 503.68 to 534.95 Ma (whole Ma 504 to 534). From 497.9 to 503.7 Ma, where it crosses the 500 Ma boundary line and runs along the .7090 gridline beside a data dot, it is obscured.",
+    "Where a dot was merged with the line, a reading from the line's free edge was kept only if it agreed within 1 px with the line predicted from clean readings on both sides, or lay within 2.5 px of the traced path; 28 readings from over-long runs and 98 readings that strayed more than 2.5 px from the traced path were dropped as unreliable.",
+    "Readings of the lighter line (grey < 200, mode faint) were kept only between clear readings: 1 kept, 4 dropped (including the tail at the line's end)."
+   ]
+  },
+  "engebretson_p95": {
+   "image": "engebretson_p95-001.png",
+   "figure": "Engebretson et al. (1992) Fig. 5",
+   "curve": "engebretson_fig5_subduction",
+   "decoded_pixels_sha256_verified": "c4dace0f90ffbabb09e12006a4a747668bed9a1af78ff4ef64d96f90e0fac20e",
+   "ink": "decoded value 255 is ink, 0 is background (1-bit)",
+   "ticks": {
+    "x": [
+     {
+      "label": 180,
+      "x_px": 1624.62,
+      "y_px": 4083.88,
+      "resid_px": 0.26
+     },
+     {
+      "label": 150,
+      "x_px": 1811.38,
+      "y_px": 4083.79,
+      "resid_px": 0.31
+     },
+     {
+      "label": 120,
+      "x_px": 1997.36,
+      "y_px": 4084.5,
+      "resid_px": -0.4
+     },
+     {
+      "label": 90,
+      "x_px": 2183.56,
+      "y_px": 4084.89,
+      "resid_px": -0.91
+     },
+     {
+      "label": 60,
+      "x_px": 2371.5,
+      "y_px": 4085.77,
+      "resid_px": 0.33
+     },
+     {
+      "label": 30,
+      "x_px": 2558.43,
+      "y_px": 4085.39,
+      "resid_px": 0.56
+     },
+     {
+      "label": 0,
+      "x_px": 2744.43,
+      "y_px": 4085.39,
+      "resid_px": -0.15
+     }
+    ],
+    "y": [
+     {
+      "label": 4,
+      "x_px": 1618.61,
+      "y_px": 3427.45,
+      "resid_px": -0.12
+     },
+     {
+      "label": 3,
+      "x_px": 1618.61,
+      "y_px": 3612.58,
+      "resid_px": 0.16
+     },
+     {
+      "label": 2,
+      "x_px": 1617.37,
+      "y_px": 3797.29,
+      "resid_px": 0.04
+     },
+     {
+      "label": 1,
+      "x_px": 1617.59,
+      "y_px": 3982.0,
+      "resid_px": -0.08
+     }
+    ]
+   },
+   "tick_residuals_px": {
+    "x": [
+     0.26,
+     0.31,
+     -0.4,
+     -0.91,
+     0.33,
+     0.56,
+     -0.15
+    ],
+    "y": [
+     -0.12,
+     0.16,
+     0.04,
+     -0.08
+    ]
+   },
+   "mapping": {
+    "form": "u = x - q*y; v = y - s*x; age_Ma = a0 + a1*u; value = b0 + b1*v (x right, y down, zero-based pixel centres)",
+    "q": -0.001628213041359496,
+    "s": 0.0025468983239671505,
+    "a0": 442.0720649928129,
+    "a1": -0.16068137072888503,
+    "b0": 22.521500397488357,
+    "b1": -0.005410182140728827,
+    "px_per_Myr": 6.2234968214659006,
+    "px_per_value_unit": 184.83666057595724,
+    "direction_note": "q and s are the mean slopes of the fitted frame lines and gridlines (dx/dy of the near-vertical ones, dy/dx of the near-horizontal ones), so iso-age and iso-value lines run parallel to them; a0, a1 and b0, b1 are least-squares fits to the labelled ticks only. Ages are the printed TIME (Ma) labels, 180 at the left to 0 at the right, positive; values on the left axis SUBDUCTION RATE (km2/yr)."
+   },
+   "median_stroke_width_px": 8.41,
+   "youngest_drawn_point": {
+    "x_px": 2731.0,
+    "y_px": 3742.0,
+    "age_Ma": 2.272,
+    "value": 2.3142,
+    "note": "the stroke's last inked column (x = 2731, the tip of its rounded end cap); the last full-width column is x = 2728 (age 2.755 Ma, value 2.3196)"
+   },
+   "oldest_drawn_point": {
+    "x_px": 1674.0,
+    "y_px": 3801.0,
+    "age_Ma": 172.097,
+    "note": "the pointed tip of the stroke just below the 2.0 gridline"
+   },
+   "narrow_crossings": [
+    {
+     "from_Ma": 30.477,
+     "to_Ma": 29.512,
+     "unread_px": 6.0,
+     "causes": [
+      "rule:v30"
+     ]
+    },
+    {
+     "from_Ma": 42.155,
+     "to_Ma": 41.832,
+     "unread_px": 5.0,
+     "causes": [
+      "rule:h3"
+     ]
+    },
+    {
+     "from_Ma": 60.556,
+     "to_Ma": 59.593,
+     "unread_px": 6.0,
+     "causes": [
+      "rule:v60"
+     ]
+    },
+    {
+     "from_Ma": 106.395,
+     "to_Ma": 106.395,
+     "unread_px": 0.0,
+     "causes": [
+      "rule:top_4"
+     ]
+    },
+    {
+     "from_Ma": 118.595,
+     "to_Ma": 117.631,
+     "unread_px": 6.0,
+     "causes": [
+      "rule:dashed_lag_line"
+     ]
+    },
+    {
+     "from_Ma": 120.685,
+     "to_Ma": 119.72,
+     "unread_px": 6.0,
+     "causes": [
+      "rule:v120"
+     ]
+    },
+    {
+     "from_Ma": 134.144,
+     "to_Ma": 134.066,
+     "unread_px": 8.0,
+     "causes": [
+      "rule:h3"
+     ]
+    },
+    {
+     "from_Ma": 150.503,
+     "to_Ma": 149.539,
+     "unread_px": 6.0,
+     "causes": [
+      "rule:v150"
+     ]
+    },
+    {
+     "from_Ma": 172.016,
+     "to_Ma": 171.858,
+     "unread_px": 7.0,
+     "causes": [
+      "rule:h2"
+     ]
+    }
+   ],
+   "notes": [
+    "Reading: one point per pixel column the stroke occupies, or per pixel row where the stroke is steeper than 45 degrees; the choice at each place is the shorter of the stroke's vertical and horizontal cross-sections (measured with known obstructions removed), falling back to the traced path's direction where an obstruction cuts the cross-section; at sharp vertices, where neither test keeps a reading, the reading with the shorter run is kept.",
+    "Centre: midpoint of the ink run (1-bit pages) or darkness-weighted centroid of the run (Burke). Where an obstruction (frame, gridline, tick, data dot, other ink) forms one end of the run and the run is longer than the stroke, the centre is taken from the other end and the local stroke run length; such points are flagged obstructed, as is every point with obstruction pixels within 1 px of its run.",
+    "Coverage: intervals run from the older bound (from_Ma) to the younger (to_Ma), oldest first, and tile the plotted range. Each point stands for its pixel (the ages of x - 0.5 and x + 0.5 px at its row); overlapping pixel footprints, and footprints less than 1 px apart with no failed reading between them (a switch between column and row reading), form the read intervals. Every other stretch takes the status of what stopped the reading there: 'undrawn' where the printed line has a white gap, 'merged' where the line runs along a rule line (gridline or frame) for longer than a crossing and cannot be separated from it, 'obscured' where data dots, ticks or labels cover it, where it is too faint to read, and also where a thin rule line merely crosses it. Those narrow crossings (unread span no wider than the stroke, or than the 5-px masked gridline for Burke, with the line visibly continuous and read on both sides) are listed under narrow_crossings so a scorer may choose, by a stated rule, to interpolate across them; no point was interpolated here.",
+    "age_Ma and value in points.csv are computed from the rounded (0.1 px) coordinates with this mapping. Points are listed in tracing order along the curve, from its oldest end to its youngest.",
+    "x ticks: the marks below the bottom axis at 180 (left axis continued), 150, 120, 90, 60, 30 and 0 (right axis continued); y ticks: the marks left of the left axis at 1, 2, 3, 4. Unlabelled minor ticks were not used.",
+    "Check: the fitted gridlines fall at 149.94-150.02, 120.13-120.19, 90.12-90.17, 60.0-60.1 and 29.9-30.0 Ma, and at values 1.001, 1.998, 2.999, 3.999.",
+    "Vertical gridlines at 150, 120, 60 and 30 Ma cross the curve where it is shallow; about 6 columns (1 Myr) at each are hidden and recorded obscured (listed as narrow crossings: the 4 px gridline is half the 8.4 px stroke, which is visibly continuous and read on both sides). These are exactly the 10-Myr nodes 150, 120, 60, 30 Ma, and a polyline vertex may lie under each gridline. At 90 Ma the curve is steep and is read along rows through the gridline (points obstructed).",
+    "Also obscured: the start just below the 2.0 gridline (172.0-171.9 Ma), the 3.0 gridline under steep parts (134.1 and 42.2-41.8 Ma) and the junction with the dashed lag line at the curve's vertex near 117.6-118.6 Ma.",
+    "The peak near 107 Ma pokes up through the top frame line at 4.0; it is drawn, not clipped, and points there are flagged obstructed.",
+    "The curve stops short of 0 Ma: undrawn from 2.27 Ma (its last inked column) to 0, and from 180 Ma to 172.10 Ma (its first)."
+   ]
+  },
+  "gaffin_p606": {
+   "image": "gaffin_p606-000.png",
+   "figure": "Gaffin (1987) Fig. 4, bottom panel (INVERSION RESULTS)",
+   "curve": "gaffin_fig4_rate",
+   "decoded_pixels_sha256_verified": "768195e975a05d0a2fafa0273c0de4f4b92796a68377f6811e6284e31e601c26",
+   "ink": "decoded value 0 is ink (1-bit, 600 ppi)",
+   "ticks": {
+    "x": [
+     {
+      "label": 500,
+      "x_px": 1134.67,
+      "y_px": 4300.52,
+      "resid_px": -2.22
+     },
+     {
+      "label": 450,
+      "x_px": 1379.0,
+      "y_px": 4300.32,
+      "resid_px": -0.18
+     },
+     {
+      "label": 400,
+      "x_px": 1622.65,
+      "y_px": 4300.42,
+      "resid_px": 1.18
+     },
+     {
+      "label": 350,
+      "x_px": 1865.53,
+      "y_px": 4300.05,
+      "resid_px": 1.76
+     },
+     {
+      "label": 300,
+      "x_px": 2107.6,
+      "y_px": 4299.95,
+      "resid_px": 1.54
+     },
+     {
+      "label": 250,
+      "x_px": 2347.92,
+      "y_px": 4299.69,
+      "resid_px": -0.43
+     },
+     {
+      "label": 200,
+      "x_px": 2589.7,
+      "y_px": 4298.74,
+      "resid_px": -0.95
+     },
+     {
+      "label": 150,
+      "x_px": 2832.81,
+      "y_px": 4299.56,
+      "resid_px": -0.13
+     },
+     {
+      "label": 100,
+      "x_px": 3075.06,
+      "y_px": 4299.06,
+      "resid_px": -0.18
+     },
+     {
+      "label": 50,
+      "x_px": 3317.15,
+      "y_px": 4298.46,
+      "resid_px": -0.38
+     }
+    ],
+    "y": [
+     {
+      "label": 5.0,
+      "x_px": 901.68,
+      "y_px": 3818.0,
+      "resid_px": -0.73
+     },
+     {
+      "label": 4.8,
+      "x_px": 901.32,
+      "y_px": 3863.0,
+      "resid_px": -0.0
+     },
+     {
+      "label": 4.6,
+      "x_px": 900.68,
+      "y_px": 3908.0,
+      "resid_px": 0.73
+     },
+     {
+      "label": 4.4,
+      "x_px": 900.68,
+      "y_px": 3952.0,
+      "resid_px": 0.46
+     },
+     {
+      "label": 4.2,
+      "x_px": 900.68,
+      "y_px": 3996.0,
+      "resid_px": 0.19
+     },
+     {
+      "label": 4.0,
+      "x_px": 900.35,
+      "y_px": 4039.96,
+      "resid_px": -0.13
+     },
+     {
+      "label": 3.8,
+      "x_px": 900.35,
+      "y_px": 4084.04,
+      "resid_px": -0.31
+     },
+     {
+      "label": 3.6,
+      "x_px": 900.54,
+      "y_px": 4128.04,
+      "resid_px": -0.58
+     },
+     {
+      "label": 3.4,
+      "x_px": 902.44,
+      "y_px": 4173.0,
+      "resid_px": 0.11
+     },
+     {
+      "label": 3.2,
+      "x_px": 899.83,
+      "y_px": 4217.89,
+      "resid_px": 0.72
+     },
+     {
+      "label": 3.0,
+      "x_px": 899.66,
+      "y_px": 4261.0,
+      "resid_px": -0.44
+     }
+    ]
+   },
+   "tick_residuals_px": {
+    "x": [
+     -2.22,
+     -0.18,
+     1.18,
+     1.76,
+     1.54,
+     -0.43,
+     -0.95,
+     -0.13,
+     -0.18,
+     -0.38
+    ],
+    "y": [
+     -0.73,
+     -0.0,
+     0.73,
+     0.46,
+     0.19,
+     -0.13,
+     -0.31,
+     -0.58,
+     0.11,
+     0.72,
+     -0.44
+    ]
+   },
+   "mapping": {
+    "form": "u = x - q*y; v = y - s*x; age_Ma = a0 + a1*u; value = b0 + b1*v (x right, y down, zero-based pixel centres)",
+    "q": 0.00015037101174071696,
+    "s": -0.0016987193715372563,
+    "a0": 734.4752908611537,
+    "a1": -0.20636086027986117,
+    "b0": 22.25886058560558,
+    "b1": -0.004517714302443376,
+    "px_per_Myr": 4.845880166635409,
+    "px_per_value_unit": 221.35087193520772,
+    "direction_note": "q and s are the mean slopes of the fitted frame lines and gridlines (dx/dy of the near-vertical ones, dy/dx of the near-horizontal ones), so iso-age and iso-value lines run parallel to them; a0, a1 and b0, b1 are least-squares fits to the labelled ticks only. Ages are the printed TIME (MA) labels with the sign dropped (-500 is 500 Ma); values on ACCRETION RATE (SQ KM/YR)."
+   },
+   "median_stroke_width_px": 2.88,
+   "youngest_traced_point": {
+    "age_Ma": 5.741,
+    "x_px": 3532.0,
+    "note": "the curve's last ink; younger ages are undrawn"
+   },
+   "narrow_crossings": [],
+   "notes": [
+    "Reading: one point per pixel column the stroke occupies, or per pixel row where the stroke is steeper than 45 degrees; the choice at each place is the shorter of the stroke's vertical and horizontal cross-sections (measured with known obstructions removed), falling back to the traced path's direction where an obstruction cuts the cross-section; at sharp vertices, where neither test keeps a reading, the reading with the shorter run is kept.",
+    "Centre: midpoint of the ink run (1-bit pages) or darkness-weighted centroid of the run (Burke). Where an obstruction (frame, gridline, tick, data dot, other ink) forms one end of the run and the run is longer than the stroke, the centre is taken from the other end and the local stroke run length; such points are flagged obstructed, as is every point with obstruction pixels within 1 px of its run.",
+    "Coverage: intervals run from the older bound (from_Ma) to the younger (to_Ma), oldest first, and tile the plotted range. Each point stands for its pixel (the ages of x - 0.5 and x + 0.5 px at its row); overlapping pixel footprints, and footprints less than 1 px apart with no failed reading between them (a switch between column and row reading), form the read intervals. Every other stretch takes the status of what stopped the reading there: 'undrawn' where the printed line has a white gap, 'merged' where the line runs along a rule line (gridline or frame) for longer than a crossing and cannot be separated from it, 'obscured' where data dots, ticks or labels cover it, where it is too faint to read, and also where a thin rule line merely crosses it. Those narrow crossings (unread span no wider than the stroke, or than the 5-px masked gridline for Burke, with the line visibly continuous and read on both sides) are listed under narrow_crossings so a scorer may choose, by a stated rule, to interpolate across them; no point was interpolated here.",
+    "age_Ma and value in points.csv are computed from the rounded (0.1 px) coordinates with this mapping. Points are listed in tracing order along the curve, from its oldest end to its youngest.",
+    "x ticks: the ten longer, labelled inward ticks at -500 ... -50 on the bottom axis; y ticks: the eleven longer, labelled ticks at 3.0 ... 5.0 on the left axis (3.0, 3.2 and 3.4 are touched by the curve; only their bar rows were used). The corner labels -550, 0, 2.8 and 5.2 have no tick marks of their own (they mark the frame corners) and were not used. Check: the left frame maps to 549.8-550.2 Ma, the right frame to 1.1-1.5 Ma (about 6 px from 0 by the tick fit), the top frame to 5.21 and the bottom axis to 2.795. The frame is slightly trapezoidal (left and right sides tilt in opposite senses by 0.0035), which an affine model cannot follow; the effect is under 2 px inside the plot.",
+    "The line is thin (about 2.9 px) and the 1-bit scan breaks it into fragments and isolated dots where the printed line is lighter; gaps occur along the whole curve and are densest from 450 to 350 Ma and from 50 to 0 Ma. Every white gap is undrawn: 132 gaps, 102.9 Myr in all (median 1 px; 97 of them 4 px or less). Nodes lying in undrawn gaps: 530, 490, 430, 420, 410, 400, 390, 360, 330, 290, 280, 250, 200, 110, 70, 30, 20, 10, 0 Ma; 550 Ma is merged. Of the 40 nodes 550-160 Ma, 14 are not in read intervals.",
+    "550 to 549.088 Ma is merged: the curve runs down the left frame into the bottom-left corner and cannot be separated from the frame below 3.13 (row 4233). Above that, where the steep start passes the 3.3 and 3.2 ticks, 548.78-548.57 and 548.37-548.16 Ma are obscured.",
+    "The curve's last ink is at 5.74 Ma (x = 3532); 5.74 to 0 Ma is undrawn.",
+    "The rows of glacial-interval dots never touch the curve."
+   ]
+  },
+  "geocarb2_p63": {
+   "-": {
+    "figure": "Berner (1994) Fig. 2",
+    "pixels_sha256_checked": "2d4e485f69b364680be67d98355bea43c9aeb54847a5f7bda7bf36b9a55674b7",
+    "mapping": "value = a + b*(y - shear_h*(x - x_ref)); age = c + d*(x - shear_v*(y - y_ref)); a, b and c, d by least squares on the labelled ticks; shear_h and shear_v are the slopes of the fitted horizontal and vertical axis lines",
+    "value_per_px": -4.706476837296186e-06,
+    "age_per_px": -0.6270390740850912,
+    "shear_h": 0.009462689428467263,
+    "shear_v": -0.008668883773604434,
+    "x_ref": 394.23297110067386,
+    "y_ref": 1958.6646620697593,
+    "y_ticks": [
+     {
+      "label": 0.71,
+      "px": 1103.4653091091977
+     },
+     {
+      "label": 0.709,
+      "px": 1311.4823715478046
+     },
+     {
+      "label": 0.708,
+      "px": 1526.5000082030954
+     },
+     {
+      "label": 0.707,
+      "px": 1738.0173577500443
+     },
+     {
+      "label": 0.706,
+      "px": 1952.5349533898577
+     }
+    ],
+    "x_ticks": [
+     {
+      "label": 600,
+      "px": 391.96068373521547
+     },
+     {
+      "label": 500,
+      "px": 553.4739317344223
+     },
+     {
+      "label": 400,
+      "px": 713.4870566871969
+     },
+     {
+      "label": 300,
+      "px": 869.499853516152
+     },
+     {
+      "label": 200,
+      "px": 1029.5129784689266
+     },
+     {
+      "label": 100,
+      "px": 1191.0262264681335
+     },
+     {
+      "label": 0,
+      "px": 1350.0392693899532
+     }
+    ],
+    "y_tick_resid_px": [
+     -2.0116265225654835,
+     2.444469745485336,
+     -0.10000820316173406,
+     0.8558009565401408,
+     -1.1886359766285084
+    ],
+    "x_tick_resid_px": [
+     0.8859469292298705,
+     -1.1476065295539382,
+     -1.6810369419055384,
+     1.7858607695623256,
+     1.2524303572107254,
+     -0.781123101573174,
+     -0.31447148296995286
+    ],
+    "method": "Markers located after a 2-px opening that removes the 4-px connecting lines. Circles: peak of a positive disk template (diameter 17 px), which hits the isolated legend circle's centre exactly. Triangles: peak of a positive apex-up triangle template (bbox 17 x 19 px) plus 1.5 px, the offset between that peak and the box centre on the isolated legend triangle. The anchor is the bounding-box centre: the legend's line passes 1.7 px above its triangle's box centre and 1.0 px above its circle's centre. Where the series are apart, the upper marker at a node is the triangle. At 570-480 and 420-410 Ma, where they overlap, the starting points were read by eye on 6-8x zooms and refined by template within 3 px. At 570 and 550 Ma the two markers are drawn on top of each other and both take the circle's centre.",
+    "marker_width_px": {
+     "circle": 17,
+     "triangle": 17
+    },
+    "line_width_px": 4,
+    "flags": "obstructed: a marker of the other series within 20 px, a neighbour of its own within 17 px, or on the vertical line at 0 Ma",
+    "ticks": "left axis outward ticks at 0.706-0.710 by 0.001; bottom axis outward ticks at -600 to 0 by 100 (ages recorded positive)"
+   }
+  },
+  "geocarb2_p71": {
+   "-": {
+    "figure": "Berner (1994) Fig. 3",
+    "pixels_sha256_checked": "18ab84d7950c8a641a41caa9761f6fd737170c1081c2be23ac2b6dac1cf1dba6",
+    "mapping": "value = a + b*(y - shear_h*(x - x_ref)); age = c + d*(x - shear_v*(y - y_ref)); a, b and c, d by least squares on the labelled ticks; shear_h and shear_v are the slopes of the fitted horizontal and vertical axis lines",
+    "value_per_px": -0.0019050398571900586,
+    "age_per_px": -0.6280776428430827,
+    "shear_h": 0.00434484266740712,
+    "shear_v": -0.00044235301863054566,
+    "x_ref": 344.5,
+    "y_ref": 999.5,
+    "y_ticks": [
+     {
+      "label": 2.0,
+      "px": 146.5
+     },
+     {
+      "label": 1.8,
+      "px": 252.5
+     },
+     {
+      "label": 1.6,
+      "px": 354.5
+     },
+     {
+      "label": 1.4,
+      "px": 460.5
+     },
+     {
+      "label": 1.2,
+      "px": 564.5
+     },
+     {
+      "label": 1.0,
+      "px": 670.0
+     },
+     {
+      "label": 0.8,
+      "px": 776.5
+     },
+     {
+      "label": 0.6,
+      "px": 881.0
+     },
+     {
+      "label": 0.4,
+      "px": 986.5
+     }
+    ],
+    "x_ticks": [
+     {
+      "label": 600,
+      "px": 355.5
+     },
+     {
+      "label": 500,
+      "px": 516.0
+     },
+     {
+      "label": 400,
+      "px": 675.0
+     },
+     {
+      "label": 300,
+      "px": 831.5
+     },
+     {
+      "label": 200,
+      "px": 991.5
+     },
+     {
+      "label": 100,
+      "px": 1152.0
+     },
+     {
+      "label": 0,
+      "px": 1312.0
+     }
+    ],
+    "y_tick_resid_px": [
+     -0.6053870984815178,
+     -1.620706990527822,
+     1.3639731174257153,
+     0.3486532253795278,
+     1.3333333333330861,
+     0.8180134412867186,
+     -0.6973064507596384,
+     -0.2126263428059583,
+     -0.7279462348523259
+    ],
+    "x_tick_resid_px": [
+     0.20919054028067088,
+     -1.074825354098483,
+     -0.8588412484776966,
+     1.85714285714305,
+     1.0731269627637707,
+     -0.21088893161545083,
+     -0.9949048259946905
+    ],
+    "method": "Markers: peak of a disk template (radius 9 px) on the mask after a 5-px opening that removes the connecting lines, searched within 6 px of each node's expected x.",
+    "marker_width_px": 19,
+    "line_width_px": 4,
+    "flags": "obstructed: the marker's blob touches another node's marker, or lies on the frame",
+    "ticks": "left axis outward ticks at 0.4-2.0 by 0.2; bottom axis outward ticks at -600 to 0 by 100; an unlabelled tick at -50 is not used"
+   }
+  },
+  "mcarthur_p156": {
+   "a": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 0,
+       "x_px": 176.62,
+       "y_px": 526.97,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": 0.15
+      },
+      {
+       "label": 5,
+       "x_px": 298.72,
+       "y_px": 526.95,
+       "source": "dashed gridline (23 dashes)",
+       "residual_px": 0.23
+      },
+      {
+       "label": 10,
+       "x_px": 420.95,
+       "y_px": 526.92,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": 0.18
+      },
+      {
+       "label": 15,
+       "x_px": 544.07,
+       "y_px": 526.89,
+       "source": "dashed gridline (24 dashes)",
+       "residual_px": -0.76
+      },
+      {
+       "label": 20,
+       "x_px": 665.68,
+       "y_px": 526.87,
+       "source": "dashed gridline (24 dashes)",
+       "residual_px": -0.2
+      },
+      {
+       "label": 25,
+       "x_px": 787.75,
+       "y_px": 526.84,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": -0.1
+      },
+      {
+       "label": 30,
+       "x_px": 909.33,
+       "y_px": 526.81,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": 0.5
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7078,
+       "x_px": 170.5,
+       "y_px": 526.0,
+       "source": "outward tick mark (rows [526], 6 px of ink)",
+       "residual_px": 0.55
+      },
+      {
+       "label": 0.708,
+       "x_px": 176.52,
+       "y_px": 458.7,
+       "source": "dashed gridline (44 dashes)",
+       "residual_px": -0.19
+      },
+      {
+       "label": 0.7082,
+       "x_px": 176.43,
+       "y_px": 390.8,
+       "source": "dashed gridline (47 dashes)",
+       "residual_px": -0.33
+      },
+      {
+       "label": 0.7084,
+       "x_px": 176.33,
+       "y_px": 323.08,
+       "source": "dashed gridline (44 dashes)",
+       "residual_px": -0.65
+      },
+      {
+       "label": 0.7086,
+       "x_px": 176.23,
+       "y_px": 254.13,
+       "source": "dashed gridline (48 dashes)",
+       "residual_px": 0.26
+      },
+      {
+       "label": 0.7088,
+       "x_px": 176.14,
+       "y_px": 185.98,
+       "source": "dashed gridline (39 dashes)",
+       "residual_px": 0.37
+      },
+      {
+       "label": 0.709,
+       "x_px": 176.04,
+       "y_px": 118.31,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": 0.0
+      },
+      {
+       "label": 0.7092,
+       "x_px": 175.94,
+       "y_px": 50.3,
+       "source": "dashed gridline (34 dashes)",
+       "residual_px": -0.02
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      -7.20759624221146,
+      0.04092445640382376,
+      -5.088028464904379e-05
+     ],
+     "value": [
+      0.7093478767792044,
+      -5.051794452509943e-10,
+      -2.939491235641882e-06
+     ],
+     "iso_age_slope_dx_dy": 0.001243,
+     "iso_value_slope_dy_dx": -0.000172,
+     "px_per_Ma": 24.4353,
+     "px_per_1e4_ratio": 34.0195,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      0.15,
+      0.23,
+      0.18,
+      -0.76,
+      -0.2,
+      -0.1,
+      0.5
+     ],
+     "y": [
+      0.55,
+      -0.19,
+      -0.33,
+      -0.65,
+      0.26,
+      0.37,
+      0.0,
+      -0.02
+     ],
+     "max_abs": 0.76
+    },
+    "frame": {
+     "left": {
+      "p": 175.872,
+      "q": 0.00142,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 909.979,
+      "q": -0.001229,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 16.35,
+      "q": 0.00085,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 527.014,
+      "q": -0.000224,
+      "stroke_px": 3.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": null,
+     "mcarthur_fig1_centre": null,
+     "mcarthur_fig1_lower": null,
+     "bundle_envelope_perpendicular": 12.34
+    },
+    "symmetry_check": null,
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "Visual judgement: 0-24.5 Ma is a dense cloud of filled symbols 15-25 px thick around a bundle about 8 px thick; the fit is not identifiable there and all three curves are obscured. Centre read only where the bundle shows clean edges (24.5-30 Ma, short stretches).",
+     "Guide source: blurred-ink ridge."
+    ],
+    "overrides": [
+     [
+      "U",
+      0.0,
+      24.5,
+      "obscured"
+     ],
+     [
+      "C",
+      0.0,
+      24.5,
+      "obscured"
+     ],
+     [
+      "L",
+      0.0,
+      24.5,
+      "obscured"
+     ]
+    ]
+   },
+   "b": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 30,
+       "x_px": 1141.09,
+       "y_px": 519.43,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": 0.01
+      },
+      {
+       "label": 35,
+       "x_px": 1233.31,
+       "y_px": 519.0,
+       "source": "dashed gridline (23 dashes)",
+       "residual_px": 0.5
+      },
+      {
+       "label": 40,
+       "x_px": 1326.77,
+       "y_px": 518.57,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": -0.26
+      },
+      {
+       "label": 45,
+       "x_px": 1419.61,
+       "y_px": 518.14,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": -0.4
+      },
+      {
+       "label": 50,
+       "x_px": 1511.91,
+       "y_px": 517.71,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.0
+      },
+      {
+       "label": 55,
+       "x_px": 1604.48,
+       "y_px": 517.28,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": 0.13
+      },
+      {
+       "label": 60,
+       "x_px": 1697.57,
+       "y_px": 516.85,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": -0.26
+      },
+      {
+       "label": 65,
+       "x_px": 1789.95,
+       "y_px": 516.42,
+       "source": "dashed gridline (22 dashes)",
+       "residual_px": 0.06
+      },
+      {
+       "label": 70,
+       "x_px": 1882.51,
+       "y_px": 515.99,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": 0.21
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7076,
+       "x_px": 1135.6,
+       "y_px": 518.8,
+       "source": "outward tick mark (rows [518, 519], 5 px of ink)",
+       "residual_px": -0.39
+      },
+      {
+       "label": 0.7077,
+       "x_px": 1140.69,
+       "y_px": 418.2,
+       "source": "dashed gridline (46 dashes)",
+       "residual_px": -0.0
+      },
+      {
+       "label": 0.7078,
+       "x_px": 1140.29,
+       "y_px": 317.51,
+       "source": "dashed gridline (33 dashes)",
+       "residual_px": 0.51
+      },
+      {
+       "label": 0.7079,
+       "x_px": 1139.9,
+       "y_px": 217.81,
+       "source": "dashed gridline (47 dashes)",
+       "residual_px": 0.03
+      },
+      {
+       "label": 0.708,
+       "x_px": 1139.5,
+       "y_px": 117.28,
+       "source": "dashed gridline (56 dashes)",
+       "residual_px": 0.37
+      },
+      {
+       "label": 0.7081,
+       "x_px": 1134.5,
+       "y_px": 18.0,
+       "source": "outward tick mark (rows [18], 2 px of ink)",
+       "residual_px": -0.52
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      -31.444646415184693,
+      0.05393568612476541,
+      -0.00019574054204982277
+     ],
+     "value": [
+      0.7081225025585935,
+      -4.453131566812065e-09,
+      -9.981353459655452e-07
+     ],
+     "iso_age_slope_dx_dy": 0.003629,
+     "iso_value_slope_dy_dx": -0.004461,
+     "px_per_Ma": 18.5406,
+     "px_per_1e4_ratio": 100.1868,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      0.01,
+      0.5,
+      -0.26,
+      -0.4,
+      -0.0,
+      0.13,
+      -0.26,
+      0.06,
+      0.21
+     ],
+     "y": [
+      -0.39,
+      -0.0,
+      0.51,
+      0.03,
+      0.37,
+      -0.52
+     ],
+     "max_abs": 0.52
+    },
+    "frame": {
+     "left": {
+      "p": 1139.041,
+      "q": 0.003949,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 1881.931,
+      "q": 0.001116,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 22.799,
+      "q": -0.004203,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 524.719,
+      "q": -0.004635,
+      "stroke_px": 2.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.69,
+     "mcarthur_fig1_centre": 4.37,
+     "mcarthur_fig1_lower": 3.47,
+     "bundle_envelope_perpendicular": 11.75
+    },
+    "symmetry_check": {
+     "columns": 197,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.37
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.4
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "Visual judgement: 30-35.5 Ma (steep descent) and 64.5-70 Ma are buried in filled symbols: all three curves obscured there.",
+     "The 0.7076 and 0.7081 ticks are the outward tick marks at the bottom and top frames.",
+     "Guide source: tracked lines from seeds."
+    ],
+    "overrides": [
+     [
+      "U",
+      30.0,
+      35.5,
+      "obscured"
+     ],
+     [
+      "C",
+      30.0,
+      35.5,
+      "obscured"
+     ],
+     [
+      "L",
+      30.0,
+      35.5,
+      "obscured"
+     ],
+     [
+      "U",
+      64.5,
+      70.0,
+      "obscured"
+     ],
+     [
+      "C",
+      64.5,
+      70.0,
+      "obscured"
+     ],
+     [
+      "L",
+      64.5,
+      70.0,
+      "obscured"
+     ]
+    ]
+   },
+   "c": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 60,
+       "x_px": 175.89,
+       "y_px": 1149.09,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": 0.11
+      },
+      {
+       "label": 70,
+       "x_px": 280.16,
+       "y_px": 1149.22,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": -0.09
+      },
+      {
+       "label": 80,
+       "x_px": 383.87,
+       "y_px": 1149.35,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.28
+      },
+      {
+       "label": 90,
+       "x_px": 488.58,
+       "y_px": 1149.49,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": -0.35
+      },
+      {
+       "label": 100,
+       "x_px": 592.56,
+       "y_px": 1149.62,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": -0.25
+      },
+      {
+       "label": 110,
+       "x_px": 696.43,
+       "y_px": 1149.76,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.04
+      },
+      {
+       "label": 120,
+       "x_px": 799.84,
+       "y_px": 1149.89,
+       "source": "dashed gridline (31 dashes)",
+       "residual_px": 0.62
+      },
+      {
+       "label": 130,
+       "x_px": 904.82,
+       "y_px": 1150.02,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": -0.28
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7071,
+       "x_px": 169.4,
+       "y_px": 1148.0,
+       "source": "outward tick mark (rows [1148], 5 px of ink)",
+       "residual_px": 0.79
+      },
+      {
+       "label": 0.7073,
+       "x_px": 176.04,
+       "y_px": 1024.88,
+       "source": "dashed gridline (38 dashes)",
+       "residual_px": -0.9
+      },
+      {
+       "label": 0.7075,
+       "x_px": 176.2,
+       "y_px": 899.19,
+       "source": "dashed gridline (42 dashes)",
+       "residual_px": -0.03
+      },
+      {
+       "label": 0.7077,
+       "x_px": 176.35,
+       "y_px": 774.72,
+       "source": "dashed gridline (49 dashes)",
+       "residual_px": -0.38
+      },
+      {
+       "label": 0.7079,
+       "x_px": 170.75,
+       "y_px": 649.0,
+       "source": "outward tick mark (rows [649], 4 px of ink)",
+       "residual_px": 0.52
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      42.89272159751723,
+      0.09608117862097376,
+      0.00017201561020936925
+     ],
+     "value": [
+      0.7089404974393114,
+      1.5102518746350847e-09,
+      -1.602343242639802e-06
+     ],
+     "iso_age_slope_dx_dy": -0.00179,
+     "iso_value_slope_dy_dx": 0.000943,
+     "px_per_Ma": 10.4079,
+     "px_per_1e4_ratio": 62.4086,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      0.11,
+      -0.09,
+      0.28,
+      -0.35,
+      -0.25,
+      -0.04,
+      0.62,
+      -0.28
+     ],
+     "y": [
+      0.79,
+      -0.9,
+      -0.03,
+      -0.38,
+      0.52
+     ],
+     "max_abs": 0.9
+    },
+    "frame": {
+     "left": {
+      "p": 177.323,
+      "q": -0.001251,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 907.868,
+      "q": -0.002653,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 649.686,
+      "q": 0.001015,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 1148.86,
+      "q": 0.001285,
+      "stroke_px": 3.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 2.99,
+     "mcarthur_fig1_centre": 3.94,
+     "mcarthur_fig1_lower": 2.91,
+     "bundle_envelope_perpendicular": 10.81
+    },
+    "symmetry_check": {
+     "columns": 9,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.2
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.16
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "Visual judgement: 64-87 Ma is a filled-symbol cloud: all three curves obscured.",
+     "Bound reads at the 114 Ma vertex were inside the merged vertex blob: overridden to obscured.",
+     "Guide source: blurred-ink ridge."
+    ],
+    "overrides": [
+     [
+      "U",
+      64.0,
+      87.0,
+      "obscured"
+     ],
+     [
+      "C",
+      64.0,
+      87.0,
+      "obscured"
+     ],
+     [
+      "L",
+      64.0,
+      87.0,
+      "obscured"
+     ],
+     [
+      "L",
+      113.5,
+      114.6,
+      "obscured"
+     ],
+     [
+      "U",
+      113.5,
+      114.6,
+      "obscured"
+     ]
+    ]
+   },
+   "d": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 130,
+       "x_px": 1142.75,
+       "y_px": 1152.99,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": 0.22
+      },
+      {
+       "label": 140,
+       "x_px": 1235.29,
+       "y_px": 1152.78,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.14
+      },
+      {
+       "label": 150,
+       "x_px": 1327.89,
+       "y_px": 1152.56,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.55
+      },
+      {
+       "label": 160,
+       "x_px": 1419.28,
+       "y_px": 1152.36,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.24
+      },
+      {
+       "label": 170,
+       "x_px": 1511.51,
+       "y_px": 1152.15,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.19
+      },
+      {
+       "label": 180,
+       "x_px": 1603.72,
+       "y_px": 1151.93,
+       "source": "dashed gridline (22 dashes)",
+       "residual_px": 0.16
+      },
+      {
+       "label": 190,
+       "x_px": 1696.1,
+       "y_px": 1151.72,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": -0.03
+      },
+      {
+       "label": 200,
+       "x_px": 1788.18,
+       "y_px": 1151.51,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.08
+      },
+      {
+       "label": 210,
+       "x_px": 1880.61,
+       "y_px": 1151.3,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": -0.18
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7069,
+       "x_px": 1142.71,
+       "y_px": 1066.73,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": -0.27
+      },
+      {
+       "label": 0.7071,
+       "x_px": 1142.68,
+       "y_px": 982.32,
+       "source": "dashed gridline (37 dashes)",
+       "residual_px": -0.04
+      },
+      {
+       "label": 0.7073,
+       "x_px": 1142.64,
+       "y_px": 897.89,
+       "source": "dashed gridline (38 dashes)",
+       "residual_px": 0.23
+      },
+      {
+       "label": 0.7075,
+       "x_px": 1142.61,
+       "y_px": 813.55,
+       "source": "dashed gridline (51 dashes)",
+       "residual_px": 0.4
+      },
+      {
+       "label": 0.7077,
+       "x_px": 1142.57,
+       "y_px": 729.73,
+       "source": "dashed gridline (49 dashes)",
+       "residual_px": 0.06
+      },
+      {
+       "label": 0.7079,
+       "x_px": 1137.0,
+       "y_px": 646.0,
+       "source": "outward tick mark (rows [646], 4 px of ink)",
+       "residual_px": -0.37
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      6.021834761728512,
+      0.10847924640534722,
+      -9.000489807462065e-06
+     ],
+     "value": [
+      0.7094414405943407,
+      -6.394895272177272e-09,
+      -2.376229700516912e-06
+     ],
+     "iso_age_slope_dx_dy": 8.3e-05,
+     "iso_value_slope_dy_dx": -0.002691,
+     "px_per_Ma": 9.2184,
+     "px_per_1e4_ratio": 42.0835,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      0.22,
+      -0.14,
+      -0.55,
+      0.24,
+      0.19,
+      0.16,
+      -0.03,
+      0.08,
+      -0.18
+     ],
+     "y": [
+      -0.27,
+      -0.04,
+      0.23,
+      0.4,
+      0.06,
+      -0.37
+     ],
+     "max_abs": 0.55
+    },
+    "frame": {
+     "left": {
+      "p": 1142.27,
+      "q": 0.000414,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 1882.368,
+      "q": -0.001523,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 649.143,
+      "q": -0.002443,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 1155.598,
+      "q": -0.002284,
+      "stroke_px": 3.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.62,
+     "mcarthur_fig1_centre": 3.91,
+     "mcarthur_fig1_lower": 2.96,
+     "bundle_envelope_perpendicular": 10.44
+    },
+    "symmetry_check": {
+     "columns": 21,
+     "centre_minus_bound_midpoint_px": {
+      "median": -0.25,
+      "sd": 0.18
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.21
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "The 0.7067 tick at the bottom frame is not legible as a separate mark (1-px protrusion) and is not used; the bottom frame line lies about 2 px below the gridline-based position of 0.7067.",
+     "A 0.2-Ma upper-bound read at 173.5 Ma inside the merged bundle was overridden to obscured.",
+     "Guide source: blurred-ink ridge.",
+     "0.7067: tick at the bottom frame not legible as a separate mark; not used"
+    ],
+    "overrides": [
+     [
+      "U",
+      173.3,
+      173.7,
+      "obscured"
+     ]
+    ]
+   },
+   "e": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 200,
+       "x_px": 178.05,
+       "y_px": 1784.32,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": -0.33
+      },
+      {
+       "label": 210,
+       "x_px": 268.58,
+       "y_px": 1784.18,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.3
+      },
+      {
+       "label": 220,
+       "x_px": 360.33,
+       "y_px": 1784.05,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.29
+      },
+      {
+       "label": 230,
+       "x_px": 450.56,
+       "y_px": 1783.92,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": 0.64
+      },
+      {
+       "label": 240,
+       "x_px": 542.61,
+       "y_px": 1783.78,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": -0.25
+      },
+      {
+       "label": 250,
+       "x_px": 633.51,
+       "y_px": 1783.65,
+       "source": "dashed gridline (22 dashes)",
+       "residual_px": 0.01
+      },
+      {
+       "label": 260,
+       "x_px": 724.58,
+       "y_px": 1783.52,
+       "source": "dashed gridline (22 dashes)",
+       "residual_px": 0.09
+      },
+      {
+       "label": 270,
+       "x_px": 815.95,
+       "y_px": 1783.39,
+       "source": "dashed gridline (24 dashes)",
+       "residual_px": -0.11
+      },
+      {
+       "label": 280,
+       "x_px": 907.05,
+       "y_px": 1783.25,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": -0.05
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7066,
+       "x_px": 172.5,
+       "y_px": 1784.83,
+       "source": "outward tick mark (rows [1784, 1785], 6 px of ink)",
+       "residual_px": 0.14
+      },
+      {
+       "label": 0.707,
+       "x_px": 178.16,
+       "y_px": 1683.37,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": 0.1
+      },
+      {
+       "label": 0.7074,
+       "x_px": 178.27,
+       "y_px": 1581.82,
+       "source": "dashed gridline (45 dashes)",
+       "residual_px": 0.16
+      },
+      {
+       "label": 0.7078,
+       "x_px": 178.39,
+       "y_px": 1481.16,
+       "source": "dashed gridline (29 dashes)",
+       "residual_px": -0.67
+      },
+      {
+       "label": 0.7082,
+       "x_px": 178.5,
+       "y_px": 1379.27,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": -0.26
+      },
+      {
+       "label": 0.7086,
+       "x_px": 172.5,
+       "y_px": 1277.0,
+       "source": "outward tick mark (rows [1277], 6 px of ink)",
+       "residual_px": 0.52
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      180.4129903506024,
+      0.10969727573518581,
+      5.159028481816047e-05
+     ],
+     "value": [
+      0.7136359582067198,
+      -5.187791963643656e-09,
+      -3.941271841854846e-06
+     ],
+     "iso_age_slope_dx_dy": -0.00047,
+     "iso_value_slope_dy_dx": -0.001316,
+     "px_per_Ma": 9.116,
+     "px_per_1e4_ratio": 25.3725,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      -0.33,
+      0.3,
+      -0.29,
+      0.64,
+      -0.25,
+      0.01,
+      0.09,
+      -0.11,
+      -0.05
+     ],
+     "y": [
+      0.14,
+      0.1,
+      0.16,
+      -0.67,
+      -0.26,
+      0.52
+     ],
+     "max_abs": 0.67
+    },
+    "frame": {
+     "left": {
+      "p": 180.064,
+      "q": -0.001131,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 907.566,
+      "q": -0.000289,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 1277.059,
+      "q": -8.4e-05,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 1784.575,
+      "q": -0.001458,
+      "stroke_px": 5.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.76,
+     "mcarthur_fig1_centre": 4.42,
+     "mcarthur_fig1_lower": 2.99,
+     "bundle_envelope_perpendicular": 7.9
+    },
+    "symmetry_check": {
+     "columns": 108,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.37
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.4
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "The trough at 255-262 Ma under open circles is mostly obscured.",
+     "Guide source: tracked lines from seeds."
+    ],
+    "overrides": []
+   },
+   "f": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 280,
+       "x_px": 1129.55,
+       "y_px": 1791.74,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": -0.44
+      },
+      {
+       "label": 290,
+       "x_px": 1236.52,
+       "y_px": 1791.81,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": 0.14
+      },
+      {
+       "label": 300,
+       "x_px": 1344.27,
+       "y_px": 1791.88,
+       "source": "dashed gridline (30 dashes)",
+       "residual_px": -0.06
+      },
+      {
+       "label": 310,
+       "x_px": 1451.27,
+       "y_px": 1791.94,
+       "source": "dashed gridline (24 dashes)",
+       "residual_px": 0.48
+      },
+      {
+       "label": 320,
+       "x_px": 1559.08,
+       "y_px": 1792.01,
+       "source": "dashed gridline (24 dashes)",
+       "residual_px": 0.22
+      },
+      {
+       "label": 330,
+       "x_px": 1666.71,
+       "y_px": 1792.08,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": 0.13
+      },
+      {
+       "label": 340,
+       "x_px": 1774.67,
+       "y_px": 1792.15,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": -0.28
+      },
+      {
+       "label": 350,
+       "x_px": 1882.11,
+       "y_px": 1792.22,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": -0.18
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7074,
+       "x_px": 1124.33,
+       "y_px": 1790.0,
+       "source": "outward tick mark (rows [1790], 3 px of ink)",
+       "residual_px": 0.04
+      },
+      {
+       "label": 0.7076,
+       "x_px": 1129.82,
+       "y_px": 1705.88,
+       "source": "dashed gridline (42 dashes)",
+       "residual_px": -0.25
+      },
+      {
+       "label": 0.7078,
+       "x_px": 1130.09,
+       "y_px": 1621.04,
+       "source": "dashed gridline (39 dashes)",
+       "residual_px": 0.18
+      },
+      {
+       "label": 0.708,
+       "x_px": 1130.35,
+       "y_px": 1536.99,
+       "source": "dashed gridline (42 dashes)",
+       "residual_px": -0.19
+      },
+      {
+       "label": 0.7082,
+       "x_px": 1130.62,
+       "y_px": 1451.99,
+       "source": "dashed gridline (47 dashes)",
+       "residual_px": 0.41
+      },
+      {
+       "label": 0.7084,
+       "x_px": 1130.88,
+       "y_px": 1367.95,
+       "source": "dashed gridline (46 dashes)",
+       "residual_px": 0.03
+      },
+      {
+       "label": 0.7086,
+       "x_px": 1131.14,
+       "y_px": 1283.8,
+       "source": "dashed gridline (23 dashes)",
+       "residual_px": -0.23
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      174.58212323489815,
+      0.09298423403525712,
+      0.00023886236420459577
+     ],
+     "value": [
+      0.7116396479086587,
+      1.3763279591693975e-09,
+      -2.369330810571239e-06
+     ],
+     "iso_age_slope_dx_dy": -0.002569,
+     "iso_value_slope_dy_dx": 0.000581,
+     "px_per_Ma": 10.7545,
+     "px_per_1e4_ratio": 42.206,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      -0.44,
+      0.14,
+      -0.06,
+      0.48,
+      0.22,
+      0.13,
+      -0.28,
+      -0.18
+     ],
+     "y": [
+      0.04,
+      -0.25,
+      0.18,
+      -0.19,
+      0.41,
+      0.03,
+      -0.23
+     ],
+     "max_abs": 0.48
+    },
+    "frame": {
+     "left": {
+      "p": 1135.157,
+      "q": -0.003127,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 1888.649,
+      "q": -0.003647,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 1261.421,
+      "q": 0.001239,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 1791.002,
+      "q": 0.00065,
+      "stroke_px": 3.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.7,
+     "mcarthur_fig1_centre": 4.61,
+     "mcarthur_fig1_lower": 3.73,
+     "bundle_envelope_perpendicular": 13.25
+    },
+    "symmetry_check": {
+     "columns": 30,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.31
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.35
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "A short upper-bound read at 329.5-330 Ma in the circle cluster was overridden to obscured.",
+     "Guide source: tracked lines from seeds."
+    ],
+    "overrides": [
+     [
+      "U",
+      329.3,
+      330.1,
+      "obscured"
+     ]
+    ]
+   },
+   "g": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 350,
+       "x_px": 170.62,
+       "y_px": 2403.25,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": -0.13
+      },
+      {
+       "label": 360,
+       "x_px": 261.96,
+       "y_px": 2403.37,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": 0.53
+      },
+      {
+       "label": 370,
+       "x_px": 354.78,
+       "y_px": 2403.49,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": -0.28
+      },
+      {
+       "label": 380,
+       "x_px": 446.45,
+       "y_px": 2403.61,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": 0.05
+      },
+      {
+       "label": 390,
+       "x_px": 538.86,
+       "y_px": 2403.73,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": -0.36
+      },
+      {
+       "label": 400,
+       "x_px": 630.71,
+       "y_px": 2403.85,
+       "source": "dashed gridline (23 dashes)",
+       "residual_px": -0.21
+      },
+      {
+       "label": 410,
+       "x_px": 722.1,
+       "y_px": 2403.97,
+       "source": "dashed gridline (26 dashes)",
+       "residual_px": 0.41
+      },
+      {
+       "label": 420,
+       "x_px": 814.53,
+       "y_px": 2404.09,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": -0.03
+      },
+      {
+       "label": 430,
+       "x_px": 906.5,
+       "y_px": 2404.21,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": 0.01
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7076,
+       "x_px": 164.0,
+       "y_px": 2404.0,
+       "source": "outward tick mark (rows [2404], 5 px of ink)",
+       "residual_px": 0.32
+      },
+      {
+       "label": 0.7078,
+       "x_px": 170.92,
+       "y_px": 2328.0,
+       "source": "dashed gridline (34 dashes)",
+       "residual_px": -0.22
+      },
+      {
+       "label": 0.708,
+       "x_px": 171.22,
+       "y_px": 2251.35,
+       "source": "dashed gridline (44 dashes)",
+       "residual_px": -0.11
+      },
+      {
+       "label": 0.7082,
+       "x_px": 171.52,
+       "y_px": 2174.73,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": -0.03
+      },
+      {
+       "label": 0.7084,
+       "x_px": 171.82,
+       "y_px": 2098.36,
+       "source": "dashed gridline (43 dashes)",
+       "residual_px": -0.2
+      },
+      {
+       "label": 0.7086,
+       "x_px": 172.12,
+       "y_px": 2021.48,
+       "source": "dashed gridline (44 dashes)",
+       "residual_px": 0.14
+      },
+      {
+       "label": 0.7088,
+       "x_px": 172.43,
+       "y_px": 1944.98,
+       "source": "dashed gridline (47 dashes)",
+       "residual_px": 0.1
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      330.53661145038524,
+      0.10869207805086807,
+      0.0003879611554622957
+     ],
+     "value": [
+      0.7138824386421653,
+      9.241275566202992e-10,
+      -2.6130474516793074e-06
+     ],
+     "iso_age_slope_dx_dy": -0.003569,
+     "iso_value_slope_dy_dx": 0.000354,
+     "px_per_Ma": 9.2003,
+     "px_per_1e4_ratio": 38.2695,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      -0.13,
+      0.53,
+      -0.28,
+      0.05,
+      -0.36,
+      -0.21,
+      0.41,
+      -0.03,
+      0.01
+     ],
+     "y": [
+      0.32,
+      -0.22,
+      -0.11,
+      -0.03,
+      -0.2,
+      0.14,
+      0.1
+     ],
+     "max_abs": 0.53
+    },
+    "frame": {
+     "left": {
+      "p": 180.078,
+      "q": -0.003935,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 918.133,
+      "q": -0.004837,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 1906.647,
+      "q": 0.000519,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 2403.026,
+      "q": 0.001303,
+      "stroke_px": 5.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.79,
+     "mcarthur_fig1_centre": 3.98,
+     "mcarthur_fig1_lower": 3.0,
+     "bundle_envelope_perpendicular": 10.56
+    },
+    "symmetry_check": {
+     "columns": 56,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.35
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.0,
+      "sd": 0.42
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "A short lower-bound read at 417.6 Ma among circles was overridden to obscured.",
+     "Guide source: tracked lines from seeds."
+    ],
+    "overrides": [
+     [
+      "L",
+      417.4,
+      417.9,
+      "obscured"
+     ]
+    ]
+   },
+   "h": {
+    "decoded_pixel_sha256": "b7c29c65bc0aa435f2eec72e019f3923e2c70365eaf8fe3fee4a950fa528f70d",
+    "ticks": {
+     "x": [
+      {
+       "label": 430,
+       "x_px": 1121.2,
+       "y_px": 2436.29,
+       "source": "frame line, left (centre of its 4-px stroke)",
+       "residual_px": -0.22
+      },
+      {
+       "label": 440,
+       "x_px": 1216.13,
+       "y_px": 2435.49,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.3
+      },
+      {
+       "label": 450,
+       "x_px": 1312.88,
+       "y_px": 2434.68,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": -1.01
+      },
+      {
+       "label": 460,
+       "x_px": 1407.28,
+       "y_px": 2433.88,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.04
+      },
+      {
+       "label": 470,
+       "x_px": 1502.08,
+       "y_px": 2433.08,
+       "source": "dashed gridline (27 dashes)",
+       "residual_px": 0.67
+      },
+      {
+       "label": 480,
+       "x_px": 1597.28,
+       "y_px": 2432.28,
+       "source": "dashed gridline (25 dashes)",
+       "residual_px": 0.92
+      },
+      {
+       "label": 490,
+       "x_px": 1693.55,
+       "y_px": 2431.47,
+       "source": "dashed gridline (28 dashes)",
+       "residual_px": 0.1
+      },
+      {
+       "label": 500,
+       "x_px": 1789.2,
+       "y_px": 2430.66,
+       "source": "dashed gridline (30 dashes)",
+       "residual_px": -0.12
+      },
+      {
+       "label": 510,
+       "x_px": 1885.2,
+       "y_px": 2429.85,
+       "source": "frame line, right (centre of its 4-px stroke)",
+       "residual_px": -0.67
+      }
+     ],
+     "y": [
+      {
+       "label": 0.7076,
+       "x_px": 1116.0,
+       "y_px": 2436.0,
+       "source": "outward tick mark (rows [2436], 2 px of ink)",
+       "residual_px": 0.27
+      },
+      {
+       "label": 0.708,
+       "x_px": 1120.76,
+       "y_px": 2319.5,
+       "source": "dashed gridline (34 dashes)",
+       "residual_px": -0.4
+      },
+      {
+       "label": 0.7084,
+       "x_px": 1120.32,
+       "y_px": 2202.12,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": -0.15
+      },
+      {
+       "label": 0.7088,
+       "x_px": 1119.88,
+       "y_px": 2084.43,
+       "source": "dashed gridline (41 dashes)",
+       "residual_px": 0.41
+      },
+      {
+       "label": 0.7092,
+       "x_px": 1119.44,
+       "y_px": 1967.84,
+       "source": "dashed gridline (19 dashes)",
+       "residual_px": -0.13
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value = b0 + b1*x + b2*y (x, y zero-based pixel centres)",
+     "age": [
+      313.58544043542946,
+      0.10477146054688441,
+      -0.0004239024846676069
+     ],
+     "value": [
+      0.7159526228264543,
+      -2.953644795031827e-08,
+      -3.4149124266797127e-06
+     ],
+     "iso_age_slope_dx_dy": 0.004046,
+     "iso_value_slope_dy_dx": -0.008649,
+     "px_per_Ma": 9.5446,
+     "px_per_1e4_ratio": 29.2833,
+     "method": "Iso-age lines take the mean slope of the frame verticals and the dashed vertical gridlines, iso-value lines the mean slope of the horizontal frame lines and dashed horizontal gridlines (rotation and shear); scale and offset by least squares on the labelled ticks."
+    },
+    "tick_residuals_px": {
+     "x": [
+      -0.22,
+      0.3,
+      -1.01,
+      0.04,
+      0.67,
+      0.92,
+      0.1,
+      -0.12,
+      -0.67
+     ],
+     "y": [
+      0.27,
+      -0.4,
+      -0.15,
+      0.41,
+      -0.13
+     ],
+     "max_abs": 1.01
+    },
+    "frame": {
+     "left": {
+      "p": 1112.053,
+      "q": 0.003756,
+      "stroke_px": 4.0
+     },
+     "right": {
+      "p": 1872.001,
+      "q": 0.005432,
+      "stroke_px": 4.0
+     },
+     "top": {
+      "p": 1919.019,
+      "q": -0.008183,
+      "stroke_px": 3.0
+     },
+     "bottom": {
+      "p": 2445.751,
+      "q": -0.008434,
+      "stroke_px": 3.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig1_upper": 3.0,
+     "mcarthur_fig1_centre": 3.82,
+     "mcarthur_fig1_lower": 2.92,
+     "bundle_envelope_perpendicular": 8.24
+    },
+    "symmetry_check": {
+     "columns": 78,
+     "centre_minus_bound_midpoint_px": {
+      "median": 0.25,
+      "sd": 0.34
+     },
+     "centre_minus_envelope_midpoint_px": {
+      "median": 0.5,
+      "sd": 0.34
+     }
+    },
+    "notes": [
+     "Ticks: intermediate labels are the dashed gridlines (line fitted through dash centroids) intersected with the axis line; the end ages are the left/right frame-line centres (the outward ticks below the axis are 1-px specks); the end values are the outward tick marks left of the frame where legible.",
+     "Lines read per pixel column where the guide slope is at most 1 and per row where steeper; a scan is read only when both edges of its run lie within 1.25 px of edge curves fitted to their inner side (ink touching a stroke can only push its near edge outward).",
+     "Centre where it merges with a bound: midpoint of the bundle envelope (outer edge of the upper bound to outer edge of the lower bound), flagged obstructed, accepted only if the bundle's perpendicular width is within 1.5 px of the width in the nearest symbol-free stretch (6+ consecutive envelope reads) no more than 120 px away.",
+     "A bound is merged where the run at its guide also holds another line's guide and the lines are closer than their stroke widths can resolve; a shared run between lines that should be apart is obscured (ink bridging them).",
+     "Runs cut by the frame or the period strip are not read; read islands shorter than 5 scans are dropped to obscured.",
+     "Flags: obstructed for envelope centres, for runs within 1 px of a gridline band, frame, strip or label, and for scans within 2 of a contaminated scan of the same line.",
+     "The fit and its bounds end at 509 Ma, before the right frame (510 Ma): 509-510 is undrawn.",
+     "Short bound reads at 464 Ma (upper) and 491-492 Ma (lower) among circles were overridden to obscured.",
+     "Guide source: tracked lines from seeds."
+    ],
+    "overrides": [
+     [
+      "U",
+      463.8,
+      464.3,
+      "obscured"
+     ],
+     [
+      "L",
+      491.0,
+      492.1,
+      "obscured"
+     ]
+    ]
+   }
+  },
+  "mcarthur_p159": {
+   "-": {
+    "decoded_pixel_sha256": "2bd8f632d57a1df0f6d079d959b4b1beb6e9693b590b48419175c6720dbb66d1",
+    "ticks": {
+     "x": [
+      {
+       "label": 0,
+       "x_px": 144.84,
+       "y_px": 510.96,
+       "source": "frame line, left (centre of its 2-px stroke)",
+       "residual_px": 0.19
+      },
+      {
+       "label": 50,
+       "x_px": 221.0,
+       "y_px": 511.42,
+       "source": "dashed gridline (29 dashes)",
+       "residual_px": 0.16
+      },
+      {
+       "label": 100,
+       "x_px": 297.93,
+       "y_px": 511.88,
+       "source": "dashed gridline (31 dashes)",
+       "residual_px": -0.65
+      },
+      {
+       "label": 150,
+       "x_px": 372.94,
+       "y_px": 512.33,
+       "source": "dashed gridline (35 dashes)",
+       "residual_px": 0.47
+      },
+      {
+       "label": 200,
+       "x_px": 449.99,
+       "y_px": 512.8,
+       "source": "dashed gridline (33 dashes)",
+       "residual_px": -0.45
+      },
+      {
+       "label": 250,
+       "x_px": 526.0,
+       "y_px": 513.26,
+       "source": "dashed gridline (23 dashes)",
+       "residual_px": -0.34
+      },
+      {
+       "label": 300,
+       "x_px": 601.0,
+       "y_px": 513.71,
+       "source": "dashed gridline (34 dashes)",
+       "residual_px": 0.79
+      },
+      {
+       "label": 350,
+       "x_px": 677.99,
+       "y_px": 514.17,
+       "source": "dashed gridline (31 dashes)",
+       "residual_px": -0.08
+      },
+      {
+       "label": 400,
+       "x_px": 754.06,
+       "y_px": 514.63,
+       "source": "dashed gridline (29 dashes)",
+       "residual_px": -0.02
+      },
+      {
+       "label": 450,
+       "x_px": 830.02,
+       "y_px": 515.09,
+       "source": "dashed gridline (33 dashes)",
+       "residual_px": 0.14
+      },
+      {
+       "label": 500,
+       "x_px": 906.49,
+       "y_px": 515.55,
+       "source": "frame line, right (centre of its 2-px stroke)",
+       "residual_px": -0.2
+      }
+     ],
+     "y": [
+      {
+       "label": -5,
+       "x_px": 140.5,
+       "y_px": 511.0,
+       "source": "outward tick mark (rows [511], 4 px of ink)",
+       "residual_px": -0.72
+      },
+      {
+       "label": 0,
+       "x_px": 139.86,
+       "y_px": 465.29,
+       "source": "outward tick mark (rows [465, 466], 7 px of ink)",
+       "residual_px": -0.14
+      },
+      {
+       "label": 5,
+       "x_px": 144.79,
+       "y_px": 420.07,
+       "source": "dashed gridline (53 dashes)",
+       "residual_px": -0.03
+      },
+      {
+       "label": 10,
+       "x_px": 144.76,
+       "y_px": 374.77,
+       "source": "dashed gridline (46 dashes)",
+       "residual_px": 0.15
+      },
+      {
+       "label": 15,
+       "x_px": 144.73,
+       "y_px": 328.8,
+       "source": "dashed gridline (46 dashes)",
+       "residual_px": 0.98
+      },
+      {
+       "label": 20,
+       "x_px": 144.7,
+       "y_px": 284.49,
+       "source": "dashed gridline (51 dashes)",
+       "residual_px": 0.17
+      },
+      {
+       "label": 25,
+       "x_px": 144.67,
+       "y_px": 239.24,
+       "source": "dashed gridline (58 dashes)",
+       "residual_px": 0.29
+      },
+      {
+       "label": 30,
+       "x_px": 144.64,
+       "y_px": 194.82,
+       "source": "dashed gridline (58 dashes)",
+       "residual_px": -0.42
+      },
+      {
+       "label": 35,
+       "x_px": 144.61,
+       "y_px": 149.01,
+       "source": "dashed gridline (50 dashes)",
+       "residual_px": 0.25
+      },
+      {
+       "label": 40,
+       "x_px": 144.58,
+       "y_px": 103.92,
+       "source": "dashed gridline (56 dashes)",
+       "residual_px": 0.22
+      },
+      {
+       "label": 45,
+       "x_px": 144.55,
+       "y_px": 59.45,
+       "source": "dashed gridline (40 dashes)",
+       "residual_px": -0.44
+      },
+      {
+       "label": 50,
+       "x_px": 140.0,
+       "y_px": 14.17,
+       "source": "outward tick mark (rows [14, 15], 6 px of ink)",
+       "residual_px": -0.32
+      }
+     ]
+    },
+    "mapping": {
+     "form": "affine: age_Ma = a0 + a1*x + a2*y ; value(1e-6) = b0 + b1*x + b2*y",
+     "age": [
+      -95.20115199483274,
+      0.6568113003710385,
+      -0.00011344159472719258
+     ],
+     "value": [
+      51.441494334457204,
+      0.0006649032580203052,
+      -0.11079177235129567
+     ],
+     "iso_age_slope_dx_dy": 0.000173,
+     "iso_value_slope_dy_dx": 0.006001,
+     "px_per_Ma": 1.5225,
+     "px_per_unit": 9.0259
+    },
+    "tick_residuals_px": {
+     "x": [
+      0.19,
+      0.16,
+      -0.65,
+      0.47,
+      -0.45,
+      -0.34,
+      0.79,
+      -0.08,
+      -0.02,
+      0.14,
+      -0.2
+     ],
+     "y": [
+      -0.72,
+      -0.14,
+      -0.03,
+      0.15,
+      0.98,
+      0.17,
+      0.29,
+      -0.42,
+      0.25,
+      0.22,
+      -0.44,
+      -0.32
+     ],
+     "max_abs": 0.98
+    },
+    "frame": {
+     "left": {
+      "p": 144.511,
+      "q": 0.000653,
+      "stroke_px": 2.0
+     },
+     "right": {
+      "p": 906.482,
+      "q": 1.6e-05,
+      "stroke_px": 2.0
+     },
+     "top": {
+      "p": 12.658,
+      "q": 0.005642,
+      "stroke_px": 3.0
+     },
+     "zero": {
+      "p": 462.303,
+      "q": 0.005739,
+      "stroke_px": 2.0
+     },
+     "bottom": {
+      "p": 510.086,
+      "q": 0.006031,
+      "stroke_px": 2.0
+     }
+    },
+    "stroke_width_px_median": {
+     "mcarthur_fig2a_halfwidth": 2.0,
+     "note": "horizontal run width on steep stretches (the stroke is near vertical there)"
+    },
+    "notes": [
+     "Ticks: dashed gridlines for 50-450 Ma and 5-45 units; frame-line centres for 0 and 500 Ma; outward tick marks for -5, 0 and 50 (the solid zero line sits about 1.7 px above its tick and the gridline spacing).",
+     "No tracking: every run of at most 6 px is a crossing of the stroke; it is read along the column if the column run is no longer than the row run through its centre, otherwise along the row.",
+     "Dropped: 1-px runs, gridline-dash fragments fused to the stroke (runs <= 2 px inside a gridline band), the Target arrowhead lines (erased above the curve), lettering remnants.",
+     "Clipped where the stroke runs into the top frame: about 230.6-247.3 Ma and 276.6-281.1 Ma (x 496.5-521.5 and 566.5-572.5 px). 247.3-252.1 Ma: several up and down strokes fused into one mass reaching the top; obscured, not clipped, because which parts are above 50 cannot be told.",
+     "Elsewhere obscured where the pen strokes of a fast-oscillating stretch fuse into a blob wider than 6 px (no single crossing can be read) or a gridline crossing hides a column; the Target arrow tip touches the curve near 75 Ma (points within 6 px flagged obstructed).",
+     "Coverage breaks wherever consecutive reads are more than 1.5 columns apart in age.",
+     "Dropped counts: {\"w1\": 208, \"dash\": 133, \"mass\": 68, \"clip\": 86}."
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "age": [
+  635.6856036847099,
+  -0.4262681764599833
+ ],
+ "dashes": [
+  {
+   "age_Ma": 542.83,
+   "dash": 1,
+   "legend_px": 37.0,
+   "length_px": 38.6,
+   "run": "run 9",
+   "side": "below"
+  },
+  {
+   "age_Ma": 519.89,
+   "dash": 2,
+   "legend_px": 37.0,
+   "length_px": 37.7,
+   "run": "run 9",
+   "side": "below"
+  },
+  {
+   "age_Ma": 492.58,
+   "dash": 3,
+   "legend_px": 37.0,
+   "length_px": 40.8,
+   "run": "run 9",
+   "side": "below"
+  },
+  {
+   "age_Ma": 462.22,
+   "dash": 4,
+   "legend_px": 37.0,
+   "length_px": 37.3,
+   "run": "run 9",
+   "side": "below"
+  },
+  {
+   "age_Ma": 426.6,
+   "dash": 5,
+   "legend_px": 37.0,
+   "length_px": 40.0,
+   "run": "run 9",
+   "side": "below"
+  },
+  {
+   "age_Ma": 322.06,
+   "dash": 6,
+   "legend_px": 29.0,
+   "length_px": 37.8,
+   "run": "run 7",
+   "side": "below"
+  },
+  {
+   "age_Ma": 313.31,
+   "dash": 7,
+   "legend_px": 37.0,
+   "length_px": 44.8,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 307.3,
+   "dash": 8,
+   "legend_px": 29.0,
+   "length_px": 30.5,
+   "run": "run 7",
+   "side": "below"
+  },
+  {
+   "age_Ma": 291.93,
+   "dash": 9,
+   "legend_px": 29.0,
+   "length_px": 29.5,
+   "run": "run 7",
+   "side": "below"
+  },
+  {
+   "age_Ma": 282.51,
+   "dash": 10,
+   "legend_px": 37.0,
+   "length_px": 39.5,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 253.57,
+   "dash": 11,
+   "legend_px": 37.0,
+   "length_px": 36.5,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 237.43,
+   "dash": 12,
+   "legend_px": 37.0,
+   "length_px": 38.1,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 208.29,
+   "dash": 13,
+   "legend_px": 37.0,
+   "length_px": 37.2,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 178.1,
+   "dash": 14,
+   "legend_px": 37.0,
+   "length_px": 36.0,
+   "run": "run 9",
+   "side": "above"
+  },
+  {
+   "age_Ma": 113.44,
+   "dash": 15,
+   "legend_px": 29.0,
+   "length_px": 26.1,
+   "run": "run 7",
+   "side": "below"
+  },
+  {
+   "age_Ma": 83.26,
+   "dash": 16,
+   "legend_px": 29.0,
+   "length_px": 33.3,
+   "run": "run 7",
+   "side": "below"
+  },
+  {
+   "age_Ma": 51.75,
+   "dash": 17,
+   "legend_px": 29.0,
+   "length_px": 28.0,
+   "run": "run 7",
+   "side": "below"
+  }
+ ],
+ "frame": {
+  "bottom": 939,
+  "left": 201,
+  "right": 1491,
+  "top": 11
+ },
+ "ink_mask_sha256": "b63d7b16c3a7fab8d594ca35f2b082d8c135a54f833ff8f935ab18bf97ea9c43",
+ "pdf_page": 24,
+ "ppmv": [
+  6068.286266998326,
+  -6.464934665332294
+ ],
+ "printed_page": 420,
+ "run1_status_counts": {
+  "ambiguous": 345,
+  "clean": 569,
+  "crossed": 26,
+  "merged": 76,
+  "obscured": 271
+ },
+ "stream_sha256": "cc1a396a82d7b4ae67a9954ebd4b67f8d8f649e8ab375d9c419c2548a71565a3",
+ "stroke_px": 6.0,
+ "threshold": 128,
+ "x_ticks": [
+  {
+   "Ma": 500.0,
+   "px": 318.43781753920916,
+   "resid_px": 0.12739424762283189
+  },
+  {
+   "Ma": 400.0,
+   "px": 552.8104768712344,
+   "resid_px": -0.09404826127997369
+  },
+  {
+   "Ma": 300.0,
+   "px": 787.1387270528746,
+   "resid_px": -0.3598999205678584
+  },
+  {
+   "Ma": 200.0,
+   "px": 1022.3871715610506,
+   "resid_px": 0.29444274668016895
+  },
+  {
+   "Ma": 100.0,
+   "px": 1256.918293086338,
+   "resid_px": 0.23146243103947273
+  },
+  {
+   "Ma": 0.0,
+   "px": 1491.0815812527371,
+   "resid_px": -0.19935124348957411
+  }
+ ],
+ "y_ticks": [
+  {
+   "ppmv": 6000.0,
+   "px": 10.64779175919072,
+   "resid_px": 0.08523072288116242
+  },
+  {
+   "ppmv": 5000.0,
+   "px": 165.36499876145655,
+   "resid_px": 0.12183354790424222
+  },
+  {
+   "ppmv": 4000.0,
+   "px": 319.90503828105705,
+   "resid_px": -0.018731109738107713
+  },
+  {
+   "ppmv": 3000.0,
+   "px": 474.49959756237786,
+   "resid_px": -0.10477600566007418
+  },
+  {
+   "ppmv": 2000.0,
+   "px": 629.0870524767042,
+   "resid_px": -0.197925268576428
+  },
+  {
+   "ppmv": 1000.0,
+   "px": 783.6326127239037,
+   "resid_px": -0.33296919861976354
+  },
+  {
+   "ppmv": 0.0,
+   "px": 939.0935234115769,
+   "resid_px": 0.44733731181065695
+  }
+ ]
+}

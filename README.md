@@ -30,10 +30,13 @@ uv run python -m terra_prisca.daisyworld.figures_1983
 
 ## Data
 
-Small inputs and derived tables live beside each model under `models/`. Source
-papers and other third-party material are not redistributed: they live in
-`local/` (gitignored) and are cited by DOI, with checksums where a check depends
-on a specific scan.
+Small inputs and derived tables live beside each model under `models/`.
+Openly licensed third-party files that a model reads, such as COPSE's forcing
+table and archived output, are copied unmodified into an `upstream/` folder
+beside it, with their licence notice, source revision and hashes. Source papers
+and other copyrighted material are not redistributed: they live in `local/`
+(gitignored) and are cited by DOI, with checksums where a check depends on a
+specific scan.
 
 ## How this work is done
 

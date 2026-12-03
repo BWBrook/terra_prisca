@@ -1,0 +1,51 @@
+case,curve,support,n,precision_ppmv,oldest_Ma,youngest_Ma,rms_ppmv,rms_PAL,mean_ppmv,rms_offset_removed_ppmv,max_abs_ppmv,age_at_max,status
+run 1 R1(b),run 1,primary,404,13.4698,549.153,190.235,10.4133,0.0371904,-5.12593,9.06431,43.9048,549.153,within drawing precision
+run 1 R1(b),run 1,steep,165,13.4698,538.496,252.897,9.83048,0.0351089,-6.48912,7.38443,20.1073,505.248,within drawing precision
+run 7 R1(b),run 7,primary,157,13.4698,328.346,46.583,9.05757,0.0323484,-3.54722,8.33407,25.2851,315.985,within drawing precision
+run 7 R1(b),run 7,steep,9,13.4698,322.805,113.507,8.26582,0.0295208,2.54632,7.86384,12.1423,322.805,within drawing precision
+run 9 R1(b),run 9,primary,296,13.4698,549.153,171.053,13.6327,0.0486882,-4.47837,12.8761,51.6705,549.153,within drawing precision
+run 9 R1(b),run 9,steep,61,13.4698,544.464,234.141,11.86,0.0423572,-6.13427,10.1504,24.7982,544.038,within drawing precision
+run 1 R1(b) R3(a),run 1,primary,404,13.4698,549.153,190.235,19.8882,0.0710293,14.3704,13.7489,45.1728,441.734,within drawing precision
+run 1 R1(b) R3(a),run 1,steep,165,13.4698,538.496,252.897,27.8787,0.0995666,23.9359,14.2931,44.0758,431.929,beyond drawing precision
+run 1 R1(b) R3(a'),run 1,primary,404,13.4698,549.153,190.235,10.6749,0.0381247,3.48382,10.0904,27.3768,441.734,within drawing precision
+run 1 R1(b) R3(a'),run 1,steep,165,13.4698,538.496,252.897,13.9669,0.0498818,8.69604,10.9295,26.2231,431.929,within drawing precision
+run 1 R1(b) R3(c),run 1,primary,404,13.4698,549.153,190.235,16.219,0.0579252,12.7819,9.98395,30.335,526.561,within drawing precision
+run 1 R1(b) R3(c),run 1,steep,165,13.4698,538.496,252.897,18.7421,0.066936,16.5458,8.8035,28.3549,531.25,within drawing precision
+run 1 R1(b) R3(d),run 1,primary,404,13.4698,549.153,190.235,15.0318,0.0536849,11.6352,9.51716,28.0859,526.561,within drawing precision
+run 1 R1(b) R3(d),run 1,steep,165,13.4698,538.496,252.897,17.2036,0.0614414,14.9958,8.43146,26.2276,451.964,within drawing precision
+run 1 R1(b) R4(b),run 1,primary,404,13.4698,549.153,190.235,8.22885,0.0293887,-4.10158,7.13379,20.6409,311.296,within drawing precision
+run 1 R1(b) R4(b),run 1,steep,165,13.4698,538.496,252.897,9.0433,0.0322975,-5.89176,6.86064,19.6926,504.821,within drawing precision
+run 1 R1(b) R5(b),run 1,primary,404,13.4698,549.153,190.235,11.3457,0.0405203,-4.00891,10.6138,39.2531,549.153,within drawing precision
+run 1 R1(b) R5(b),run 1,steep,165,13.4698,538.496,252.897,18.536,0.0661998,-9.1445,16.1233,32.285,419.994,within drawing precision
+run 1 R1(b) R7(b),run 1,primary,404,13.4698,549.153,190.235,42.375,0.151339,12.5391,40.4774,122.614,339.003,beyond drawing precision
+run 1 R1(b) R7(b),run 1,steep,165,13.4698,538.496,252.897,32.6553,0.116626,6.75813,31.9483,157.491,252.897,beyond drawing precision
+run 1 R1(b) R12(b),run 1,primary,404,13.4698,549.153,190.235,11.3543,0.0405511,-7.21874,8.76415,43.9048,549.153,within drawing precision
+run 1 R1(b) R12(b),run 1,steep,165,13.4698,538.496,252.897,10.7644,0.0384443,-7.32581,7.88702,21.2107,330.904,within drawing precision
+run 1 R1(b) R13(b),run 1,primary,404,13.4698,549.153,190.235,8.80725,0.0314545,1.04765,8.74472,36.6057,549.153,within drawing precision
+run 1 R1(b) R13(b),run 1,steep,165,13.4698,538.496,252.897,7.95915,0.0284255,1.21669,7.8656,14.9481,431.929,within drawing precision
+null held550 R1(b),run 1,primary,404,13.4698,549.153,190.235,2418.32,8.63686,1714.03,1705.99,3359.7,225.189,beyond drawing precision
+null held550 R1(b),run 1,steep,165,13.4698,538.496,252.897,1396.87,4.98881,312.727,1361.41,3187.9,309.164,beyond drawing precision
+null unforced R1(b),run 1,primary,404,13.4698,549.153,190.235,2810.93,10.039,-2159.32,1799.63,4587.36,437.471,beyond drawing precision
+null unforced R1(b),run 1,steep,165,13.4698,538.496,252.897,3867.66,13.8131,-3599.86,1414.15,4558.27,434.913,beyond drawing precision
+null no_land_biota R1(b),run 1,primary,404,13.4698,549.153,190.235,1790.55,6.3948,1361.26,1163.2,2653.44,255.881,beyond drawing precision
+null no_land_biota R1(b),run 1,steep,165,13.4698,538.496,252.897,1134.33,4.05116,524.156,1005.96,2670.18,253.749,beyond drawing precision
+null cpland1 R1(b),run 1,primary,404,13.4698,549.153,190.235,111.09,0.396749,-68.9684,87.0879,308.785,279.325,beyond drawing precision
+null cpland1 R1(b),run 1,steep,165,13.4698,538.496,252.897,45.1012,0.161076,-24.0787,38.1357,137.123,309.59,beyond drawing precision
+null present_D R1(b),run 1,primary,404,13.4698,549.153,190.235,756.422,2.70151,-584.383,480.283,1377.95,514.625,beyond drawing precision
+null present_D R1(b),run 1,steep,165,13.4698,538.496,252.897,1070.5,3.82323,-1001.51,378.107,1333.5,508.231,beyond drawing precision
+null present_U R1(b),run 1,primary,404,13.4698,549.153,190.235,344.465,1.23023,-92.7213,331.751,629.878,257.159,beyond drawing precision
+null present_U R1(b),run 1,steep,165,13.4698,538.496,252.897,338.376,1.20849,-78.9822,329.029,623.405,255.028,beyond drawing precision
+null present_E R1(b),run 1,primary,404,13.4698,549.153,190.235,371.131,1.32547,-83.7173,361.565,781.308,549.153,beyond drawing precision
+null present_E R1(b),run 1,steep,165,13.4698,538.496,252.897,501.613,1.79147,-371.036,337.561,690.93,538.496,beyond drawing precision
+null present_W R1(b),run 1,primary,404,13.4698,549.153,190.235,195.885,0.699589,-139.2,137.82,714.72,435.766,beyond drawing precision
+null present_W R1(b),run 1,steep,165,13.4698,538.496,252.897,398.957,1.42485,-296.161,267.311,728.941,431.503,beyond drawing precision
+null present_B R1(b),run 1,primary,404,13.4698,549.153,190.235,721.215,2.57577,698.7,178.8,1007.26,440.881,beyond drawing precision
+null present_B R1(b),run 1,steep,165,13.4698,538.496,252.897,870.634,3.10941,861.605,125.067,996.475,445.996,beyond drawing precision
+null present_I R1(b),run 1,primary,404,13.4698,549.153,190.235,1784.97,6.37488,-1414.49,1088.72,2906.81,520.167,beyond drawing precision
+null present_I R1(b),run 1,steep,165,13.4698,538.496,252.897,2365.55,8.44841,-2221.05,814.118,2882.36,529.119,beyond drawing precision
+run 1 R1(a),run 1,primary,404,13.4698,549.153,190.235,13.1364,0.0469157,1.79496,13.0132,44.457,549.153,within drawing precision
+run 1 R1(a),run 1,steep,165,13.4698,538.496,252.897,8.18234,0.0292226,-3.39139,7.44642,20.3491,253.323,within drawing precision
+run 7 R1(a),run 7,primary,157,13.4698,328.346,46.583,6.44253,0.023009,1.15895,6.33743,18.102,52.5507,within drawing precision
+run 7 R1(a),run 7,steep,9,13.4698,322.805,113.507,10.4969,0.037489,9.13395,5.17267,15.0093,115.638,within drawing precision
+run 9 R1(a),run 9,primary,296,13.4698,549.153,171.053,15.7485,0.0562448,-0.850752,15.7255,51.4678,549.153,within drawing precision
+run 9 R1(a),run 9,steep,61,13.4698,544.464,234.141,11.4472,0.0408829,-5.12821,10.2343,24.5122,544.038,within drawing precision

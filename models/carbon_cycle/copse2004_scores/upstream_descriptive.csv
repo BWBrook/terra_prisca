@@ -1,0 +1,82 @@
+item,quantity,case,value,unit,note
+CP-R16 descriptive,"equilibrium at f = 1, the printed constants",U1(a),0.70925592,ratio,CP-R201
+CP-R16 descriptive,"integrated B(0), U2(b)","claude: U1(a), the printed constants unanchored",0.70926177,ratio,CP-R201
+CP-R16 descriptive,"integrated B(0), U2(b)","claude: U1(b), equilibrium at f = 1 set to 0.70907",0.70907567,ratio,CP-R201
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"claude: U2(b), U1(b)",-6.3142979e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"claude: U2(b), U1(c)",-5.7211732e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"claude: U2(b), U1(d)",-5.7480875e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"claude: U2(b), U1(b)",0.00020765706,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"claude: U2(b), U1(c)",0.00021477675,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"claude: U2(b), U1(d)",0.00021328295,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"claude: U2(b), U1(b)",0.00018332994,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"claude: U2(b), U1(c)",0.000189,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"claude: U2(b), U1(d)",0.000189,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,0-Ma triangle above the 0-Ma circle,claude,17.8,px,CP-R201; ordinate allowance 3 px on each marker
+CP-R16 descriptive,"integrated B(0), U2(b)","codex: U1(a), the printed constants unanchored",0.70926043,ratio,CP-R201
+CP-R16 descriptive,"integrated B(0), U2(b)","codex: U1(b), equilibrium at f = 1 set to 0.70907",0.70907437,ratio,CP-R201
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"codex: U2(b), U1(b)",-5.1416466e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"codex: U2(b), U1(c)",-4.6804945e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 570 Ma,"codex: U2(b), U1(d)",-4.7053492e-05,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"codex: U2(b), U1(b)",0.00021793315,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"codex: U2(b), U1(c)",0.00022373019,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 560 Ma,"codex: U2(b), U1(d)",0.00022226829,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"codex: U2(b), U1(b)",0.00023104474,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"codex: U2(b), U1(c)",0.00023541342,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,triangle minus anchored B at 0 Ma,"codex: U2(b), U1(d)",0.00023541342,ratio,"CP-R208; 570 and 560 Ma lie in the start window and 0 Ma is excluded, so none is graded"
+CP-R16 descriptive,0-Ma triangle above the 0-Ma circle,codex,21.18,px,CP-R201; ordinate allowance 3 px on each marker
+CP-R16 descriptive,McArthur's centre: whole Ma read,claude,159,,of 509; CP-R203
+CP-R16 descriptive,McArthur's centre: whole Ma read,codex,338,,of 509; CP-R203
+CP-R16 descriptive,McArthur's centre: whole Ma both readers read,both,145,,of 509; CP-R203
+CP-R16 descriptive,"nodes both readers read, before movements","diagnostic: B from Berner's triangles, shifted to put the 0-Ma triangle at 0.709175, the surviving diagnostic: the baseline reconstruction failed",8,,530-510 by 10; 460-410 by 50; 320-290 by 30; 150; CP-R203
+CP-R16 descriptive,"nodes graded, after movements","diagnostic: B from Berner's triangles, shifted to put the 0-Ma triangle at 0.709175, the surviving diagnostic: the baseline reconstruction failed",7,,530-510 by 10; 460-410 by 50; 320-290 by 30; CP-R203
+CP-R16 descriptive,"nodes both readers read, before movements","diagnostic: B from Berner's triangles, as drawn, the surviving diagnostic: the baseline reconstruction failed",8,,530-510 by 10; 460-410 by 50; 320-290 by 30; 150; CP-R203
+CP-R16 descriptive,"nodes graded, after movements","diagnostic: B from Berner's triangles, as drawn, the surviving diagnostic: the baseline reconstruction failed",7,,530-510 by 10; 460-410 by 50; 320-290 by 30; CP-R203
+CP-R16 descriptive,"raw uplift RMS, both histories",McArthur period: claude,0.0077444816,,"mean removed 0.005018; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, seawater held at 0.709175",McArthur period: claude,0.30646009,,"mean removed 0.111; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both held at their present values",McArthur period: claude,0.24462029,,"mean removed 0.1311; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, B held at its own B(0)",McArthur period: claude,0.087712878,,"mean removed 0.04622; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both histories",McArthur period: codex,0.007604311,,"mean removed 0.004973; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, seawater held at 0.709175",McArthur period: codex,0.3067657,,"mean removed 0.1111; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both held at their present values",McArthur period: codex,0.24486258,,"mean removed 0.1311; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, B held at its own B(0)",McArthur period: codex,0.087537761,,"mean removed 0.0461; on the primary's 137 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both histories",Burke period: claude,0.017181292,,"mean removed 0.01131; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, seawater held at 0.709175",Burke period: claude,0.017379327,,"mean removed 0.01463; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both held at their present values",Burke period: claude,0.16321315,,"mean removed 0.0165; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, B held at its own B(0)",Burke period: claude,0.18369107,,"mean removed 0.01715; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both histories",Burke period: codex,0.016835648,,"mean removed 0.01142; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, seawater held at 0.709175",Burke period: codex,0.017574032,,"mean removed 0.01465; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, both held at their present values",Burke period: codex,0.16292767,,"mean removed 0.0165; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,"raw uplift RMS, B held at its own B(0)",Burke period: codex,0.18317566,,"mean removed 0.01695; on the primary's 25 graded ages, no movement; CP-R207"
+CP-R16 descriptive,COPSE's U below both the raw and the normalised uplift,McArthur period: claude,18,,"264-218 by 46; 195-153 by 42; 152-151; 111-107 by 4; 104-98 by 6; 97-95; 93-92; 89-88; 43; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U between the raw and the normalised uplift,McArthur period: claude,119,,"506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 246-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-214 by 5; 213-211; 209-206; 204-202 by 2; 199-194 by 5; 191-185 by 6; 184-179 by 5; 178-177; 172-167 by 5; 166-143 by 23; 142-141; 135-127 by 8; 125-123 by 2; 122-64 by 58; 63-62; 59-56; 53-51; 49-46; 41-27 by 14; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U above both the raw and the normalised uplift,McArthur period: claude,0,,"none; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,best constant scale of the raw uplift,McArthur period: claude,1.0081048,,"RMS 0.0044798; implied U(0) 0.9892; fitted to the same ages after scoring, an optimistic bound; CP-R209"
+CP-R16 descriptive,COPSE's U below both the raw and the normalised uplift,McArthur period: codex,17,,"191-153 by 38; 152-151; 111-107 by 4; 104-98 by 6; 97-95; 93-92; 89-88; 43-41 by 2; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U between the raw and the normalised uplift,McArthur period: codex,120,,"506-503 by 3; 502-474 by 28; 473-471; 462-460 by 2; 459-458; 441-410 by 31; 409-405 by 2; 404-396 by 8; 395-393; 389-387 by 2; 386-385; 364-363; 361-359 by 2; 358-323 by 35; 322-318 by 2; 317-315; 313-303 by 10; 296-295; 291-281; 278-277; 275-274; 264-246 by 18; 245-241; 235-232; 229-227 by 2; 226-224; 222-221; 219-218; 214-211; 209-206; 204-202 by 2; 199-195 by 4; 194-185 by 9; 184-179 by 5; 178-177; 172-167 by 5; 166-143 by 23; 142-141; 135-127 by 8; 125-123 by 2; 122-64 by 58; 63-62; 59-56; 53-51; 49-46; 27; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U above both the raw and the normalised uplift,McArthur period: codex,0,,"none; of 137 graded ages; CP-R205, R209"
+CP-R16 descriptive,best constant scale of the raw uplift,McArthur period: codex,1.0078961,,"RMS 0.0044642; implied U(0) 0.9893; fitted to the same ages after scoring, an optimistic bound; CP-R209"
+CP-R16 descriptive,COPSE's U below both the raw and the normalised uplift,Burke period: claude,6,,"515-510; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U between the raw and the normalised uplift,Burke period: claude,15,,"531-529 by 2; 528-516; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U above both the raw and the normalised uplift,Burke period: claude,4,,"534-532; 530; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,best constant scale of the raw uplift,Burke period: claude,1.0113744,,"RMS 0.011391; implied U(0) 0.9924; fitted to the same ages after scoring, an optimistic bound; CP-R209"
+CP-R16 descriptive,COPSE's U below both the raw and the normalised uplift,Burke period: codex,6,,"515-510; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U between the raw and the normalised uplift,Burke period: codex,14,,"529-516; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,COPSE's U above both the raw and the normalised uplift,Burke period: codex,5,,"534-530; of 25 graded ages; CP-R205, R209"
+CP-R16 descriptive,best constant scale of the raw uplift,Burke period: codex,1.0108664,,"RMS 0.011502; implied U(0) 0.9922; fitted to the same ages after scoring, an optimistic bound; CP-R209"
+CP-R16 descriptive,COPSE's U at 18 Ma,the forcing table,0.868,,CP-R210
+CP-R16 descriptive,"raw uplift at 18 Ma, lowest",claude,0.85455852,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"raw uplift at 18 Ma, highest",claude,0.85585353,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, lowest",claude,0.87087594,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, highest",claude,0.87219568,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"raw uplift at 18 Ma, highest under any f_G movement",claude,0.85733844,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, lowest under any f_G movement",claude,0.8708761,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"RMS at p. 161's four values, raw",claude,0.0039018649,,"65, 55, 46 and 40 Ma; CP-R210"
+CP-R16 descriptive,"RMS at p. 161's four values, normalised",claude,0.012003303,,"65, 55, 46 and 40 Ma; CP-R210"
+CP-R16 descriptive,"raw uplift at 18 Ma, lowest",codex,0.85470505,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"raw uplift at 18 Ma, highest",codex,0.85600016,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, lowest",codex,0.87077062,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, highest",codex,0.87209008,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"raw uplift at 18 Ma, highest under any f_G movement",codex,0.85748698,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"normalised uplift at 18 Ma, lowest under any f_G movement",codex,0.87077078,,"McArthur et al.'s ratio at 18 Ma, 0.7085925-0.7085985 (p. 162); CP-R210"
+CP-R16 descriptive,"RMS at p. 161's four values, raw",codex,0.0036624455,,"65, 55, 46 and 40 Ma; CP-R210"
+CP-R16 descriptive,"RMS at p. 161's four values, normalised",codex,0.012224635,,"65, 55, 46 and 40 Ma; CP-R210"
