@@ -18,9 +18,11 @@ reader's sealed trace of McArthur's centre against the table at every whole Ma t
 the U2(b) primary with its controls and the level comparison, and the U2(a) and instantaneous besides, in McArthur's
 period. Only McArthur's centre changes. The table's mean column, at its own row for each whole Ma (rows are 0.05 Myr
 apart, 0.01 Myr below 0.5 Ma), stands in for both readers' trace, with no movement and nothing to swap. P therefore
-comes from what stays traced (Fig. 3's f_G, through B), the readers' split and U's three-decimal rounding. The table
-stores each ratio to at least nine significant figures, so it adds no rounding term. Its 95% band stays out, as
-McArthur's band never entered the registered floor. Grades, the controls on paired ages and the verdict rule are the
+comes from what stays traced (Fig. 3's f_G, through B), the readers' split and U's three-decimal rounding. The table's
+means are fixed tabulated inputs whose numerical resolution is negligible at the scoring scale, so they add no rounding
+term (CP-R215): most are single-precision values, about 6e-8 apart near 0.708, and half that spacing moves U by at most
+7.2e-6, against U's own rounding floor of 2.9e-4. The table's 95% band stays out, as McArthur's band never entered the
+registered floor. Grades, the controls on paired ages and the verdict rule are the
 registered ones. Two sets of ages are scored separately:
 * the 137 ages the post hoc primary graded with the traces, raw and normalised both, recomputed from the sealed traces;
 * every whole Ma from 1 to 509 at which the table gives a ratio.

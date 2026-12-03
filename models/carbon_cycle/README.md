@@ -1068,12 +1068,13 @@ figures are deferred to a later tranche (GC-R104).
 
 ## COPSE (Bergman, Lenton & Watson 2004)
 
-Status: **Tier 1 built, corrected after Codex's review (CP-R1 to CP-R23),
-frozen (`fe6b273`) and scored; Tiers 2 and 3 and the upstream checks of the
-forcings (CP-R16) scored; the verdict is at the end of the section, revised
-after Gemini's external review** (branch `model/copse`). The build and Codex's
-reviews are on board thread 201; Gemini's review (CP-G1 to G4) and its
-dispositions are on thread 202. The build has:
+Status: **reconstructed; reviewed by Codex (CP-R1 to R222) and Gemini
+(CP-G1 to G4)** (board threads 201 and 202). Tier 1 was built, corrected after
+Codex's first review (CP-R1 to R23), frozen (`fe6b273`) and scored. Tiers 2
+and 3 and the upstream checks of the forcings (CP-R16) are scored, and the
+verdict is at the end of the section. Codex cleared COPSE for merge in message
+4375 (CP-R222), on condition of the wording fixes in CP-R215 and R218, made
+before the merge. The build has:
 - the model from the paper alone: Tables 1 and 3–6, eqs (1)–(55), the Fig. 2
   forcings, and Caldeira & Kasting (1992) for climate and the Sun;
 - all twelve runs of Table 3, and runs 2 and 3 combined, which p. 417
@@ -1275,7 +1276,7 @@ R14–R16 answer the review.
 | R6, integration | (a) Radau, rtol 10⁻⁸ | BDF agrees to 10⁻⁷ in every stock, and rtol 10⁻⁶ to 10⁻⁶. Forward Euler, the declared (b), is retired: a converged solution does not depend on the method, so it would test nothing further. |
 | R7, the land C:P doubling | (a) ramps over 355 → 345 and 290 → 280 Ma, read from Fig. 7B | (b) a step over GTS 2004's 359.2–251.0 Ma. (a) is calibrated on Fig. 7B; see the mask below. |
 | R8, the starting isotopes | (c) the seeds both later implementations initialise: carbonate rock +1‰, organic rock −26‰, δA 0‰, sulfate and gypsum +20‰, pyrite −15‰, used for every run. Daines's configuration attributes them to COPSE 5_14; PALEOcopse's gives the same values. A code-informed departure, adopted after Tier 3 (CP-R70): they take δ¹³C's mean difference from the archive from −0.272‰ to +0.0002‰. They are the historical run's starting values, not a steady state: under present forcing δA moves from them at 1.8‰/Myr (CP-R71). | (a) The rocks in isotopic steady state with present burial, from δA = 0‰ and δS = 20‰ (carbon rocks +0.559 and −25.658‰): the default at every freeze, where the frozen cases stay pinned to it (CP-R22 made it the common seed of every run). (b) Berner (1991) for the carbon rocks, δ_c = 1.5‰ and δ_g = −23.5‰, and Garrels & Lerman (1984), Fig. 6A, for sulfur: sulfate +20, gypsum +18.5, pyrite −15.7‰. These are present-day values; Kump & Garrels (1986), Fig. 6, also has sulfate at +20‰. |
-| R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess among them is 0.707 of today's, so (b) changes none of them. Table 1's concentrations reproduce the archive's phosphate, 545 of 551 forward ages against 341, whether they enter the deficit or only the reported phosphate. The other columns slightly favour moles (CP-R140, R141; Phosphate against the archive). |
+| R9, nitrogen fixation | (a) the printed square at either sign | (b) the square switched off in nitrate surplus. LW1's Table 1 allows fixation only while NO₃/16 < PO₄, and its Fig. 3a shows fixation switching off when nitrate doubles. LW1's eq. (5) and LW2's are linear in the deficit, and COPSE's Fig. 1A draws N → nfix as negative; (b) keeps COPSE's exponent and adds LW1's domain. Both later baselines select (b); both attribute to the 5_14 C code a "Sign" option that squares the negated deficit, so fixation stays positive in surplus, as (a) prints it (CP-R83). The deficit (P − N/16)/(P₀ − N₀/16) is taken in moles since CP-R82, as p. 400 defines P and N and both later codes compute it; the frozen cases keep Table 1's concentrations, 2.2 and 30.9 µmol/kg, which rounding leaves slightly out of proportion with the stocks. At Table 1's phosphate and twice its nitrate, (a) gives 37.59 times today's fixation in moles (38.27 in concentrations) and (b) gives none. None of the 51 cases swept enters nitrate surplus, nor does any archived row (CP-R83). The smallest nutrient excess in the model runs is 0.707 of today's, and in the archive's rounded phosphate and nitrate columns 0.702–0.703, at 173 Ma (CP-R219), so (b) changes none of them. Table 1's concentrations reproduce the archive's phosphate, 545 of 551 forward ages against 341, whether they enter the deficit or only the reported phosphate. The other columns slightly favour moles (CP-R140, R141; Phosphate against the archive). |
 | R10, Δ_B's limit | (a) none | (b) a cap at 33‰ |
 | R11, U, D, E and W | (c) the 5_14 forcing table both later implementations load, joined linearly between its whole-Ma rows ([`upstream/`](upstream/README.md)). A code-informed departure, adopted after Tier 3 (CP-R86): it matches Fig. 2 closely, with no uniform whole-Myr shift (CP-R88), has the printed W plateau of 0.750, and brings all 14 compared archive columns closer, 24 of all 26 (CP-R89). Its 600- and 550-Ma rows are equal, so U, D, W and E stay fixed through the spin-up while the Sun evolves. It is the best surviving version of the published forcings; whether it is exactly the 2004 input is open, since Daines describes removing missing entries and the file dates from 2013. | (a) Fig. 2's dash and dot vertices, joined linearly, with the modern anchor added (below): the paper-only reading, and the default at every freeze, where the frozen cases stay pinned to it. |
 | R12, W's plateau in Fig. 2 | (a) as drawn, 0.744. R12 corrects the drawing, so it applies to R11(a) only: the table's plateau is 0.750 as tabulated, and combining (b) with the table raises an error (CP-R98). | (b) the text's 0.75 (p. 404), the table's value (CP-R87) |
@@ -3330,7 +3331,7 @@ questions change no simulated run or default (CP-R212).
     case enters nitrate surplus (CP-R83). Δ_B crosses the 33‰ cap only in
     run 4, by up to 0.41‰ at 24 to 28 ages around 96 Ma by reading, and in
     run 2 under R14(b), the printed eq. (33), by up to 5.66‰ at 330 ages. The
-    cap leaves the reservoirs unchanged (relative changes ≤ 3 × 10⁻⁹). It
+    cap leaves the reservoirs unchanged (relative changes below 4 × 10⁻⁹). It
     moves run 4's δ¹³C, which no figure draws, by at most 0.043‰ under
     today's defaults. Under R14(b) it lowers run 2's Fig. 8A δ¹³C RMS from
     1.75 to 1.30‰, beyond drawing precision either way (bound 0.011‰)
