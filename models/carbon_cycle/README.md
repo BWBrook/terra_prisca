@@ -3283,10 +3283,10 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   still carry 99.5% of run 10's δ¹³C error in Fig. 8D (CP-R131).
 - How the older degassing curves derive from Gaffin's inversion. Over
   550–160 Ma both GEOCARB II's f_G and COPSE's D depart from his plotted rate
-  over 3.0, lying above it by 0.043–0.044 and 0.051–0.052 on average, while
-  Berner (1994, p. 70) credits the older forcing to Gaffin's method. Most of
-  the offset is already in f_G: D minus f_G averages 0.005–0.006 there,
-  unresolved (CP-R16, Q1, Q2).
+  over 3.0. On Q2's 21 graded nodes they lie above it by 0.043–0.044 and
+  0.051–0.052 on average, while Berner (1994, p. 70) credits the older forcing
+  to Gaffin's method. Most of the offset is already in f_G: on Q1's 40 nodes,
+  D minus f_G averages 0.005–0.006, unresolved (CP-R16, Q1, Q2).
 - How COPSE constructed and normalised U. No tested construction reproduces
   it: the registered test stopped at Q3, and in the post hoc test every
   construction departs once McArthur et al.'s own table replaces the traces,
@@ -3326,11 +3326,15 @@ questions change no simulated run or default (CP-R212).
     extraction against eq. (1) and the printed ranges (CP-R5).
 - **Deferred or retired:**
   - COPSE reloaded (Lenton, Daines & Mills 2018), held but not read;
-  - R9 and R10, whose alternatives change no scored curve or check. No run
-    enters nitrate surplus (CP-R83). Only run 4 crosses Δ_B's 33‰ cap, at 24
-    ages over 106–83 Ma and by at most 0.30‰; the cap moves its δ¹³C by at
-    most 0.043‰, which no figure draws, and its reservoirs by less than
-    3 × 10⁻⁹ of their size (CP-G2);
+  - R9 and R10, whose alternatives change no scored status. No run or scored
+    case enters nitrate surplus (CP-R83). Δ_B crosses the 33‰ cap only in
+    run 4, by up to 0.41‰ at 24 to 28 ages around 96 Ma by reading, and in
+    run 2 under R14(b), the printed eq. (33), by up to 5.66‰ at 330 ages. The
+    cap leaves the reservoirs unchanged (relative changes ≤ 3 × 10⁻⁹). It
+    moves run 4's δ¹³C, which no figure draws, by at most 0.043‰ under
+    today's defaults. Under R14(b) it lowers run 2's Fig. 8A δ¹³C RMS from
+    1.75 to 1.30‰, beyond drawing precision either way (bound 0.011‰)
+    (CP-G2);
   - the forward-Euler comparison, retired once Radau and BDF agreed to 10⁻⁷
     in every stock (R6);
   - the proxy points on Fig. 4, and the dots and fragments of its dashed
