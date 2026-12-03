@@ -47,7 +47,7 @@ distance 0 px), and the analytical coexistence temperatures, 27.5 °C and
 
 **What the printed paper cannot reproduce on its own.**
 - Fig. 1a, the single-species "neutral daisy" run. The stated model lets
-  neutral daisies persist only between luminosities 0.770 and 1.144 (in units
+  neutral daisies persist only between luminosities 0.769 and 1.144 (in units
   of today's Sun). The printed hump has the right height but extends to 1.23,
   where the planet is at 42 °C and no daisy can grow. No numerical procedure
   tested reproduces it while keeping the other panels.
@@ -86,7 +86,7 @@ sends the ice to the equator.
   His text gives 28 °C for the equator-to-pole temperature difference with
   doubled heat exchange, where his own Fig. 7 shows 20.9 °C and the model
   20.8 °C. His curve i, with 3% less sunlight and doubled heat exchange, is
-  the middle of three equilibria; with equal heat capacity in every belt,
+  the middle of at least three equilibria; with equal heat capacity in every belt,
   that middle root is unstable, and the paper presents it as a climate. Near
   the jump to ice his states run about 2 °C colder than the model's. Neither
   band-mean ocean fractions nor a different vapour-pressure formula explains

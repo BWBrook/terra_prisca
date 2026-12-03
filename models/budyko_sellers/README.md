@@ -508,9 +508,9 @@ today's T̄ for Fig. 6) as the perturbed one.
   Budyko's eqs (4)–(5) follow from zero net transport for the Earth as a whole,
   which holds exactly for today's profile with the insolation-weighted
   planetary albedo (tested). A reading that fits two curves better leaves
-  0.6 °C of imbalance and is rejected on that ground. The perturbed states do
-  not close exactly, because eq. (6) does not count the albedo the local
-  profile adds at 72–80° (see the choices table).
+  0.6 °C of imbalance and is rejected on that ground. Closure is tested for
+  today's profile only; for the perturbed states, eq. (6) and the local profile
+  count the albedo change differently (see the choices table).
 - **The stated sensitivity holds:** 1.54 °C per 1% of radiation at fixed albedo
   0.33, against the text's 1.5 °C.
 

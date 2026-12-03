@@ -53,7 +53,10 @@ code, the section letter and the bullet's position in that section, so
   commands, or, for a test file, run by one.
 - `coverage`: whether every number the bullet reports as a result is held by a
   committed file, as found by an independent audit (Codex, gpt-6.2-sol, 3
-  December 2026) and updated for the bullets corrected after it: `full`,
+  December 2026;
+  [record](../audits/2026-12-03-ledger-coverage-codex.json)), and for the 19
+  bullets reworded after it by a second audit of those bullets
+  ([record](../audits/2026-12-03-ledger-coverage-recheck-codex.json)): `full`,
   `partial` or `none` (the numbers not held are named in `note`), or `na` when
   the bullet reports no result of its own. A number can be held by a
   committed file that no command writes, such as a board snapshot; the `kind`

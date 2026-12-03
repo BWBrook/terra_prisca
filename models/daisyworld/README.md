@@ -83,7 +83,7 @@ The paper leaves these open; each is our choice, with the reason.
 | Extinction | a < 10⁻⁶ at steady state is set to 0, and then reseeded at 0.01 at the next L | The paper's "or 0.01 if these were zero" needs a definition of zero |
 | Invasion check | If a species set to 0 could grow in the returned environment (x β − γ > 10⁻⁹), it is reseeded at 0.01 at the same L and integration repeated | A species can dwindle below 10⁻⁶ while the other establishes, leaving a boundary equilibrium that is unstable to invasion (review, 8 Nov 2026) |
 | Luminosity grid | 0.6 to 1.7 in steps of 0.002 (to 1.8 in the scored readings, so that a shifted curve still covers the axis) | Fine enough that transitions are resolved to ±0.002; the paper's step is not stated |
-| Fig. 2 clouds | Cloud albedo 0.8 replaces the black daisies' albedo in the planetary albedo (eqs 4–5) only; their local temperature still uses A_b = 0.25 in eq. (7) | The paper retains "the condition that black daisies are warmer than white". The scores below reject both alternatives by factors of 69–116 on the median |
+| Fig. 2 clouds | Cloud albedo 0.8 replaces the black daisies' albedo in the planetary albedo (eqs 4–5) only; their local temperature still uses A_b = 0.25 in eq. (7) | The paper retains "the condition that black daisies are warmer than white". The scores below reject both alternatives by factors of 70–116 on the median |
 | Temperature offset | 273, not 273.15 | As printed |
 
 ## Readings and nulls

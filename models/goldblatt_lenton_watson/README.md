@@ -353,7 +353,7 @@ unless stated.
   right-hand atm axis the caption specifies, methane scores 0.20, 0.22, 0.25
   and 0.11 pt in 3a, 3a zoom, 3c and 3c zoom.
 - Under `author_corrected` the escape and net-flux traces leave the frame and
-  come back. The printed trace across the gap counts as unmatched: 8.2–8.4 pt
+  come back. The printed trace across the gap counts as unmatched: 8.1–8.4 pt
   in the main budget panels and 24–32 pt in the zooms.
 - β comes from the height of a single step in the 3d burial trace. It also
   brings the 3c oxygen and methane traces, which played no part in choosing
@@ -467,10 +467,10 @@ the Fig. 3d β unless stated:
 - **The escape coefficient is about half the value its cited source gives.**
   The SI scales s = 2.03 × 10⁻⁵ yr⁻¹ from Catling et al. (2001), and the
   figures were drawn with it: under 3.7 × 10⁻⁵, all four Fig. 2 curves miss by
-  2.2–2.6 pt, the Fig. 3 oxygen and methane traces miss by up to 3.6 pt, and
-  the Fig. 3 escape and net-flux traces leave the frame, so 8.2–32 pt of
-  printed trace go unmatched. Catling et al.'s eq. (1) gives
-  3.77 × 10⁻⁵ yr⁻¹, and Goldblatt's later note states 3.7 × 10⁻⁵. The
+  2.2–2.6 pt, the Fig. 3 oxygen and methane traces miss by up to 3.6 pt (with
+  β read from Fig. 3d), and the Fig. 3 escape and net-flux traces leave the
+  frame, so 8.1–32 pt of printed trace go unmatched. Catling et al.'s eq. (1)
+  gives 3.77 × 10⁻⁵ yr⁻¹, and Goldblatt's later note states 3.7 × 10⁻⁵. The
   published figures therefore carry escape at 54% of the cited
   diffusion-limited rate. The corrected value moves the bistable range at
   modern productivity to 2.44 × 10¹¹–1.01 × 10¹² mol yr⁻¹, against
