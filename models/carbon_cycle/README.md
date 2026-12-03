@@ -1118,15 +1118,17 @@ not redistributed. The citations were checked against Crossref.
 | `engebretson_etal1992.pdf` | Engebretson, D. C., Kelley, K. P., Cashman, H. J. & Richards, M. A. (1992). 180 million years of subduction. *GSA Today* 2(5), 93–95 and 100. No DOI. | `07acfc9f32dca6187f8b42f4d6bd504e1e596924bc94c01b5fe23578a248d4a0` |
 | `mcarthur_etal2001.pdf` | McArthur, J. M., Howarth, R. J. & Bailey, T. R. (2001). *J. Geol.* 109, 155–170. [doi:10.1086/319243](https://doi.org/10.1086/319243). UCL Discovery's deposit: the publisher's typeset PDF, not the accepted manuscript that message 4061 called it. | `2f49c64f703205726323a9026c33b35d19eaec4e94c363d34c8307dda5fcf290` |
 | `mcarthur_etal2001_300dpi.pdf` | The same article from UCL Discovery record 8838, with native 300-dpi artwork for Figs 1 and 2, twice the resolution of the copy above (CP-R153). CP-R16 traces from it. | `dd3d0ef80686931ed770a5b2370216b71f4bbb55cb9870420641142cb7d17e77` |
+| `mcarthur2001_lookup_v3_10-99.xls` | McArthur, Howarth & Bailey's LOWESS look-up table, Version 3:10/99, the workbook `Look V3 10 99.xls` (created 22 October 1999). Supplied by J. M. McArthur on request, December 2026; copyright R. J. Howarth and J. M. McArthur, not redistributed. CP-R211 scores against its age-to-ratio sheet. | `80fae8e0ec9032588bc5cc91868c46525600099d350ca0eb6e23c68113b199dd` |
 | `burke_etal1982.pdf` | Burke, W. H. et al. (1982). Variation of seawater ⁸⁷Sr/⁸⁶Sr throughout Phanerozoic time. *Geology* 10, 516–519. [doi:10.1130/0091-7613(1982)10<516:VOSSTP>2.0.CO;2](https://doi.org/10.1130/0091-7613(1982)10%3C516:VOSSTP%3E2.0.CO;2) | `24ce85b74f2bc08fc6fb74136862cfde6ebfbebcb156662911c5c7408b70fe75` |
 | `lenton_daines_mills2018.pdf` | Lenton, T. M., Daines, S. J. & Mills, B. J. W. (2018). COPSE reloaded. *Earth-Sci. Rev.* 178, 1–28. [doi:10.1016/j.earscirev.2017.12.004](https://doi.org/10.1016/j.earscirev.2017.12.004). Tier 3: held, not yet read. | `71572499882ab52f8e1fb5b520dd065ec749e757917c5a2c6fce66903d17cec7` |
 
 Barry supplied LW1, LW2, Lenton (2001), Burke et al. (1982) and COPSE
 reloaded; the others came from the open AJS and *GSA Today* archives and from
 UCL Discovery. McArthur et al.'s LOWESS look-up table (V3:10/99), from which
-COPSE's uplift forcing descends, was available only on request and is not in
-hand. Berner's GEOCARB II, which turns that strontium curve into U, is held
-with the GEOCARB sources.
+COPSE's uplift forcing descends, is available only on request. J. M. McArthur
+supplied it in December 2026 (CP-R211); it is kept in `local/` as received and
+is not redistributed. Berner's GEOCARB II, which turns that strontium curve
+into U, is held with the GEOCARB sources.
 
 What the upstream sources settle:
 - **Fire (CP-R19).** LW2's Table 5 has V = 20/(F + 19), the strong-fire law
@@ -1212,12 +1214,16 @@ uv run python -m terra_prisca.carbon_cycle.copse2004_upstream check <folder>  # 
 uv run python -m terra_prisca.carbon_cycle.copse2004_upstream score  # CP-R16 -> copse2004_scores/upstream.csv (needs all six seals)
 uv run python -m terra_prisca.carbon_cycle.copse2004_posthoc  # CP-R16 post hoc -> copse2004_scores/upstream_posthoc.csv
 uv run python -m terra_prisca.carbon_cycle.copse2004_descriptive  # CP-R16 descriptive -> copse2004_scores/upstream_descriptive.csv
+uv run python -m terra_prisca.carbon_cycle.copse2004_mcarthur  # CP-R211 -> copse2004_scores/upstream_mcarthur_table.csv (needs McArthur's table in local/)
 ```
 
-Rescoring needs only the repository. From a fresh clone, every score file and
-the summary figure regenerate byte for byte, and the tests pass except the
+Rescoring needs only the repository, except for McArthur et al.'s look-up
+table, which is not redistributed. From a fresh clone, every other score file
+and the summary figure regenerate byte for byte, and the tests pass except the
 five that need sources outside it: the four that re-extract the drawings
 (CP-R117) and the one that checks CP-R16's page images against the PDFs.
+Without the table in `local/`, `upstream_mcarthur_table.csv` cannot be
+regenerated, and its two tests skip.
 Re-extracting the drawings, the first two commands, needs the paper's scan in
 `local/sources/copse/`, which is not redistributed. Their output, the
 digitised figures, is in the repository.
@@ -3025,7 +3031,9 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
     ages the raw uplift is unresolved: RMS 0.0077 and 0.0076, between
     2P = 0.0046 and 4P = 0.0091. Normalised, it departs: RMS 0.0097 and 0.0096
     against 4P = 0.0087. On Burke's 25 ages both forms depart: raw RMS 0.017,
-    normalised 0.014 and 0.015, against 4P = 0.010.
+    normalised 0.014 and 0.015, against 4P = 0.010. With McArthur et al.'s
+    own table in place of the traces, the raw form departs as well (CP-R211,
+    below).
   - **The normalisation.** Bergman et al. (2004, p. 401) set U(0) = 1.
     Dividing every past value by the reconstructed raw present value was our
     declared reading of how to meet that endpoint; the paper leaves the
@@ -3061,10 +3069,47 @@ the supplement's rows CP-R135, R139 to R141). It changes no default.
     movement brings either to 0.868. The four rounded values on p. 161, at
     65, 55, 46 and 40 Ma, favour the raw form: RMS 0.0037–0.0039 against
     0.0120–0.0122.
+  - **With McArthur et al.'s own table (CP-R211, 3 December 2026).** Barry
+    asked J. M. McArthur for the V3:10/99 workbook on 2 December 2026, and
+    McArthur supplied it. It is the table the paper describes:
+    - its label reads "Version 3:10 / 99";
+    - it reproduces all eight lookups printed on p. 162;
+    - it reproduces the Barremian maximum on p. 163, 0.707476 ± 0.000011.
+
+    Two of the four Paleogene values in the text of p. 161 differ from it in
+    their last printed digit. At 55 Ma it gives 0.7077265 against the
+    printed 0.70772; at 40 Ma, 0.7077327 against 0.707730. Over the 137
+    graded ages both readers' traces of Fig. 1 lie 1.5 and 2.0 × 10⁻⁶ below
+    it on average, with RMS 6.4 and 4.3 × 10⁻⁶.
+
+    The table's ratio at its own row for each whole Ma replaced the traced
+    centre in the unchanged post hoc constructions. The scorer was committed
+    before it ran (`93493c3`). P now comes from f_G, the readers' split and
+    U's rounding. The trace had set 76% of the raw form's P² (CP-R211);
+    without it P falls from 0.0023 to 0.0013. The table's main block leaves
+    230–241 Ma blank as too sparse to be of use, so the 137 ages become 132.
+    Fig. 1 draws the appended rows that fill the gap, which the workbook
+    labels a dubious fit removed from the compilation.
+    - **Every construction departs.** On the 132 ages the raw uplift's RMS is
+      0.0072 and 0.0070, against 4P = 0.0050. The normalised RMS is 0.0100 and
+      0.0101, against 0.0034. On all 497 ages the table gives, the raw RMS is
+      0.0080 and 0.0079 and the normalised 0.0097 and 0.0098, all above 4P.
+      The controls, the level comparison, U2(a) and the instantaneous B all
+      depart too, and adding the appended rows changes no grade.
+    - **The offset in seawater terms** (descriptive). Over the 497 ages, the
+      ratio that COPSE's U implies through eq. 16 lies 2.7 and
+      2.6 × 10⁻⁵ above the table on average in the raw form, and
+      3.9 × 10⁻⁵ below it normalised. On average U therefore lies between the
+      two forms.
+    - **At 18 Ma** the table gives 0.7085962, inside CP-R210's bracket. The
+      raw uplift there is 0.8554 and 0.8555, the normalised 0.8717 and
+      0.8716, and COPSE's U is 0.868.
 
   The numbers above that Codex's review gave after the reveal (CP-R201 to
   R210) are computed by `copse2004_descriptive.py` into
-  `copse2004_scores/upstream_descriptive.csv`, which grades nothing.
+  `copse2004_scores/upstream_descriptive.csv`, which grades nothing. Those
+  from McArthur et al.'s table are in `copse2004_scores/upstream_mcarthur_table.csv`,
+  computed by `copse2004_mcarthur.py` (CP-R211).
 - **The archive (CP-R12, R17).** Its provenance is tested on oxygen and two
   isotope families, carbonate δ¹³C and sulfate δ³⁴S, with the printed values
   reported beside (Tier 2, above). Agreement with the archive is reported
@@ -3235,13 +3280,10 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   from his plotted rate over 550–160 Ma, while Berner (1994, p. 70) credits the
   older forcing to Gaffin's method (CP-R16, Q2).
 - How COPSE constructed and normalised U. No tested construction reproduces
-  it: the registered test stopped at Q3, and in the post hoc test only the raw
-  uplift over McArthur's period escapes a departure, as unresolved.
-- What McArthur et al.'s October 1999 table (V3:10/99) gives at the 372 ages
-  of 1–509 Ma that the two traces leave ungraded. Barry asked McArthur for it
-  by email on 2 December 2026. If it arrives, its version and the published
-  lookup examples are checked first; the fixed constructions are then scored
-  on the same 137 ages and on every available age (CP-R211).
+  it: the registered test stopped at Q3, and in the post hoc test every
+  construction departs once McArthur et al.'s own table replaces the traces,
+  on the traces' ages and on all 497 the table gives (CP-R211). On average U
+  lies between the raw and the normalised uplift.
 
 The reconstruction runs on the archived forcing table, so these provenance
 questions change no simulated run or default (CP-R212).
@@ -3260,13 +3302,16 @@ questions change no simulated run or default (CP-R212).
     pinned;
   - CP-R16: the forcings against their sources on two blind traces
     (`2e7c896`); its registered test of U did not run once Q3 failed, and a
-    post hoc test of U took its place (`bc092cb`).
+    post hoc test of U took its place (`bc092cb`), rerun with McArthur et
+    al.'s own table in place of the traced curve (`93493c3`, CP-R211).
 - **Spot-checked:**
   - the later codes, read but not run: their initial isotopes, coal ramps,
     anoxic fraction, Sun, forcing interpolation and climate constant
     (Tier 3);
   - McArthur et al.'s printed lookup at 18 Ma and the four rounded values on
     p. 161, outside the traces (CP-R210);
+  - McArthur et al.'s table against the lookups and the Barremian maximum
+    the paper prints, and both readers' traces against the table (CP-R211);
   - phosphate against the archive, after the timing was adopted (CP-R139 to
     R141);
   - the Friend law against its printed vegetation losses, and Fig. 2's
@@ -3278,6 +3323,5 @@ questions change no simulated run or default (CP-R212).
     nothing (CP-R83);
   - the forward-Euler comparison, retired once Radau and BDF agreed to 10⁻⁷
     in every stock (R6);
-  - McArthur et al.'s V3:10/99 table, requested on 2 December 2026;
   - the proxy points on Fig. 4, and the dots and fragments of its dashed
     curves, which the trace does not read.

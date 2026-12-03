@@ -109,3 +109,10 @@ def test_the_workbook_is_v3_10_99_as_the_paper_prints_it():
     assert np.isfinite(mt.Centre(wb.main).at(up.whole(1, 509))).sum() == 497
     printed = [round(wb.main[round(a * 100)], d) == p for a, p, d in mt.PALEOGENE_161]
     assert printed == [True, False, True, False]  # 55 and 40 Ma differ from the text in its last printed digit
+
+
+@NO_TABLE
+def test_the_committed_table_scores_regenerate(tmp_path):  # CP-R211: from the sealed sets and the workbook
+    rows = mt.mcarthur(up.sealed_files(up.TRACE_DIR, up.SEALS), mt.read())
+    assert up.write(rows, tmp_path / "upstream_mcarthur_table.csv").read_bytes() == mt.OUT.read_bytes()
+    assert mt.main(["extra"]) == 2
