@@ -1,0 +1,96 @@
+# Findings ledger
+
+Every finding that the six reconstructed families state in their closing
+sections, with the committed evidence behind it and the command that
+regenerates that evidence. The ledger covers nine papers:
+
+| Code | Paper | Page |
+|---|---|---|
+| DW | Watson & Lovelock (1983), Daisyworld | [`models/daisyworld`](../../models/daisyworld/README.md) |
+| BU | Budyko (1969) | [`models/budyko_sellers`](../../models/budyko_sellers/README.md) |
+| SE | Sellers (1969) | [`models/budyko_sellers`](../../models/budyko_sellers/README.md) |
+| WHK | Walker, Hays & Kasting (1981) | [`models/walker_hays_kasting`](../../models/walker_hays_kasting/README.md) |
+| LW | Lovelock & Whitfield (1982) | [`models/biosphere_lifespan`](../../models/biosphere_lifespan/README.md) |
+| CK | Caldeira & Kasting (1992) | [`models/biosphere_lifespan`](../../models/biosphere_lifespan/README.md) |
+| GC | Berner (1991), GEOCARB I | [`models/carbon_cycle`](../../models/carbon_cycle/README.md) |
+| CP | Bergman, Lenton & Watson (2004), COPSE | [`models/carbon_cycle`](../../models/carbon_cycle/README.md) |
+| GLW | Goldblatt, Lenton & Watson (2006) | [`models/goldblatt_lenton_watson`](../../models/goldblatt_lenton_watson/README.md) |
+
+It holds per-paper findings only. Patterns across families
+([`docs/synthesis.md`](../synthesis.md)), the haze-world pages, and the
+carbon-cycle lists of checks scored, spot-checked and deferred are outside it.
+
+## Rows
+
+One row per top-level bullet in each paper's three closing sections: *What
+holds* (H), *What the source got wrong or left inconsistent* (W) and *What
+stays open* (O). Nested bullets belong to their parent. The id is the paper
+code, the section letter and the bullet's position in that section, so
+`GC-W03` is the third bullet of GEOCARB I's *What the source got wrong*.
+
+[`ledger.csv`](ledger.csv) columns:
+
+- `bullet`: the bullet's bold lead (or first line) as the page prints it. The
+  check matches every bullet on the pages to exactly one row through it, so a
+  bullet added, removed or reworded without the ledger fails the check.
+- `finding`: the claim in one sentence, with the page's numbers.
+- `kind`:
+  - `computed`: committed code writes the numbers to committed files;
+  - `uncommitted`: the numbers were computed during a build or review, but no
+    committed code writes them;
+  - `page_reading`: the finding rests on reading the source's pages or
+    figures by eye;
+  - `source_not_in_hand`: a source the finding needs is not held;
+  - `open_question`: an unresolved question with no computed number behind it.
+- `evidence`: committed files holding the numbers, separated by `;`.
+- `command_id`, `command`, `needs`: the command in
+  [`commands.csv`](commands.csv) that writes or tests the evidence, run from
+  the repository root, and whether it needs only the repository (`repo`) or
+  also the source files in `local/sources/` (`sources`). A few rows need two
+  commands, such as a scorer and the test that checks its result; they are
+  listed in run order and joined by `&&`.
+- `coverage`: whether every number the bullet reports as a result is held by a
+  committed file, as found by an independent audit (Codex, gpt-6.2-sol, 3
+  December 2026): `full`, `partial` (the numbers not found are named in
+  `note`), `none`, or `na` when the bullet reports no result of its own.
+- `note`: what a reader should know about the row.
+
+[`anchors.csv`](anchors.csv) gives, for most computed rows, up to three of
+the bullet's numbers as the exact text they have in the evidence files. The
+check confirms that each is there.
+
+## Commands and sources
+
+[`commands.csv`](commands.csv) lists every command once, in the order the run
+uses: each family's figure and fidelity entry points as its page gives them,
+then the family's tests. Commands marked `sources` need the source files at
+the paths the scripts expect under `local/sources/`. Those files are
+copyrighted and are not in the repository. [`sources.csv`](sources.csv) lists
+each one with its size and SHA-256; `same_file_as` marks byte-identical copies
+held under a second name. The GEOCARB digitiser also needs page images, which
+command C22 extracts from the PDFs exactly as the carbon-cycle page describes.
+
+## Checking and running
+
+```bash
+uv run python tools/findings_ledger.py check
+uv run python tools/findings_ledger.py run --sources PATH/TO/SOURCES
+```
+
+`check` runs in the checkout in a second. `run` exports the commit with `git
+archive` into an empty directory, copies the sources folder into its
+`local/sources/`, runs `uv sync --locked`, and runs every command once. It
+records, for each command, its exit status, the tracked files it wrote, any
+tracked file that no longer matches the export, any new file outside `local/`,
+and for pytest the tests passed, failed and skipped. A skipped test counts as
+a failure, because a check that did not run is not a check.
+
+A command passes when it exits 0, leaves every tracked file byte-identical and
+fails or skips no test. A finding passes when its command passes, each of its
+evidence files is unchanged and was written (or, for a test file, run) by that
+command, and each of its anchors is still in its file.
+
+The results are [`run_commands.csv`](run_commands.csv) and
+[`run_findings.csv`](run_findings.csv). They contain no timestamps, durations
+or commit hashes, so a run at the commit that holds them reproduces them byte
+for byte; `run` reports whether it did.

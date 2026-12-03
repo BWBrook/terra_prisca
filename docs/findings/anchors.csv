@@ -1,1 +1,298 @@
 id,file,text,page_value
+DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig2_cloud,temperature,up,deg C,faithful,faithful,303,0,5.351,0.131",0.13
+DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1b_black,area black,up,% area,faithful,faithful,202,0,0.856,0.657",0.66
+DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1d_both,temperature,up,deg C,faithful,faithful,506,0,0.515,0.461,1.108,1.77",1.8 px
+DW-H02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1b_black,transitions,,,,,,[0.714],[0.713]",0.714 / 0.713
+DW-H02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1d_both,transitions,,,,,,""[0.713, 1.571]"",""[0.713, 1.561]""",0.713
+DW-H03,models/daisyworld/fidelity/wl1983_readings.csv,"fig1d_both,area black,up,% area,null: no albedo contrast,null,342,0,23.442,8.257",8 points
+DW-H04,tests/test_wl1983.py,22.5 + 0.5 * q * 0.5,27.5 °C
+DW-H04,tests/test_wl1983.py,"np.all(np.diff(up[""t_e""][both]) < 0)",falls
+DW-H05,models/daisyworld/fidelity/wl1983_readings.csv,"reading: no cloud,alternative,462,0,49.362,47.583",47.6
+DW-H05,models/daisyworld/fidelity/wl1983_readings.csv,"reading: cloud in local temperature,alternative,462,0,54.928,58.174",58.2
+DW-H05,models/daisyworld/fidelity/wl1983_readings.csv,"reading: cloud in local temperature,alternative,303,0,9.038,9.111",9.1
+DW-H06,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1c_white,transitions,,,,,,""[1.188, 1.57]"",""[1.225, 1.563]""","1.188, 1.570; 1.225, 1.563"
+DW-W01,tests/test_wl1983.py,"(0.770, 1.144)","0.770, 1.144"
+DW-W01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,faithful,faithful,225,0,26.879,12.671",12.7
+DW-W01,models/daisyworld/fidelity/wl1983_printed_curves.csv,"fig1a_neutral,area,up,0.9774,69.82",69.8% at 0.977
+DW-W02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig2_cloud,transitions,,,,,,[1.517],[1.495]",1.517 / 1.495
+DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"1a hypothesis: ramp 0.005347,post hoc,225,0,8.314",8.3
+DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"1a hypothesis: fixed time 1,hypothesis,225,0,13.297",13.3
+DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1b_black,area black,up,% area,1a hypothesis: ramp 0.005347,post hoc,202,0,35.685",35.7
+BU-H01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig4,T0,367,0,0.52",0.52
+BU-H01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"present T_p (deg C),Fig. 5,14.9329,15.0331",14.9 / 15.0
+BU-H01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"null: no transport,fig4,T0,367,0,36.54",36.5
+BU-H02,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"critical dQ_p/Q_p (runaway),-1.6% (text),-0.0163,-0.0165",−1.63% / −1.65%
+BU-H02,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"ice edge at the critical point (deg),about 50 (text),,51.45",51.5°
+BU-H02,models/budyko_sellers/figures/budyko1969_branch.csv,"37.5,3e-06",37.5°
+BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig4,T1.0,413,0,0.84",0.84
+BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig5,phi0,232,0,1.47",1.47°
+BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig6,Tq,453,0,1.09",1.09
+BU-H04,models/budyko_sellers/fidelity/budyko1969_readings.csv,"faithful,0.33194,15.0331,-0.0",0.0
+BU-H04,models/budyko_sellers/fidelity/budyko1969_readings.csv,"alt: area-mean planetary albedo,0.34131,12.8738,0.5979",0.6 °C
+BU-H04,tests/test_budyko1969.py,def test_faithful_transport_sums_to_zero,tested
+BU-H05,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"fixed albedo 0.33 (deg C)"",1.5 (text),,1.5437",1.54
+SE-H01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,fig4,T,18,0.5768,1.1646",0.58 / 1.16
+SE-H01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"no transport,fig3,P,17,379.2095",379
+SE-H01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"present T-bar (deg C),about 14.0 (text),14.0642",14.06
+SE-H02,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"observed T offered as the solution,fig4,T,18,0.547",0.55
+SE-H03,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,fig7,f,69,2.446",2.45
+SE-H03,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,table3,dT1,18,0.2389",0.24
+SE-H03,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"no change,fig5,1,69,1.3959",2.4 times
+SE-H04,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"1.9544 (Fig. 6 vertical),1.9573",1.9573
+SE-H04,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"ice-covered T-bar (deg C),-100 (text),-102.4335",−102
+SE-H04,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"50 (text),52.406",52.4N
+SE-H05,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"0.005 law: steepest fall in T-bar at S (ly/min),1.87 (Fig. 6); 5-6% (text),1.87",1.87
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"14.3 (text),14.3082",14.31
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"about 12 (text),12.2756",12.3
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"about 5 (text),5.1729",5.2
+SE-H07,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"extrapolated to 0-90N (deg C)"",""48 (text, equator-pole)"",48.444",48.4
+SE-H07,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"belt centres 5N-85N (deg C)"",""48 (text, equator-pole)"",45.7549",45.8
+SE-H08,models/budyko_sellers/figures/sellers1969_solar.csv,"3.0,-77.7103",−78 °C
+BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig3 T observed,fig4 T0,200,,0.49",0.49
+BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig4 T0,fig3 T0,200,,1.95",1.95
+BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig6 T0,fig4 T0,200,,0.42",0.42
+SE-W01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"28 (text); 20.9 (Fig. 7 g, 0N to its end at 88.8N)"",20.8267",20.9 / 20.8
+SE-W01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"28 (text); 20.3 (Fig. 7 g),19.6825",20.3 / 19.7
+SE-W01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,fig7,g,59,0.3312",0.33
+SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"T-bar on the warm equilibrium (deg C),not reported,13.0493",13.0
+SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"3.8 (Fig. 6 square),3.1182",3.1
+SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,-0.627 / 1.117 / -0.844,+1.12
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 65 deg,Fig. 5,-0.0071,-0.0055",0.16%
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 55 deg,Fig. 5,-0.0145,-0.0155",0.10%
+SE-O01,models/budyko_sellers/figures/sellers1969_solar.csv,"1.96,3.529",3.5 °C
+SE-O01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"ocean band mean,fig7,f",curve f
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.0047468,0.005 decades RMS
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.00924789,0.009 decades RMS
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.224522,0.22 K
+WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,17.66 K,17.7 K
+WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,13.67 K,13.7 K
+WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,1.320 K,1.3 K
+WHK-H03,models/walker_hays_kasting/fidelity/whk1981_lines.csv,17.7,17.7 K
+WHK-H03,models/walker_hays_kasting/fidelity/whk1981_lines.csv,17.7907,17.79 K
+WHK-H04,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,">630,very wet tropical",>630
+WHK-H06,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,0.500 at dTe = -18,0.500 at ΔT_e = −18 K
+WHK-H06,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,0.711,0.71
+WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.367417,0.367
+WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.360039,0.360
+WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.39666,0.397
+WHK-H08,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,11.8-23.6,11.8–23.6 Myr
+WHK-H08,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,15.8 Myr,15.8 Myr
+WHK-W01,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,265 K,265 K
+WHK-W01,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,267.02 K,267.0 K
+WHK-W01,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,-21.22 K,−21.2 K
+WHK-W03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,15-25,15–25 °C
+WHK-W03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,>20,>20 °C
+WHK-O02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,14.1 K,14.1 K
+WHK-O02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,15.2 K,15.2 K
+WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,162.297,162 mm yr⁻¹
+WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,2.35,2.35
+WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_segments.csv,14.4797,14.5 mg l⁻¹
+WHK-O04,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,17.66 K,17.7 K
+WHK-O05,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,1.32e+20 g CO2,1.3 × 10²⁰ g CO₂
+WHK-O05,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,400 kyr,400 kyr
+LW-H01,models/biosphere_lifespan/fidelity/lw1982_fidelity.csv,3.98239,4.0 px RMS
+LW-H01,models/biosphere_lifespan/fidelity/lw1982_two_way.csv,2.99431,3.0 px
+LW-H01,models/biosphere_lifespan/fidelity/lw1982_two_way.csv,5.54575,5.5 px
+LW-H02,models/biosphere_lifespan/fidelity/lw1982_lines.csv,7.33892e-05,7.3% per Gyr
+LW-H02,models/biosphere_lifespan/fidelity/lw1982_fidelity.csv,10.5809,14 times
+LW-H02,models/biosphere_lifespan/fidelity/lw1982_fidelity.csv,17.9951,23 times
+LW-H03,models/biosphere_lifespan/fidelity/lw1982_claims.csv,80.0361,80 Myr
+LW-H03,models/biosphere_lifespan/fidelity/lw1982_claims.csv,106 Myr,106 Myr
+LW-H03,models/biosphere_lifespan/fidelity/lw1982_claims.csv,114 Myr,114 Myr
+LW-H04,models/biosphere_lifespan/fidelity/lw1982_band.csv,39.8964,40 °C
+LW-H04,models/biosphere_lifespan/fidelity/lw1982_band.csv,15.0259,15 °C
+LW-H04,models/biosphere_lifespan/fidelity/lw1982_band.csv,24.9741,25 °C
+LW-H05,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,39.3144,39 Myr
+LW-H05,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,80.0361,80 Myr
+CK-H01,models/biosphere_lifespan/fidelity/ck1992_two_way.csv,2.3695,2.4 px
+CK-H01,models/biosphere_lifespan/fidelity/ck1992_two_way.csv,6.23773,6.3 px
+CK-H01,models/biosphere_lifespan/fidelity/ck1992_events.csv,"300.177,296.328,300.057",0.12 K
+CK-H02,models/biosphere_lifespan/fidelity/ck1992_events.csv,"1.51678,1.51026",0.007 Gyr
+CK-H03,models/biosphere_lifespan/fidelity/ck1992_two_way.csv,1.61874,1.6 px
+CK-H03,models/biosphere_lifespan/fidelity/ck1992_two_way.csv,5.13322,three times
+CK-H03,models/biosphere_lifespan/fidelity/ck1992_two_way.csv,138.272,30 times
+CK-H04,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.488827,0.49 Gyr
+CK-H04,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.863381,0.86 Gyr
+CK-H04,models/biosphere_lifespan/fidelity/ck1992_claims.csv,1.02343,1.02 Gyr
+CK-H05,models/biosphere_lifespan/fidelity/ck1992_claims.csv,20.4 W m-2,20.4 W m⁻²
+CK-H05,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.939788,0.94 Gyr
+CK-H06,models/biosphere_lifespan/fidelity/ck1992_claims.csv,"1.017,1.0186",1.017 and 1.0186
+CK-H06,models/biosphere_lifespan/fidelity/ck1992_claims.csv,4.07172,4.07 W m⁻²
+CK-H07,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.114251,0.114 W m⁻² Myr⁻¹
+CK-H07,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.1235,0.124 W m⁻² Myr⁻¹
+CK-H07,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.969084,0.97 Gyr
+LW-W01,models/biosphere_lifespan/fidelity/lw1982_claims.csv,0.070 bar,0.070 bar
+LW-W01,models/biosphere_lifespan/fidelity/lw1982_claims.csv,71860.6,"71,900 ppm"
+LW-W01,models/biosphere_lifespan/fidelity/lw1982_claims.csv,300.161,300 Myr
+LW-W02,models/biosphere_lifespan/fidelity/lw1982_band.csv,4.04145,4 °C
+LW-W02,models/biosphere_lifespan/fidelity/lw1982_band.csv,5-10 C,5–10 °C
+CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32619,1.33 Gyr
+CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32432,1.32 Gyr
+CK-W01,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.246645,50 to 100 °C in <0.2 Gyr
+CK-W02,models/biosphere_lifespan/figures/ck1992_fig2.csv,"0.00,1.000000,320,",320 ppm
+LW-O01,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,80.0361,80 Myr
+LW-O01,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,61.3452,61 Myr
+LW-O02,models/biosphere_lifespan/fidelity/lw1982_claims.csv,0.070 bar,0.070 bar
+LW-O03,models/biosphere_lifespan/fidelity/lw1982_lines.csv,-0.0721223,−0.0721 √ppm per Myr
+LW-O03,models/biosphere_lifespan/fidelity/lw1982_claims.csv,354.296,354 ppm
+LW-O03,models/biosphere_lifespan/fidelity/lw1982_claims.csv,"CO2 today (ppm),320",320 ppm
+LW-O04,tests/test_lw1982.py,138.119,138 Myr
+LW-O04,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,39.3144,39 Myr
+LW-O05,models/biosphere_lifespan/fidelity/lw1982_claims.csv,39.9463,40 °C
+LW-O05,models/biosphere_lifespan/fidelity/lw1982_claims.csv,exceeded 50 C,exceeded 50 °C
+CK-O01,models/biosphere_lifespan/fidelity/ck1992_coupled.csv,0.17233,0.172
+CK-O01,models/biosphere_lifespan/fidelity/ck1992_coupled.csv,0.0243846,2.4%
+CK-O01,models/biosphere_lifespan/fidelity/ck1992_coupled.csv,0.0521707,5.2%
+CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.452232,0.452
+CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.852329,0.852 Gyr
+CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.862096,0.862 Gyr
+CK-O03,models/biosphere_lifespan/fidelity/ck1992_events.csv,287.89,287.89 K
+CK-O05,models/biosphere_lifespan/fidelity/ck1992_claims.csv,1.45882,1.46 Gyr
+CK-O05,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32432,1.32 Gyr
+CK-O05,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32619,1.33 Gyr
+CK-O06,models/biosphere_lifespan/fidelity/ck1992_claims.csv,1.4e21 kg,1.4×10²¹ kg
+CK-O06,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.969084,0.97 Gyr
+GC-H01,tests/test_geocarb1991.py,6250.0,6250
+GC-H02,tests/test_geocarb1991.py,6.65,6.65
+GC-H02,tests/test_geocarb1991.py,0.99219,0.992
+GC-H02,tests/test_geocarb1991.py,6.64768,6.648
+GC-H03,models/carbon_cycle/fidelity/score2.csv,0.298898,0.30%
+GC-H03,models/carbon_cycle/fidelity/score2.csv,",23,",23
+GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,2.77986,2.78
+GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,2.74523,2.75
+GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,1.16732,1.17
+GC-H05,models/carbon_cycle/fidelity/scores.csv,0.380815,0.381
+GC-H05,models/carbon_cycle/fidelity/scores.csv,0.345602,0.346
+GC-H05,models/carbon_cycle/fidelity/scores.csv,0.15856,0.159
+GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,11.5648,11.6 px
+GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,20.6495,20.6 px
+GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,107.952,108 px
+GC-H07,models/carbon_cycle/fidelity/ronov1994_summary.csv,0.952532,0.95
+GC-H07,models/carbon_cycle/fidelity/ronov1994_summary.csv,",15,",15
+GC-H07,models/carbon_cycle/digitised/fig3_f_D.csv,1.54392,1.54
+GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.99722,0.997
+GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.75278,0.753
+GC-W02,models/carbon_cycle/digitised/calibration.json,504.7290555792756,505 Ma
+GC-W02,models/carbon_cycle/digitised/calibration.json,490,490 Ma
+GC-W03,models/carbon_cycle/fidelity/r1e_implied_alpha.csv,0.97,0.97
+GC-W03,models/carbon_cycle/fidelity/residuals_fig20.csv,0.93062,0.931
+GC-W03,models/carbon_cycle/fidelity/r1e_implied_alpha.csv,21.9598,21.96‰
+GC-W04,models/carbon_cycle/fidelity/residuals_fig20.csv,4.64012,4.64
+GC-W04,models/carbon_cycle/fidelity/residuals_fig20.csv,5.06250,5.06
+GC-W04,models/carbon_cycle/fidelity/score2.csv,18.5164,18.5 px
+GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,17.82,17.82
+GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,-0.939615,−0.94
+GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,0.59701,+0.60
+GC-O01,models/carbon_cycle/fidelity/r1e_level_profile.csv,26.4,26.4‰
+GC-O01,models/carbon_cycle/fidelity/r1e_level_profile.csv,26.6,26.6‰
+GC-O01,models/carbon_cycle/fidelity/scores.csv,-5.76868,−5.8‰
+GC-O02,models/carbon_cycle/fidelity/scores.csv,189.098,189
+GC-O02,models/carbon_cycle/fidelity/scores.csv,-81.4723,−81‰
+GC-O02,models/carbon_cycle/fidelity/scores.csv,6.61973,6.6-fold
+GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.19,2.19
+GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.20696,2.21
+GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.1701,2.17
+CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.000257483,0.00026
+CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.135339,0.135
+CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,",154,of 601",154
+CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,10.4133,10.4
+CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,9.05757,9.1
+CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,13.6327,13.6
+CP-H04,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,-0.272117,−0.272‰
+CP-H04,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.000169476,+0.0002‰
+CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00251572,0.0025
+CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00375001,0.0038
+CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,"24, 2, 0",24
+CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,551 of 551 ages,551
+CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,541 of 551 ages,541
+CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,549 of 551 ages,549
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00127709,0.0013
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00148499,0.0015
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.107594,0.108
+CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",6,,130-100",6
+CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",11,,140-130",11
+CP-W02,models/carbon_cycle/copse2004_scores/supplement.csv,0.00892185,0.0089‰
+CP-W02,models/carbon_cycle/copse2004_scores/supplement.csv,0.192015,0.192‰
+CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,10.8186,10.82‰
+CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,9.78367,9.78‰
+CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,1.83992,1.840
+CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00629,0.006
+CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.750,0.750
+CP-W05,tests/test_copse2004.py,0.99724,0.997
+CP-W05,tests/test_copse2004.py,225.96,225.96
+CP-W05,models/carbon_cycle/copse2004_scores/fig4_printed.csv,5.66,5.66-fold
+CP-W06,models/carbon_cycle/copse2004_scores/forcing_table.csv,E one Myr older,one Myr older
+CP-W07,models/carbon_cycle/copse2004_scores/upstream_descriptive.csv,17.8,17.8 px
+CP-W07,models/carbon_cycle/copse2004_scores/upstream_descriptive.csv,21.18,21.2 px
+CP-W07,models/carbon_cycle/copse2004_scores/upstream.csv,",54,,candidate",54
+CP-O02,models/carbon_cycle/copse2004_scores/supplement.csv,"scale 1.013,",1.013
+CP-O07,models/carbon_cycle/copse2004_scores/forcing_table.csv,E one Myr older,one Myr earlier
+CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,0.994695,99.5%
+CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.043036511,0.043
+CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.051583763,0.052
+CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.00587675,0.006
+CP-O11,models/carbon_cycle/copse2004_scores/upstream_mcarthur_table.csv,",132,,",132
+CP-O11,models/carbon_cycle/copse2004_scores/upstream_mcarthur_table.csv,",497,,509-242; 229-1",497
+GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,0.0297502,0.030 pt
+GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig3.csv,0.0212217,0.021 pt
+GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig3.csv,0.245616,0.25 pt
+GLW-H02,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,1.335e+11-5.511e+11,1.335–5.511 × 10¹¹
+GLW-H02,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,0.58387,0.58
+GLW-H02,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,0.74882,0.75
+GLW-H03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1.337e+11-5.519e+11,1.337 × 10¹¹ to 5.519 × 10¹¹
+GLW-H03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1.403e+11,1.403 × 10¹¹
+GLW-H03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.00447,4.5 × 10⁻³ PAL
+GLW-H04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,126 kyr,126 kyr
+GLW-H04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.05976,0.06 PAL
+GLW-H04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,31.8 Myr,32 Myr
+GLW-H05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.138,twofold
+GLW-H05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.53-3.54 K,2.5–3.5 K
+GLW-H05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,6.92-8.50 K,6.9–8.5 K
+GLW-H06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,6.61 Myr,6.6 Myr
+GLW-H06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,4.14 Myr,4.1 Myr
+GLW-H06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3-7 Myr,3–7 Myr
+GLW-H07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.769e-05,3.77 × 10⁻⁵ yr⁻¹
+GLW-H07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.7e-5,3.7 × 10⁻⁵
+GLW-H08,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.1907,0.191 atm
+GLW-H08,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.2005,0.201 atm
+GLW-H08,models/goldblatt_lenton_watson/fidelity/glw2006_fig3.csv,0.245616,0.25 pt
+GLW-H10,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.2060,0.206
+GLW-H10,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.227,+0.227‰
+GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,0.4335,0.43 decades RMS
+GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,3.3e+11-3.43e+12,3.30 × 10¹¹–3.43 × 10¹²
+GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"1.707e-06, 0.1209",1.7 × 10⁻⁶ and 0.12 PAL
+GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.03e-05,2.03 × 10⁻⁵ yr⁻¹
+GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.769e-05,3.77 × 10⁻⁵ yr⁻¹
+GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.437e+11-1.006e+12,2.44 × 10¹¹–1.01 × 10¹²
+GLW-W03,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,-0.3006,log₁₀ 2 below
+GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,0.0227402,0.023 pt
+GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,9.24731,9–10 pt
+GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,10.206,9–10 pt
+GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1e9 PAL,1 × 10⁹ PAL
+GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1.9e-08 PAL,1.9 × 10⁻⁸ PAL
+GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,4.3e-09 PAL,4.3 × 10⁻⁹ PAL
+GLW-W07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,half: 146 kyr,146 kyr
+GLW-W07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,half: 145 kyr,145 kyr
+GLW-W07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,25-75%: 62 kyr,62 kyr
+GLW-W08,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,"3.009e11, zoom 3.371e11",4–12%
+GLW-W08,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,"2.998e11, zoom 3.105e11",4–12%
+GLW-O01,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.001998,0.0020
+GLW-O01,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.002667,0.0027
+GLW-O02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.138,2.14-fold
+GLW-O02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,5.345,5.35-fold
+GLW-O02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,6.92-8.50 K,6.9–8.5 K
+GLW-O03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,half the log rise: 146 kyr,150 kyr
+GLW-O03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,25-75% duration: 52 kyr,52 kyr
+GLW-O03,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,25-75% duration: 61 kyr,61 kyr
+GLW-O04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.366 PAL,0.366 PAL
+GLW-O04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.00735 PAL,0.00735 PAL
+GLW-O04,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.026 saturated,2.7% saturated
+GLW-O05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,6.61 Myr,6.6 Myr
+GLW-O05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,12.26 Myr,12.3 Myr
+GLW-O05,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,25.28 Myr,25.3 Myr
+GLW-O06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,7.95e+10,7.95 × 10¹⁰
+GLW-O06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,8.66e+10,8.66 × 10¹⁰
+GLW-O06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1e8 mol limit,10⁸ mol
+GLW-O07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.769e-05,3.77 × 10⁻⁵
+GLW-O07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.7e-5,3.7 × 10⁻⁵
+GLW-O07,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.03e-05,2.03 × 10⁻⁵

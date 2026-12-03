@@ -24,7 +24,7 @@ C22,carbon_cycle,mkdir -p local/digitise/b91 local/digitise/b90 && for p in 7 8 
 C23,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.digitise,sources,GEOCARB traces from the page images
 C24,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.geocarb1991_fidelity,repo,"GEOCARB scores, residuals and checks"
 C25,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.figures_geocarb1991,repo,GEOCARB summary figure
-C26,carbon_cycle,uv run pytest tests/test_geocarb1991.py,sources,GEOCARB tests
+C26,carbon_cycle,uv run pytest tests/test_geocarb1991.py,repo,GEOCARB tests
 C27,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_fidelity,repo,COPSE Tier 1 cases
 C28,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_fig4,repo,COPSE Fig. 4 cases
 C29,carbon_cycle,uv run python -m terra_prisca.carbon_cycle.copse2004_archive,repo,COPSE Tier 2

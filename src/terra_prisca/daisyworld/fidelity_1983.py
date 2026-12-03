@@ -237,8 +237,9 @@ def score_trace(tr: dict, up: dict, down: dict, cal: dict) -> dict:
     err = tr["value"][keep] - np.interp(tr["lum"][keep], lum_m, v_m)
     y = cal["y_area"](v_m) if tr["sub"] == "area" else cal["y_temp"](v_m)
     poly = np.column_stack([cal["x"](lum_m), y])
-    from terra_prisca.budyko_sellers.digitise import densify
     from scipy.spatial import cKDTree
+
+    from terra_prisca.budyko_sellers.digitise import densify
 
     d = cKDTree(densify(poly)).query(tr["px"][keep])[0]
     return {"columns": int(keep.sum()), "uncovered": int((~keep).sum()),

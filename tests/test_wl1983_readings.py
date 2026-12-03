@@ -106,10 +106,16 @@ def test_no_1a_hypothesis_fits_1a_while_keeping_1b(scores):
 @pytest.mark.skipif(not PDF.exists() or shutil.which("pdftoppm") is None,
                     reason="needs the scan in local/sources/ and Poppler")
 def test_traces_keep_their_identity_where_curves_cross(tmp_path):
-    import matplotlib.image as mpimg
     import subprocess
 
-    from terra_prisca.daisyworld.fidelity_1983 import INK, PANELS, calibrate, trace_panel
+    import matplotlib.image as mpimg
+
+    from terra_prisca.daisyworld.fidelity_1983 import (
+        INK,
+        PANELS,
+        calibrate,
+        trace_panel,
+    )
 
     subprocess.run(["pdftoppm", "-r", "300", "-f", "4", "-l", "4", "-png", str(PDF), f"{tmp_path}/p"], check=True)
     img = mpimg.imread(next(tmp_path.glob("p-*4.png")))

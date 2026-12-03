@@ -851,7 +851,7 @@ Of the other two ingredients:
 - **"About 100 Myr" holds.** The rule gives 80 Myr and the printed lines meet
   the printed limit at 106–114 Myr.
 - **The temperature band is drawn at the stated limits** (40, 15, 25 and
-  15 °C, each within 0.1 °C).
+  15 °C, each within 0.11 °C).
 - **The 2/3-power alternative leaves the conclusion intact.** It halves the
   span to 39 Myr.
 

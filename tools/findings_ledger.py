@@ -18,15 +18,17 @@ run     Exports REV (default HEAD) with git archive into an empty working
 
         A command passes when it exits 0, leaves every tracked file
         byte-identical, and (for pytest) skips and fails nothing. A finding
-        passes when its command passed, each evidence file is unchanged and was
-        written or, for a test file, run by that command, and each anchor text
-        is still in its file. Findings without a command are reported by kind.
+        passes when its commands passed (a row may need more than one, such as
+        a scorer and the test that checks it), each evidence file is unchanged
+        and was written or, for a test file, run by one of them, and each
+        anchor text is still in its file. Findings without a command are reported by kind.
 
-        The results go to run_commands.csv and run_findings.csv in the working
-        directory. They hold no timestamps, durations or commit hashes, so a
-        rerun at the same commit reproduces them byte for byte; the run
-        compares them with the committed copies and reports any difference.
-        With --write they are also copied into this checkout.
+        The run first applies `check` to the export. The results go to
+        local/ledger_results/run_commands.csv and run_findings.csv in the
+        working directory. They hold no timestamps, durations or commit
+        hashes, so a rerun at the same commit reproduces them byte for byte;
+        the run compares them with the copies committed at REV and reports any
+        difference. With --write they are also copied into this checkout.
 """
 
 from __future__ import annotations
@@ -57,7 +59,7 @@ SECTIONS = {"What holds": "H", "What the source got wrong or left inconsistent":
 PAPER_HEADINGS = [("Budyko", "BU"), ("Sellers", "SE"), ("Lovelock", "LW"), ("Caldeira", "CK"),
                   ("GEOCARB", "GC"), ("COPSE", "CP")]
 SINGLE_PAPER = {"daisyworld": "DW", "walker_hays_kasting": "WHK", "goldblatt_lenton_watson": "GLW"}
-KINDS = {"computed", "page_reading", "source_not_in_hand", "open_question"}
+KINDS = {"computed", "uncommitted", "page_reading", "source_not_in_hand", "open_question"}
 COVERAGE = {"full", "partial", "none", ""}
 IGNORED_NEW = ("local/", ".venv/", ".pytest_cache/", ".ruff_cache/", "docs/findings/run_")
 
@@ -96,13 +98,14 @@ def page_bullets(root: Path) -> list[dict]:
     return out
 
 
-def check(root: Path) -> list[str]:
+def check(root: Path, tracked: set[str] | None = None) -> list[str]:
     errors = []
     rows = read_csv(root / LEDGER / "ledger.csv")
     commands = {c["id"]: c for c in read_csv(root / LEDGER / "commands.csv")}
     anchors = read_csv(root / LEDGER / "anchors.csv")
-    tracked = set(subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True,
-                                 check=True).stdout.splitlines())
+    if tracked is None:
+        tracked = set(subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True,
+                                     check=True).stdout.splitlines())
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         errors.append("duplicate ids: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})))
@@ -129,12 +132,12 @@ def check(root: Path) -> list[str]:
                 errors.append(f"{r['id']}: evidence {e} is not tracked")
         if r["kind"] == "computed" and not (r["command_id"] and evidence):
             errors.append(f"{r['id']}: computed but no command or evidence")
-        if r["command_id"]:
-            c = commands.get(r["command_id"])
-            if c is None:
-                errors.append(f"{r['id']}: unknown command {r['command_id']}")
-            elif c["command"] != r["command"]:
-                errors.append(f"{r['id']}: command text differs from {r['command_id']}")
+        ids_ = r["command_id"].split()
+        unknown = [i for i in ids_ if i not in commands]
+        if unknown:
+            errors.append(f"{r['id']}: unknown command {' '.join(unknown)}")
+        elif " && ".join(commands[i]["command"] for i in ids_) != r["command"]:
+            errors.append(f"{r['id']}: command text differs from {r['command_id']}")
     for a in anchors:
         if a["id"] not in by_id:
             errors.append(f"anchor for unknown id {a['id']}")
@@ -187,6 +190,9 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
     logs = workdir / "local" / "ledger_logs"
     logs.mkdir(parents=True)
 
+    problems = check(workdir, set(files))
+    for p in problems:
+        print("check:", p)
     original = tracked_state(workdir, files)
     known = untracked(workdir, set(files))
     commands = read_csv(workdir / LEDGER / "commands.csv")
@@ -195,7 +201,7 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
     results, written_by = [], {}
     for c in commands:
         before = tracked_state(workdir, files)
-        proc = subprocess.run(["bash", "-c", c["command"]], cwd=workdir, capture_output=True, text=True)
+        proc = subprocess.run(["bash", "-c", c["command"]], cwd=workdir, capture_output=True, text=True, check=False)
         (logs / f"{c['id']}.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
         after = tracked_state(workdir, files)
         written = sorted(f for f in after if after[f][0] != before.get(f, (None,))[0])
@@ -224,37 +230,43 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
         if not r["command_id"]:
             findings.append({"id": r["id"], "status": f"no command ({r['kind']})", "reason": ""})
             continue
-        if status.get(r["command_id"]) != "pass":
-            reasons.append(f"command {r['command_id']} failed")
-        is_test = "pytest" in by_cmd[r["command_id"]]["command"]
+        ids_ = r["command_id"].split()
+        for i in ids_:
+            if status.get(i) != "pass":
+                reasons.append(f"command {i} failed")
+        tests_run = " ".join(by_cmd[i]["command"] for i in ids_ if "pytest" in by_cmd[i]["command"])
+        written = set().union(*(written_by[i] for i in ids_))
         for e in evidence:
             if final.get(e, (None, None))[1] != original.get(e, (None, None))[1]:
                 reasons.append(f"{e} changed")
             elif e.startswith("tests/"):
-                if not (is_test and e in by_cmd[r["command_id"]]["command"]):
+                if e not in tests_run.split():
                     reasons.append(f"{e} not run by {r['command_id']}")
-            elif e not in written_by[r["command_id"]]:
+            elif e not in written:
                 reasons.append(f"{e} not written by {r['command_id']}")
         for a in anchors:
             if a["id"] == r["id"] and a["text"] not in (workdir / a["file"]).read_text(errors="replace"):
                 reasons.append(f"anchor {a['text']!r} missing from {a['file']}")
         findings.append({"id": r["id"], "status": "fail" if reasons else "pass", "reason": "; ".join(reasons)})
 
-    out = workdir / LEDGER
+    out = workdir / "local" / "ledger_results"
+    out.mkdir()
     write_csv(out / "run_commands.csv", results, list(results[0]))
     write_csv(out / "run_findings.csv", findings, ["id", "status", "reason"])
-    differs = [n for n in ("run_commands.csv", "run_findings.csv")
-               if not (ROOT / LEDGER / n).exists() or (ROOT / LEDGER / n).read_bytes() != (out / n).read_bytes()]
+    names = ("run_commands.csv", "run_findings.csv")
+    committed = {n: original.get((LEDGER / n).as_posix(), (None, None))[1] for n in names}
+    differs = [n for n in names if committed[n] != hashlib.sha256((out / n).read_bytes()).hexdigest()]
     if write:
-        for n in ("run_commands.csv", "run_findings.csv"):
+        for n in names:
             shutil.copy(out / n, ROOT / LEDGER / n)
     n_pass = sum(f["status"] == "pass" for f in findings)
     n_fail = sum(f["status"] == "fail" for f in findings)
     print(f"commands: {sum(s == 'pass' for s in status.values())} of {len(status)} pass; "
           f"findings: {n_pass} pass, {n_fail} fail, {len(findings) - n_pass - n_fail} without a command")
-    print("results identical to the committed copies" if not differs else
-          "results differ from the committed copies: " + ", ".join(differs))
-    return 0 if n_fail == 0 and all(s == "pass" for s in status.values()) and not differs else 1
+    print(f"ledger check: {len(problems)} problems")
+    print(f"results identical to the copies committed at {rev}" if not differs else
+          f"results differ from the copies committed at {rev}: " + ", ".join(differs))
+    return 0 if not problems and n_fail == 0 and all(s == "pass" for s in status.values()) and not differs else 1
 
 
 def main() -> int:

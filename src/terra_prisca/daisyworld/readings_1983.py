@@ -25,7 +25,14 @@ from dataclasses import replace
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .wl1983 import EXPERIMENTS, Params, derivatives, hysteresis_sweep, lifeless_temperature, state
+from .wl1983 import (
+    EXPERIMENTS,
+    Params,
+    derivatives,
+    hysteresis_sweep,
+    lifeless_temperature,
+    state,
+)
 
 LUM_MIN, LUM_MAX, STEP = 0.5, 1.8, 0.002
 SWEEP_START = 0.6  # the faithful build's sweep start; the published axes start at 0.5
