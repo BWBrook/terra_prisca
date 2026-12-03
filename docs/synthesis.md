@@ -5,7 +5,7 @@ reconstructed. Update it as each new family is added.*
 
 Terra Prisca rebuilds the classic models of Earth's long-term habitability,
 one published paper at a time, before building anything new on them
-([`vision.md`](vision.md)). Six families, eight papers, are now
+([`vision.md`](vision.md)). Six families, nine papers, are now
 reconstructed:
 
 | Family | Papers | Question |
@@ -15,7 +15,7 @@ reconstructed:
 | [Weathering thermostat](../models/walker_hays_kasting/README.md) | Walker, Hays & Kasting (1981), "WHK" | Can silicate weathering offset the faint young Sun? |
 | [Biosphere lifespan](../models/biosphere_lifespan/README.md) | Lovelock & Whitfield (1982); Caldeira & Kasting (1992) | How long can plants keep going as the Sun brightens? |
 | [Oxygen bistability](../models/goldblatt_lenton_watson/README.md) | Goldblatt, Lenton & Watson (2006), "GLW" | Why did oxygen jump at the Great Oxidation instead of creeping up? |
-| [Long-term carbon cycle](../models/carbon_cycle/README.md) | Berner (1991), "GEOCARB I" | What set atmospheric CO₂ over the last 570 million years? |
+| [Long-term carbon cycle](../models/carbon_cycle/README.md) | Berner (1991), "GEOCARB I"; Bergman, Lenton & Watson (2004), "COPSE" | What set atmospheric CO₂ and O₂ over the Phanerozoic? |
 
 Each reconstruction follows one standard
 ([`reconstruction-lessons.md`](reconstruction-lessons.md)):
@@ -313,22 +313,130 @@ Another start that passes the checks reaches 1.94–1.97 at 30‰, and
 Berner's 1990 alternative plant factor takes Table 1's rocks to 2.17–2.21
 at 30‰.
 
+### Long-term carbon cycle: Bergman, Lenton & Watson (2004), COPSE
+
+COPSE takes GEOCARB's carbon cycle and adds oxygen, phosphate, nitrate,
+sulfur and an evolving land biota. Its ten reservoirs start at 600 Ma from
+today's sizes, spend 50 Myr on the 550-Ma forcings, then run to the present
+with the forcings updated every Myr (p. 400). It predicts δ¹³C and δ³⁴S, so
+the isotope record that GEOCARB I took as an input becomes a test. The paper
+draws run 1 and its eleven experiments in Figs 3–9 and states 35 checkable
+values. Two later sources add evidence the paper lacks: the output of
+Bergman's baseline run, archived with two public COPSE codes, and the forcing
+table both codes load. The reconstruction was scored first on the paper
+alone, then against the archived run, then against the later codes. A curve
+is within drawing precision when its RMS residual is at most twice the
+precision to which the paper's figures can be read.
+
+**What holds.**
+- The model as specified, once its own curves settle two printed forms. Read
+  as printed, a product, the anoxic fraction leaves run 1 within drawing
+  precision on 3 of the 11 frozen curves. Read as a quotient, the form of
+  COPSE's predecessors, Lenton & Watson's two papers of 2000 (LW1 and LW2), it
+  leaves 8. The archived states settle the form at file precision, 0.00026
+  RMS against 0.135. Run 2 also needs eq. (33)'s C:P law with its dependency
+  reversed, as LW1 has it.
+- The experiments. Each experiment minus run 1 matches the drawn response,
+  where no response would miss widely: the fire experiments to 0.0019 and
+  0.0021 PAL RMS (no response: 0.170 and 0.185); the difference between the
+  two runs with Friend's vegetation law to 0.0070–0.0072 PAL (0.151); and, in
+  Fig. 4, removing the fire feedback and the sulfur cycle to 6.7 and 5.6 ppmv
+  (102 and 298).
+- The archived run, which matches the published run 1. All 17 of run 1's
+  drawn curves and Fig. 4's CO₂ agree with it within drawing precision, at
+  their labelled ages. Four readings the paper leaves open then bring the
+  reconstruction, on the archived forcing table, to the archive's last printed
+  digit in O₂, CO₂ and temperature at 551, 541 and 549 of its 551 forward
+  ages. The archive shows two of them: the Sun evolving through the spin-up,
+  and the point within each Myr at which the Sun and two other time-varying
+  inputs are evaluated. The later codes give the other two: their climate
+  law, here with CO₂ scaled by a factor of 1.013 inferred from the archive,
+  and their taper of organic degassing below 0.1 PAL. Two readings fixed
+  before the later codes were opened, the starting rock isotopes and the
+  coal-ramp dates, matched both codes.
+- The printed values. Under today's readings 27 of the 35 agree at their
+  printed precision. The paper's own figures fail 6 of the 26 that have one.
+  Two of these are contradictions: the text ranks run 12's δ³⁴S amplitude the
+  smallest, and gives run 7's Cretaceous O₂ peak as ~1.85 PAL (Patterns,
+  below).
+- The degassing forcing over 150–10 Ma. It follows its cited source,
+  GEOCARB II (Berner 1994), and both follow Engebretson's normalised
+  subduction rate, identified on the 11 nodes that two blind readers both
+  read.
+
+**What the printed paper cannot reproduce on its own.**
+- Three printed forms. Eqs (31)–(32) multiply marine organic burial by the
+  C:N and C:P ratios, where only division closes today's budgets; Table 5 and
+  p. 412 give the anoxic fraction as a product; and eq. (33) reverses run 2's
+  C:P endmembers against the paper's own prose. LW1 has the forms that work,
+  and Daines's code, one of the two later codes, calls eq. (33) a typo.
+- Run 3. With oxidative weathering independent of oxygen, the printed
+  equations exhaust oxygen 4.7 Myr into the forward run, where the published
+  run 3 survives. Daines's code has two low-oxygen rules that let it
+  complete. Under its taper of organic degassing, early O₂ is 0.016–0.039 PAL
+  against the drawn 0.024–0.047, and neither rule fits the whole curve.
+- Run 11. Table 3 and the text disagree on it, and only the text's reading
+  fits the drawn response: 0.0089‰ RMS, against 0.192‰.
+- The forcings. Fig. 2 draws them; no table prints them. The archived table
+  lies within 0.0006–0.0038 RMS of the reconstruction's reading of Fig. 2 and
+  brings the run closer to the archive on 24 of its 26 columns. Run 6's
+  strong-fire law and the sulfur fluxes come from the cited sources, LW2 and
+  Kump & Garrels (1986).
+- The archive's last digits. They need the four readings above, which the
+  paper leaves open. Neither later code applies the CO₂ factor of 1.013, and
+  the timing was found on the archive, so the fit to the archive is not an
+  independent test.
+
+**What stays open.** Where two of the forcings came from. The registered
+test of the uplift forcing, U, stopped at its third step, when no baseline
+anchored to the measured present matched GEOCARB II's Fig. 2, whose figure
+and text disagree on the present strontium ratio. A post hoc test then
+compared U with the raw and the normalised uplift from a baseline chosen
+after that failure. On the traced strontium curve the raw form was
+unresolved. McArthur et al.'s own look-up table, which J. M. McArthur
+supplied, removes the tracing error: the misses shrink slightly, the raw
+form's precision tightens from 0.0023 to 0.0013, and every tested
+construction departs, on the 132 ages graded with the traces and on all 497
+whole Ma the table gives from 1 to 509 Ma. The tested constructions follow
+much of U's variation, and on average U lies between the raw and the
+normalised uplift, but how Bergman built U stays open. The baseline was
+chosen after the registered test failed, so these results are exploratory.
+Over 550–160 Ma, COPSE's degassing lies above Gaffin's (1987) rate, as a
+ratio to today's 3.0 km² yr⁻¹, by 0.051–0.052 on average at the graded
+nodes, and 0.043–0.044 of that offset is already in GEOCARB II's curve;
+Berner (1994, p. 70) credits GEOCARB II's older forcing to Gaffin's
+sea-level inversion method. It is also open whether the 2013 copy of the
+forcing table is exactly the 2004 input. The simulations run on the archived
+table, so none of these questions changes a run. Also open: why the archive
+implies the CO₂ factor of 1.013; how the original program ordered its
+calculations, including why the archive's fluxes carry plant evolution a Myr
+older than its vegetation; why the isotopes miss the archive's last printed
+digit already in the spin-up; whether Table 1's concentration ratio entered
+the original equations or only the reported phosphate; why the two Friend
+runs miss in level; and how the original code assigned run 10's aragonite
+switches.
+
 ## Patterns across the six
 
 ### Every headline conclusion survives
 
 Daisy homeostasis, the ice-albedo runaway, the weathering thermostat, a finite
-biosphere lifespan set by falling CO₂, the bistability of oxygen, and
+biosphere lifespan set by falling CO₂, the bistability of oxygen,
 GEOCARB I's sequence of high and low Phanerozoic CO₂, with its
-isotope-driven Permo-Carboniferous minimum, all reproduce from the equations
-as printed, or once the unprinted input or corrected parameter is supplied.
+isotope-driven Permo-Carboniferous minimum, and COPSE's coupled O₂ and CO₂
+histories, with the responses of its experiments, all reproduce from the
+equations as printed, or once the unprinted input, corrected parameter or
+corrected printed form is supplied.
 The quantitative claims these papers are remembered for hold to the
 precision they were stated, with the exceptions listed under each family.
 For GEOCARB I the exception is the level of the curve: at 110 Ma Berner
 plots 6.03 times today's CO₂, where the runs built on his Table 1 give
 2.84–2.91. GEOCARB I also needs four starting rock values (two of them free
 once the conserved inventories are fixed), Arthur's unpublished α_c after
-140 Ma, and the forcing histories between the plotted points.
+140 Ma, and the forcing histories between the plotted points. For COPSE the
+exceptions are run 3, which exhausts its oxygen under the printed equations;
+the shared level of the two Friend runs, whose difference is recovered; and
+8 of the 35 printed values, two of which its own figures contradict.
 
 ### What a paper prints in full reruns; the gaps are in what it cites or prints inconsistently
 
@@ -338,8 +446,10 @@ Kasting's radiative fits, and GLW's equations. Berner's mass and isotope
 balances run once the missing inputs and the conflicting readings are
 specified, but some of his complete printed expressions disagree with each
 other: eq. (14) with Table 2(b), and Table 3 through the square law with
-Fig. 20. The other gaps sit in numbers a paper took from elsewhere and
-printed in part or not at all:
+Fig. 20. COPSE prints three complete forms that its own budgets or curves
+contradict, eqs (31)–(32), the anoxic fraction and eq. (33); its
+predecessor, LW1, has the forms that work. The other gaps sit in numbers a
+paper took from elsewhere and printed in part or not at all:
 
 | Paper | Taken from elsewhere | Effect |
 |---|---|---|
@@ -350,12 +460,16 @@ printed in part or not at all:
 | Caldeira & Kasting | carbonate and sulphur constants | one quantity fitted; C₄ limit at 0.77 Gyr without it |
 | GLW | the fit to photochemical models, printed to four decimals | Fig. 3 cannot be rerun without the author's later correction |
 | GEOCARB I | α_c after 140 Ma, from Arthur's unpublished data | with the unprinted starting rocks, the order of the two burial maxima and the degassing-bound argument |
+| COPSE | its forcings, drawn in Fig. 2 but not printed, and the strontium curve behind its uplift forcing | the archived forcing table reruns the model; how the uplift forcing was built stays open, even with McArthur et al.'s own table |
 
 GLW is the clearest case: compressing a larger model into a polynomial and
 rounding it lost the printed result. Two gaps are of a different kind.
 Daisyworld's Fig. 1a comes from no stated procedure, and GEOCARB I never
 prints the rock values it starts from. Archiving code and full-precision
-parameters with a paper closes both kinds of gap.
+parameters with a paper closes both kinds of gap. COPSE shows what an
+archive buys: its baseline run and its successors' code, released later,
+fixed four readings the paper leaves open, and with them the reconstruction
+reaches the archive's last printed digit at nearly every age.
 
 ### Prose slips; computed figures mostly hold
 
@@ -373,6 +487,9 @@ reconstruction sides with the computed result:
 | GLW | Fig. 2b dashed curve at r = 3 × 10¹⁰ | drawn curve is r = 3 × 10¹¹ | 3 × 10¹¹ fits to 0.023 pt |
 | GLW | Supplementary Fig. 3 axis "Ψ" | line sits at Ψ/2 | Ψ/2 |
 | GLW | transitions in 150 and 50 kyr | the two zooms switch together | switches together |
+| COPSE | run 12's δ³⁴S amplitude, "the smallest, ~9‰" | Fig. 9 draws 10.82‰, above run 8's 9.78‰ | 10.81‰ |
+| COPSE | run 7's Cretaceous O₂ peak, ~1.85 PAL | Fig. 3C draws 1.840 PAL | 1.838 PAL |
+| COPSE | a Paleozoic fall in pCO₂ of "an order of magnitude" | Fig. 4 draws a 5.66-fold fall | 5.71-fold |
 
 In the five earlier families the drawings themselves depart from the
 equations, or from each other, in four places: Daisyworld's Fig. 1a; GLW's
@@ -393,6 +510,14 @@ removes the impossible growth but still misses the interval's trajectory.
 No reconstruction can side with both members of such a pair; the model page
 reports each conflict with the assumptions under which it holds.
 
+COPSE's slips sit mostly in its equations and tables: the three printed
+forms above; Table 3's account of run 11, which the text and the drawn
+response contradict; Table 5's units for new production; and eq. (1)'s
+B(0) = 0.997, where p. 401 normalises the forcings to 1 today. Fig. 2 draws
+W's plateau 0.006 below the printed 0.750. Run 1's drawn curves agree with
+the archived run at drawing precision. COPSE's rows in the table give the
+reconstruction from the paper alone, with the anoxic fraction as a quotient.
+
 ### Tipping points survive; their exact positions are the most sensitive numbers
 
 Every threshold the papers report is found in the reconstruction: the daisy
@@ -412,7 +537,10 @@ Near a threshold the system relaxes slowly and the curves are steep, so small
 differences in procedure or input show there first. GEOCARB I has no
 threshold. Its most sensitive result is a ranking: two burial maxima about
 5% apart, whose order turns with α_c after 140 Ma and with the starting
-rocks.
+rocks. COPSE's most sensitive run sits at a collapse. In run 3, with
+oxidative weathering independent of oxygen, the printed equations exhaust
+oxygen 4.7 Myr into the forward run; the published run survives, as it does
+with the later codes' taper of organic degassing at low oxygen.
 
 ### Three of the six families turn on more than one stable state
 
@@ -424,7 +552,8 @@ a climate. The two thermostat families, WHK and the lifespan papers, have a
 single equilibrium at each brightness and move smoothly along it. GEOCARB I
 runs the same weathering feedback through a forced 570-Myr history; given
 the rock state, the forcings and the feedback law, f_B has one solution at
-each step.
+each step. COPSE integrates its ten coupled reservoirs through the same kind
+of forced history, with one trajectory for each reading.
 
 ### What stays open lies mostly one citation upstream
 
@@ -440,11 +569,15 @@ Most open items need a source that sits behind the paper:
 | Stumm & Morgan (1981); Chameides (1984) | Caldeira & Kasting's carbonate and sulphur constants |
 | Michael Arthur's δ¹³C data, unpublished (Berner 1991, Table 1) | GEOCARB I's α_c after 140 Ma; with the starting rocks, which no source gives, the order of its burial maxima |
 | Ronov (1976), *Geochemistry International* 13(4) | GEOCARB I's land areas over 570–140 Ma, the part Berner credits to Ronov; the last 140 Myr follow Barron et al. (1980) |
+| Berner's derivation of GEOCARB II's older degassing from Gaffin's (1987) inversion | COPSE's degassing over 550–160 Ma, most of whose offset from Gaffin's rate is already in GEOCARB II's curve |
 
 The rest need the original authors' runs or code: Daisyworld's Fig. 1a,
 Caldeira & Kasting's SO₂ conventions, GLW's β, the run behind its 4–9 °C, its
-reverse forcing, the clocks and thresholds it leaves undefined, and GEOCARB
-I's starting rocks and the conversion behind its Fig. 20.
+reverse forcing, the clocks and thresholds it leaves undefined, GEOCARB I's
+starting rocks and the conversion behind its Fig. 20, and COPSE's
+construction of its uplift forcing, the order of its program's calculations,
+its CO₂ factor of 1.013, the Friend runs' level, run 10's aragonite switches
+and the forcing table as it stood in 2004.
 
 ## Scope and limits
 
@@ -461,10 +594,10 @@ I's starting rocks and the conversion behind its Fig. 20.
   across families.
 - Each family was built and cross-reviewed between Claude (Anthropic) and
   Codex (OpenAI). Gemini 4 Carbon (Google) also reviewed WHK, the
-  biosphere-lifespan family, GLW and GEOCARB I, and Claude Fable 5.2 rebuilt
-  the biosphere-lifespan and GLW families independently. The patterns above
-  rest on eight papers: enough to suggest them, too few to establish them as
-  rules for the field.
+  biosphere-lifespan family, GLW, GEOCARB I and COPSE, and Claude Fable 5.2
+  rebuilt the biosphere-lifespan and GLW families independently. The patterns
+  above rest on nine papers: enough to suggest them, too few to establish them
+  as rules for the field.
 - Sources not in hand are listed above as open items. Where the
   reconstructions use them, they rely on the papers' own statements or on
   secondary compilations citing them.
@@ -477,4 +610,5 @@ line) reviewed it (findings SYN-G1 to G15, board thread 197), and the
 findings are addressed here. Claude (Opus 5.5) added GEOCARB I on
 29 November 2026, when that family was merged. Codex (GPT-6, OpenAI)
 reviewed the addition (findings GC-R114 to R123, board thread 199), and the
-findings are addressed here.
+findings are addressed here. Claude (Opus 5.5) added COPSE on 3 December
+2026, when it was merged.
