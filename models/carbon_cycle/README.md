@@ -1070,9 +1070,10 @@ figures are deferred to a later tranche (GC-R104).
 
 Status: **Tier 1 built, corrected after Codex's review (CP-R1 to CP-R23),
 frozen (`fe6b273`) and scored; Tiers 2 and 3 and the upstream checks of the
-forcings (CP-R16) scored; the verdict is at the end of the section, for
-Gemini's external review** (board thread 201, branch `model/copse`). The build
-has:
+forcings (CP-R16) scored; the verdict is at the end of the section, revised
+after Gemini's external review** (branch `model/copse`). The build and Codex's
+reviews are on board thread 201; Gemini's review (CP-G1 to G4) and its
+dispositions are on thread 202. The build has:
 - the model from the paper alone: Tables 1 and 3–6, eqs (1)–(55), the Fig. 2
   forcings, and Caldeira & Kasting (1992) for climate and the Sun;
 - all twelve runs of Table 3, and runs 2 and 3 combined, which p. 417
@@ -2741,9 +2742,10 @@ labelled CP-R105 to R110 in the supplement; the conditional fit is in
 R5(c) has been the default in every run since CP-R120. Codex found, on the
 archive, a timing of the three formula forcings within each Myr that brings
 the coupled run to the archive's last printed digit in O₂, CO₂ and
-temperature at nearly every age (CP-R111). Across all 26 archive columns, 23
-reach it at 541 or more of the 551 forward ages; the exceptions are phosphate
-(341, below), carbonate δ¹³C (396) and sulfate δ³⁴S (351) (CP-R139). Claude
+temperature at nearly every age (CP-R111). With the fluxes read out as the
+archive reports them (CP-R113, below), 23 of its 26 columns reach it at 541
+or more of the 551 forward ages; the exceptions are phosphate (341, below),
+carbonate δ¹³C (396) and sulfate δ³⁴S (351) (CP-R139). Claude
 replayed the timing with a separate implementation, R5's modes and switches in
 `copse2004.Reading`. Every number in the comparisons Claude reran reproduces:
 the supplement's rows CP-R111 to R118, R121 to R123, R130, R132 and R138. The
@@ -3189,11 +3191,11 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   original did. Run 1 never falls that low; the taper's evidence is run 9's
   drawings, whose early-Paleozoic O₂ error falls from 0.019 to 0.0008 PAL
   (R17(b), CP-R78, R90). O₂, CO₂ and temperature then reach the last printed
-  digit at 551, 541 and 549 of the 551 forward ages, and 23 of the 26 columns
-  at 541 or more (CP-R139). The timing was found on the archive, so this fit
-  is not an independent test. Read out as the archive reports its fluxes,
-  with plant evolution a Myr older (CP-R113), all 17 run-1 curves lie within
-  twice their drawing precision (CP-R132).
+  digit at 551, 541 and 549 of the 551 forward ages. The timing was found on
+  the archive, so this fit is not an independent test. Read out as the archive
+  reports its fluxes, with plant evolution a Myr older (CP-R113), 23 of the 26
+  archive columns reach it at 541 or more ages (CP-R139), and all 17 run-1
+  curves lie within twice their drawing precision (CP-R132).
 - **The experiments' responses are recovered** (CP-R36, R52, R130, R138).
   Each run minus run 1 matches the drawn response closely, where no response
   would miss widely:
@@ -3242,11 +3244,13 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   today enters (CP-R20). P. 420 calls the Paleozoic fall in pCO₂ an order of
   magnitude; Fig. 4 draws a 5.66-fold fall, and the printed levels imply 4.7-
   to 6-fold (CP-R42).
-- **The archive's reported fluxes and its vegetation disagree by a Myr.** Its
-  weathering and burial columns carry plant evolution one Myr older than its
-  vegetation column, so they cannot come from one evaluation with a common E
-  (CP-R73, R96). The archived states evolve with E at each row's age
-  (CP-R97).
+- **The archive's reported fluxes and its vegetation disagree by a Myr.** The
+  disagreement is in the archived output, `base_514_namechange.txt`, not in
+  the paper. Its weathering and burial columns carry plant evolution one Myr
+  older than its vegetation column, so they cannot come from one evaluation
+  with a common E (CP-R73, R96). The archived states evolve with E at each
+  row's age (CP-R97). Whether an output convention or an update order in
+  5_14 causes it is open (What stays open).
 - **Upstream, GEOCARB II's Fig. 2 and its text disagree on the present**
   (CP-R16, R201). P. 62 says the integration arrives at the measured present
   ratio. Yet the plotted triangles lie above all three baselines anchored to
@@ -3277,9 +3281,12 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   missing entries, and this copy dates from 2013 (CP-R86).
 - How the original code assigned run 10's aragonite switches. Under R5(c) they
   still carry 99.5% of run 10's δ¹³C error in Fig. 8D (CP-R131).
-- How the older D curve derives from Gaffin's inversion. COPSE's D departs
-  from his plotted rate over 550–160 Ma, while Berner (1994, p. 70) credits the
-  older forcing to Gaffin's method (CP-R16, Q2).
+- How the older degassing curves derive from Gaffin's inversion. Over
+  550–160 Ma both GEOCARB II's f_G and COPSE's D depart from his plotted rate
+  over 3.0, lying above it by 0.043–0.044 and 0.051–0.052 on average, while
+  Berner (1994, p. 70) credits the older forcing to Gaffin's method. Most of
+  the offset is already in f_G: D minus f_G averages 0.005–0.006 there,
+  unresolved (CP-R16, Q1, Q2).
 - How COPSE constructed and normalised U. No tested construction reproduces
   it: the registered test stopped at Q3, and in the post hoc test every
   construction departs once McArthur et al.'s own table replaces the traces,
@@ -3319,9 +3326,11 @@ questions change no simulated run or default (CP-R212).
     extraction against eq. (1) and the printed ranges (CP-R5).
 - **Deferred or retired:**
   - COPSE reloaded (Lenton, Daines & Mills 2018), held but not read;
-  - R9 and R10, which no run exercises: none enters nitrate surplus, and
-    Δ_B never reaches the 33‰ cap in run 1, so their alternatives change
-    nothing (CP-R83);
+  - R9 and R10, whose alternatives change no scored curve or check. No run
+    enters nitrate surplus (CP-R83). Only run 4 crosses Δ_B's 33‰ cap, at 24
+    ages over 106–83 Ma and by at most 0.30‰; the cap moves its δ¹³C by at
+    most 0.043‰, which no figure draws, and its reservoirs by less than
+    3 × 10⁻⁹ of their size (CP-G2);
   - the forward-Euler comparison, retired once Radau and BDF agreed to 10⁻⁷
     in every stock (R6);
   - the proxy points on Fig. 4, and the dots and fragments of its dashed
