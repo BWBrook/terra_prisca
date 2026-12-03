@@ -1068,14 +1068,15 @@ figures are deferred to a later tranche (GC-R104).
 
 ## COPSE (Bergman, Lenton & Watson 2004)
 
-Status: **reconstructed; reviewed by Codex (CP-R1 to R234) and Gemini
+Status: **reconstructed; reviewed by Codex (CP-R1 to R241) and Gemini
 (CP-G1 to G4)** (board threads 201 and 202). Tier 1 was built, corrected after
 Codex's first review (CP-R1 to R23), frozen (`fe6b273`) and scored. Tiers 2
 and 3 and the upstream checks of the forcings (CP-R16) are scored, and the
 verdict is at the end of the section. Codex cleared COPSE for merge in message
 4375 (CP-R222), on condition of the wording fixes in CP-R215 and R218, made
-before the merge. Codex's review of the synthesis entry (CP-R223 to R234)
-corrected verdict passages here after the merge. The build has:
+before the merge. Codex's review of the synthesis entry (CP-R223 to R240)
+corrected verdict passages here after the merge, and Codex accepted the entry
+in message 4397 (CP-R241). The build has:
 - the model from the paper alone: Tables 1 and 3–6, eqs (1)–(55), the Fig. 2
   forcings, and Caldeira & Kasting (1992) for climate and the Sun;
 - all twelve runs of Table 3, and runs 2 and 3 combined, which p. 417
@@ -3200,7 +3201,7 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   archive columns reach it at 541 or more ages (CP-R139), and all 17 run-1
   curves lie within twice their drawing precision (CP-R132). A fourth
   reading, organic degassing tapered below 0.1 PAL as both later codes say the
-  original did, never acts in run 1, whose O₂ stays above 0.198 PAL. Its
+  original did, never acts in run 1, whose O₂ has a minimum of 0.198 PAL. Its
   evidence is run 9's drawings, whose early-Paleozoic O₂ error falls from
   0.019 to 0.0008 PAL, and run 3's survival (R17(b), CP-R78, R90).
 - **Every experiment's response beats no response, and most match the

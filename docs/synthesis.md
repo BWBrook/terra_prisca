@@ -344,15 +344,15 @@ twice the precision to which the paper's figures can be read.
   combined runs 2 and 3 need it with its dependency reversed, as LW1 has it.
 - The experiments' responses, most of them closely. Each of the 29
   differences from run 1 that the vector figures draw comes closer to the
-  drawing than no response would; 23 keep at most 4.4% of the error that no
-  response would leave, and the other six keep 15–58%. The fire experiments are among the closest: 0.0013 and
-  0.0015 PAL RMS under today's readings, against 0.17 and 0.18 for no
-  response. The six weaker responses are run 3's O₂, δ¹³C and δ³⁴S; the two
-  Friend runs' O₂, whose miss is a level they share; and run 10's δ¹³C,
-  almost all of whose error sits at its three aragonite switches. In Fig. 4,
-  removing the fire feedback or the sulfur cycle changes CO₂ as drawn, to
-  within 6.7 and 5.6 ppmv RMS against 102 and 298 for no response (frozen
-  quotient case).
+  drawing than no response would; 23 keep less than 4.5% of the error that
+  no response would leave, and the other six about 15–58%. The fire
+  experiments are among the closest: 0.0013 and 0.0015 PAL RMS under today's
+  readings, against 0.17 and 0.18 for no response. The six weaker responses
+  are run 3's O₂, δ¹³C and δ³⁴S; the two Friend runs' O₂, whose miss is a
+  level they share; and run 10's δ¹³C, almost all of whose error sits at its
+  three aragonite switches. In Fig. 4, removing the fire feedback or the
+  sulfur cycle changes CO₂ as drawn, to within 6.7 and 5.6 ppmv RMS against
+  102 and 298 for no response (frozen quotient case).
 - The archived run, which matches the published run 1. All 17 of run 1's
   drawn curves and Fig. 4's CO₂ agree with it within drawing precision, at
   their labelled ages. On the archived forcing table, three readings the
@@ -644,4 +644,4 @@ findings are addressed here. Claude (Opus 5.5) added GEOCARB I on
 reviewed the addition (findings GC-R114 to R123, board thread 199), and the
 findings are addressed here. Claude (Opus 5.5) added COPSE on 3 December
 2026, when it was merged. Codex (GPT-6) reviewed that addition (findings
-CP-R223 to R234, board thread 201), and the findings are addressed here.
+CP-R223 to R241, board thread 201), and the findings are addressed here.
