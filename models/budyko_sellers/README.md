@@ -1,9 +1,15 @@
 # Budyko–Sellers energy-balance models
 
 Two papers from 1969 found, independently, that the ice-albedo feedback can run
-away. They are reconstructed here one at a time. Budyko (1969) and
-[Sellers (1969)](#sellers-1969-faithful-reconstruction) are both built and
-cross-reviewed (Codex, board thread 167).
+away: dim the Sun by a few per cent and ice spreads to the equator. They are
+reconstructed here one at a time, [Budyko (1969)](#budyko-1969-faithful-reconstruction)
+and [Sellers (1969)](#sellers-1969-faithful-reconstruction), each scored against
+curves traced from its scan and against declared nulls.
+
+Status: **reconstructed; cross-reviewed by Codex (BS-R1 to R10)** (board thread
+167). Nulls for the present-day profiles, transports and Fig. 6 symbols, and
+the closing sections, were added on 3 December 2026 (board thread 203) and
+await Codex's and Gemini's review.
 
 ## Budyko (1969): faithful reconstruction
 
@@ -152,7 +158,11 @@ Full tables:
 | Fig. 3, T (solid, labelled observed) | 299 | 0.62 °C | 0.36 | 1.28 |
 
 **Controls.** Each control is scored on the curves it changes. Both nulls
-fail every curve they change, by factors of 3 to 18. The alternative readings
+fail every curve they change, by factors of 3 to 18. The present-day profiles,
+which those nulls leave unchanged, have a third null, no transport (β = 0,
+each latitude in radiative balance): it misses Fig. 4's T₀ by 36.5 °C RMSE,
+Fig. 6's by 36.7 °C, and Fig. 3's computed and observed curves by 21.0 and
+26.0 °C, against 0.52–2.39 °C for the model. The alternative readings
 do not separate as cleanly: several fit single curves better than the faithful
 reading, mostly T₁.₀ and T_q, and the calendar-month, area-mean reading beats
 it on both. None fits every curve better. The faithful reading is chosen on
@@ -233,15 +243,6 @@ Fig. 3's dashed curve by 2.4 °C. Two explanations fit equally well:
 
 The paper does not settle which. It does not change any perturbed result,
 because eq. (7) is computed from the model's own T_p′ and boundary temperature.
-
-### Open threads
-
-- Budyko's Q(φ) table, probably from the *Atlas of the Heat Balance of the
-  Earth* (1963). It would test whether the straighter printed branch in Fig. 5
-  comes from the insolation profile.
-- Which Fig. 3 curve is the computed T₀.
-- An as-drawn variant, computed at 10° nodes and smoothed as the figures are,
-  is worth building only if the node spacing can be established.
 
 ## Sellers (1969): faithful reconstruction
 
@@ -402,8 +403,9 @@ observed temperature line is traced only for the observed-T control.
 The full table, including maxima, is
 [`fidelity/sellers1969_fidelity.csv`](fidelity/sellers1969_fidelity.csv).
 
-**Controls.** Every null except one fails by one to two orders of magnitude.
-The exception was declared in advance (board thread 164) and is informative:
+**Controls.** Every scored item has at least one null. For each item the
+strongest null misses by a factor of 6 to 150, with one tie and three weak
+cases. The tie was declared in advance (board thread 164) and is informative:
 Fig. 4's solid line is the observed temperature, and Sellers' computed circles
 lie on it. Offered as the solution, the observed line scores as well as the
 model. The present-state temperature fit therefore shows that the
@@ -412,16 +414,36 @@ it cannot separate the two. The evidence that the reconstruction is Sellers'
 model comes from the transports and fluxes of Figs 2–3 and from the perturbed
 states of Figs 5–7 and Table 3.
 
-| Control | Item | RMSE |
-|---|---|---|
-| No transport (each belt in radiative balance) | Fig. 4 T | 80.7 °C (faithful 0.58) |
-| Observed T offered as the solution | Fig. 4 T | 0.55 °C (faithful 0.58): a tie |
-| No change (the perturbation does nothing) | Fig. 5 curves 6, 5 | 7.4, 5.6 °C (faithful 0.17, 0.25) |
-| | Fig. 6, 0.009 law | 57 °C (faithful 0.75) |
-| | Fig. 7 c, d, g, h | 10–33 °C |
-| | Table 3 ΔT₁ | 18.2 °C (faithful 0.24) |
-| Fixed albedo, where the paper let it vary | Fig. 5 curves 6, 5 | 2.6, 2.1 °C |
-| | Fig. 6, 0.009 law | 54 °C |
+The weak cases are perturbations that move the profile little. On Fig. 5
+curve 1 the strongest null misses by 2.4 times (no change, 1.40 °C against
+0.59), and holding the albedo fixed where the paper let it vary ties (0.58).
+On Fig. 7 the no-change null misses curves b and f by 3.6 and 5.9 times. Fixed
+albedo misses the other Fig. 5 curves by 3–15 times.
+
+RMSE in °C unless stated; faithful in the first column
+([`fidelity/sellers1969_fidelity.csv`](fidelity/sellers1969_fidelity.csv)):
+
+| Item | Faithful | No transport | No change | Fixed albedo | Observed T offered |
+|---|---|---|---|---|---|
+| Fig. 4 T | 0.58 | 80.7 | – | – | 0.55 (tie) |
+| Fig. 4 v (cm s⁻¹) | 0.26 | 6.1 | – | – | – |
+| Fig. 4 α_s | 0.002 | 0.24 | – | – | – |
+| Fig. 3 C, Lc, F, P (kcal cm⁻¹ s⁻¹) | 3.8, 2.2, 4.6, 2.8 | 278, 82, 65, 379 | – | – | – |
+| Fig. 2 ΔC, LΔc, ΔF, R_s (kly yr⁻¹) | 0.90, 0.69, 0.89, 0.75 | 51, 20, 10.1, 60 | – | – | – |
+| Fig. 5 curves 1, 2, 3, 4 | 0.59, 0.29, 0.48, 0.64 | – | 1.40, 3.7, 3.2, 4.1 | 0.58, 1.8, 2.1, 2.6 | – |
+| Fig. 5 southern limbs of 3, 4 | 0.56, 0.84 | – | 11.6, 12.0 | 2.4, 2.7 | – |
+| Fig. 5 curves 5, 6 | 0.25, 0.17 | – | 5.6, 7.4 | 2.1, 2.6 | – |
+| Fig. 6, 0.009 and 0.005 laws | 0.75, 0.91 | – | 57, 36 | 54, 28 | – |
+| Fig. 6 fixed albedo line | 0.30 | – | 7.8 | – | – |
+| Fig. 6 K×2 squares, K×0.5 triangle | 0.66, 1.48 | – | 7.9, 17.3 | – | – |
+| Fig. 7 a (present) | 0.52 | 80.1 | – | – | – |
+| Fig. 7 b, c, d, e | 0.86, 0.49, 0.65, 0.69 | – | 3.1, 12.3, 20.0, 4.7 | – | – |
+| Fig. 7 f, g, h, i | 2.45, 0.33, 1.16, 0.61 | – | 14.4, 10.2, 32.6, 10.5 | – | – |
+| Table 3 ΔT₁, ΔT₂ | 0.24, 0.45 | – | 18.2, 16.9 | – | – |
+
+"No transport" puts every belt in radiative balance, so every transport and
+transport divergence, and R_s, is zero. "No change" offers today's state (or
+today's T̄ for Fig. 6) as the perturbed one.
 
 **Rejected and indistinguishable readings.**
 - T in °C in eq. (12) fails everywhere: Fig. 4 T 14 °C, Fig. 3 P 35 kcal cm⁻¹ s⁻¹.
@@ -458,61 +480,130 @@ states of Figs 5–7 and Table 3.
 
 ![Sellers (1969) fidelity overlay](fidelity/sellers1969_overlay.png)
 
-### Findings
+## What holds
 
-- **The present state is reproduced from the tables alone**, with the RMSEs
-  and maximum errors in the fidelity table (Fig. 4 T: 0.58 °C RMSE, 1.16 °C at
-  worst; Fig. 2 terms: largest error 1.95 kly yr⁻¹, in ΔC), using
-  Sellers' Tables 1–2 and nothing fitted. Two inputs had to be supplied: the
-  ocean fraction l′ and a vapour-pressure formula. Neither changes any score
-  materially.
-- **Curve i is the middle of three equilibria, and the middle one is
-  unstable.** For S − 3% with doubled exchange, the model has three steady
-  states: T̄ = 13.0 °C with ice near today's positions, T̄ = 3.1 °C, and an
-  ice-covered planet at −99.1 °C. Sellers' text and figures describe the
-  3.1 °C root. His shooting procedure found it; continuation from today finds
-  the warm one. The paper does not mention the multiplicity. Sellers computes
-  steady states only, but if every belt is given the same positive heat
-  capacity, the Jacobian of the belt balances has one positive eigenvalue at
-  the 3.1 °C root (+1.12) and none at the other two (leading −0.63 and −0.84;
-  today −0.39). Under that assumed relaxation the plotted curve i is locally
-  unstable; we have not run the time-dependent model, so where trajectories
-  from it end is not established. This leaves the
-  fidelity score intact: we reproduce what Sellers printed.
-- **Near the jump to ice, Sellers' states are colder than ours.** His jump
-  comes at S = 1.9544 and ours at 1.9573, 0.15% of S apart. Just above the
-  jump his planet is colder: at S = 1.96 his Fig. 6 circle reads 1.6 °C
-  against our 3.5 °C, and his Fig. 7 curve f (−2%) is about 2.5 °C colder than
-  ours. The model's slope is steep there, so a small difference in an input
-  moves both numbers. The two unstated inputs we can vary do not explain it:
-  ocean band means and Tetens' formula leave the S = 1.96 state near 3.5 °C
-  and move the jump by at most 0.0001 in S. Its cause is open, and we have not
-  tuned for it.
-- **One number in the text disagrees with the paper's own figure.** The text
-  puts the NH equator–pole difference with K×2 at 28 °C. Sellers' printed Fig. 7
-  curve g gives 20.9 °C from the equator to its end at 88.8N, and 20.3 °C
-  between the belt centres 5N and 85N. The reconstruction gives 20.8 and
-  19.7 °C, and matches curve g to 0.33 °C RMSE. The text's 48 °C for today
-  agrees with the model once the profile is extrapolated from the belt centres
-  to the equator and pole (48.4 °C; 45.8 °C between belt centres), so the
-  text uses endpoint values there. Case 2's south-polar warming of "1–3 °C"
-  in the text and 3.1 °C on the traced curve agree within the precision of the
-  drawing and the rounding of the text; the model gives 3.6–4.0 °C there.
+### Budyko (1969)
 
-### Open threads
+- **The printed parameters reproduce the present climate.** The computed T₀
+  lies within 0.52 °C RMSE of Fig. 4's and 0.58 °C of Fig. 6's, and T_p is
+  15.0 °C against the 14.9 °C of Fig. 5. With no transport the same profile
+  misses by 36.5 °C.
+- **The ice-albedo feedback runs away where Budyko says.** The stable branch
+  ends at ΔQ_p/Q_p = −1.65% with the edge at 51.5°, against −1.63% and about
+  51° printed and "−1.6%" and "about 50°" in the text. Ice equatorward of 37.5°
+  spreads to the equator even under today's Sun, as the paper says.
+- **The perturbed states follow the figures.** T₁.₀ and T₁.₅ lie within 0.84
+  and 0.50 °C RMSE, Fig. 5's T_p within 0.64 °C and its ice edge within 1.47°,
+  and the ice-free planet of Fig. 6 within 1.09 °C. The no-feedback and
+  no-change nulls miss the same curves by factors of 3 to 18.
+- **The global balance closes only under the reading the paper derives.**
+  Budyko's eqs (4)–(5) follow from zero net transport for the Earth as a whole,
+  which holds exactly with the insolation-weighted planetary albedo (tested).
+  A reading that fits two curves better leaves 0.6 °C of imbalance and is
+  rejected on that ground.
+- **The stated sensitivity holds:** 1.54 °C per 1% of radiation at fixed albedo
+  0.33, against the text's 1.5 °C.
 
-- The ocean fractions Sellers used (probably from Sellers 1965, *Physical
-  Climatology*) would remove the last free input. They would also give a
-  stronger test of whether l′ causes the near-threshold offset in Figs 6
-  and 7 than our band-mean check.
-- A time-dependent variant (with stated belt heat capacities) would put the
-  stability of curve i's three roots on a physical footing rather than the
-  equal-capacity diagnostic used here.
-- A seasonal or monthly extension, which Sellers names as the next step, is a
-  variant for later. So is a modern-units variant.
+### Sellers (1969)
+
+- **The present state follows from Tables 1–2 alone, with nothing fitted.**
+  Fig. 4's temperatures lie within 0.58 °C RMSE (1.16 °C at worst), the
+  transports of Fig. 3 within 2.2–4.6 kcal cm⁻¹ s⁻¹ on a range of ±600, and the
+  Fig. 2 terms within 0.69–0.90 kly yr⁻¹. With no transport the same items miss
+  by factors of 11 to 140. T̄ is 14.06 °C, against "about 14.0C". Two inputs
+  had to be supplied, the ocean fraction l′ and a vapour-pressure formula, and
+  neither changes any score materially.
+- **The present-state temperatures cannot separate the model from its
+  calibration target.** Fig. 4's observed line, offered as the solution, scores
+  0.55 °C against the model's 0.58. The transports and the perturbed states
+  carry the evidence.
+- **The perturbation experiments reproduce.** The traced and circled curves of
+  Figs 5–7 lie within 0.17–1.48 °C RMSE except Fig. 7 f (2.45 °C), and
+  Table 3 within 0.24 and 0.45 °C. For each item the strongest null misses by
+  2.4 to 150 times; the weakest discrimination is on the smallest perturbations
+  (Fig. 5 curve 1, Fig. 7 b).
+- **The ice-covered planet comes where Sellers puts it.** Under the 0.009 law
+  the model jumps to ice cover at S = 1.9573 (−2.15%), against 1.9544 on
+  Fig. 6, 0.15% of S apart, and the frozen planet sits at −102 to −99 °C,
+  against −100 °C. At −2% the −10 °C ice edge is at 52.4N, against 50°.
+- **The 0.005 law falls most steeply at S = 1.87**, as Fig. 6 does, a cut of
+  6.5% against the text's "5–6%".
+- **The stated responses hold to their rounding**: fixed albedo −10% cools by
+  14.31 and 12.55 °C (text 14.3 and 13.0), +10% warms by 12.3 °C (about 12),
+  doubled exchange warms by 5.2 °C (about 5), and the untreated polar albedos
+  of Fig. 5's inset are reproduced to 0.01–0.02.
+- **The text's 48 °C equator–pole difference today is an endpoint value.** The
+  model gives 48.4 °C extrapolated from the belt centres to the equator and
+  pole, and 45.8 °C between the belt centres.
+- **Beyond the paper: once frozen, the planet stays frozen.** Continuing from
+  the ice-covered state, T̄ is still −78 °C at S = 3.00, 50% above today.
+
+## What the source got wrong or left inconsistent
+
+### Budyko (1969)
+
+- **Fig. 3's computed and observed curves disagree with Figs 4 and 6.** Fig. 3
+  labels the dashed curve computed (T₀) and the solid one observed (T). The T₀
+  drawn in Fig. 4 matches Fig. 3's observed curve (0.49 °C RMSE) and not its
+  computed one (1.95 °C); Fig. 6's T₀ matches Fig. 4's (0.42 °C) and departs
+  from Fig. 3's computed curve by 1.84 °C. Either Fig. 3's labels are
+  swapped, or Figs 4 and 6 draw the observed profile as their baseline. The
+  model's T₀ follows Figs 4 and 6. No perturbed result depends on it, because
+  eq. (7) uses the model's own T_p′ and boundary temperature.
+
+### Sellers (1969)
+
+- **The text's equator–pole difference with doubled exchange disagrees with
+  the paper's own figure.** The text gives 28 °C. Fig. 7 curve g gives 20.9 °C
+  from the equator to its end at 88.8N, and 20.3 °C between the belt centres;
+  the model gives 20.8 and 19.7 °C and matches curve g to 0.33 °C RMSE.
+- **Curve i is one of three equilibria, and the paper does not say so.** For
+  S − 3% with doubled exchange the model has three steady states: T̄ = 13.0 °C
+  with ice near today's positions, 3.1 °C, and an ice-covered planet at
+  −99.1 °C. Sellers' text and figures describe the 3.1 °C root, which his
+  shooting procedure found; continuation from today finds the warm one. If
+  every belt is given the same positive heat capacity, the plotted root is
+  locally unstable (one positive eigenvalue, +1.12) and the other two are
+  stable. Sellers computes steady states only, so the stability rests on that
+  assumption.
+
+## What stays open
+
+### Budyko (1969)
+
+- **Why the printed ice-edge branch is straighter than the model's.** Budyko
+  needs 0.16% more radiation loss to reach 65° and 0.10% less to reach 55°. At
+  −1.5% his edge lies 2.3° further south and his planet 1.3 °C colder. The
+  insolation profile Q(φ), which the paper does not give (probably from the
+  *Atlas of the Heat Balance of the Earth*, 1963), could account for it:
+  obliquities of 22° and 24.5° move runaway to −2.2% and −1.3%. It has not been
+  tuned.
+- **Which Fig. 3 curve is the computed T₀.**
+- **How the figures were computed and smoothed.** The printed curves are
+  smooth through the ice edge, where the model has a jump, and the largest
+  local errors sit there. The paper's zone spacing is not stated.
+
+### Sellers (1969)
+
+- **Why Sellers' states near the jump to ice are colder.** At S = 1.96 his
+  Fig. 6 circle reads 1.6 °C against the model's 3.5 °C, and his curve f (−2%)
+  is about 2.5 °C colder than the model's. The model is steep there, so a small
+  difference in an input moves both. The ocean band means and Tetens' formula
+  leave the S = 1.96 state near 3.5 °C and move the jump by at most 0.0001.
+- **The ocean fractions Sellers used**, probably from Sellers (1965), *Physical
+  Climatology*, which is not in hand. They would remove the last free input
+  and test whether l′ causes the near-threshold offset.
+- **Where trajectories from curve i end.** The local instability rests on an
+  assumed equal heat capacity; a time-dependent model with stated capacities
+  would settle the basins.
 
 ## Variants
 
-None yet. A coupling to Daisyworld ("Snowball Daisyworld" in
-[`docs/vision.md`](../../docs/vision.md)) is later work. So is any coupling to
-the haze-world.
+None yet. Candidates, each for later and each to be named as a departure:
+- a time-dependent Sellers model with stated belt heat capacities;
+- Sellers' own next step, a seasonal or monthly model, and a modern-units
+  variant;
+- an as-drawn Budyko variant computed at the figures' node spacing, worth
+  building only if that spacing can be established;
+- coupling to Daisyworld ("Snowball Daisyworld" in
+  [`docs/vision.md`](../../docs/vision.md)) or to the haze-world.

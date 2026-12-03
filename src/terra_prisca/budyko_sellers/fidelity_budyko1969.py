@@ -256,6 +256,10 @@ def main(pdf: Path, outdir: Path) -> None:
         rows += score(scan, model_curves(m, control), f"null: {control}", skip=PRESENT)
     rows += score(scan, {("fig3", "T0"): column_median(scan.curves[("fig3", "T observed")], scan.frames["fig3"])},
                   "null: observed T offered as T0")
+    # Added for the uniform snapshot (board thread 203): the present-day profiles get a
+    # null too. With no transport (beta = 0) each latitude is in radiative balance.
+    flat = np.column_stack([LAT, (m.insolation(LAT) * (1 - m.present_albedo(LAT)) - m.c) / m.k])
+    rows += score(scan, {k: flat for k in sorted(PRESENT)}, "null: no transport")
     rows += printed_vs_printed(scan)
     fields = list(rows[0])
     with (outdir / "budyko1969_fidelity.csv").open("w", newline="") as fh:

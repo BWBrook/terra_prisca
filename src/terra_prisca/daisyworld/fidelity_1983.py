@@ -1,6 +1,10 @@
 """Score the reconstruction against the published Figs 1 and 2 of Watson & Lovelock (1983).
 
-    uv run python -m terra_prisca.daisyworld.fidelity_1983 PATH_TO_PDF [outdir]
+    uv run python -m terra_prisca.daisyworld.fidelity_1983 [PATH_TO_PDF]
+
+The PDF defaults to local/sources/watson_lovelock_1983.pdf. The CSVs go to
+models/daisyworld/fidelity/ and the overlays, which show the scan, to the
+gitignored local/fidelity/.
 
 Needs the 6-page scan of the paper (Tellus 35B, 284-289) with SHA-256 below, which
 is not redistributed here; see models/daisyworld/README.md for where to obtain it.
@@ -18,6 +22,15 @@ Two scores are reported per panel:
 - transitions: luminosities of vertical jumps in the scan's area panel versus
   those in the reconstruction. They are transitions under the 0.01 reseeding
   protocol, not necessarily mathematical bifurcations.
+
+A third score identifies each printed curve (board thread 203). Every solid
+curve is traced from a seed read off the scan, never from model output, with
+the dotted lifeless line, specks, lettering and the hand marks on Fig. 1b
+removed. The traces are written to wl1983_printed_curves.csv. Each reading in
+`readings_1983` is then scored on each traced curve by its column error in data
+units (area %, deg C) and by the distance from the trace to the model curve in
+pixels. A curve is compared only over luminosities the reading computed. Area
+within 5 % of the axis is not traced, because it lies on the printed axis.
 """
 
 from __future__ import annotations
@@ -139,11 +152,117 @@ def model_jumps(r: dict, min_jump: float = 0.15) -> list[float]:
     return [float((r["lum"][j] + r["lum"][j + 1]) / 2) for j in i]
 
 
-def main(pdf: Path, outdir: Path) -> None:
+# Identified curves: (label, sub-panel, seed (x, y) in 300-dpi pixels read off the
+# scan, sweep direction the printed arrows or caption give). In Fig. 1c the arrows
+# put the area curve and the lower temperature curve on the increasing sweep and
+# the upper temperature curve on the decreasing one.
+TRACES = {
+    "fig1a_neutral": [("area", "area", (500, 545), "up"), ("temperature", "temp", (600, 858), "up")],
+    "fig1b_black": [("area black", "area", (1400, 607), "up"), ("temperature", "temp", (1700, 810), "up")],
+    "fig1c_white": [("area white", "area", (500, 1285), "up"),
+                    ("temperature, lower", "temp", (750, 1566), "up"),
+                    ("temperature, upper", "temp", (750, 1437), "down")],
+    "fig1d_both": [("area black", "area", (1350, 1225), "up"), ("area white", "area", (1600, 1216), "up"),
+                   ("temperature", "temp", (1500, 1560), "up")],
+    "fig2_cloud": [("area black", "area", (1000, 563), "up"), ("temperature", "temp", (1100, 978), "up")],
+}
+# Lettering, and the hand-drawn line and marks on Fig. 1b: (x0, x1, y0, y1).
+EXCLUDE = {
+    "fig1a_neutral": [],
+    "fig1b_black": [(1268, 1530, 520, 546), (1265, 1362, 603, 643), (1545, 1615, 765, 795)],
+    "fig1c_white": [(805, 905, 1262, 1290)],
+    "fig1d_both": [(1260, 1355, 1258, 1290), (1630, 1730, 1258, 1290)],
+    "fig2_cloud": [(1070, 1165, 600, 630)],
+}
+SPECK_PX = 10  # components no larger than this in either direction are dots or specks
+
+
+def _clean(ink: np.ndarray, box: tuple, exclude: list) -> np.ndarray:
+    from scipy import ndimage
+
+    x0, x1, y0, y1 = box
+    mask = np.zeros_like(ink)
+    mask[y0:y1, x0:x1] = ink[y0:y1, x0:x1]
+    for ex0, ex1, ey0, ey1 in exclude:
+        mask[ey0:ey1, ex0:ex1] = False
+    labels, _ = ndimage.label(mask, structure=np.ones((3, 3)))
+    for i, sl in enumerate(ndimage.find_objects(labels), start=1):
+        if max(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) <= SPECK_PX:
+            mask[labels == i] = False
+    return mask
+
+
+def trace_panel(ink: np.ndarray, name: str, cal: dict) -> list[dict]:
+    from terra_prisca.budyko_sellers.digitise import track
+
+    _, xi, xr, ytop, ysep, yax = PANELS[name]
+    area_px = float(cal["y_area"](0.0) - cal["y_area"](10.0))
+    boxes = {"area": (int(xi) + 14, int(xr) - 10, int(ytop) + 8, int(round(ysep - OCCUPIED_PCT / 10 * area_px))),
+             "temp": (int(xi) + 14, int(xr) - 10, int(ysep) + 12, int(yax) - 12)}
+    out = []
+    for label, sub, (sx, sy), direction in TRACES[name]:
+        mask = _clean(ink, boxes[sub], EXCLUDE[name])
+        ys = np.flatnonzero(mask[:, sx])
+        ys = ys[np.abs(ys - sy) <= 12]
+        if ys.size == 0:
+            raise ValueError(f"{name} {label}: no ink within 12 px of the seed {(sx, sy)}")
+        pts = track(mask, boxes[sub], (sx, int(ys[np.argmin(np.abs(ys - sy))])))
+        lum = cal["lum"](pts[:, 0])
+        if sub == "area":
+            value = (float(cal["y_area"](0.0)) - pts[:, 1]) / area_px * 10.0
+        else:
+            temp_px = float(cal["y_temp"](0.0) - cal["y_temp"](10.0))
+            value = (float(cal["y_temp"](0.0)) - pts[:, 1]) / temp_px * 10.0
+        out.append({"panel": name, "curve": label, "sub": sub, "direction": direction,
+                    "px": pts, "lum": lum, "value": value})
+    return out
+
+
+def _model_branch(r: dict, label: str, sub: str) -> tuple[np.ndarray, np.ndarray]:
+    o = np.argsort(r["lum"], kind="stable")
+    if sub == "temp":
+        v = r["t_e"]
+    elif "white" in label:
+        v = 100 * r["a_w"]
+    elif "black" in label:
+        v = 100 * r["a_b"]
+    else:  # Fig. 1a's single neutral species is stored as black
+        v = 100 * (r["a_w"] + r["a_b"])
+    return r["lum"][o], v[o]
+
+
+def score_trace(tr: dict, up: dict, down: dict, cal: dict) -> dict:
+    lum_m, v_m = _model_branch(up if tr["direction"] == "up" else down, tr["curve"], tr["sub"])
+    keep = (tr["lum"] >= lum_m[0]) & (tr["lum"] <= lum_m[-1])
+    err = tr["value"][keep] - np.interp(tr["lum"][keep], lum_m, v_m)
+    y = cal["y_area"](v_m) if tr["sub"] == "area" else cal["y_temp"](v_m)
+    poly = np.column_stack([cal["x"](lum_m), y])
+    from terra_prisca.budyko_sellers.digitise import densify
+    from scipy.spatial import cKDTree
+
+    d = cKDTree(densify(poly)).query(tr["px"][keep])[0]
+    return {"columns": int(keep.sum()), "uncovered": int((~keep).sum()),
+            "rmse": round(float(np.sqrt(np.mean(err ** 2))), 3) if err.size else "",
+            "median_abs": round(float(np.median(np.abs(err))), 3) if err.size else "",
+            "max_abs": round(float(np.max(np.abs(err))), 3) if err.size else "",
+            "ink_to_model_median_px": round(float(np.median(d)), 2) if d.size else "",
+            "ink_to_model_p95_px": round(float(np.percentile(d, 95)), 2) if d.size else ""}
+
+
+DEFAULT_PDF = Path("local/sources/watson_lovelock_1983.pdf")
+OUTDIR = Path("models/daisyworld/fidelity")
+OVERLAYS = Path("local/fidelity")
+
+
+def main(pdf: Path = DEFAULT_PDF, outdir: Path = OUTDIR, overlays: Path = OVERLAYS) -> None:
+    from .readings_1983 import readings
+
     digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
     if digest != SCAN_SHA256:
         sys.exit(f"{pdf} has SHA-256 {digest}; the calibration is for {SCAN_SHA256}")
     outdir.mkdir(parents=True, exist_ok=True)
+    overlays.mkdir(parents=True, exist_ok=True)
+    traced, scored, traces_fig = [], [], plt.figure(figsize=(13, 13))
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["pdftoppm", "-r", "300", "-f", "4", "-l", "5", "-png", str(pdf), f"{tmp}/p"], check=True)
         pages = {n: mpimg.imread(next(Path(tmp).glob(f"p-*{n}.png"))) for n in (4, 5)}
@@ -182,11 +301,35 @@ def main(pdf: Path, outdir: Path) -> None:
         ax.plot(cal["x"](lums), cal["y_temp"](lifeless_temperature(lums, EXPERIMENTS[name])), ":", color="green", lw=0.8)
         ax.set_title(f"{name}: scan (black), reconstruction (red up, blue down)", fontsize=8)
         ax.axis("off")
+        tax = traces_fig.add_subplot(3, 2, k + 1)
+        tax.imshow(img[int(ytop) - 30:int(yax) + 60, int(xi) - 60:int(xr) + 20], cmap="gray",
+                   extent=(xi - 60, xr + 20, yax + 60, ytop - 30))
+        tax.set_title(f"{name}: identified traces", fontsize=8)
+        tax.axis("off")
+        variants = readings(name)
+        for tr in trace_panel(ink, name, cal):
+            tax.plot(tr["px"][:, 0], tr["px"][:, 1], ".", ms=1.2, color="red" if tr["direction"] == "up" else "blue")
+            for lum, value in zip(tr["lum"], tr["value"]):
+                traced.append({"panel": name, "curve": tr["curve"], "direction": tr["direction"],
+                               "lum": f"{lum:.4f}", "value": f"{value:.2f}"})
+            for reading, (r_up, r_down, role) in variants.items():
+                jumps = sorted(model_jumps(r_up) + (model_jumps(r_down) if "down" in DIRECTIONS[name] else []))
+                scored.append({"panel": name, "curve": tr["curve"], "direction": tr["direction"],
+                               "unit": "% area" if tr["sub"] == "area" else "deg C",
+                               "reading": reading, "role": role, **score_trace(tr, r_up, r_down, cal),
+                               "model_jumps_L": " ".join(f"{v:.3f}" for v in jumps)})
         jumps_model = sorted(model_jumps(up) + (model_jumps(down) if "down" in DIRECTIONS[name] else []))
         rows.append({"panel": name, "curve": "transitions", "scan_jumps_L": [round(v, 3) for v in scan_jumps(ink, frame, cal)],
                      "model_jumps_L": [round(v, 3) for v in jumps_model]})
     overlay.tight_layout()
-    overlay.savefig(outdir / "wl1983_overlay.png", dpi=110)
+    overlay.savefig(overlays / "wl1983_overlay.png", dpi=110)
+    traces_fig.tight_layout()
+    traces_fig.savefig(overlays / "wl1983_traces.png", dpi=110)
+    for fname, data in (("wl1983_printed_curves.csv", traced), ("wl1983_readings.csv", scored)):
+        with (outdir / fname).open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(data[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
     fields = ["panel", "curve", "subset", "points", "median_px", "p95_px", "frac_within_3px", "scan_jumps_L", "model_jumps_L"]
     with (outdir / "wl1983_fidelity.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
@@ -197,4 +340,4 @@ def main(pdf: Path, outdir: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else Path("local/fidelity"))
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PDF)

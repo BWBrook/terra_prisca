@@ -1,0 +1,124 @@
+"""Readings, nulls and identified-curve scores for Watson & Lovelock (1983).
+
+The verdict tests read the committed scores, so they run without the scan; the
+scan test regenerates the traces and needs local/sources/watson_lovelock_1983.pdf.
+"""
+
+import csv
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from terra_prisca.daisyworld import readings_1983 as R
+from terra_prisca.daisyworld.wl1983 import EXPERIMENTS, lifeless_temperature
+
+SCORES = Path("models/daisyworld/fidelity/wl1983_readings.csv")
+PDF = Path("local/sources/watson_lovelock_1983.pdf")
+
+
+@pytest.fixture(scope="module")
+def scores():
+    with SCORES.open() as fh:
+        rows = list(csv.DictReader(fh))
+    return {(r["panel"], r["curve"], r["reading"]): r for r in rows}
+
+
+def test_lifeless_null_has_no_daisies_and_the_bare_planet_temperature():
+    up, down = R.lifeless("fig1d_both")
+    assert not up["a_w"].any() and not up["a_b"].any()
+    np.testing.assert_allclose(up["t_e"], lifeless_temperature(up["lum"], EXPERIMENTS["fig1d_both"]))
+    np.testing.assert_allclose(down["lum"], up["lum"][::-1])
+
+
+def test_no_contrast_daisies_leave_the_temperature_unregulated():
+    up, _ = R.no_contrast("fig1d_both")
+    np.testing.assert_allclose(up["t_e"], lifeless_temperature(up["lum"], EXPERIMENTS["fig1d_both"]), atol=1e-9)
+
+
+def test_cloud_local_reading_uses_the_cloud_albedo_in_both_places():
+    # With albedo 0.8 locally as well, the black stands behave as very white daisies
+    # and establish only under a brighter Sun.
+    up, _ = R.cloud_local()
+    faithful, _ = R.faithful("fig2_cloud")
+    assert up["lum"][up["a_b"] > 0].min() > faithful["lum"][faithful["a_b"] > 0].min() + 0.1
+
+
+def test_long_fixed_time_steps_reach_the_equilibrium():
+    up, _ = R.fixed_time("fig1b_black", 2000.0)
+    eq, _ = R.faithful("fig1b_black")
+    on = np.isin(np.round(eq["lum"], 6), up["lum"])
+    np.testing.assert_allclose(up["a_b"], eq["a_b"][on], atol=2e-3)
+
+
+def test_ramp_is_monotone_in_luminosity():
+    up, down = R.ramp("fig1b_black", 0.005)
+    assert np.all(np.diff(up["lum"]) > 0) and np.all(np.diff(down["lum"]) < 0)
+    assert np.all(up["a_b"] >= 0)
+
+
+def test_every_curve_that_carries_regulation_rejects_the_nulls(scores):
+    regulated = [("fig1b_black", "area black"), ("fig1c_white", "area white"),
+                 ("fig1c_white", "temperature, lower"), ("fig1d_both", "area black"),
+                 ("fig1d_both", "area white"), ("fig1d_both", "temperature"),
+                 ("fig2_cloud", "area black"), ("fig2_cloud", "temperature")]
+    for panel, curve in regulated:
+        ok = float(scores[(panel, curve, "faithful")]["median_abs"])
+        assert float(scores[(panel, curve, "null: lifeless")]["median_abs"]) > 10 * ok, (panel, curve)
+        rmse = float(scores[(panel, curve, "faithful")]["rmse"])
+        for null in ("null: shifted +0.05", "null: shifted -0.05"):
+            assert float(scores[(panel, curve, null)]["rmse"]) > 2.5 * rmse or panel == "fig2_cloud", (panel, curve, null)
+
+
+def test_a_shift_ties_on_flat_regulated_temperature(scores):
+    # The regulated temperature of Fig. 1d is nearly flat, so a shift in L moves it
+    # little: on the median the +0.05 shift beats the faithful reading, which wins on
+    # RMSE only through the transitions.
+    key = ("fig1d_both", "temperature")
+    assert float(scores[(*key, "null: shifted +0.05")]["median_abs"]) < float(scores[(*key, "faithful")]["median_abs"])
+    assert float(scores[(*key, "null: shifted +0.05")]["rmse"]) > 5 * float(scores[(*key, "faithful")]["rmse"])
+
+
+def test_lifeless_branches_tie_with_the_lifeless_null(scores):
+    for panel, curve in (("fig1a_neutral", "temperature"), ("fig1c_white", "temperature, upper")):
+        a = float(scores[(panel, curve, "faithful")]["median_abs"])
+        b = float(scores[(panel, curve, "null: lifeless")]["median_abs"])
+        assert abs(a - b) < 0.05
+
+
+def test_fig2_rejects_both_alternative_cloud_readings(scores):
+    for curve in ("area black", "temperature"):
+        ok = float(scores[("fig2_cloud", curve, "faithful")]["median_abs"])
+        for alt in ("reading: no cloud", "reading: cloud in local temperature"):
+            assert float(scores[("fig2_cloud", curve, alt)]["median_abs"]) > 20 * ok
+
+
+def test_no_1a_hypothesis_fits_1a_while_keeping_1b(scores):
+    hyps = {k[2] for k in scores if k[2].startswith("1a hypothesis")}
+    best = min(float(scores[("fig1a_neutral", "area", h)]["rmse"]) for h in hyps)
+    assert best < 10
+    for h in hyps:
+        if float(scores[("fig1a_neutral", "area", h)]["rmse"]) < 20:
+            assert float(scores[("fig1b_black", "area black", h)]["rmse"]) > 25
+
+
+@pytest.mark.skipif(not PDF.exists() or shutil.which("pdftoppm") is None,
+                    reason="needs the scan in local/sources/ and Poppler")
+def test_traces_keep_their_identity_where_curves_cross(tmp_path):
+    import matplotlib.image as mpimg
+    import subprocess
+
+    from terra_prisca.daisyworld.fidelity_1983 import INK, PANELS, calibrate, trace_panel
+
+    subprocess.run(["pdftoppm", "-r", "300", "-f", "4", "-l", "4", "-png", str(PDF), f"{tmp_path}/p"], check=True)
+    img = mpimg.imread(next(tmp_path.glob("p-*4.png")))
+    ink = img[..., :3].mean(axis=2) < INK
+    traces = {t["curve"]: t for t in trace_panel(ink, "fig1d_both", calibrate(ink, PANELS["fig1d_both"]))}
+    black, white = traces["area black"], traces["area white"]
+    after_peak = black["lum"] > 0.78
+    assert np.all(np.diff(black["value"][after_peak]) < 1.0)  # black only falls past its peak
+    rising = white["lum"] < 1.4
+    assert np.all(np.diff(white["value"][rising]) > -1.0)  # white only rises before its plateau
+    cross = (black["lum"] > 0.9) & (black["lum"] < 1.0)
+    assert black["value"][cross].max() > 25 and white["value"][(white["lum"] > 0.9) & (white["lum"] < 1.0)].min() > 25

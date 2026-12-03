@@ -202,6 +202,16 @@ def null_rows(scan, ex):
     for fig, curve, x, printed, modelled in scan_targets(scan, ex):
         if fig == "fig5":
             rows.append(("fixed albedo", fig, curve, x, printed, np.interp(-x, -BELT_LAT, fixed5[curve.split()[0]])))
+    # Added for the uniform snapshot (board thread 203): every scored item gets a null.
+    # With no transport each belt is in radiative balance, so every transport, every
+    # transport divergence and R_s are zero.
+    for fig, curve, x, printed, modelled in scan_targets(scan, ex):
+        if fig in ("fig2", "fig3") or (fig, curve) == ("fig4", "v"):
+            rows.append(("no transport", fig, curve, x, printed, np.zeros_like(printed)))
+        elif (fig, curve) == ("fig7", "a"):
+            rows.append(("no transport", fig, curve, x, printed, np.interp(-x, -BELT_LAT, rad["Tc"])))
+        elif fig == "fig6" and curve in ("K x2", "K x0.5", "fixed"):
+            rows.append(("no change", fig, curve, x, printed, np.full_like(printed, p["Tbar"])))
     out = []
     for name, *r in rows:
         out += summarise([tuple(r)], name)

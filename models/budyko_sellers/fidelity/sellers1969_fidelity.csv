@@ -67,6 +67,19 @@ fixed albedo,fig5,3,22,2.067,2.5234
 fixed albedo,fig5,4,17,2.6132,3.0196
 fixed albedo,fig5,3 south,3,2.3499,2.4698
 fixed albedo,fig5,4 south,8,2.6516,3.0455
+no transport,fig4,v,17,6.0632,14.1178
+no transport,fig3,C,17,277.8615,433.5454
+no transport,fig3,Lc,17,82.3392,175.5023
+no transport,fig3,F,17,65.3248,115.4107
+no transport,fig3,P,17,379.2095,567.7547
+no transport,fig2,dC,17,51.1744,96.5248
+no transport,fig2,Ldc,18,19.9727,42.7913
+no transport,fig2,dF,17,10.1357,23.0832
+no transport,fig2,Rs,18,60.0738,106.4089
+no change,fig6,fixed,80,7.8136,13.7778
+no change,fig6,K x2,2,7.9237,10.2359
+no change,fig6,K x0.5,1,17.2802,17.2802
+no transport,fig7,a,18,80.061,111.6558
 ocean band mean,fig4,T,18,0.5755,1.1601
 ocean band mean,fig4,v,17,0.2651,0.4451
 ocean band mean,fig4,albedo,18,0.0024,0.0072
