@@ -1,7 +1,7 @@
 command_id,status,exit,files_written,files_changed,new_untracked_files,tests_passed,tests_failed,tests_skipped,tests_errors
 C01,pass,0,2,,,,,,
 C02,pass,0,3,,,,,,
-C03,pass,0,0,,,28,0,0,0
+C03,pass,0,0,,,29,0,0,0
 C04,pass,0,3,,,,,,
 C05,pass,0,5,,,,,,
 C06,pass,0,3,,,,,,
