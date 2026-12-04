@@ -39,7 +39,7 @@ BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig4,T1.
 BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig5,phi0,232,0,1.47",1.47°
 BU-H03,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig6,Tq,453,0,1.09",1.09
 BU-H04,models/budyko_sellers/fidelity/budyko1969_readings.csv,"faithful,0.33194,15.0331,-0.0",0.0
-BU-H04,models/budyko_sellers/fidelity/budyko1969_readings.csv,"alt: area-mean planetary albedo,0.34131,12.8738,0.5979",0.6 °C
+BU-H04,models/budyko_sellers/fidelity/budyko1969_readings.csv,"area-mean planetary albedo"",0.34131,15.0871,0.6067",0.6 °C
 BU-H04,tests/test_budyko1969.py,def test_faithful_transport_sums_to_zero,tested
 BU-H05,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"fixed albedo 0.33 (deg C)"",1.5 (text),,1.5437",1.54
 SE-H01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,fig4,T,18,0.5768,1.1646",0.58 / 1.16
@@ -120,8 +120,9 @@ WHK-W03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,15-2
 WHK-W03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,>20,>20 °C
 WHK-O02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,14.1 K,14.1 K
 WHK-O02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,15.2 K,15.2 K
+WHK-O02,docs/correspondence/thread-0170.md,14.1 K matches near 275 K,matches 14.1 K near 275 K
 WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,162.297,162 mm yr⁻¹
-WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,2.35,2.35
+WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_implied_runoff.csv,">20,30-120,mixed tropical,2.35",2.35
 WHK-O03,models/walker_hays_kasting/fidelity/whk1981_fig1_segments.csv,14.4797,14.5 mg l⁻¹
 WHK-O04,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,17.66 K,17.7 K
 WHK-O05,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,1.32e+20 g CO2,1.3 × 10²⁰ g CO₂
@@ -162,9 +163,8 @@ LW-W01,models/biosphere_lifespan/fidelity/lw1982_claims.csv,71860.6,"71,900 ppm"
 LW-W01,models/biosphere_lifespan/fidelity/lw1982_claims.csv,300.161,300 Myr
 LW-W02,models/biosphere_lifespan/fidelity/lw1982_band.csv,4.04145,4 °C
 LW-W02,models/biosphere_lifespan/fidelity/lw1982_band.csv,5-10 C,5–10 °C
-CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32619,1.33 Gyr
-CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32432,1.32 Gyr
-CK-W01,models/biosphere_lifespan/fidelity/ck1992_claims.csv,0.246645,50 to 100 °C in <0.2 Gyr
+CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,"""T reaches 323.15 K, t Gyr"",1.32619,1.32432","50 °C: 1.32619 printed, 1.32432 model"
+CK-W01,models/biosphere_lifespan/fidelity/ck1992_events.csv,"""T reaches 370 K, t Gyr"",1.5526,1.54978","97 °C: 1.5526 printed, 1.54978 model"
 CK-W02,models/biosphere_lifespan/figures/ck1992_fig2.csv,"0.00,1.000000,320,",320 ppm
 LW-O01,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,80.0361,80 Myr
 LW-O01,models/biosphere_lifespan/fidelity/lw1982_lifespan.csv,61.3452,61 Myr
@@ -221,6 +221,7 @@ GC-H07,docs/correspondence/thread-0199.md,Barron’s ≈0.02 agreement applies t
 GC-H07,docs/correspondence/thread-0199.md,30 Ma gives 1.233 / 1.230 against 1.20,1.233 / 1.230 at 30 Ma
 GC-H07,docs/correspondence/thread-0199.md,80 Ma gives 1.636 / 1.632 against 1.6,1.636 / 1.632 at 80 Ma
 GC-H07,docs/correspondence/thread-0199.md,120 Ma gives 1.634 / 1.625 against 1.60,1.634 / 1.625 at 120 Ma
+GC-H07,docs/correspondence/thread-0200.md,"`120 Ma`: `4.8 km²/yr`, giving `f_sr(120) = 1.60`",1.60 at 120 Ma
 GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.99722,0.997
 GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.75278,0.753
 GC-W01,docs/correspondence/thread-0199.md,Fig. 13's arrow points to the open-square series near 6,near 6 at 220 Ma on the arrowed curve
@@ -285,7 +286,7 @@ CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,9.78367,9.78‰
 CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,1.83992,1.840
 CP-W03,docs/correspondence/thread-0201.md,"Only 12.1, a ranking error, and 7.2, a gap the drawing resolves, are listed as contradictions.",two contradictions distinguished from other misses
 CP-W03,docs/correspondence/thread-0201.md,"The tie artefact (1.15), endpoint below drawing precision (9.3), and two statistic-dependent readings (1.1 and 1.2) stand.",four other printed checks fail without a contradiction
-CP-W03,docs/correspondence/thread-0201.md,reproduce the eight nominal model misses in #4377 and 27 passes under the declared rules,the current model’s eight misses are the six vector misses and two troughs
+CP-W03,docs/correspondence/thread-0201.md,Their union is exactly the model's eight.,its eight misses are the figures' own
 CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00629,0.006
 CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.750,0.750
 CP-W05,tests/test_copse2004.py,0.99724,0.997
@@ -298,7 +299,6 @@ CP-W07,models/carbon_cycle/copse2004_scores/upstream.csv,",54,,candidate",54
 CP-O02,models/carbon_cycle/copse2004_scores/supplement.csv,"scale 1.013,",1.013
 CP-O07,models/carbon_cycle/copse2004_scores/forcing_table.csv,E one Myr older,one Myr earlier
 CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 - run 1"",""run 10, defaults since CP-R105, R5(c)"",0.995111",99.5%
-CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 itself"",""run 10, defaults since CP-R105, R5(c)"",0.995285",99.5%
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.043036511,0.043
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.051583763,0.052
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.00587675,0.006
@@ -333,6 +333,7 @@ GLW-H10,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,0.227,+0.227�
 GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,0.4335,0.43 decades RMS
 GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,3.3e+11-3.43e+12,3.30 × 10¹¹–3.43 × 10¹²
 GLW-W01,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"1.707e-06, 0.1209",1.7 × 10⁻⁶ and 0.12 PAL
+GLW-W01,docs/correspondence/thread-0194.md,ψ⁴ ≈ 8.4e4 at O ~ 1e17,ψ⁴ ≈ 8 × 10⁴ near O ~ 10¹⁷ mol
 GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.03e-05,2.03 × 10⁻⁵ yr⁻¹
 GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,3.769e-05,3.77 × 10⁻⁵ yr⁻¹
 GLW-W02,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,2.437e+11-1.006e+12,2.44 × 10¹¹–1.01 × 10¹²

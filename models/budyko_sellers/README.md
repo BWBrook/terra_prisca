@@ -585,7 +585,8 @@ today's T̄ for Fig. 6) as the perturbed one.
 - **The text's equator–pole difference with doubled exchange disagrees with
   the paper's own figure.** The text gives 28 °C. Fig. 7 curve g gives 20.9 °C
   from the equator to its end at 88.8N, and 20.3 °C between the belt centres;
-  the model gives 20.8 and 19.7 °C and matches curve g to 0.33 °C RMSE.
+  the model gives 20.8 °C extrapolated to 0–90N and 19.7 °C between the belt
+  centres, and matches curve g to 0.33 °C RMSE.
 - **Curve i is one of at least three equilibria, and the paper does not say
   so.** For S − 3% with doubled exchange the model has at least three steady
   states, found from today's state and from uniform starts: T̄ = 13.0 °C

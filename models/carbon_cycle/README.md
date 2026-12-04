@@ -608,9 +608,9 @@ Each cell gives my trace / Codex's blind trace. The paired column uses
   F_ws(0) × f_E is identified. The value of 6.7 stays the reference, and 5.9
   locates part of the budget mismatch without supplying a viable start.
 - **The first no-tectonics step** (GC-R69). Berner's stars fall from 3.41 to
-  1.30 between 570 and 560 Ma, while every model start predicts almost no
-  change (2.24 to 2.25 for frozen rocks). This is a sharp test for any
-  proposed initial state. The standard curve's first point matching Table 1's
+  1.30 between 570 and 560 Ma on the blind trace (3.40 to 1.33 on the
+  primary), while every model start predicts almost no change (2.24 to 2.25
+  for frozen rocks). This is a sharp test for any proposed initial state. The standard curve's first point matching Table 1's
   5.0 cannot by itself identify one.
 
 ### R1e: α_c fitted to Table 3's young rows
@@ -1009,8 +1009,8 @@ tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv
     with C 2.2% low and G 8.6% high; under R1e, on my trace, 0.4% low and
     1.8% high. It misses the 570 Ma outputs. P. 351 calls the endpoints
     "close" without a tolerance.
-  - No tested start gives Fig. 18's first no-tectonics step, from 3.41 to
-    1.30 between 570 and 560 Ma.
+  - No tested start gives Fig. 18's first no-tectonics step between 570 and
+    560 Ma, from 3.41 to 1.30 on the blind trace.
 - **The young-row deficit in Table 3.** Under the standard plant factor it is
   not an effect of α_c.
   - With f_E = 0.75 on the plateau, no α_c path inside 21.8–30‰ lifts f_B at
@@ -1020,7 +1020,8 @@ tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv
     start gives 2.21 on my trace and 2.17 on the blind trace (post hoc,
     GC-R103; `r1e_fits.csv`). So the bound belongs to the standard choices;
     it is not proof of a faulty row.
-  - No bounded seven-knot history reaches all the young rows.
+  - With the standard plateau and from the two shared starts, no bounded
+    seven-knot history reaches all the young rows.
 
   The candidate causes are:
   - the land-area history, since Ronov's later maps flood relatively more of
@@ -3306,8 +3307,9 @@ climate law (CP-R105), and R5(c), the timing within each Myr (CP-R120).
   (CP-R96, R97). CP-R113 reproduces it as a readout, without explaining it.
 - Whether the table is exactly the 2004 input: Daines describes removing
   missing entries, and this copy dates from 2013 (CP-R86).
-- How the original code assigned run 10's aragonite switches. Under R5(c) they
-  still carry 99.5% of run 10's δ¹³C error in Fig. 8D (CP-R131).
+- How the original code assigned run 10's aragonite switches. Under R5(c) the
+  three switch ages still carry 99.5% of the squared error of run 10 minus
+  run 1 in Fig. 8D (CP-R131).
 - How the older degassing curves derive from Gaffin's inversion. Over
   550–160 Ma both GEOCARB II's f_G and COPSE's D depart from his plotted rate
   over 3.0. On Q2's 21 graded nodes they lie above it by 0.043–0.044 and

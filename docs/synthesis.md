@@ -41,8 +41,10 @@ patterns that run across all six.
 
 **What holds.** Black and white daisies hold the planet's temperature nearly
 constant over a wide range of solar luminosity, as the paper shows. The
-occupied branches of Figs 1b–d and 2 lie on the printed curves (median
-distance 0 px), and the analytical coexistence temperatures, 27.5 °C and
+occupied branches of Figs 1b–d and 2 lie on the printed curves (each traced
+curve within a median of 0.13–0.66 % area or °C, and 0.5–1.8 px), and the
+lifeless and no-contrast nulls miss the eight curves that carry regulation by
+19–280 times on the median. The analytical coexistence temperatures, 27.5 °C and
 17.5 °C, are reproduced to 10⁻⁶ °C.
 
 **What the printed paper cannot reproduce on its own.**
@@ -161,7 +163,7 @@ stated ingredients, all five qualitative claims hold, and the feedback removes
   sulphur chemistry were scored: the best match either the shape of the
   curves or the timing of the kink, and the fitted quantity is needed to
   match both. Two smaller slips: the text's "<0.2 Gyr" from 50 to 100 °C is
-  0.227 Gyr to 97 °C in its own figure (0.226 Gyr in the model), and its
+  0.226 Gyr to 97 °C in its own figure (0.225 Gyr in the model), and its
   "present level of 350 p.p.m." is 320 ppm in the model.
 
 **What stays open.** The carbonate and sulphur constants Caldeira & Kasting
@@ -509,7 +511,7 @@ reconstruction sides with the computed result:
 | WHK | ΔT = −18 K "or T = 265 K" | eq. (6) gives 267 K | 267.0 K |
 | WHK | runoff axis in cm yr⁻¹ | agrees with Table 1 only in mm yr⁻¹ | mm yr⁻¹ |
 | Lovelock & Whitfield | starting CO₂ 7,000 ppm | line starts at 71,900 ppm | 70,000 ppm fits |
-| Caldeira & Kasting | 50 to 100 °C in "<0.2 Gyr" | figure takes 0.227 Gyr to 97 °C | 0.226 Gyr |
+| Caldeira & Kasting | 50 to 100 °C in "<0.2 Gyr" | figure takes 0.226 Gyr to 97 °C | 0.225 Gyr |
 | GLW | Fig. 2b dashed curve at r = 3 × 10¹⁰ | drawn curve is r = 3 × 10¹¹ | 3 × 10¹¹ fits to 0.023 pt |
 | GLW | Supplementary Fig. 3 axis "Ψ" | line sits at Ψ/2 | Ψ/2 |
 | GLW | transitions in 150 and 50 kyr | the two zooms switch together | switches together |

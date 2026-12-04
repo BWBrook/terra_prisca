@@ -325,10 +325,11 @@ cold interval (above L = 0.769) rather than at 0.6, were not tested.
   it. The lifeless and no-contrast nulls miss the eight curves that carry
   regulation (the area curves, and the regulated temperatures of Figs 1c, 1d
   and 2) by factors of 19–280 on the median, on the columns each comparison
-  shares; Fig. 1b's temperature, lifeless above L = 1.07, separates them on
-  RMSE only. A shift of 0.05 in L misses the area curves by 3.5–11 points. The
-  hot branches after the collapses of Figs 1d and 2 lie a median of 0.47 and
-  1.3 °C from the lifeless temperature the reconstruction reaches there.
+  shares; Fig. 1b's temperature, which runs mostly along the lifeless line,
+  separates them on RMSE only. A shift of 0.05 in L misses the area curves by
+  3.5–11 points. The hot branches after the collapses of Figs 1d and 2 lie a
+  median of 0.47 and 1.3 °C from the lifeless temperature the reconstruction
+  reaches there.
 - **Establishment comes where the paper draws it.** Black establishes at 0.713
   in Figs 1b and 1d, against 0.714 and 0.713 printed.
 - **Regulation is the paper's mechanism.** Daisies of the bare ground's albedo

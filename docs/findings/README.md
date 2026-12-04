@@ -70,7 +70,12 @@ code, the section letter and the bullet's position in that section, so
   bullets reworded after it by a second audit of those bullets
   ([record](../audits/2026-12-03-ledger-coverage-recheck-codex.json)), and for
   the six bullets whose numbers gained committed code on 4 December by a third
-  ([record](../audits/2026-12-04-ledger-coverage-new-code-codex.json)): `full`,
+  ([record](../audits/2026-12-04-ledger-coverage-new-code-codex.json)), and for
+  the 62 rows changed after Codex's review of the snapshot candidate `2c5b553`
+  by a fourth, which had also swept all 146 findings against their bullets and
+  looked for every result number in each row's own evidence and records; the
+  five rows it judged `partial` were corrected before this ledger was written
+  ([record](../audits/2026-12-04-ledger-sweep-codex.json)): `full`,
   `partial` or `none` (the numbers not held are named in `note`), or `na` when
   the bullet reports no result of its own. A number can be held by a
   committed file that no command writes, such as a board snapshot; the `kind`

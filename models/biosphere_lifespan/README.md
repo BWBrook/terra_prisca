@@ -396,7 +396,7 @@ stated mean errors, and eq. (4) +0.5 K with eq. (5) +0.005708 together
 | T at the floor where weathering exceeds supply | "above 300 K" | 296.3 K | 297.3 K | 300.3 K | — |
 | T reaches 50 °C | ~1.5 Gyr | 1.32 | 1.32 | 1.32 | 1.33 |
 | T reaches 80 °C | ~1.5 Gyr | 1.46 | 1.46 | 1.46 | 1.47 |
-| T from 50 to 97 °C | < 0.2 Gyr (to 100 °C) | 0.226 | 0.226 | 0.226 | 0.227 |
+| T from 50 to 97 °C | < 0.2 Gyr (to 100 °C) | 0.225 | 0.225 | 0.225 | 0.226 |
 
 - **The hot phase is reproduced from eqs (1)–(5) as printed.** Once P_atm
   sits at 1 ppm, T crosses 50, 80, 90 and 97 °C within 0.007 Gyr of the
@@ -901,8 +901,8 @@ Of the other two ingredients:
 ### Caldeira & Kasting (1992)
 
 - **"From 50 °C to 100 °C in <0.2 Gyr."** The paper's own figure takes
-  0.227 Gyr to go from 50 to 97 °C, the highest level the trace reaches; the
-  reconstruction takes 0.226 Gyr.
+  0.226 Gyr to go from 50 to 97 °C, the highest level the trace reaches; the
+  reconstruction takes 0.225 Gyr.
 - **"The present level of 350 p.p.m."** appears in the text, but the model
   uses 320 ppm.
 
