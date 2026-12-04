@@ -1094,6 +1094,27 @@ def r121_transfer(figs: dict) -> list[dict]:
     return out
 
 
+def r131_switches(figs: dict) -> list[dict]:
+    """CP-R131: CP-R32's localisation repeated under R5(c), the timing adopted at CP-R120, on the defaults since CP-R105
+    otherwise. The three aragonite switch ages' share of the squared error, in run 10 minus run 1 on every whole Ma both
+    Fig. 8D curves cover, and in run 10 itself on its frozen vertices within 2 Myr of them. Computed by Codex in review
+    (thread 201); committed for the snapshot (board thread 203). A review check."""
+    ages = (335.0, 180.0, 30.0)
+    ten, one = run(replace(m.RUNS["10"], **SINCE_R120)), run(replace(m.RUNS["1"], **SINCE_R120))
+    case = "run 10, defaults since CP-R105, R5(c)"
+    g, e, _ = paired(figs, "fig8d", "run 10", "run 1", "d13C", ten, one)
+    switch = np.isin(g, ages)
+    out = [row("CP-R131", "share of the squared error at the three switch ages, run 10 - run 1", case,
+               float((e[switch] ** 2).sum() / (e ** 2).sum()), "", f"{len(g)} whole Ma, {g[0]:.0f}-{g[-1]:.0f} Ma"),
+           row("CP-R131", "RMS error at the other ages, run 10 - run 1", case, rms(e[~switch]), "permil")]
+    a, res = residuals(ten, "fig8d", "run 10", "d13C", figs)
+    near = np.any([np.abs(a - s) <= 2.0 for s in ages], axis=0)
+    out.append(row("CP-R131", "share of the squared error within 2 Myr of the three switch ages, run 10 itself", case,
+                   float((res[near] ** 2).sum() / (res ** 2).sum()), "",
+                   f"{int(near.sum())} of {len(a)} frozen vertices; RMS over all {rms(res):.5f} permil"))
+    return out
+
+
 def r138_responses(figs: dict) -> list[dict]:
     """CP-R134 and R138: how much of R5(c)'s gain on the numbered runs' curves comes from its better run 1. Declared
     by Codex before computing (CP-R134). The control keeps each run's R5(a) response, its curve minus run 1's, and adds
@@ -1281,7 +1302,7 @@ def rows_all() -> list[dict]:
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
             + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
             + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs) + r121_transfer(figs) + r138_responses(figs)
-            + r139_phosphate(figs))
+            + r139_phosphate(figs) + r131_switches(figs))
 
 
 def write(path: Path = OUT) -> Path:

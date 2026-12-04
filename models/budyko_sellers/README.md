@@ -228,7 +228,7 @@ reconstructed:
   drawn smooth and the model has a jump.
 - The printed ice-edge branch is straighter than ours: Budyko needs 0.16% more
   radiation loss to reach 65° and 0.10% less to reach 55°. At −1.5% this puts
-  his edge 2.3° further south and his planet 1.3 °C colder. That is within the
+  his edge 2.3° further south and his planet 1.4 °C colder. That is within the
   sensitivity to Q(φ) noted above, which we do not have from the paper. We have
   not tuned it.
 
@@ -590,7 +590,7 @@ today's T̄ for Fig. 6) as the perturbed one.
 
 - **Why the printed ice-edge branch is straighter than the model's.** Budyko
   needs 0.16% more radiation loss to reach 65° and 0.10% less to reach 55°. At
-  −1.5% his edge lies 2.3° further south and his planet 1.3 °C colder. The
+  −1.5% his edge lies 2.3° further south and his planet 1.4 °C colder. The
   insolation profile Q(φ), which the paper does not give (probably from the
   *Atlas of the Heat Balance of the Earth*, 1963), could account for it:
   obliquities of 22° and 24.5° move runaway to −2.2% and −1.3%. It has not been
@@ -604,11 +604,12 @@ today's T̄ for Fig. 6) as the perturbed one.
 
 - **Why Sellers' states near the jump to ice are colder.** At S = 1.96 his
   Fig. 6 circle reads 1.6 °C against the model's 3.5 °C, and his curve f (−2%)
-  is about 2.5 °C colder than the model's. The model is steep there, so a small
-  difference in an input moves both, but neither supplied input does: with
-  ocean band means or Tetens' formula, T̄ at S = 1.96 is 3.57 or 3.52 °C
-  (faithful 3.53), and the jump comes at S = 1.9572 or 1.9573, the same as the
-  faithful 1.9573 within the threshold search's bracket of 10⁻⁴.
+  lies below the model's in all 69 traced columns, by 2.35 °C on average
+  (1.3–4.0 °C). The model is steep there, so a small difference in an input
+  moves both, but neither supplied input does: with ocean band means or Tetens'
+  formula, T̄ at S = 1.96 is 3.57 or 3.52 °C (faithful 3.53), curve f stays
+  2.39 or 2.34 °C colder, and the jump comes at S = 1.9572 or 1.9573, the same
+  as the faithful 1.9573 within the threshold search's bracket of 10⁻⁴.
 - **The ocean fractions Sellers used**, probably from Sellers (1965), *Physical
   Climatology*, which is not in hand. They would remove the last free input
   and test whether l′ causes the near-threshold offset.

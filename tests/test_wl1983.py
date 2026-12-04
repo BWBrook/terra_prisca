@@ -3,6 +3,7 @@ import pytest
 
 from terra_prisca.daisyworld.wl1983 import (
     EXPERIMENTS,
+    KELVIN_OFFSET,
     Params,
     growth_rate,
     hysteresis_sweep,
@@ -53,6 +54,20 @@ def test_neutral_daisies_occupy_analytic_window(sweeps):
     assert alive.min() == pytest.approx(lo, abs=STEP)
     assert alive.max() == pytest.approx(hi, abs=STEP)
     assert (lo, hi) == pytest.approx((0.7695, 1.1442), abs=1e-4)
+
+
+def test_neutral_daisies_peak_where_the_bare_planet_is_optimal(sweeps):
+    # With the albedo unchanged, x * beta(T) = gamma gives a = 1 - gamma / beta(T_lifeless(L)):
+    # largest, 1 - gamma, where T_lifeless = T_opt, at L = sigma (T_opt + 273)^4 / (S (1 - A_bare)).
+    # Committed for the snapshot (board thread 203); first given in review/2026-11-08.md.
+    p = EXPERIMENTS["fig1a_neutral"]
+    l_peak = p.sigma * (p.t_opt + KELVIN_OFFSET) ** 4 / (p.flux * (1 - p.albedo_bare))
+    assert lifeless_temperature(l_peak, p) == pytest.approx(p.t_opt, abs=1e-9)
+    assert (1 - p.death_rate, l_peak) == pytest.approx((0.70, 0.9429), abs=1e-4)
+    up, _ = sweeps["fig1a_neutral"]
+    k = int(np.argmax(up["a_b"]))
+    assert up["a_b"][k] == pytest.approx(1 - p.death_rate, abs=1e-4)
+    assert up["lum"][k] == pytest.approx(l_peak, abs=STEP)
 
 
 def test_temperature_falls_as_sun_brightens_with_both_species(sweeps):

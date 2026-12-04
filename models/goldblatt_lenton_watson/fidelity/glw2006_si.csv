@@ -12,3 +12,11 @@ SI-only quartic (line -0.003 decades in x): bistable r at modern N,1.337e+11-5.5
 SI-only quartic without the factor of two: bistable r at modern N,1.337e+11-5.519e+11 with the full-precision coefficients,3.593e+11-1.482e+12,"the line read as Psi itself, as its axis label says; see glw2006_fig2 scoring in the README"
 "printed four-decimal coefficients: stable states at modern N, r = 3e+11",two stable states in the bistable range,0.1685 PAL,bistable range 3.3e+11-3.43e+12 under this reading
 "printed four-decimal coefficients: stable states at modern N, r = 5e+11",two stable states in the bistable range,"1.707e-06, 0.1209 PAL",bistable range 3.3e+11-3.43e+12 under this reading
+quartic log-log slope d log Psi / d log O at O = 1e8 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.2317,printed four-decimal coefficients 0.2217
+quartic log-log slope d log Psi / d log O at O = 1e9 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.8615,printed four-decimal coefficients 0.8462
+quartic log-log slope d log Psi / d log O at O = 1e10 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),1.1478,printed four-decimal coefficients 1.1257
+quartic log-log slope d log Psi / d log O at O = 1e11 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),1.1630,printed four-decimal coefficients 1.1322
+quartic log-log slope d log Psi / d log O at O = 1e12 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.9791,printed four-decimal coefficients 0.9377
+quartic log-log slope d log Psi / d log O at O = 1e13 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.6684,printed four-decimal coefficients 0.6142
+quartic log-log slope d log Psi / d log O at O = 1e14 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.3031,printed four-decimal coefficients 0.2337
+quartic log-log slope negative below O (mol) (full-precision coefficients),1 below 1e14 mol (SI p. 8),5.458e+07,printed four-decimal coefficients 5.579e+07

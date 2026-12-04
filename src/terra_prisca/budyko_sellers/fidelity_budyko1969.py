@@ -186,6 +186,11 @@ def key_numbers(scan, m: Budyko1969) -> list[dict]:
          float(np.mean(np.interp(np.linspace(80, 85, 6), *med[("fig6", "Tq")][np.argsort(med[("fig6", "Tq")][:, 0])].T))),
          float(m.ice_free(np.linspace(80, 90, 101)).mean())),
     ]
+    # The paper gives no Q(phi); the build takes obliquity 23.45 deg. How far the runaway moves with obliquity, a
+    # sensitivity and not a scored reading (README, "What stays open"; committed for the snapshot, board thread 203).
+    for ob in (22.0, 24.5):
+        rows.append((f"critical dQ_p/Q_p (runaway), obliquity {ob:g} deg (sensitivity)",
+                     "-1.6% (text); Q(phi) not given", None, model(obliquity=ob).critical()["eps"]))
     return [{"quantity": q, "stated": s, "printed": None if p is None else round(p, 4), "reconstruction": round(r, 4)}
             for q, s, p, r in rows]
 

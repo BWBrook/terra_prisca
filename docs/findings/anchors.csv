@@ -16,6 +16,8 @@ DW-H06,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1c_white,transitions,,
 DW-W01,tests/test_wl1983.py,"(0.7695, 1.1442)","0.769, 1.144"
 DW-W01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,faithful,faithful,225,0,0,26.879,12.671",12.7
 DW-W01,models/daisyworld/fidelity/wl1983_printed_curves.csv,"fig1a_neutral,area,up,0.9774,69.82",69.8% at 0.977
+DW-W01,tests/test_wl1983.py,"(0.70, 0.9429)",70% at 0.943
+DW-W01,models/daisyworld/fidelity/wl1983_printed_curves.csv,"fig1a_neutral,area,up,1.2169,6.07",1.217
 DW-W02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig2_cloud,transitions,,,,,,[1.517],[1.495]",1.517 / 1.495
 DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: ramp 0.005347,post hoc,225,0,0,8.319",8.3
 DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: loose 0.01,hypothesis,219,0,6,13.037",13.0
@@ -64,9 +66,17 @@ SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"3.8 (Fig. 6 squar
 SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,-0.627 / 1.117 / -0.844,+1.12
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 65 deg,Fig. 5,-0.0071,-0.0055",0.16%
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 55 deg,Fig. 5,-0.0145,-0.0155",0.10%
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"""critical dQ_p/Q_p (runaway), obliquity 22 deg (sensitivity)"",-1.6% (text); Q(phi) not given,,-0.0219",−2.2%
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"""critical dQ_p/Q_p (runaway), obliquity 24.5 deg (sensitivity)"",-1.6% (text); Q(phi) not given,,-0.0126",−1.3%
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"dT_p at -1.5% (deg C),-9 (text),-9.041,-7.7643",1.4 °C colder
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"0.009 law: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.529",3.53
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"ocean band mean: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.5711",3.57
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: S at the jump to ice cover (ly/min, bracket 1e-4)"",1.9544 (Fig. 6 vertical),1.9572",1.9572
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3515",2.35
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced columns colder than the model"",Fig. 7 trace,69 of 69",all 69
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced minus model, range (deg C)"",Fig. 7 trace,-3.955 to -1.334",1.3–4.0
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3948",2.39
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""Tetens vapour pressure: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3394",2.34
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.0047468,0.005 decades RMS
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.00924789,0.009 decades RMS
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.224522,0.22 K
@@ -215,6 +225,7 @@ CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,549 of 551 ages,549
 CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00127709,0.0013
 CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00148499,0.0015
 CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.107594,0.108
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 - run 1"",""run 10, defaults since CP-R105, R5(c)"",0.995111",99.5%
 CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",6,,130-100",6
 CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",11,,140-130",11
 CP-W02,models/carbon_cycle/copse2004_scores/supplement.csv,0.00892185,0.0089‰
@@ -233,7 +244,8 @@ CP-W07,models/carbon_cycle/copse2004_scores/upstream_descriptive.csv,21.18,21.2 
 CP-W07,models/carbon_cycle/copse2004_scores/upstream.csv,",54,,candidate",54
 CP-O02,models/carbon_cycle/copse2004_scores/supplement.csv,"scale 1.013,",1.013
 CP-O07,models/carbon_cycle/copse2004_scores/forcing_table.csv,E one Myr older,one Myr earlier
-CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,0.994695,99.5%
+CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 - run 1"",""run 10, defaults since CP-R105, R5(c)"",0.995111",99.5%
+CP-O09,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 itself"",""run 10, defaults since CP-R105, R5(c)"",0.995285",99.5%
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.043036511,0.043
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.051583763,0.052
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.00587675,0.006
@@ -274,6 +286,12 @@ GLW-W03,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,-0.3006,log₁₀
 GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,0.0227402,0.023 pt
 GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,9.24731,9–10 pt
 GLW-W04,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,10.206,9–10 pt
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"at O = 1e8 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.2317",0.23
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"at O = 1e9 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.8615",0.86
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"at O = 1e10 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),1.1478",1.15
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"at O = 1e12 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.9791",0.98
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"at O = 1e14 mol (full-precision coefficients),1 below 1e14 mol (SI p. 8),0.3031",0.30
+GLW-W05,models/goldblatt_lenton_watson/fidelity/glw2006_si.csv,"quartic log-log slope negative below O (mol) (full-precision coefficients),1 below 1e14 mol (SI p. 8),5.458e+07",5.5 × 10⁷
 GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1e9 PAL,1 × 10⁹ PAL
 GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,1.9e-08 PAL,1.9 × 10⁻⁸ PAL
 GLW-W06,models/goldblatt_lenton_watson/fidelity/glw2006_claims.csv,4.3e-09 PAL,4.3 × 10⁻⁹ PAL

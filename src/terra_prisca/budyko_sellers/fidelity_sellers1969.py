@@ -222,10 +222,18 @@ READINGS = {"ocean band mean": dict(ocean="band"), "Tetens vapour pressure": dic
             "vT in deg C": dict(vt_kelvin=False), "|dT| per hemisphere": dict(grad_mean="hemisphere")}
 
 
-def near_threshold(ex, alternatives) -> list[tuple[str, str, float]]:
+def near_threshold(ex, alternatives, scan) -> list[tuple[str, str, float]]:
     """The state just above the jump to ice under the faithful reading and the two
     supplied inputs that tie elsewhere (added for the uniform snapshot, review BSP-5,
-    board thread 203). critical_s brackets the jump to 1e-4 in S."""
+    board thread 203). critical_s brackets the jump to 1e-4 in S. Fig. 7 curve f
+    (-2%) is that state by latitude: traced minus model, unweighted over the traced
+    columns, keeps the sign that the fidelity table's RMSE drops."""
+
+    def curve_f(exr) -> np.ndarray:
+        _, _, _, printed, modelled = next(t for t in scan_targets(scan, exr) if t[:2] == ("fig7", "f"))
+        d = np.asarray(printed) - np.asarray(modelled)
+        return d[~np.isnan(d)]
+
     out = [("0.009 law: T-bar at S = 1.96 (deg C)", "about 1.6 (Fig. 6 circle)",
             float(interp_s(1.96, ex["fig6"]["0.009"])))]
     for name in ("ocean band mean", "Tetens vapour pressure"):
@@ -234,6 +242,18 @@ def near_threshold(ex, alternatives) -> list[tuple[str, str, float]]:
             out.append((f"{name}: S at the jump to ice cover (ly/min, bracket 1e-4)", "1.9544 (Fig. 6 vertical)", exr["Sc"]))
             out.append((f"{name}: T-bar at S = 1.96 (deg C)", "about 1.6 (Fig. 6 circle)",
                         float(interp_s(1.96, exr["fig6"]["0.009"]))))
+    d = curve_f(ex)
+    out += [("0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)", "Fig. 7 trace",
+             float(d.mean())),
+            ("0.009 law: Fig. 7 curve f (-2%), traced columns colder than the model", "Fig. 7 trace",
+             f"{int((d < 0).sum())} of {d.size}"),
+            ("0.009 law: Fig. 7 curve f (-2%), traced minus model, range (deg C)", "Fig. 7 trace",
+             f"{d.min():.3f} to {d.max():.3f}")]
+    for name in ("ocean band mean", "Tetens vapour pressure"):
+        exr = alternatives.get(name)
+        if exr is not None:
+            out.append((f"{name}: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)",
+                        "Fig. 7 trace", float(curve_f(exr).mean())))
     return out
 
 
@@ -433,7 +453,7 @@ def main(pdf: Path, outdir: Path) -> None:
     with (outdir / "sellers1969_numbers.csv").open("w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["quantity", "paper", "reconstruction"])
-        for q, paper, val in key_numbers(ex, scan) + near_threshold(ex, alternatives):
+        for q, paper, val in key_numbers(ex, scan) + near_threshold(ex, alternatives, scan):
             w.writerow([q, paper, val if isinstance(val, str) else round(float(val), 4)])
     overlay(scan, ex, outdir / "sellers1969_overlay.png")
 

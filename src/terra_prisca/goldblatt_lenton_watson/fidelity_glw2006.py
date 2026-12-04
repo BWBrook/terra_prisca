@@ -39,6 +39,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 from scipy.spatial import cKDTree
 
 from . import glw2006 as g
@@ -484,6 +485,18 @@ def si_rows(si) -> list[dict]:
                      "stated": "two stable states in the bistable range",
                      "value": ", ".join(f"{o / rf.pal_mol:.4g}" for o, ok in ss if ok) + " PAL",
                      "note": "bistable range " + "-".join(f"{q[1]:.3g}" for q in f) + " under this reading"})
+    # SI p. 8: below 1e14 mol the fit approximates a straight line with "d log(oxidation)/dM = 1", glossed as a
+    # linear dependence on oxygen. The quartic's own slope d log10 Psi / d log10 O by decade, and where it turns
+    # negative (README, "What the source got wrong"; committed for the snapshot, board thread 203).
+    slope = {"full": np.polyder(np.array(g.COEFFS_AUTHOR)), "printed": np.polyder(np.array(g.COEFFS_PRINTED))}
+    for x in range(8, 15):
+        rows.append({"item": f"quartic log-log slope d log Psi / d log O at O = 1e{x} mol (full-precision coefficients)",
+                     "stated": "1 below 1e14 mol (SI p. 8)", "value": f"{np.polyval(slope['full'], x):.4f}",
+                     "note": f"printed four-decimal coefficients {np.polyval(slope['printed'], x):.4f}"})
+    zero = {k: 10.0 ** brentq(lambda x, d=d: np.polyval(d, x), 7.0, 8.0) for k, d in slope.items()}
+    rows.append({"item": "quartic log-log slope negative below O (mol) (full-precision coefficients)",
+                 "stated": "1 below 1e14 mol (SI p. 8)", "value": f"{zero['full']:.4g}",
+                 "note": f"printed four-decimal coefficients {zero['printed']:.4g}"})
     return rows
 
 

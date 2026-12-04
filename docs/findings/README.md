@@ -56,15 +56,18 @@ code, the section letter and the bullet's position in that section, so
   December 2026;
   [record](../audits/2026-12-03-ledger-coverage-codex.json)), and for the 19
   bullets reworded after it by a second audit of those bullets
-  ([record](../audits/2026-12-03-ledger-coverage-recheck-codex.json)): `full`,
+  ([record](../audits/2026-12-03-ledger-coverage-recheck-codex.json)), and for
+  the six bullets whose numbers gained committed code on 4 December by a third
+  ([record](../audits/2026-12-04-ledger-coverage-new-code-codex.json)): `full`,
   `partial` or `none` (the numbers not held are named in `note`), or `na` when
   the bullet reports no result of its own. A number can be held by a
   committed file that no command writes, such as a board snapshot; the `kind`
   and `note` say so.
 - `note`: what a reader should know about the row.
 
-[`anchors.csv`](anchors.csv) gives, for most computed rows, up to three of
-the bullet's numbers as the exact text they have in the evidence files. The
+[`anchors.csv`](anchors.csv) gives, for most computed rows, some of the
+bullet's numbers (usually up to three, and every number that gained committed
+code on 4 December) as the exact text they have in the evidence files. The
 check confirms that each is there.
 
 ## Commands and sources

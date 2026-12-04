@@ -750,3 +750,6 @@ CP-R140,marine production nitrate-limited at every age,run 1 under each R9 unit,
 CP-R141,other archive columns: cells the two runs round alike,"run 1, moles and concentrations",15022,of 15025,"O2 at 577 Ma, closer in moles; CO2 at 574 Ma, closer in moles; CO2 at 335 Ma, closer in moles"
 CP-R141,"fig6a P run 1: RMS residual, frozen Tier 1 rule","run 1, defaults since CP-R120","moles 0.00196; moles, P reported with the concentrations' coefficient 0.00177; concentrations 0.00177",PO4,bound 0.01226
 CP-R141,"fig6a P run 2: RMS residual, frozen Tier 1 rule","run 2, defaults since CP-R120","moles 0.00188; moles, P reported with the concentrations' coefficient 0.00184; concentrations 0.00184",PO4,bound 0.01226
+CP-R131,"share of the squared error at the three switch ages, run 10 - run 1","run 10, defaults since CP-R105, R5(c)",0.995111,,"549 whole Ma, 1-549 Ma"
+CP-R131,"RMS error at the other ages, run 10 - run 1","run 10, defaults since CP-R105, R5(c)",0.00754405,permil,
+CP-R131,"share of the squared error within 2 Myr of the three switch ages, run 10 itself","run 10, defaults since CP-R105, R5(c)",0.995285,,29 of 544 frozen vertices; RMS over all 0.15686 permil

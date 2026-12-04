@@ -486,7 +486,8 @@ the Fig. 3d β unless stated:
   says that below 10¹⁴ mol the fit approximates a straight line with
   "d log(oxidation)/dM = 1", which it glosses as a linear dependence of
   oxidation on oxygen, so d log(oxidation)/d log O = 1 was evidently meant.
-  The quartic has that slope only between about 10¹⁰ and 10¹² mol (1.15 at
+  Below 10¹⁴ mol the quartic, with Goldblatt's full-precision coefficients, is
+  near that slope only between about 10⁹ and 10¹² mol (0.86 at 10⁹, 1.15 at
   10¹⁰ and 0.98 at 10¹²); it falls to 0.30 at 10¹⁴ and 0.23 at the 10⁸ mol
   edge of the domain, and turns negative below 5.5 × 10⁷ mol.
 - **"Equivalent when oxygen exceeds 1 × 10⁹ PAL"** (Fig. 2 caption, SI p. 10)
