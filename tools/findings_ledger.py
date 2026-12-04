@@ -4,24 +4,36 @@
     uv run python tools/findings_ledger.py run --sources DIR [--rev REV] [--workdir DIR] [--write]
 
 check   Static checks in this checkout: every top-level bullet in the closing
-        sections of the six reconstructed families' pages has exactly one row;
-        ids are unique; kinds are known; every evidence file is tracked; every
-        anchor text occurs in its file; every computed row names a command.
+        sections of the six reconstructed families' pages has exactly one row,
+        and its full text (nested items included, whitespace collapsed) still
+        hashes to the row's bullet_hash, so a bullet changed anywhere fails until
+        its row is revised; ids are unique; kinds and coverage values are known;
+        every evidence and records file is tracked; every computed or mixed row
+        names a command and evidence; records are given for exactly the mixed
+        (and optionally the uncommitted) rows; every anchor text occurs in a file
+        among its row's evidence or records.
 
 run     Exports REV (default HEAD) with git archive into an empty working
-        directory, copies the source files from DIR into its local/sources/,
-        runs `uv sync --locked`, then runs each command in commands.csv once, in
-        order. After each command it records which tracked files the command
-        wrote and whether any tracked file now differs from the export. Pytest
-        commands also record passed, failed and skipped tests; a skip counts as
-        a failure, because it means a check did not run.
+        directory and copies the source files from DIR into its local/sources/.
+        Before anything runs, every file in sources.csv must be there with its
+        stated size and SHA-256; otherwise no command is run. It then runs
+        `uv sync --locked` and each command in commands.csv once, in order.
+        After each command it records which tracked files the command wrote,
+        which tracked files now differ from the export and which are missing.
+        Pytest commands write a JUnit XML report (the runner sets
+        PYTEST_ADDOPTS, replacing any inherited value), from which it counts
+        passed, failed, skipped and erroring tests and the passed tests in each
+        test file.
 
-        A command passes when it exits 0, leaves every tracked file
-        byte-identical, and (for pytest) skips and fails nothing. A finding
-        passes when its commands passed (a row may need more than one, such as
-        a scorer and the test that checks it), each evidence file is unchanged
-        and was written or, for a test file, run by one of them, and each
-        anchor text is still in its file. Findings without a command are reported by kind.
+        A command passes when it exits 0, leaves every tracked file present and
+        byte-identical, and, for pytest, leaves a readable report of at least
+        one test with none failed, skipped or erroring: a skipped test is a
+        check that did not run. A finding passes when its commands passed (a row
+        may need more than one, such as a scorer and the test that checks it),
+        each evidence and records file is unchanged, each evidence file was
+        written by one of them or, for a test file, had a test pass under them,
+        and each anchor text is still in its file. Findings without a command
+        are reported by kind, and passing mixed rows are counted apart.
 
         The run first applies `check` to the export. The results go to
         local/ledger_results/run_commands.csv and run_findings.csv in the
@@ -37,12 +49,15 @@ import argparse
 import csv
 import hashlib
 import io
+import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +74,7 @@ SECTIONS = {"What holds": "H", "What the source got wrong or left inconsistent":
 PAPER_HEADINGS = [("Budyko", "BU"), ("Sellers", "SE"), ("Lovelock", "LW"), ("Caldeira", "CK"),
                   ("GEOCARB", "GC"), ("COPSE", "CP")]
 SINGLE_PAPER = {"daisyworld": "DW", "walker_hays_kasting": "WHK", "goldblatt_lenton_watson": "GLW"}
-KINDS = {"computed", "uncommitted", "page_reading", "source_not_in_hand", "open_question"}
+KINDS = {"computed", "mixed", "uncommitted", "page_reading", "source_not_in_hand", "open_question"}
 COVERAGE = {"full", "partial", "none", "na"}
 IGNORED_NEW = ("local/", ".venv/", ".pytest_cache/", ".ruff_cache/", "docs/findings/run_")
 
@@ -77,11 +92,22 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
 
 
 def page_bullets(root: Path) -> list[dict]:
-    """Every top-level bullet in the three closing sections, with its paper and section."""
+    """Every top-level bullet in the three closing sections, with its paper and section.
+    `text` is the bullet's first line; `full` is the whole bullet, with its nested items
+    and indented continuations (across blank lines), whitespace collapsed."""
     out = []
     for family, page in PAGES.items():
         paper, section, level = SINGLE_PAPER.get(family), None, None
-        for line in (root / page).read_text().split("\n"):
+        lines = (root / page).read_text().split("\n")
+        current = None
+        for i, line in enumerate(lines):
+            if current is not None:
+                if line.strip() and line.startswith(" "):
+                    current["full"].append(line.strip())
+                    continue
+                if not line.strip() and next((ln for ln in lines[i + 1:] if ln.strip()), "").startswith(" "):
+                    continue
+                current = None
             m = re.match(r"^(#+) (.*)", line)
             if m:
                 depth, title = len(m.group(1)), m.group(2).strip()
@@ -94,8 +120,16 @@ def page_bullets(root: Path) -> list[dict]:
                         paper = code
                 continue
             if section and line.startswith("- "):
-                out.append({"family": family, "page": page, "paper": paper, "section": section, "text": line[2:]})
+                current = {"family": family, "page": page, "paper": paper, "section": section, "text": line[2:],
+                           "full": [line[2:]]}
+                out.append(current)
+    for b in out:
+        b["full"] = " ".join(" ".join(b["full"]).split())
     return out
+
+
+def bullet_hash(full: str) -> str:
+    return hashlib.sha256(full.encode()).hexdigest()[:16]
 
 
 def check(root: Path, tracked: set[str] | None = None) -> list[str]:
@@ -119,6 +153,9 @@ def check(root: Path, tracked: set[str] | None = None) -> list[str]:
         for h in hits:
             claimed.setdefault(h["id"], 0)
             claimed[h["id"]] += 1
+            if h["bullet_hash"] != bullet_hash(b["full"]):
+                errors.append(f"{h['id']}: the bullet on the page is not the text the row was written from "
+                              f"(hash {bullet_hash(b['full'])}, ledger {h['bullet_hash']})")
     for r in rows:
         if claimed.get(r["id"]) != 1:
             errors.append(f"{r['id']}: matches {claimed.get(r['id'], 0)} bullets on its page")
@@ -127,11 +164,14 @@ def check(root: Path, tracked: set[str] | None = None) -> list[str]:
         if r["coverage"] not in COVERAGE:
             errors.append(f"{r['id']}: unknown coverage {r['coverage']!r}")
         evidence = [e for e in r["evidence"].split(";") if e]
-        for e in evidence:
+        records = [e for e in r["records"].split(";") if e]
+        for e in evidence + records:
             if e not in tracked:
-                errors.append(f"{r['id']}: evidence {e} is not tracked")
-        if r["kind"] == "computed" and not (r["command_id"] and evidence):
-            errors.append(f"{r['id']}: computed but no command or evidence")
+                errors.append(f"{r['id']}: {e} is not tracked")
+        if r["kind"] in ("computed", "mixed") and not (r["command_id"] and evidence):
+            errors.append(f"{r['id']}: {r['kind']} but no command or evidence")
+        if (r["kind"] == "mixed") != bool(records) and r["kind"] != "uncommitted":
+            errors.append(f"{r['id']}: records must be given for a mixed row and only for a mixed or uncommitted one")
         ids_ = r["command_id"].split()
         unknown = [i for i in ids_ if i not in commands]
         if unknown:
@@ -141,20 +181,37 @@ def check(root: Path, tracked: set[str] | None = None) -> list[str]:
     for a in anchors:
         if a["id"] not in by_id:
             errors.append(f"anchor for unknown id {a['id']}")
-        elif a["file"] not in by_id[a["id"]]["evidence"].split(";"):
-            errors.append(f"{a['id']}: anchor file {a['file']} is not among its evidence")
+        elif a["file"] not in (by_id[a["id"]]["evidence"] + ";" + by_id[a["id"]]["records"]).split(";"):
+            errors.append(f"{a['id']}: anchor file {a['file']} is not among its evidence or records")
         elif a["text"] not in (root / a["file"]).read_text(errors="replace"):
             errors.append(f"{a['id']}: anchor {a['text']!r} not in {a['file']}")
     return errors
 
 
 def tracked_state(root: Path, files: list[str]) -> dict[str, tuple[int, str]]:
+    """(mtime, content hash) of every tracked path present; a missing path is absent."""
     state = {}
     for f in files:
         p = root / f
-        if p.is_file() and not p.is_symlink():
+        if p.is_symlink():
+            state[f] = (p.lstat().st_mtime_ns, "link:" + os.readlink(p))
+        elif p.is_file():
             state[f] = (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
     return state
+
+
+def verify_sources(workdir: Path) -> list[str]:
+    """Every file in sources.csv is present in the copied tree with its stated size and SHA-256."""
+    bad = []
+    for s in read_csv(workdir / LEDGER / "sources.csv"):
+        p = workdir / s["path"]
+        if not p.is_file():
+            bad.append(f"{s['path']}: missing")
+        elif p.stat().st_size != int(s["bytes"]):
+            bad.append(f"{s['path']}: {p.stat().st_size} bytes, not {s['bytes']}")
+        elif hashlib.sha256(p.read_bytes()).hexdigest() != s["sha256"]:
+            bad.append(f"{s['path']}: SHA-256 differs from sources.csv")
+    return bad
 
 
 def untracked(root: Path, files: set[str]) -> set[str]:
@@ -167,13 +224,22 @@ def untracked(root: Path, files: set[str]) -> set[str]:
     return out
 
 
-def pytest_counts(text: str) -> dict[str, int]:
-    counts = {"passed": 0, "failed": 0, "skipped": 0, "errors": 0}
-    summary = [ln for ln in text.splitlines() if re.search(r"\b(passed|failed|skipped|error)", ln) and " in " in ln]
-    if summary:
-        for n, word in re.findall(r"(\d+) (passed|failed|skipped|errors?)", summary[-1]):
-            counts["errors" if word.startswith("error") else word] += int(n)
-    return counts
+def pytest_report(path: Path) -> dict | None:
+    """Outcome counts, and passed tests per test file, from pytest's JUnit XML report;
+    None when there is no readable report."""
+    try:
+        root = ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return None
+    counts, passed_in = {"passed": 0, "failed": 0, "skipped": 0, "errors": 0}, {}
+    for case in root.iter("testcase"):
+        tags = {child.tag for child in case}
+        outcome = ("failed" if "failure" in tags else "errors" if "error" in tags
+                   else "skipped" if "skipped" in tags else "passed")
+        counts[outcome] += 1
+        if outcome == "passed":
+            passed_in[case.get("file", "")] = passed_in.get(case.get("file", ""), 0) + 1
+    return {"counts": counts, "passed_in": passed_in}
 
 
 def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
@@ -186,6 +252,12 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
     files = sorted(subprocess.run(["git", "ls-tree", "-r", "--name-only", rev], cwd=ROOT, capture_output=True,
                                   text=True, check=True).stdout.splitlines())
     shutil.copytree(sources, workdir / "local" / "sources")
+    bad = verify_sources(workdir)
+    for b in bad:
+        print("sources:", b)
+    if bad:
+        print(f"sources: {len(bad)} files differ from {LEDGER / 'sources.csv'}; no command run")
+        return 1
     subprocess.run(["uv", "sync", "--locked", "--quiet"], cwd=workdir, check=True)
     logs = workdir / "local" / "ledger_logs"
     logs.mkdir(parents=True)
@@ -198,61 +270,76 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
     commands = read_csv(workdir / LEDGER / "commands.csv")
     rows = read_csv(workdir / LEDGER / "ledger.csv")
     anchors = read_csv(workdir / LEDGER / "anchors.csv")
-    results, written_by = [], {}
+    results, written_by, reports = [], {}, {}
     for c in commands:
+        is_pytest = "pytest" in c["command"]
+        report = logs / f"{c['id']}.xml"
+        env = {**os.environ, "PYTEST_ADDOPTS": f"--junitxml={shlex.quote(str(report))} -o junit_family=xunit1"}
         before = tracked_state(workdir, files)
-        proc = subprocess.run(["bash", "-c", c["command"]], cwd=workdir, capture_output=True, text=True, check=False)
+        proc = subprocess.run(["bash", "-c", c["command"]], cwd=workdir, capture_output=True, text=True,
+                              check=False, env=env)
         (logs / f"{c['id']}.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
         after = tracked_state(workdir, files)
         written = sorted(f for f in after if after[f][0] != before.get(f, (None,))[0])
         changed = sorted(f for f in after if after[f][1] != original[f][1])
+        missing = sorted(set(original) - set(after))
         new = sorted(untracked(workdir, set(files)) - known)
         known |= set(new)
         written_by[c["id"]] = set(written)
-        counts = pytest_counts(proc.stdout) if "pytest" in c["command"] else {}
-        ok = proc.returncode == 0 and not changed and counts.get("failed", 0) == 0 \
-            and counts.get("skipped", 0) == 0 and counts.get("errors", 0) == 0
+        rep = pytest_report(report) if is_pytest else None
+        reports[c["id"]] = rep
+        counts = rep["counts"] if rep else {}
+        tests_ok = not is_pytest or (rep is not None and sum(counts.values()) > 0 and counts["failed"] == 0
+                                     and counts["skipped"] == 0 and counts["errors"] == 0)
+        ok = proc.returncode == 0 and not changed and not missing and tests_ok
+        no_report = "no report" if is_pytest and rep is None else ""
         results.append({"command_id": c["id"], "status": "pass" if ok else "fail", "exit": proc.returncode,
                         "files_written": len(written), "files_changed": " ".join(changed),
-                        "new_untracked_files": " ".join(new),
-                        "tests_passed": counts.get("passed", ""), "tests_failed": counts.get("failed", ""),
-                        "tests_skipped": counts.get("skipped", ""), "tests_errors": counts.get("errors", "")})
+                        "files_missing": " ".join(missing), "new_untracked_files": " ".join(new),
+                        "tests_passed": counts.get("passed", no_report), "tests_failed": counts.get("failed", no_report),
+                        "tests_skipped": counts.get("skipped", no_report), "tests_errors": counts.get("errors", no_report)})
         print(f"{c['id']} {results[-1]['status']} exit={proc.returncode} written={len(written)} "
-              f"changed={len(changed)} {counts or ''}", flush=True)
+              f"changed={len(changed)} missing={len(missing)} {counts or no_report}", flush=True)
 
     final = tracked_state(workdir, files)
     status = {r["command_id"]: r["status"] for r in results}
-    by_cmd = {c["id"]: c for c in commands}
     findings = []
     for r in rows:
         evidence = [e for e in r["evidence"].split(";") if e]
+        records = [e for e in r.get("records", "").split(";") if e]
         reasons = []
         if not r["command_id"]:
-            findings.append({"id": r["id"], "status": f"no command ({r['kind']})", "reason": ""})
+            findings.append({"id": r["id"], "kind": r["kind"], "status": "no command", "reason": ""})
             continue
         ids_ = r["command_id"].split()
         for i in ids_:
             if status.get(i) != "pass":
                 reasons.append(f"command {i} failed")
-        tests_run = " ".join(by_cmd[i]["command"] for i in ids_ if "pytest" in by_cmd[i]["command"])
+        passed_in = {}
+        for i in ids_:
+            for f, n in (reports[i] or {}).get("passed_in", {}).items():
+                passed_in[f] = passed_in.get(f, 0) + n
         written = set().union(*(written_by[i] for i in ids_))
-        for e in evidence:
+        for e in evidence + records:
             if final.get(e, (None, None))[1] != original.get(e, (None, None))[1]:
-                reasons.append(f"{e} changed")
+                reasons.append(f"{e} changed or missing")
+            elif e in records:
+                continue
             elif e.startswith("tests/"):
-                if e not in tests_run.split():
-                    reasons.append(f"{e} not run by {r['command_id']}")
+                if not passed_in.get(e):
+                    reasons.append(f"no test in {e} passed under {r['command_id']}")
             elif e not in written:
                 reasons.append(f"{e} not written by {r['command_id']}")
         for a in anchors:
             if a["id"] == r["id"] and a["text"] not in (workdir / a["file"]).read_text(errors="replace"):
                 reasons.append(f"anchor {a['text']!r} missing from {a['file']}")
-        findings.append({"id": r["id"], "status": "fail" if reasons else "pass", "reason": "; ".join(reasons)})
+        findings.append({"id": r["id"], "kind": r["kind"], "status": "fail" if reasons else "pass",
+                         "reason": "; ".join(reasons)})
 
     out = workdir / "local" / "ledger_results"
     out.mkdir()
     write_csv(out / "run_commands.csv", results, list(results[0]))
-    write_csv(out / "run_findings.csv", findings, ["id", "status", "reason"])
+    write_csv(out / "run_findings.csv", findings, ["id", "kind", "status", "reason"])
     names = ("run_commands.csv", "run_findings.csv")
     committed = {n: original.get((LEDGER / n).as_posix(), (None, None))[1] for n in names}
     differs = [n for n in names if committed[n] != hashlib.sha256((out / n).read_bytes()).hexdigest()]
@@ -260,9 +347,11 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
         for n in names:
             shutil.copy(out / n, ROOT / LEDGER / n)
     n_pass = sum(f["status"] == "pass" for f in findings)
+    n_mixed = sum(f["status"] == "pass" and f["kind"] == "mixed" for f in findings)
     n_fail = sum(f["status"] == "fail" for f in findings)
     print(f"commands: {sum(s == 'pass' for s in status.values())} of {len(status)} pass; "
-          f"findings: {n_pass} pass, {n_fail} fail, {len(findings) - n_pass - n_fail} without a command")
+          f"findings: {n_pass} pass ({n_mixed} of them mixed: some numbers only in records), {n_fail} fail, "
+          f"{len(findings) - n_pass - n_fail} without a command")
     print(f"ledger check: {len(problems)} problems")
     print(f"results identical to the copies committed at {rev}" if not differs else
           f"results differ from the copies committed at {rev}: " + ", ".join(differs))

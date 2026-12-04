@@ -271,7 +271,8 @@ All hold.
 
 - **Fig. 2 is reproduced from the printed equations alone,** with nothing fitted.
   Panel b agrees to 0.005–0.009 decades RMS (at most 2 px).
-  Panel a agrees to 0.11–0.22 K, with every printed curve 2–5 px above the model.
+  Panel a agrees to 0.11–0.22 K, with each solid curve 0.08–0.21 K (2–5 px)
+  above the model and the broken constant-P line 0.04 K above it.
   That offset matches the disagreement between the figure's own ticks and frame.
 - **Every derived constant follows from its stated ingredients:**
   - 17.7 K from exp(−4600/T);

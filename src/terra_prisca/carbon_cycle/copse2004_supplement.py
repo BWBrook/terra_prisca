@@ -1115,6 +1115,37 @@ def r131_switches(figs: dict) -> list[dict]:
     return out
 
 
+def r227_contrasts(figs: dict) -> list[dict]:
+    """CP-R227 and R235: each vector-figure contrast with run 1 (a numbered run minus run 1, on the whole Ma both
+    drawn curves cover, as in CP-R138), against no response, a run that leaves run 1 unchanged and whose error is the
+    drawn difference itself. The defaults since CP-R105 with R5(c), the ordinary readout. Computed by Codex in review
+    (thread 201); committed for the snapshot after Codex's review of it (board thread 203, #4413). A review check."""
+    case = "defaults since CP-R105, R5(c), ordinary readout"
+    one = run(replace(m.RUNS["1"], **SINCE_R120))
+    memo: dict = {}
+    out, ratios = [], []
+    for panel, curve, key, q in fid.FIGURE_TARGETS:
+        if key == "1":
+            continue
+        if key not in memo:
+            memo[key] = run(replace(m.RUNS[key], **SINCE_R120))
+        base = curve.replace(f"run {key}", "run 1")
+        g, e, fd = paired(figs, panel, curve, base, q, memo[key], one)
+        ratios.append((rms(e) / rms(fd), f"{panel} {curve}"))
+        out.append(row("CP-R227", f"{panel} {curve} minus {base}: RMS error as a share of no response's", case,
+                       ratios[-1][0], "", f"RMS {rms(e):.6g} against {rms(fd):.6g} {q}, {len(g)} whole Ma"))
+    low = sorted(r for r, _ in ratios if r < 0.1)
+    high = sorted((r, n) for r, n in ratios if r >= 0.1)
+    n = len(ratios)
+    out += [row("CP-R227", "contrasts closer to the drawing than no response", case, sum(r < 1 for r, _ in ratios),
+                f"of {n}"),
+            row("CP-R227", "contrasts keeping under 10% of no response's RMS error", case, len(low), f"of {n}",
+                f"{100 * low[0]:.6f}% to {100 * low[-1]:.6f}%"),
+            row("CP-R227", "contrasts keeping 10% or more of no response's RMS error", case, len(high), f"of {n}",
+                f"{100 * high[0][0]:.6f}% to {100 * high[-1][0]:.6f}%: " + "; ".join(c for _, c in high))]
+    return out
+
+
 def r138_responses(figs: dict) -> list[dict]:
     """CP-R134 and R138: how much of R5(c)'s gain on the numbered runs' curves comes from its better run 1. Declared
     by Codex before computing (CP-R134). The control keeps each run's R5(a) response, its curve minus run 1's, and adds
@@ -1302,7 +1333,7 @@ def rows_all() -> list[dict]:
             + r39_r41(figs) + amplitudes(figs) + printed_revisited(figs, scores) + r30(figs, "R15(b)")
             + fig4_review(figs) + new_default(figs) + tier3_seeds(figs) + run3_rules(figs) + r89_defaults(figs)
             + r90_low_o2(figs) + r105_climate(figs) + r111_timing(figs) + r121_transfer(figs) + r138_responses(figs)
-            + r139_phosphate(figs) + r131_switches(figs))
+            + r139_phosphate(figs) + r131_switches(figs) + r227_contrasts(figs))
 
 
 def write(path: Path = OUT) -> Path:

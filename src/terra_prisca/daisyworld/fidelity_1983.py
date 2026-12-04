@@ -30,7 +30,12 @@ removed. The traces are written to wl1983_printed_curves.csv. Each reading in
 `readings_1983` is then scored on each traced curve by its column error in data
 units (area %, deg C) and by the distance from the trace to the model curve in
 pixels. A curve is compared only over luminosities the reading computed. Area
-within 5 % of the axis is not traced, because it lies on the printed axis.
+within 5 % of the axis is not traced, because it lies on the printed axis. The hot
+temperature branches after the collapses of Figs 1d and 2 are traced as separate
+segments and also scored joined to the regulated segment before them ("both
+segments"). wl1983_common_support.csv scores each group of compared readings on the
+columns all of them keep, with and without the columns between each printed
+transition and the readings' own.
 """
 
 from __future__ import annotations
@@ -163,9 +168,17 @@ TRACES = {
                     ("temperature, lower", "temp", (750, 1566), "up"),
                     ("temperature, upper", "temp", (750, 1437), "down")],
     "fig1d_both": [("area black", "area", (1350, 1225), "up"), ("area white", "area", (1600, 1216), "up"),
-                   ("temperature", "temp", (1500, 1560), "up")],
-    "fig2_cloud": [("area black", "area", (1000, 563), "up"), ("temperature", "temp", (1100, 978), "up")],
+                   ("temperature", "temp", (1500, 1560), "up"),
+                   ("temperature, after collapse", "temp", (1840, 1395), "up")],
+    "fig2_cloud": [("area black", "area", (1000, 563), "up"), ("temperature", "temp", (1100, 978), "up"),
+                   ("temperature, after collapse", "temp", (1287, 752), "up")],
 }
+# The hot temperature branches after the collapses of Figs 1d and 2 are separate strokes,
+# traced from their own seeds (review #4405, #4420). Each starts where the vertical
+# stroke of the jump thins to the line: its first and last columns whose ink run is
+# taller than JUMP_RUN_PX (the line itself is 3-5 px thick) belong to the jump.
+AFTER_JUMP = {("fig1d_both", "temperature, after collapse"), ("fig2_cloud", "temperature, after collapse")}
+JUMP_RUN_PX = 8
 # Lettering, and the hand-drawn line and marks on Fig. 1b: (x0, x1, y0, y1).
 EXCLUDE = {
     "fig1a_neutral": [],
@@ -192,6 +205,19 @@ def _clean(ink: np.ndarray, box: tuple, exclude: list) -> np.ndarray:
     return mask
 
 
+def _run_height(col: np.ndarray, y: float) -> int:
+    """Height of the ink run through row y of one column (0 if y is not on ink)."""
+    y = int(round(y))
+    if not col[y]:
+        return 0
+    a = b = y
+    while a > 0 and col[a - 1]:
+        a -= 1
+    while b < len(col) - 1 and col[b + 1]:
+        b += 1
+    return b - a + 1
+
+
 def trace_panel(ink: np.ndarray, name: str, cal: dict) -> list[dict]:
     from terra_prisca.budyko_sellers.digitise import track
 
@@ -207,6 +233,14 @@ def trace_panel(ink: np.ndarray, name: str, cal: dict) -> list[dict]:
         if ys.size == 0:
             raise ValueError(f"{name} {label}: no ink within 12 px of the seed {(sx, sy)}")
         pts = track(mask, boxes[sub], (sx, int(ys[np.argmin(np.abs(ys - sy))])))
+        if (name, label) in AFTER_JUMP:
+            tall = np.array([_run_height(mask[:, int(x)], y) > JUMP_RUN_PX for x, y in pts])
+            lo, hi = 0, len(pts)
+            while lo < hi and tall[lo]:
+                lo += 1
+            while hi > lo and tall[hi - 1]:
+                hi -= 1
+            pts = pts[lo:hi]
         lum = cal["lum"](pts[:, 0])
         if sub == "area":
             value = (float(cal["y_area"](0.0)) - pts[:, 1]) / area_px * 10.0
@@ -238,6 +272,17 @@ JUMP_SLOPE = 5.0 / 0.002
 AREA_CUT_CHECK = 10.0  # second area cut, a sensitivity check on the 5 % mask (review DWP-8)
 
 
+def column_errors(tr: dict, up: dict, down: dict, continuous: bool = False) -> tuple:
+    """Traced value minus the reading at every traced column, which columns the reading
+    covers, and which of those fall inside one of its jumps (see score_trace)."""
+    lum_m, v_m = _model_branch(up if tr["direction"] == "up" else down, tr["curve"], tr["sub"])
+    covered = (tr["lum"] >= lum_m[0]) & (tr["lum"] <= lum_m[-1])
+    k = np.clip(np.searchsorted(lum_m, tr["lum"]), 1, len(lum_m) - 1)
+    steep = np.abs(v_m[k] - v_m[k - 1]) > JUMP_SLOPE * (lum_m[k] - lum_m[k - 1])
+    in_jump = covered & steep & (tr["lum"] > lum_m[k - 1]) & (tr["lum"] < lum_m[k]) & (not continuous)
+    return tr["value"] - np.interp(tr["lum"], lum_m, v_m), covered, in_jump, (lum_m, v_m)
+
+
 def score_trace(tr: dict, up: dict, down: dict, cal: dict, continuous: bool = False) -> dict:
     """Column error and ink-to-model distance of one trace against one reading.
 
@@ -250,13 +295,9 @@ def score_trace(tr: dict, up: dict, down: dict, cal: dict, continuous: bool = Fa
 
     from terra_prisca.budyko_sellers.digitise import densify
 
-    lum_m, v_m = _model_branch(up if tr["direction"] == "up" else down, tr["curve"], tr["sub"])
-    covered = (tr["lum"] >= lum_m[0]) & (tr["lum"] <= lum_m[-1])
-    k = np.clip(np.searchsorted(lum_m, tr["lum"]), 1, len(lum_m) - 1)
-    steep = np.abs(v_m[k] - v_m[k - 1]) > JUMP_SLOPE * (lum_m[k] - lum_m[k - 1])
-    in_jump = covered & steep & (tr["lum"] > lum_m[k - 1]) & (tr["lum"] < lum_m[k]) & (not continuous)
+    err, covered, in_jump, (lum_m, v_m) = column_errors(tr, up, down, continuous)
     keep = covered & ~in_jump
-    err = tr["value"][keep] - np.interp(tr["lum"][keep], lum_m, v_m)
+    err = err[keep]
     cut = tr["value"][keep] >= AREA_CUT_CHECK if tr["sub"] == "area" else np.zeros(err.size, dtype=bool)
     y = cal["y_area"](v_m) if tr["sub"] == "area" else cal["y_temp"](v_m)
     poly = np.column_stack([cal["x"](lum_m), y])
@@ -274,6 +315,84 @@ def score_trace(tr: dict, up: dict, down: dict, cal: dict, continuous: bool = Fa
             "ink_to_model_p95_px": round(float(np.percentile(d, 95)), 2) if d.size else ""}
 
 
+# Like-for-like comparisons (review #4405, #4406). Each group of readings is scored on the
+# traced columns that every reading in the group keeps (covered, and not inside one of its
+# jumps), so a ranking never rests on different columns. The away-from-transitions score
+# also drops, for every reading in the group, the columns between a printed transition and
+# that reading's nearest jump within TRANSITION_REACH in L: there the error measures where
+# the transition falls, not the curve. The best setting of each Fig. 1a hypothesis family
+# is chosen on Fig. 1a's area trace over the columns the whole family keeps.
+TRANSITION_REACH = 0.1
+RAMP = "1a hypothesis: ramp "
+FAMILIES = {"fixed time": "1a hypothesis: fixed time ", "loose": "1a hypothesis: loose ", "ramp": RAMP}
+FAMILY_TRACES = {("fig1a_neutral", "area"), ("fig1b_black", "area black")}
+
+
+def offset_columns(lum: np.ndarray, printed: list[float], modelled: list[float]) -> np.ndarray:
+    out = np.zeros(lum.shape, dtype=bool)
+    for p in printed:
+        near = [m for m in modelled if abs(m - p) <= TRANSITION_REACH]
+        if near:
+            m = min(near, key=lambda v: abs(v - p))
+            out |= (lum >= min(m, p)) & (lum <= max(m, p))
+    return out
+
+
+def compare_on_shared(tr: dict, names: list[str], variants: dict, printed: list[float]) -> list[dict]:
+    data = {}
+    for n in names:
+        r_up, r_down, _ = variants[n]
+        err, covered, in_jump, _ = column_errors(tr, r_up, r_down, continuous=n.startswith(RAMP))
+        sweep = r_up if tr["direction"] == "up" else r_down
+        data[n] = (err, covered & ~in_jump, offset_columns(tr["lum"], printed, model_jumps(sweep)))
+    shared = np.logical_and.reduce([keep for _, keep, _ in data.values()])
+    away = shared & ~np.logical_or.reduce([off for _, _, off in data.values()])
+    cut = tr["value"] >= AREA_CUT_CHECK if tr["sub"] == "area" else np.zeros(shared.shape, dtype=bool)
+
+    def r3(v):
+        return round(float(v), 3)
+
+    rows = []
+    for n, (err, _, _) in data.items():
+        e, ea = err[shared], err[away]
+        rows.append({"reading": n, "columns": int(shared.sum()),
+                     "rmse": r3(np.sqrt(np.mean(e ** 2))) if e.size else "",
+                     "median_abs": r3(np.median(np.abs(e))) if e.size else "",
+                     "max_abs": r3(np.max(np.abs(e))) if e.size else "",
+                     "rmse_area_above_10": r3(np.sqrt(np.mean(err[shared & cut] ** 2))) if (shared & cut).any() else "",
+                     "columns_away": int(away.sum()),
+                     "rmse_away": r3(np.sqrt(np.mean(ea ** 2))) if ea.size else "",
+                     "median_abs_away": r3(np.median(np.abs(ea))) if ea.size else ""})
+    return rows
+
+
+def best_of_families(tr: dict, variants: dict, printed: list[float]) -> dict[str, str]:
+    best = {}
+    for family, prefix in FAMILIES.items():
+        scores = compare_on_shared(tr, [n for n in variants if n.startswith(prefix)], variants, printed)
+        best[family] = min(scores, key=lambda r: r["rmse"])["reading"]
+    return best
+
+
+def comparisons(tr: dict, variants: dict, best: dict) -> list[tuple[str, list[str]]]:
+    out = [("controls", [n for n, v in variants.items() if v[2] in ("faithful", "null", "alternative")]),
+           ("1a: faithful and the best of each family", ["faithful", *best.values()])]
+    if (tr["panel"], tr["curve"]) in FAMILY_TRACES:
+        out += [(f"1a family: {f}", [n for n in variants if n.startswith(prefix)]) for f, prefix in FAMILIES.items()]
+    return out
+
+
+def both_segments(traces: list[dict]) -> list[dict]:
+    """Each curve traced in two segments, the second after a collapse, as one curve."""
+    out = []
+    for tr in traces:
+        if (tr["panel"], tr["curve"]) in AFTER_JUMP:
+            base = next(t for t in traces if t["curve"] == tr["curve"].replace(", after collapse", ""))
+            out.append({**base, "curve": base["curve"] + ", both segments",
+                        **{k: np.concatenate([base[k], tr[k]]) for k in ("px", "lum", "value")}})
+    return out
+
+
 DEFAULT_PDF = Path("local/sources/watson_lovelock_1983.pdf")
 OUTDIR = Path("models/daisyworld/fidelity")
 OVERLAYS = Path("local/fidelity")
@@ -287,7 +406,7 @@ def main(pdf: Path = DEFAULT_PDF, outdir: Path = OUTDIR, overlays: Path = OVERLA
         sys.exit(f"{pdf} has SHA-256 {digest}; the calibration is for {SCAN_SHA256}")
     outdir.mkdir(parents=True, exist_ok=True)
     overlays.mkdir(parents=True, exist_ok=True)
-    traced, scored, traces_fig = [], [], plt.figure(figsize=(13, 13))
+    traced, scored, shared, traces_fig = [], [], [], plt.figure(figsize=(13, 13))
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["pdftoppm", "-r", "300", "-f", "4", "-l", "5", "-png", str(pdf), f"{tmp}/p"], check=True)
         pages = {n: mpimg.imread(next(Path(tmp).glob(f"p-*{n}.png"))) for n in (4, 5)}
@@ -332,11 +451,19 @@ def main(pdf: Path = DEFAULT_PDF, outdir: Path = OUTDIR, overlays: Path = OVERLA
         tax.set_title(f"{name}: identified traces", fontsize=8)
         tax.axis("off")
         variants = readings(name)
-        for tr in trace_panel(ink, name, cal):
+        printed = scan_jumps(ink, frame, cal)
+        traces = trace_panel(ink, name, cal)
+        for tr in traces:
             tax.plot(tr["px"][:, 0], tr["px"][:, 1], ".", ms=1.2, color="red" if tr["direction"] == "up" else "blue")
             for lum, value in zip(tr["lum"], tr["value"]):
                 traced.append({"panel": name, "curve": tr["curve"], "direction": tr["direction"],
                                "lum": f"{lum:.4f}", "value": f"{value:.2f}"})
+        if name == "fig1a_neutral":
+            best = best_of_families(next(t for t in traces if t["sub"] == "area"), variants, printed)
+        for tr in traces + both_segments(traces):
+            for comparison, names in comparisons(tr, variants, best):
+                for r in compare_on_shared(tr, names, variants, printed):
+                    shared.append({"panel": name, "curve": tr["curve"], "comparison": comparison, **r})
             for reading, (r_up, r_down, role) in variants.items():
                 jumps = sorted(model_jumps(r_up) + (model_jumps(r_down) if "down" in DIRECTIONS[name] else []))
                 scored.append({"panel": name, "curve": tr["curve"], "direction": tr["direction"],
@@ -345,13 +472,14 @@ def main(pdf: Path = DEFAULT_PDF, outdir: Path = OUTDIR, overlays: Path = OVERLA
                                **score_trace(tr, r_up, r_down, cal, continuous=reading.startswith("1a hypothesis: ramp")),
                                "model_jumps_L": " ".join(f"{v:.3f}" for v in jumps)})
         jumps_model = sorted(model_jumps(up) + (model_jumps(down) if "down" in DIRECTIONS[name] else []))
-        rows.append({"panel": name, "curve": "transitions", "scan_jumps_L": [round(v, 3) for v in scan_jumps(ink, frame, cal)],
+        rows.append({"panel": name, "curve": "transitions", "scan_jumps_L": [round(v, 3) for v in printed],
                      "model_jumps_L": [round(v, 3) for v in jumps_model]})
     overlay.tight_layout()
     overlay.savefig(overlays / "wl1983_overlay.png", dpi=110)
     traces_fig.tight_layout()
     traces_fig.savefig(overlays / "wl1983_traces.png", dpi=110)
-    for fname, data in (("wl1983_printed_curves.csv", traced), ("wl1983_readings.csv", scored)):
+    for fname, data in (("wl1983_printed_curves.csv", traced), ("wl1983_readings.csv", scored),
+                        ("wl1983_common_support.csv", shared)):
         with (outdir / fname).open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0]), lineterminator="\n")
             w.writeheader()

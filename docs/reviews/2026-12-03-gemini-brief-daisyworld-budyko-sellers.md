@@ -66,7 +66,14 @@ git status --short   # every committed output should be unchanged
   Fig. 1a hypotheses the earlier build had tested by hand (fixed integration
   time per step, a loose steady-state criterion, a continuous ramp fitted to
   Fig. 1a). Outputs: `models/daisyworld/fidelity/wl1983_printed_curves.csv`
-  and `wl1983_readings.csv`. Tests: `tests/test_wl1983_readings.py`.
+  and `wl1983_readings.csv`. Tests: `tests/test_wl1983_readings.py`. After
+  Codex's review of the first candidate (board thread 203, 4 December), the hot
+  temperature branches after the collapses of Figs 1d and 2 are traced as
+  separate segments, and every ranking of readings is also scored on the
+  columns all compared readings keep (`wl1983_common_support.csv`). With Fig.
+  2's hot branch included, the faithful reading has the lower temperature RMSE
+  than the +0.05 shift, the reverse of the regulated segment alone; the page
+  reports both and what drives them.
 - **What changed, Budyko–Sellers.** Nulls for the items that had none:
   no transport for Budyko's present-day profiles and for Sellers' transports,
   Fig. 4 wind and Fig. 7 a; no change for Sellers' Fig. 6 symbols and
@@ -85,7 +92,7 @@ git status --short   # every committed output should be unchanged
    stronger than its numbers?
 2. Are the Daisyworld traces on their own curves, and are the exclusions
    (dotted lifeless line, lettering, the hand marks on Fig. 1b, area below 5%
-   on the printed axis) fair? The overlay `local/fidelity/wl1983_traces.png`,
+   on the printed axis) fair, and is any printed curve left untraced? The overlay `local/fidelity/wl1983_traces.png`,
    written by the fidelity command, shows them on the scan.
 3. Are the nulls the right controls, and are the ties and weak cases reported
    fairly? In particular: Fig. 1a's temperature ties with the lifeless null by

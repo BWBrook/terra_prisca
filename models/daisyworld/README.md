@@ -132,10 +132,16 @@ residuals are below 0.005 in L. One pixel of the 300-dpi rendering is about
 
 Each printed solid curve is traced on its own, from a seed read off the scan
 and never from model output
-([`wl1983_printed_curves.csv`](fidelity/wl1983_printed_curves.csv)). Twelve
+([`wl1983_printed_curves.csv`](fidelity/wl1983_printed_curves.csv)). Fourteen
 curves are traced: the area and temperature curves of each panel, with Fig. 1c's
 temperature split into its lower branch (increasing L, by the printed arrows)
-and its upper branch (decreasing L). Before tracing, the dotted lifeless line,
+and its upper branch (decreasing L), and the hot temperature branches of Figs 1d
+and 2 after the collapse traced as separate segments. Each of those two starts
+where the vertical stroke of the jump thins to the line (a column whose ink is
+taller than 8 px belongs to the stroke; the line is 3–5 px thick), at L = 1.582
+and 1.530, and runs to the panel-top mask at 1.667 and 1.659. It is scored on
+its own and joined to the regulated segment before it ("both segments").
+Before tracing, the dotted lifeless line,
 isolated specks, the "BLACK" and "WHITE" lettering, and the hand-drawn line and
 marks on Fig. 1b are removed. Area within 5% of the axis is masked. The cut
 is conservative: the printed axis line and its ticks lie there, but part of
@@ -154,6 +160,16 @@ Each reading is scored on each trace two ways
   out;
 - **ink-to-model distance**, in pixels, from each traced point to the reading's
   curve drawn with its jumps.
+
+A ranking of readings is made on the same columns
+([`wl1983_common_support.csv`](fidelity/wl1983_common_support.csv)): each
+compared group is scored on the traced columns that every reading in it keeps.
+The groups are the controls (the faithful reading, the nulls and Fig. 2's cloud
+readings) on every trace, and the faithful reading with the best setting of
+each Fig. 1a hypothesis family. Each group is also scored away from the
+transitions, without the columns between each printed transition and each
+reading's nearest jump (within 0.1 in L), where the error measures where the
+transition falls rather than the curve.
 
 The earlier nearest-ink score is kept in
 [`wl1983_fidelity.csv`](fidelity/wl1983_fidelity.csv). Any ink counts in it, so
@@ -177,20 +193,28 @@ points and temperature in °C.
 | 1c temperature, upper | 0.30 (6.4) | 0.30 (0.41) | 0.30 (0.41) | 2.6 (11.7) | 3.2 (3.2) |
 | 1d area, black | 0.45 (0.55) | 26.7 (35.4) | 8.3 (23.4) | 5.2 (17.9) | 5.3 (6.3) |
 | 1d area, white | 0.29 (0.47) | 55.0 (53.3) | 55.0 (48.6) | 4.4 (5.0) | 3.8 (17.2) |
-| 1d temperature | 0.46 (0.52) | 18.9 (21.8) | 18.9 (21.8) | 0.35 (5.8) | 1.2 (8.5) |
+| 1d temperature, regulated | 0.46 (0.52) | 18.9 (21.8) | 18.9 (21.8) | 0.35 (5.8) | 1.2 (8.5) |
+| 1d temperature, after collapse | 0.47 (0.49) | 0.47 (0.49) | 0.47 (0.49) | 3.2 (21.1) | 2.1 (2.2) |
 | 2 area, black | 0.50 (7.2) | 58.2 (55.0) | 42.0 (48.3) | 4.7 (5.7) | 3.5 (20.0) |
-| 2 temperature | 0.13 (5.3) | 37.1 (36.1) | 37.1 (36.1) | 1.1 (1.5) | 1.3 (15.2) |
+| 2 temperature, regulated | 0.13 (5.3) | 37.1 (36.1) | 37.1 (36.1) | 1.1 (1.5) | 1.3 (15.2) |
+| 2 temperature, after collapse | 1.3 (1.3) | 1.3 (1.3) | 1.3 (1.3) | 4.0 (15.7) | 1.4 (1.4) |
 
-- **On Figs 1b–d and 2 the faithful reading follows every printed curve to a
-  median of 0.13–0.66** (% area or °C) and an RMSE below 1 wherever no
-  transition offset falls inside the trace. The traced ink lies a median of
-  0.5–1.8 px from the model curve.
-- **The lifeless and no-contrast nulls miss every curve that carries regulation
-  by factors of 19 to 280 on the median.** No albedo contrast is the closest
-  null, on Fig. 1d's black daisies, at 8.3 points against 0.45. Fig. 1b's
-  temperature trace runs mostly along the lifeless line above L = 1.07, so it
-  separates the nulls on RMSE (8.4 against 0.35 °C) rather than on the median
-  (0.30 against 0.19 °C).
+- **On Figs 1b–d and 2 the faithful reading follows every printed curve but
+  one to a median of 0.13–0.66** (% area or °C) and an RMSE below 1 wherever
+  no transition offset falls inside the trace. The traced ink lies a median of
+  0.5–1.8 px from the model curve. The exception is Fig. 2's hot branch after
+  the collapse, where the faithful reading is the lifeless curve: the printed
+  branch lies a median of 1.3 °C (4.7 px) from it, and at most 1.5 °C.
+- **The lifeless and no-contrast nulls miss the eight curves that carry
+  regulation by factors of 19 to 280 on the median**: the area curves of Figs
+  1b–d and 2 and the regulated temperatures of Figs 1c, 1d and 2, on each
+  reading's own columns and on the columns the controls share. No albedo
+  contrast is the closest null, on Fig. 1d's black daisies, at 8.3 points
+  against 0.45. Fig. 1b's temperature trace runs mostly along the lifeless line
+  above L = 1.07, so it separates the nulls on RMSE (8.4 against 0.35 °C)
+  rather than on the median (0.30 against 0.19 °C, a factor of 1.6). After the
+  collapses of Figs 1d and 2 the faithful reading is lifeless too, so there the
+  lifeless null scores the same.
 - **Fig. 1a's temperature ties with the lifeless null by construction.** It is
   the bare planet's temperature, because neutral daisies leave the albedo
   unchanged, so it cannot discriminate.
@@ -205,15 +229,23 @@ points and temperature in °C.
   Fig. 1d's temperature the +0.05 shift has the smaller median (0.35 against
   0.46 °C), and loses on RMSE (5.8 against 0.52 °C) mostly through the
   transitions, where its error reaches 26 °C; the faithful reading's never
-  exceeds 1.1 °C.
+  exceeds 1.1 °C. The shifted model stays regulated to L = 1.611 and misses
+  Fig. 1d's hot branch after the collapse by a median of 3.2 °C, against 0.47.
 - **Where a printed transition lies inside a trace, the RMSE measures the
   transition offset, not the curve.** Fig. 2's collapse comes at 1.517 on the
   scan and 1.495 in the model. One traced column falls inside the model's jump
-  and is left out; the next 5, to the end of the trace at 1.503, lie where the
-  model has collapsed: maximum errors of 70 points and 42 °C, RMSE 7.2 and 5.3,
-  against medians of 0.50 and 0.13. The +0.05 shift moves the model's collapse
-  past the printed one and has the lower RMSE (5.7 and 1.5) but medians 9.4
-  and 8.5 times larger. Fig. 1c's upper branch has the same effect at the re-establishment,
+  and is left out; the next 5, to the end of the regulated traces at 1.503, lie
+  where the model has collapsed: maximum errors of 70 points and 42 °C, RMSE 7.2
+  and 5.3, against medians of 0.50 and 0.13. The +0.05 shift moves the model's
+  collapse past the printed one, to 1.545, and has the lower RMSE on those
+  traces (5.7 and 1.5) but medians 9.4 and 8.5 times larger. The printed
+  temperature continues as a hot branch from 1.530, where the shifted model is
+  still regulated: over both temperature segments, on the 378 columns all the
+  controls keep, the faithful reading has the lower RMSE, 4.75 against 7.27 °C.
+  Either RMSE order rests on the few columns between the printed collapse and a
+  reading's own. Without them the faithful reading is closer on every segment:
+  0.17 against 1.26 °C before the collapse (267 columns) and 0.57 against
+  2.03 °C over both segments (326). Fig. 1c's upper branch has the same effect at the re-establishment,
   1.188 printed against 1.225: 18 traced columns lie below 1.225, one inside
   the model's jump, and the error reaches 26.5 °C.
 - **Fig. 2's cloud reading is fixed by the figure.** With no cloud, the medians
@@ -251,37 +283,52 @@ and skewed against the model, which misses it by a median of 12.7 points (RMSE
 temperature matches the lifeless temperature to a median of 0.18 °C, which
 rules out a calibration error.
 
-The three numerical hypotheses, each run on every panel (RMSE in % area; the
-full table is in `wl1983_readings.csv`):
+The three numerical hypotheses, each run on every panel. Each family's best
+setting is chosen on Fig. 1a's area over the columns the whole family keeps,
+the same choice as on each setting's own columns, and the four readings are
+compared on the columns all of them keep: 219 on Fig. 1a and 196 on Fig. 1b
+(RMSE in % area;
+[`wl1983_common_support.csv`](fidelity/wl1983_common_support.csv); each
+setting's own-column scores are in `wl1983_readings.csv`):
 
 | Hypothesis | Best on 1a | 1b area at that setting | Best 1b area in the family |
 |---|---|---|---|
-| Faithful equilibrium | 26.9 | 0.86 | – |
-| Fixed time per step | 13.3 (τ = 1) | 37.3 | 0.82 (τ = 50, where 1a is 26.7) |
-| Loose criterion | 13.0 (ε = 10⁻²) | 34.6 | 27.6 (ε = 3 × 10⁻³, where 1a is 22.0) |
-| Continuous ramp (fitted, post hoc) | 8.3 (r = 0.0053) | 35.7 | 33.2 (r = 0.001, where 1a is 15.8) |
+| Faithful equilibrium | 26.4 | 0.86 | – |
+| Fixed time per step | 12.9 (τ = 1) | 36.8 | 0.75 (τ = 50, where 1a is 26.7) |
+| Loose criterion | 13.0 (ε = 10⁻²) | 34.6 | 28.0 (ε = 3 × 10⁻³, where 1a is 22.0) |
+| Continuous ramp (fitted, post hoc) | 7.7 (r = 0.0053) | 35.3 | 33.2 (r = 0.001, where 1a is 15.8) |
 
-Every setting that brings Fig. 1a's RMSE below 20 leaves Fig. 1b's area RMSE
-above 25 (tested). With the area cut at 10% instead of 5%, the order on 1a is
-unchanged: the fitted ramp 8.5, the loose criterion 13.6, fixed time 13.8,
-the faithful equilibrium 23.2. Under the protocols tested, none of the three
-explains Fig. 1a while keeping the other panels. The fitted ramp is the
-closest on 1a; it captures the steep rise but not the long low foot or the
-tail.
+The best 1b score in each family is on the columns that family keeps (179,
+190 and 202). Fixed time and the loose criterion are nearly tied on 1a. On
+its own columns the loose criterion scores lower, 13.0 against 13.3, because
+it leaves out six columns inside its jump that fixed time keeps; on the shared
+columns fixed time is lower, 12.9 against 13.0. Every setting that brings
+Fig. 1a's RMSE below 20 leaves Fig. 1b's area RMSE above 25 (tested). With the
+area cut at 10% instead of 5%, the order on the shared columns is unchanged:
+the fitted ramp 7.8, fixed time 13.4, the loose criterion 13.6, the faithful
+equilibrium 22.4. Under the protocols tested, none of the three explains
+Fig. 1a while keeping the other panels. The fitted ramp is the closest on 1a;
+it captures the steep rise but not the long low foot or the tail.
 
 The stepped results depend on the protocol: both stepped families move L in
-steps of 0.01, and Fig. 1b's area RMSE is 0.82 at τ = 50 but 6.7 at τ = 100.
-Finer steps, and ramps seeded on the warm side of the cold interval (above
-L = 0.769) rather than at 0.6, were not tested.
+steps of 0.01, and where a setting places a jump moves its score by whole
+columns. Fig. 1b's area RMSE is 0.82 at τ = 50 but 6.7 at τ = 100 on their
+own columns, which differ at the establishment; on the 179 columns the family
+keeps, both score 0.75. Finer steps, and ramps seeded on the warm side of the
+cold interval (above L = 0.769) rather than at 0.6, were not tested.
 
 ## What holds
 
 - **The paper's model, as printed, reproduces Figs 1b–d and 2.** On the
   occupied branches each printed curve lies within a median of 0.13–0.66 (% area
   or °C) of the reconstruction, and the traces lie a median of 0.5–1.8 px from
-  it. The lifeless and no-contrast nulls miss the curves that carry regulation
-  by factors of 19–280, and a shift of 0.05 in L misses the area curves by
-  3.5–11 points.
+  it. The lifeless and no-contrast nulls miss the eight curves that carry
+  regulation (the area curves, and the regulated temperatures of Figs 1c, 1d
+  and 2) by factors of 19–280 on the median, on the columns each comparison
+  shares; Fig. 1b's temperature, lifeless above L = 1.07, separates them on
+  RMSE only. A shift of 0.05 in L misses the area curves by 3.5–11 points. The
+  hot branches after the collapses of Figs 1d and 2 lie a median of 0.47 and
+  1.3 °C from the lifeless temperature the reconstruction reaches there.
 - **Establishment comes where the paper draws it.** Black establishes at 0.713
   in Figs 1b and 1d, against 0.714 and 0.713 printed.
 - **Regulation is the paper's mechanism.** Daisies of the bare ground's albedo
@@ -318,10 +365,10 @@ L = 0.769) rather than at 0.6, were not tested.
 
 - **The cause of the Fig. 1a discrepancy.** Three numerical hypotheses were
   run on every panel: a fixed integration time per step, a loose steady-state
-  criterion, and a continuous ramp fitted to 1a. The best brings 1a's RMSE from
-  26.9 to 8.3 points (the ramp, post hoc) or 13.0–13.3 (the other two), but
-  each setting that improves 1a below 20 leaves Fig. 1b's area above 25
-  points, against 0.86. That rules them out only as tested: steps of 0.01 in L
+  criterion, and a continuous ramp fitted to 1a. On the 219 columns the four
+  readings share, the best brings 1a's RMSE from 26.4 to 7.7 points (the ramp,
+  post hoc) or 12.9–13.0 (the other two), but each setting that improves 1a
+  below 20 leaves Fig. 1b's area above 25 points, against 0.86. That rules them out only as tested: steps of 0.01 in L
   for the stepped families, on which their scores depend, and ramps seeded at
   L = 0.6. Finer steps and later ramp seeds are untested. The other candidates
   are incomplete settling in a separate run, a model or procedure the paper
@@ -336,7 +383,8 @@ L = 0.769) rather than at 0.6, were not tested.
 - **The low feet of the printed curves.** Area below 5% is masked, so Fig. 1a's
   long low foot from about 0.78 is described from the scan but not scored.
   Parts of it rise clear of the axis and could be traced on their own. Moving
-  the cut to 10% leaves the order of the Fig. 1a hypotheses unchanged.
+  the cut to 10% leaves the order of the Fig. 1a hypotheses on their shared
+  columns unchanged.
 
 ## Variants
 

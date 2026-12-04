@@ -162,7 +162,12 @@ fail every curve they change, by factors of 3 to 18. The present-day profiles,
 which those nulls leave unchanged, have a third null, no transport (β = 0,
 each latitude in radiative balance): it misses Fig. 4's T₀ by 36.5 °C RMSE,
 Fig. 6's by 36.7 °C, and Fig. 3's computed and observed curves by 21.0 and
-26.0 °C, against 0.52–2.39 °C for the model. The alternative readings
+26.0 °C, against 0.52–2.39 °C for the model. Fig. 3's dashed curve, labelled
+computed, has a fourth control, Fig. 3's printed observed curve offered as
+T₀: on the same 155 columns it scores 1.82 °C RMSE, closer than the model's
+2.39 °C, so the dashed curve lies nearer the paper's observed profile than our
+computed T₀ does (see "The paper's own T₀ curves disagree" below). The
+alternative readings
 do not separate as cleanly: several fit single curves better than the faithful
 reading, mostly T₁.₀ and T_q, and the calendar-month, area-mean reading beats
 it on both. None fits every curve better. The faithful reading is chosen on
@@ -468,7 +473,7 @@ today's T̄ for Fig. 6) as the perturbed one.
 | Present T̄ | about 14.0 °C | 14.06 °C |
 | 0.009 law, S at the jump to ice | 1.9544 (Fig. 6) | 1.9573 |
 | 0.009 law, T̄ at S = 1.96 | about 1.6 °C (Fig. 6 circle) | 3.53 °C |
-| The same with ocean band means / Tetens' formula: S at the jump (search bracket 10⁻⁴); T̄ at S = 1.96 | – | 1.9572 / 1.9573; 3.57 / 3.52 °C |
+| The same with ocean band means / Tetens' formula: S at the jump (to 10⁻⁶, against 1.957239 faithful); T̄ at S = 1.96 | – | 1.957153 / 1.957260; 3.57 / 3.52 °C |
 | Ice-covered T̄ | −100 °C | −102.4 to −98.7 °C (S = 1.80 to 1.955) |
 | −2%: ice edge (T = −10 °C) | 50° | 52.4N |
 | 0.005 law, steepest fall | 1.87 (Fig. 6); "5–6%" | 1.87 |
@@ -482,6 +487,7 @@ today's T̄ for Fig. 6) as the perturbed one.
 | Untreated Arctic: case 3 (80–90N, 70–80N); case 4 (70–80N) | 0.61, 0.58; 0.57 | 0.605, 0.571; 0.563 |
 | Untreated Antarctic, cases 1 and 2 (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.781, 0.822; 0.769, 0.808 |
 | Case 2: warming poleward of 70N / in the tropics | at most about 7 / about 1 °C | 7.7 / 1.0 °C |
+| Case 2: warming at 70–90S | 1–3 °C (text); 3.10 °C at 75S (Fig. 5 trace) | 3.57 / 4.02 °C (70–80S / 80–90S) |
 | Case 3: warming at 80–90S / 80–90N | 12–15 / about 4 °C | 12.7 / 4.8 °C |
 | Cases 5 and 6: Arctic / Antarctic / tropics | 7–10 / 13–17 / never above 2 °C | 7.3–10.7 / 13.5–17.1 / at most 2.06 °C |
 | Table 3 ΔT₁, area mean | about 15 °C (table: 14.8) | 14.7 °C |
@@ -544,10 +550,15 @@ today's T̄ for Fig. 6) as the perturbed one.
   against −100 °C. At −2% the −10 °C ice edge is at 52.4N, against 50°.
 - **The 0.005 law falls most steeply at S = 1.87**, as Fig. 6 does, a cut of
   6.5% against the text's "5–6%".
-- **The stated responses hold to their rounding**: fixed albedo −10% cools by
-  14.31 and 12.55 °C (text 14.3 and 13.0), +10% warms by 12.3 °C (about 12),
-  doubled exchange warms by 5.2 °C (about 5), and the untreated polar albedos
-  of Fig. 5's inset are reproduced to 0.01–0.02.
+- **Most stated responses hold to their rounding; the polar ones do not.**
+  Fixed albedo −10% cools 0–20° and 50–60° by 14.31 °C (text 14.3), +10% warms
+  by 12.3 °C (about 12), and doubled exchange warms by 5.2 °C (about 5). At the
+  poles fixed albedo −10% cools by 12.55 °C, 0.45 °C less than the text's
+  13.0. The untreated polar albedos of Fig. 5's inset are reproduced to within
+  0.02, beyond their printed rounding at 80–90S (0.822 against 0.84 for case 1,
+  0.808 against 0.82 for case 2). Case 2's south-polar warming is "1–3 °C" in
+  the text and 3.10 °C at 75S on the traced Fig. 5 curve, against 3.57 and
+  4.02 °C in the model's 70–80S and 80–90S belts.
 - **The text's 48 °C equator–pole difference today is an endpoint value.** The
   model gives 48.4 °C extrapolated from the belt centres to the equator and
   pole, and 45.8 °C between the belt centres.
@@ -564,8 +575,10 @@ today's T̄ for Fig. 6) as the perturbed one.
   computed one (1.95 °C); Fig. 6's T₀ matches Fig. 4's (0.42 °C) and departs
   from Fig. 3's computed curve by 1.84 °C. Either Fig. 3's labels are
   swapped, or Figs 4 and 6 draw the observed profile as their baseline. The
-  model's T₀ follows Figs 4 and 6. No perturbed result depends on it, because
-  eq. (7) uses the model's own T_p′ and boundary temperature.
+  model's T₀ follows Figs 4 and 6. On Fig. 3's 155 dashed columns, Fig. 3's
+  own observed curve offered as T₀ scores 1.82 °C RMSE against the model's
+  2.39 °C. No perturbed result depends on it, because eq. (7) uses the model's
+  own T_p′ and boundary temperature.
 
 ### Sellers (1969)
 
@@ -604,12 +617,13 @@ today's T̄ for Fig. 6) as the perturbed one.
 
 - **Why Sellers' states near the jump to ice are colder.** At S = 1.96 his
   Fig. 6 circle reads 1.6 °C against the model's 3.5 °C, and his curve f (−2%)
-  lies below the model's in all 69 traced columns, by 2.35 °C on average
-  (1.3–4.0 °C). The model is steep there, so a small difference in an input
-  moves both, but neither supplied input does: with ocean band means or Tetens'
-  formula, T̄ at S = 1.96 is 3.57 or 3.52 °C (faithful 3.53), curve f stays
-  2.39 or 2.34 °C colder, and the jump comes at S = 1.9572 or 1.9573, the same
-  as the faithful 1.9573 within the threshold search's bracket of 10⁻⁴.
+  lies below the model's in all 69 of its 2.5° latitude bins, by 2.35 °C on
+  average (1.3–4.0 °C). The model is steep there, so a small difference in an
+  input moves both, but neither supplied input does: with ocean band means or
+  Tetens' formula, T̄ at S = 1.96 is 3.57 or 3.52 °C (faithful 3.53), curve f
+  stays 2.39 or 2.34 °C colder, and the jump to ice moves by −0.00009 or
+  +0.00002 in S (to 1.957153 or 1.957260, from 1.957239), far too little to
+  account for colder states near it.
 - **The ocean fractions Sellers used**, probably from Sellers (1965), *Physical
   Climatology*, which is not in hand. They would remove the last free input
   and test whether l′ causes the near-threshold offset.

@@ -163,3 +163,66 @@ def test_traces_keep_their_identity_where_curves_cross(tmp_path):
         span = (tr["lum"] > 0.85) & (tr["lum"] < 1.10)
         assert sign * np.polyfit(tr["lum"][span], tr["value"][span], 1)[0] > 50
         assert np.max(np.abs(np.diff(tr["value"][span]))) < 2.0
+
+
+SHARED = Path("models/daisyworld/fidelity/wl1983_common_support.csv")
+REGULATED = [("fig1b_black", "area black"), ("fig1c_white", "area white"), ("fig1c_white", "temperature, lower"),
+             ("fig1d_both", "area black"), ("fig1d_both", "area white"), ("fig1d_both", "temperature"),
+             ("fig2_cloud", "area black"), ("fig2_cloud", "temperature")]
+BEST = {"fixed time": "1a hypothesis: fixed time 1", "loose": "1a hypothesis: loose 0.01",
+        "ramp": "1a hypothesis: ramp 0.005347"}
+
+
+@pytest.fixture(scope="module")
+def shared():
+    with SHARED.open() as fh:
+        rows = list(csv.DictReader(fh))
+    return {(r["panel"], r["curve"], r["comparison"], r["reading"]): r for r in rows}
+
+
+def test_the_regulated_curves_reject_the_nulls_on_shared_columns(shared):
+    for panel, curve in REGULATED:
+        ok = float(shared[(panel, curve, "controls", "faithful")]["median_abs"])
+        for null in ("null: lifeless", "null: no albedo contrast"):
+            assert float(shared[(panel, curve, "controls", null)]["median_abs"]) > 18 * ok, (panel, curve, null)
+
+
+def test_fig2_rmse_order_is_set_by_the_transition_columns(shared):
+    # Fig. 2's printed temperature continues after the collapse as a hot branch (review
+    # #4405). On the regulated segment the +0.05 shift has the lower RMSE and over both
+    # segments the faithful reading does; each order rests on the few columns between the
+    # printed collapse and a reading's own. Away from them, and on the median throughout,
+    # the faithful reading is closer.
+    def g(curve, reading, col):
+        return float(shared[("fig2_cloud", curve, "controls", reading)][col])
+
+    f, s = "faithful", "null: shifted +0.05"
+    assert g("temperature", s, "rmse") < g("temperature", f, "rmse")
+    assert g("temperature, both segments", f, "rmse") < g("temperature, both segments", s, "rmse")
+    for curve in ("temperature", "temperature, after collapse", "temperature, both segments"):
+        assert g(curve, f, "rmse_away") < g(curve, s, "rmse_away"), curve
+        assert g(curve, f, "median_abs") < g(curve, s, "median_abs"), curve
+
+
+def test_after_a_collapse_the_faithful_reading_is_the_lifeless_curve(shared):
+    for panel in ("fig1d_both", "fig2_cloud"):
+        key = (panel, "temperature, after collapse", "controls")
+        assert shared[(*key, "faithful")]["rmse"] == shared[(*key, "null: lifeless")]["rmse"]
+        assert float(shared[(*key, "null: shifted +0.05")]["median_abs"]) > 2 * float(shared[(*key, "faithful")]["median_abs"])
+
+
+def test_fig1a_hypotheses_ranked_on_shared_columns(scores, shared):
+    # Each family's best setting is the same on its own columns and on the columns the whole
+    # family keeps. On the columns all four keep, fixed time edges the loose criterion,
+    # which drops six columns inside its jump on its own columns (review #4406).
+    for family, best in BEST.items():
+        on_shared = {k[3]: float(v["rmse"]) for k, v in shared.items()
+                     if k[:3] == ("fig1a_neutral", "area", f"1a family: {family}")}
+        on_own = {n: float(scores[("fig1a_neutral", "area", n)]["rmse"]) for n in on_shared}
+        assert min(on_shared, key=on_shared.get) == best == min(on_own, key=on_own.get)
+    group = "1a: faithful and the best of each family"
+    rows = {k[3]: v for k, v in shared.items() if k[:3] == ("fig1a_neutral", "area", group)}
+    for col in ("rmse", "rmse_area_above_10"):
+        assert sorted(rows, key=lambda n: float(rows[n][col])) == [BEST["ramp"], BEST["fixed time"], BEST["loose"], "faithful"]
+    on_1b = {k[3]: float(v["rmse"]) for k, v in shared.items() if k[:3] == ("fig1b_black", "area black", group)}
+    assert on_1b["faithful"] < 1 and all(on_1b[n] > 25 for n in BEST.values())

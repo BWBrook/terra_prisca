@@ -914,7 +914,8 @@ tabulated in [`figures/geocarb1991_summary.csv`](figures/geocarb1991_summary.csv
 - **Fig. 18's tectonic signal is reproduced.** Rocks evolving from Table 1
   match the standard-minus-no-tectonics burial difference to 11.6 px.
   Frozen rocks give 20.6 px there, and no response gives 108 px. Frozen rocks
-  fit each curve's level best, at 42.6 px. The burial history has Berner's
+  fit each curve's level best, at 42.6 px for the standard curve and 44.4 px
+  with no tectonics. The burial history has Berner's
   two maxima, in the Permo-Carboniferous and the Cretaceous.
 - **The plotted forcings agree with their sources at most checked points**
   (GC-R48, R62, R98; GC-G3).

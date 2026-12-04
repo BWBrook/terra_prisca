@@ -226,8 +226,9 @@ def near_threshold(ex, alternatives, scan) -> list[tuple[str, str, float]]:
     """The state just above the jump to ice under the faithful reading and the two
     supplied inputs that tie elsewhere (added for the uniform snapshot, review BSP-5,
     board thread 203). critical_s brackets the jump to 1e-4 in S. Fig. 7 curve f
-    (-2%) is that state by latitude: traced minus model, unweighted over the traced
-    columns, keeps the sign that the fidelity table's RMSE drops."""
+    (-2%) is that state by latitude: traced minus model, unweighted over the trace's
+    2.5-degree latitude bins (trace_columns), keeps the sign that the fidelity table's
+    RMSE drops."""
 
     def curve_f(exr) -> np.ndarray:
         _, _, _, printed, modelled = next(t for t in scan_targets(scan, exr) if t[:2] == ("fig7", "f"))
@@ -243,17 +244,36 @@ def near_threshold(ex, alternatives, scan) -> list[tuple[str, str, float]]:
             out.append((f"{name}: T-bar at S = 1.96 (deg C)", "about 1.6 (Fig. 6 circle)",
                         float(interp_s(1.96, exr["fig6"]["0.009"]))))
     d = curve_f(ex)
-    out += [("0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)", "Fig. 7 trace",
+    out += [("0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the 2.5-degree latitude bins (deg C)", "Fig. 7 trace",
              float(d.mean())),
-            ("0.009 law: Fig. 7 curve f (-2%), traced columns colder than the model", "Fig. 7 trace",
+            ("0.009 law: Fig. 7 curve f (-2%), latitude bins colder than the model", "Fig. 7 trace",
              f"{int((d < 0).sum())} of {d.size}"),
             ("0.009 law: Fig. 7 curve f (-2%), traced minus model, range (deg C)", "Fig. 7 trace",
              f"{d.min():.3f} to {d.max():.3f}")]
     for name in ("ocean band mean", "Tetens vapour pressure"):
         exr = alternatives.get(name)
         if exr is not None:
-            out.append((f"{name}: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)",
+            out.append((f"{name}: Fig. 7 curve f (-2%), traced minus model, mean over the 2.5-degree latitude bins (deg C)",
                         "Fig. 7 trace", float(curve_f(exr).mean())))
+    return out
+
+
+def review_rows(ex, scan) -> list[tuple[str, str, float | str]]:
+    """Added after Codex's review of the snapshot candidate (board thread 203, #4408 and
+    #4409): case 2's south-polar warming in each belt beside the traced Fig. 5 curve, and
+    the jump to ice under the faithful reading and the two supplied inputs located to
+    1e-6 in S, where critical_s's default bracket of 1e-4 cannot separate them."""
+    p = ex["present"]
+    lat, val = trace_columns(scan.traces[("fig5", "2")][1], -85, 85)
+    o = np.argsort(lat)
+    d = ex["fig5"]["2"]["Tc"] - p["Tc"]
+    out = [("case 2: warming at 75S, Fig. 5 curve 2 traced (deg C)", "1-3 (text)", float(np.interp(-75.0, lat[o], val[o]))),
+           ("case 2: warming 70-80S, belt centre 75S (deg C)", "1-3 (text)", float(d[16])),
+           ("case 2: warming 80-90S, belt centre 85S (deg C)", "1-3 (text)", float(d[17]))]
+    for name, kw in (("0.009 law", {}), ("ocean band mean", READINGS["ocean band mean"]),
+                     ("Tetens vapour pressure", READINGS["Tetens vapour pressure"])):
+        out.append((f"{name}: S at the jump to ice cover (ly/min, bracket 1e-6)", "1.9544 (Fig. 6 vertical)",
+                    f"{critical_s(model(**kw), tol=1e-6):.6f}"))
     return out
 
 
@@ -453,7 +473,7 @@ def main(pdf: Path, outdir: Path) -> None:
     with (outdir / "sellers1969_numbers.csv").open("w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["quantity", "paper", "reconstruction"])
-        for q, paper, val in key_numbers(ex, scan) + near_threshold(ex, alternatives, scan):
+        for q, paper, val in key_numbers(ex, scan) + near_threshold(ex, alternatives, scan) + review_rows(ex, scan):
             w.writerow([q, paper, val if isinstance(val, str) else round(float(val), 4)])
     overlay(scan, ex, outdir / "sellers1969_overlay.png")
 

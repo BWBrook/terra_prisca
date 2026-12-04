@@ -1,7 +1,9 @@
 id,file,text,page_value
 DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig2_cloud,temperature,up,deg C,faithful,faithful,302,0,1,5.28,0.131",0.13
 DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1b_black,area black,up,% area,faithful,faithful,202,0,0,0.856,0.657",0.66
-DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig2_cloud,temperature,up,deg C,null: no albedo contrast,null,303,0,0,36.109,37.142",280 times (37.142 / 0.131)
+DW-H01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig2_cloud,temperature,controls,null: no albedo contrast,301,36.068,37.037",280 times (37.037 / 0.131)
+DW-H01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1d_both,area black,controls,null: no albedo contrast,341,23.23,8.257",19 times (8.257 / 0.444)
+DW-H01,models/daisyworld/fidelity/wl1983_readings.csv,"fig2_cloud,""temperature, after collapse"",up,deg C,faithful,faithful,79,0,0,1.252,1.255",1.3
 DW-H02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1b_black,transitions,,,,,,[0.714],[0.713]",0.714 / 0.713
 DW-H02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig1d_both,transitions,,,,,,""[0.713, 1.571]"",""[0.713, 1.561]""",0.713
 DW-H03,models/daisyworld/fidelity/wl1983_readings.csv,"fig1d_both,area black,up,% area,null: no albedo contrast,null,342,0,0,23.442,8.257",8 points
@@ -19,12 +21,14 @@ DW-W01,models/daisyworld/fidelity/wl1983_printed_curves.csv,"fig1a_neutral,area,
 DW-W01,tests/test_wl1983.py,"(0.70, 0.9429)",70% at 0.943
 DW-W01,models/daisyworld/fidelity/wl1983_printed_curves.csv,"fig1a_neutral,area,up,1.2169,6.07",1.217
 DW-W02,models/daisyworld/fidelity/wl1983_fidelity.csv,"fig2_cloud,transitions,,,,,,[1.517],[1.495]",1.517 / 1.495
-DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: ramp 0.005347,post hoc,225,0,0,8.319",8.3
-DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: loose 0.01,hypothesis,219,0,6,13.037",13.0
-DW-O01,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: fixed time 1,hypothesis,225,0,0,13.297",13.3
-DW-O03,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: ramp 0.005347,post hoc,225,0,0,8.319,4.978,21.127,8.461",8.5
-DW-O03,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,1a hypothesis: fixed time 1,hypothesis,225,0,0,13.297,4.067,35.296,13.825",13.8
-DW-O03,models/daisyworld/fidelity/wl1983_readings.csv,"fig1a_neutral,area,up,% area,faithful,faithful,225,0,0,26.879,12.671,58.065,23.159",23.2
+DW-O01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: ramp 0.005347,219,7.717",7.7
+DW-O01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: fixed time 1,219,12.876",12.9
+DW-O01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: loose 0.01,219,13.037",13.0
+DW-O01,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,faithful,219,26.356",26.4
+DW-O03,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: ramp 0.005347,219,7.717,4.669,20.354,7.81",ramp first
+DW-O03,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: fixed time 1,219,12.876,3.84,35.296,13.393",fixed time second
+DW-O03,models/daisyworld/fidelity/wl1983_common_support.csv,"fig1a_neutral,area,1a: faithful and the best of each family,1a hypothesis: loose 0.01,219,13.037,6.855,36.336,13.552",loose third
+DW-O03,docs/correspondence/thread-0150.md,"It creeps from about 0.78 to 0.90, rises steeply","about 0.78, start of the low foot"
 BU-H01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig4,T0,367,0,0.52",0.52
 BU-H01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"present T_p (deg C),Fig. 5,14.9329,15.0331",14.9 / 15.0
 BU-H01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"null: no transport,fig4,T0,367,0,36.54",36.5
@@ -50,36 +54,51 @@ SE-H04,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"ice-covered T-bar
 SE-H04,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"50 (text),52.406",52.4N
 SE-H05,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"0.005 law: steepest fall in T-bar at S (ly/min),1.87 (Fig. 6); 5-6% (text),1.87",1.87
 SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"14.3 (text),14.3082",14.31
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"13.0 (text),12.5499",12.55
 SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"about 12 (text),12.2756",12.3
 SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"about 5 (text),5.1729",5.2
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""albedo 80-90S, case 1 (untreated)"",0.84 (Fig. 5),0.8222",0.822
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""case 2: warming at 75S, Fig. 5 curve 2 traced (deg C)"",1-3 (text),3.1009",3.10
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""case 2: warming 70-80S, belt centre 75S (deg C)"",1-3 (text),3.5707",3.57
+SE-H06,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""case 2: warming 80-90S, belt centre 85S (deg C)"",1-3 (text),4.0205",4.02
 SE-H07,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"extrapolated to 0-90N (deg C)"",""48 (text, equator-pole)"",48.444",48.4
 SE-H07,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"belt centres 5N-85N (deg C)"",""48 (text, equator-pole)"",45.7549",45.8
 SE-H08,models/budyko_sellers/figures/sellers1969_solar.csv,"3.0,-77.7103",−78 °C
 BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig3 T observed,fig4 T0,200,,0.49",0.49
 BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig4 T0,fig3 T0,200,,1.95",1.95
 BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"printed vs printed,fig6 T0,fig4 T0,200,,0.42",0.42
+BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"null: observed T offered as T0,fig3,T0,155,0,1.82",1.82
+BU-W01,models/budyko_sellers/fidelity/budyko1969_fidelity.csv,"faithful,fig3,T0,155,0,2.39",2.39
 SE-W01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"28 (text); 20.9 (Fig. 7 g, 0N to its end at 88.8N)"",20.8267",20.9 / 20.8
 SE-W01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"28 (text); 20.3 (Fig. 7 g),19.6825",20.3 / 19.7
 SE-W01,models/budyko_sellers/fidelity/sellers1969_fidelity.csv,"faithful,fig7,g,59,0.3312",0.33
 SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"T-bar on the warm equilibrium (deg C),not reported,13.0493",13.0
 SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"3.8 (Fig. 6 square),3.1182",3.1
 SE-W02,models/budyko_sellers/fidelity/sellers1969_numbers.csv,-0.627 / 1.117 / -0.844,+1.12
+SE-W02,docs/correspondence/thread-0167.md,one positive eigenvalue (+1.1168 in the residual's units),one positive eigenvalue at the plotted root
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 65 deg,Fig. 5,-0.0071,-0.0055",0.16%
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"holding the ice edge at 55 deg,Fig. 5,-0.0145,-0.0155",0.10%
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"ice edge at -1.5% (deg),shift 10-18 deg from 72 (text),53.658,55.9819",2.3°
+BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"T_p at -1.5% (deg C),Fig. 5,5.8919,7.2687",1.4 °C colder
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"""critical dQ_p/Q_p (runaway), obliquity 22 deg (sensitivity)"",-1.6% (text); Q(phi) not given,,-0.0219",−2.2%
 BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"""critical dQ_p/Q_p (runaway), obliquity 24.5 deg (sensitivity)"",-1.6% (text); Q(phi) not given,,-0.0126",−1.3%
-BU-O01,models/budyko_sellers/fidelity/budyko1969_numbers.csv,"dT_p at -1.5% (deg C),-9 (text),-9.041,-7.7643",1.4 °C colder
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"0.009 law: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.529",3.53
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"ocean band mean: T-bar at S = 1.96 (deg C),about 1.6 (Fig. 6 circle),3.5711",3.57
-SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: S at the jump to ice cover (ly/min, bracket 1e-4)"",1.9544 (Fig. 6 vertical),1.9572",1.9572
-SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3515",2.35
-SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced columns colder than the model"",Fig. 7 trace,69 of 69",all 69
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced minus model, mean over the 2.5-degree latitude bins (deg C)"",Fig. 7 trace,-2.3515",2.35
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), latitude bins colder than the model"",Fig. 7 trace,69 of 69",all 69
 SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: Fig. 7 curve f (-2%), traced minus model, range (deg C)"",Fig. 7 trace,-3.955 to -1.334",1.3–4.0
-SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3948",2.39
-SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""Tetens vapour pressure: Fig. 7 curve f (-2%), traced minus model, mean over the traced columns (deg C)"",Fig. 7 trace,-2.3394",2.34
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: Fig. 7 curve f (-2%), traced minus model, mean over the 2.5-degree latitude bins (deg C)"",Fig. 7 trace,-2.3948",2.39
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""Tetens vapour pressure: Fig. 7 curve f (-2%), traced minus model, mean over the 2.5-degree latitude bins (deg C)"",Fig. 7 trace,-2.3394",2.34
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""0.009 law: S at the jump to ice cover (ly/min, bracket 1e-6)"",1.9544 (Fig. 6 vertical),1.957239",1.957239
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""ocean band mean: S at the jump to ice cover (ly/min, bracket 1e-6)"",1.9544 (Fig. 6 vertical),1.957153",1.957153
+SE-O01,models/budyko_sellers/fidelity/sellers1969_numbers.csv,"""Tetens vapour pressure: S at the jump to ice cover (ly/min, bracket 1e-6)"",1.9544 (Fig. 6 vertical),1.957260",1.957260
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.0047468,0.005 decades RMS
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.00924789,0.009 decades RMS
 WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,0.224522,0.22 K
+WHK-H01,docs/correspondence/thread-0170.md,the 2–5 px disagreement between the figure's own ticks and frame lines,tick–frame disagreement matching the 2–5 px offset
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,"""Fig. 2a, V/V0 = 4"",faithful,472,0,0.224522,0.220958,0.36275,-0.211438",0.21 K
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,"""Fig. 2a, V/V0 = 1"",faithful,513,0,0.111834,0.108627,0.236375,-0.0772249",0.08 K
+WHK-H01,models/walker_hays_kasting/fidelity/whk1981_fidelity.csv,"""Fig. 2a, constant P"",faithful,163,0,0.133931,0.0650397,0.544539,-0.0394331",0.04 K
 WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,17.66 K,17.7 K
 WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,13.67 K,13.7 K
 WHK-H02,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,1.320 K,1.3 K
@@ -91,6 +110,7 @@ WHK-H06,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,0.711,0.71
 WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.367417,0.367
 WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.360039,0.360
 WHK-H07,models/walker_hays_kasting/fidelity/whk1981_eq5_owen_fits.csv,0.39666,0.397
+WHK-H07,docs/correspondence/thread-0193.md,dropping it moves the exponent from 0.314 to 0.339,Dropping the 310 K row gives 0.339
 WHK-H08,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,11.8-23.6,11.8–23.6 Myr
 WHK-H08,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,15.8 Myr,15.8 Myr
 WHK-W01,models/walker_hays_kasting/fidelity/whk1981_numbers.csv,265 K,265 K
@@ -163,6 +183,7 @@ CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.452232,0.452
 CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.852329,0.852 Gyr
 CK-O02,models/biosphere_lifespan/fidelity/ck1992_so2_readings.csv,0.862096,0.862 Gyr
 CK-O03,models/biosphere_lifespan/fidelity/ck1992_events.csv,287.89,287.89 K
+CK-O03,docs/correspondence/thread-0183.md,I anchored the climate at 288.15 K and 320 ppm,288.15 K closure after the tapered adjustment
 CK-O05,models/biosphere_lifespan/fidelity/ck1992_claims.csv,1.45882,1.46 Gyr
 CK-O05,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32432,1.32 Gyr
 CK-O05,models/biosphere_lifespan/fidelity/ck1992_events.csv,1.32619,1.33 Gyr
@@ -177,28 +198,49 @@ GC-H03,models/carbon_cycle/fidelity/score2.csv,",23,",23
 GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,2.77986,2.78
 GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,2.74523,2.75
 GC-H04,models/carbon_cycle/fidelity/period_contrast.csv,1.16732,1.17
+GC-H04,docs/correspondence/thread-0199.md,"about **4.49**, the 170 Ma symbol",170 Ma median symbol
+GC-H04,docs/correspondence/thread-0199.md,"a median of **4.39**, the 310 Ma symbol",310 Ma median symbol
+GC-H04,docs/correspondence/thread-0199.md,at 4.45 and 4.37 against your 4.49 and 4.39,"4.49 and 4.39, blind scan readings"
+GC-H04,docs/correspondence/thread-0199.md,so the ratio is 1.02 either way,a ratio of 1.02 either way
 GC-H05,models/carbon_cycle/fidelity/scores.csv,0.380815,0.381
 GC-H05,models/carbon_cycle/fidelity/scores.csv,0.345602,0.346
 GC-H05,models/carbon_cycle/fidelity/scores.csv,0.15856,0.159
 GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,11.5648,11.6 px
 GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,20.6495,20.6 px
 GC-H06,models/carbon_cycle/fidelity/score4_pairs.csv,107.952,108 px
+GC-H06,models/carbon_cycle/fidelity/score4_fig18.csv,"claude,measured,standard,rocks frozen,Table 1,56,42.6469",42.6 px
+GC-H06,models/carbon_cycle/fidelity/score4_fig18.csv,"claude,measured,no_tectonics,rocks frozen,Table 1,52,44.4343",44.4 px
 GC-H07,models/carbon_cycle/fidelity/ronov1994_summary.csv,0.952532,0.95
 GC-H07,models/carbon_cycle/fidelity/ronov1994_summary.csv,",15,",15
 GC-H07,models/carbon_cycle/digitised/fig3_f_D.csv,1.54392,1.54
+GC-H07,docs/correspondence/thread-0199.md,At 373 Ma the pairs give 1.2105–1.2107,1.21 at 373 Ma from Tardy
+GC-H07,docs/correspondence/thread-0199.md,1.4546 / 1.4420 on the primary / blind traces,1.442 blind runoff trace at 373 Ma
+GC-H07,docs/correspondence/thread-0199.md,At 530 Ma they give 1.4918–1.4926,1.49 at 530 Ma from Tardy
+GC-H07,docs/correspondence/thread-0199.md,the largest absolute differences are 0.0258 / 0.0473 (33 Ma),within 0.026 / 0.047 on the other runoff rows
+GC-H07,docs/correspondence/thread-0199.md,Barron’s ≈0.02 agreement applies to eight 20-Myr checkpoints,within 0.02 of Barron land area
+GC-H07,docs/correspondence/thread-0199.md,30 Ma gives 1.233 / 1.230 against 1.20,1.233 / 1.230 at 30 Ma
+GC-H07,docs/correspondence/thread-0199.md,80 Ma gives 1.636 / 1.632 against 1.6,1.636 / 1.632 at 80 Ma
+GC-H07,docs/correspondence/thread-0199.md,120 Ma gives 1.634 / 1.625 against 1.60,1.634 / 1.625 at 120 Ma
 GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.99722,0.997
 GC-W01,models/carbon_cycle/fidelity/present_day_closure.csv,0.75278,0.753
+GC-W01,docs/correspondence/thread-0199.md,Fig. 13's arrow points to the open-square series near 6,near 6 at 220 Ma on the arrowed curve
+GC-W01,docs/correspondence/thread-0199.md,At 520 Ma the **stars** give about 17.8,17.8 at 520 Ma on the stars
+GC-W01,docs/correspondence/thread-0199.md,At about 220 Ma the stars again follow Fig. 20 near 4,about 4 at 220 Ma on the stars
+GC-W01,docs/correspondence/thread-0200.md,"the caption's ""upper curve"" fails over about 230–125 Ma","about 230–125 Ma, alternative curve above the standard"
 GC-W02,models/carbon_cycle/digitised/calibration.json,504.7290555792756,505 Ma
 GC-W02,models/carbon_cycle/digitised/calibration.json,490,490 Ma
 GC-W03,models/carbon_cycle/fidelity/r1e_implied_alpha.csv,0.97,0.97
 GC-W03,models/carbon_cycle/fidelity/residuals_fig20.csv,0.93062,0.931
 GC-W03,models/carbon_cycle/fidelity/r1e_implied_alpha.csv,21.9598,21.96‰
+GC-W03,docs/correspondence/thread-0199.md,approximately 21.82–22.10‰ yields a value that prints as 0.97,21.82–22.10‰ gives a value printed as 0.97
 GC-W04,models/carbon_cycle/fidelity/residuals_fig20.csv,4.64012,4.64
 GC-W04,models/carbon_cycle/fidelity/residuals_fig20.csv,5.06250,5.06
 GC-W04,models/carbon_cycle/fidelity/score2.csv,18.5164,18.5 px
 GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,17.82,17.82
 GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,-0.939615,−0.94
 GC-W05,models/carbon_cycle/fidelity/joint_balance.csv,0.59701,+0.60
+GC-W05,docs/correspondence/thread-0199.md,Across the five 560–520 Ma nodes the RMS residuals remain 38 / 52.,38 / 52 RMS residuals over 560–520 Ma
+GC-W05,docs/correspondence/thread-0199.md,The distinct two-output-fitted 5.9 trajectory still reaches negative burial at 532–534 Ma,negative burial at 532–534 Ma from the fit to both 570 Ma outputs
 GC-O01,models/carbon_cycle/fidelity/r1e_level_profile.csv,26.4,26.4‰
 GC-O01,models/carbon_cycle/fidelity/r1e_level_profile.csv,26.6,26.6‰
 GC-O01,models/carbon_cycle/fidelity/scores.csv,-5.76868,−5.8‰
@@ -208,24 +250,32 @@ GC-O02,models/carbon_cycle/fidelity/scores.csv,6.61973,6.6-fold
 GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.19,2.19
 GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.20696,2.21
 GC-O03,models/carbon_cycle/fidelity/r1e_fits.csv,2.1701,2.17
+GC-O03,docs/correspondence/thread-0199.md,At 130 Ma the upper bounds for f_B are **1.780 and 1.906**,1.91 upper bound at 130 Ma
 CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.000257483,0.00026
 CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.135339,0.135
 CP-H01,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,",154,of 601",154
 CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,10.4133,10.4
 CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,9.05757,9.1
 CP-H03,models/carbon_cycle/copse2004_scores/fig4_scores.csv,13.6327,13.6
+CP-H03,docs/correspondence/thread-0201.md,"With its 602 carriage returns removed, it is the MATLAB blob 5c7340dc byte for byte.",Both later distributions ship the same file apart from line endings
 CP-H04,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,-0.272117,−0.272‰
 CP-H04,models/carbon_cycle/copse2004_scores/archive_diagnostics.csv,0.000169476,+0.0002‰
+CP-H04,docs/correspondence/thread-0201.md,The rock-isotope seeds and four coal-ramp dates were independently fixed before inspection and match both later codes.,Two predictions held in the later codes
+CP-H04,docs/correspondence/thread-0201.md,actively initialize carbonate rock at +1‰ and organic rock at −26‰,+1‰ predicted carbonate-rock seed
+CP-H04,docs/correspondence/thread-0201.md,"four ages 355, 345, 290 and 280 Ma, values 1, 2, 2 and 1","355, 345, 290 and 280 Ma, coal-ramp knots"
 CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00251572,0.0025
 CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00375001,0.0038
 CP-H05,models/carbon_cycle/copse2004_scores/forcing_table.csv,"24, 2, 0",24
 CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,551 of 551 ages,551
 CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,541 of 551 ages,541
 CP-H06,models/carbon_cycle/copse2004_scores/supplement.csv,549 of 551 ages,549
-CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00127709,0.0013
-CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.00148499,0.0015
-CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,0.107594,0.108
-CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,"run 10 - run 1"",""run 10, defaults since CP-R105, R5(c)"",0.995111",99.5%
+CP-H06,docs/correspondence/thread-0201.md,Three of the four named choices affect the baseline fit.,three readings drive the last-digit result
+CP-H06,docs/correspondence/thread-0201.md,The current run's lowest O₂ is 0.197997108 PAL.,0.198 PAL minimum run-1 O₂
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,"CP-R227,contrasts closer to the drawing than no response,""defaults since CP-R105, R5(c), ordinary readout"",29,of 29",29
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,"CP-R227,contrasts keeping under 10% of no response's RMS error,""defaults since CP-R105, R5(c), ordinary readout"",23,of 29,0.246379% to 4.408684%","23, 0.2–4.4%"
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,"CP-R227,contrasts keeping 10% or more of no response's RMS error,""defaults since CP-R105, R5(c), ordinary readout"",6,of 29,14.751168% to 58.015908%","six, 15–58%"
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,RMS 0.0555363 against 0.131341 O2,0.056 against 0.131
+CP-H07,models/carbon_cycle/copse2004_scores/supplement.csv,RMS 0.107594 against 0.185456 d13C,0.108 against 0.185
 CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",6,,130-100",6
 CP-H08,models/carbon_cycle/copse2004_scores/upstream.csv,",11,,140-130",11
 CP-W02,models/carbon_cycle/copse2004_scores/supplement.csv,0.00892185,0.0089‰
@@ -233,6 +283,9 @@ CP-W02,models/carbon_cycle/copse2004_scores/supplement.csv,0.192015,0.192‰
 CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,10.8186,10.82‰
 CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,9.78367,9.78‰
 CP-W03,models/carbon_cycle/copse2004_scores/supplement.csv,1.83992,1.840
+CP-W03,docs/correspondence/thread-0201.md,"Only 12.1, a ranking error, and 7.2, a gap the drawing resolves, are listed as contradictions.",two contradictions distinguished from other misses
+CP-W03,docs/correspondence/thread-0201.md,"The tie artefact (1.15), endpoint below drawing precision (9.3), and two statistic-dependent readings (1.1 and 1.2) stand.",four other printed checks fail without a contradiction
+CP-W03,docs/correspondence/thread-0201.md,reproduce the eight nominal model misses in #4377 and 27 passes under the declared rules,the current model’s eight misses are the six vector misses and two troughs
 CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.00629,0.006
 CP-W04,models/carbon_cycle/copse2004_scores/forcing_table.csv,0.750,0.750
 CP-W05,tests/test_copse2004.py,0.99724,0.997
@@ -251,6 +304,7 @@ CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.051583763,0.052
 CP-O10,models/carbon_cycle/copse2004_scores/upstream.csv,0.00587675,0.006
 CP-O11,models/carbon_cycle/copse2004_scores/upstream_mcarthur_table.csv,",132,,",132
 CP-O11,models/carbon_cycle/copse2004_scores/upstream_mcarthur_table.csv,",497,,509-242; 229-1",497
+CP-O11,docs/correspondence/thread-0201.md,correlation about 0.9997 with U on either reader's input,correlation of about 0.9997 on either reader's input
 GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig2.csv,0.0297502,0.030 pt
 GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig3.csv,0.0212217,0.021 pt
 GLW-H01,models/goldblatt_lenton_watson/fidelity/glw2006_fig3.csv,0.245616,0.25 pt

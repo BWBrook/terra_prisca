@@ -191,6 +191,10 @@ def key_numbers(scan, m: Budyko1969) -> list[dict]:
     for ob in (22.0, 24.5):
         rows.append((f"critical dQ_p/Q_p (runaway), obliquity {ob:g} deg (sensitivity)",
                      "-1.6% (text); Q(phi) not given", None, model(obliquity=ob).critical()["eps"]))
+    # T_p itself at -1.5%, printed against modelled, which the page compares beside the ice
+    # edge's position (BU-O01; review #4410 on board thread 203).
+    rows.append(("T_p at -1.5% (deg C)", "Fig. 5", printed_at(tp_ink, -0.015),
+                 m.tp_now + m.delta_tp(-0.015, m.stable_edge(-0.015))))
     return [{"quantity": q, "stated": s, "printed": None if p is None else round(p, 4), "reconstruction": round(r, 4)}
             for q, s, p, r in rows]
 
