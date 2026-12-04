@@ -455,8 +455,9 @@ the Fig. 3d β unless stated:
 
 - **The printed polynomial coefficients do not reproduce the paper's
   results.** At four decimals the rounding errors are multiplied by powers of
-  ψ up to ψ⁴ ≈ 8 × 10⁴ near O ~ 10¹⁷ mol, and together they move Ψ by
-  0.43 decades RMS against the drawn Supplementary Fig. 3. The bistable range
+  ψ up to ψ⁴ ≈ 8 × 10⁴ near O ~ 10¹⁷ mol, and together they move Ψ/2, the
+  methane oxidised that the drawn Supplementary Fig. 3 plots, by 0.43 decades
+  RMS against that line. The bistable range
   at modern N then moves to 3.30 × 10¹¹–3.43 × 10¹². Bistability itself
   survives (at r = 5 × 10¹¹ the printed coefficients give stable states at
   1.7 × 10⁻⁶ and 0.12 PAL), but the captioned Fig. 3 forcing, r = 3 × 10¹¹,

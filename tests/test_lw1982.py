@@ -170,6 +170,8 @@ def test_domain_and_poles():
         m.Reading(sun="eq1")
     from dataclasses import replace
     assert m.lifespan(replace(m.FAITHFUL, power=0.364)) == pytest.approx(138.119, abs=1e-3)
+    # The page's comparison with a one-third power (review #4431 on board thread 203).
+    assert m.lifespan(replace(m.FAITHFUL, power=1 / 3)) == pytest.approx(155.446, abs=1e-3)
 
 
 def test_gough_pole_is_excluded_exactly():

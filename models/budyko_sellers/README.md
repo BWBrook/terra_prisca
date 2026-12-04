@@ -96,7 +96,7 @@ controls below.
 | Albedo when ice spreads | 0.62 poleward of the new edge, 0.50 at the edge itself, present values equatorward | "The albedo on the ice-covered area is equal to 0.62 and at the southern boundary … 0.50". Shifting the present albedo profile with the edge instead triggers runaway at −0.7% |
 | Area basis of S | One hemisphere, standing for both | The paper assumes the hemispheres change alike. Counting the area over the whole globe halves the feedback and moves runaway to −5.1% |
 | Planetary temperature after the ice moves | Eq. (6) as printed, with 0.30S over the band between 72° and the new edge | Eq. (6) is the paper's method. Our local albedo also raises 72–80° to 0.62, which eq. (6) does not count (at most 0.1 in albedo over 3.4% of the hemisphere) |
-| Fig. 6, ice-free planet | Albedo 0.32 everywhere; T_p from eq. (6) for the removal of ice poleward of 72° | "the albedo at high latitudes is accepted to be equal to the albedo of ice-free areas and the coefficient β … equal to its value accepted above" |
+| Fig. 6, ice-free planet | Albedo 0.32 everywhere; T_p from eq. (6) for the removal of ice poleward of 72° | "the albedo at high latitudes is accepted to be equal to the albedo of ice-free areas and the coefficient β … equal to its value accepted above". Eq. (6) is the paper's formula for a change in ice cover, but it counts only the ice poleward of 72°, not the present profile's higher albedo at 60–72°, which the ice-free planet also loses: it gives T_p = 16.84 °C, against 17.78 °C from eq. (5) with albedo 0.32 everywhere. The stepped present-day albedo, which has no such band, gives the eq. (5) value and fits T_q at 0.57 °C against 1.09 (review on board thread 203, #4438) |
 | Latitude | Continuous, on an equal-area grid of 9000 bands | The paper's zone spacing is not stated. Its curves are drawn smooth |
 
 ### Results
@@ -158,15 +158,20 @@ Full tables:
 | Fig. 3, T (solid, labelled observed) | 299 | 0.62 °C | 0.36 | 1.28 |
 
 **Controls.** Each control is scored on the curves it changes. Both nulls
-fail every curve they change, by factors of 3 to 18. The present-day profiles,
+fail every curve they change, by factors of 3 to 18. Holding the edge at 72° is
+no change for the ice-free planet, so the no-feedback null cannot test Fig. 6's
+T_q. A null added after Gemini's review (board thread 203, #4438) removes the
+ice locally and holds T_p at today's value: it misses T_q by 2.34 °C, 2.1
+times the model's 1.09, so T_q needs the planetary warming of eq. (6) as well
+as the local albedo. The present-day profiles,
 which those nulls leave unchanged, have a third null, no transport (β = 0,
 each latitude in radiative balance): it misses Fig. 4's T₀ by 36.5 °C RMSE,
 Fig. 6's by 36.7 °C, and Fig. 3's computed and observed curves by 21.0 and
 26.0 °C, against 0.52–2.39 °C for the model. Fig. 3's dashed curve, labelled
 computed, has a fourth control, Fig. 3's printed observed curve offered as
-T₀: on the same 155 columns it scores 1.82 °C RMSE, closer than the model's
-2.39 °C, so the dashed curve lies nearer the paper's observed profile than our
-computed T₀ does (see "The paper's own T₀ curves disagree" below). The
+T₀: on the same 155 columns it scores 1.82 °C RMSE against the model's
+2.39 °C, so the dashed curve lies nearer the paper's observed profile than it
+lies to our computed T₀ (see "The paper's own T₀ curves disagree" below). The
 alternative readings
 do not separate as cleanly: several fit single curves better than the faithful
 reading, mostly T₁.₀ and T_q, and the calendar-month, area-mean reading beats
@@ -179,6 +184,7 @@ whole, and albedo 0.50 at the ice boundary), not on score.
 | Faithful reading | 0.84 | 0.50 | 0.64 | 1.47 | 1.09 |
 | Null: no ice-albedo feedback (edge held at 72°) | 2.55 | 6.83 | 3.22 | 9.08 | 5.01 |
 | Null: no change from the present | 3.82 | 8.78 | 4.56 | 9.08 | 5.01 |
+| Null: ice removed locally, T_p held (T_q only) | – | – | – | – | 2.34 |
 | Area-mean planetary albedo | 2.29 | 1.23 | 2.27 | 1.49 | 2.59 |
 | Calendar month (365.25/12 days) | 1.41 | 2.36 | 2.21 | 1.47 | 1.36 |
 | Calendar month and area-mean planetary albedo (our first reading) | 0.34 | 0.91 | 0.66 | 1.49 | 0.64 |
@@ -223,7 +229,7 @@ reconstructed:
 | ΔQ_p/Q_p holding the edge at 65° / 60° / 55° | — | −0.71 / −1.15 / −1.45% | −0.55 / −1.15 / −1.55% |
 | Runaway threshold | −1.6% | −1.63% | −1.65% |
 | Ice edge at runaway | about 50° | about 51° | 51.5° |
-| Ice-free polar temperature | "several degrees below zero" | −2.1 °C (80–85°) | −4.1 °C (80–90°) |
+| Ice-free polar temperature, mean over 80–85° | "several degrees below zero" | −2.1 °C | −3.9 °C |
 
 **The reconstruction agrees with Figs 4, 5 and 6 and with the stated numbers.**
 - Every perturbed profile is within an RMSE of 1 °C, and the ice-free profile
@@ -412,7 +418,11 @@ The full table, including maxima, is
 below gives every null on every item. On the present-day items (Figs 2–4 and
 Fig. 7 a) no transport misses by factors of 11 to 150. On the perturbation
 items (Figs 5 and 6, Fig. 7 b–i and Table 3) the null that misses most does so
-by factors of 2.4 to 77. Two nulls tie with the model. The first was declared
+by factors of 2.4 to 77. On the coupled perturbations (Fig. 7 b–i, Table 3 and
+Fig. 6's K points) fixed albedo, which holds today's albedo while the
+perturbation acts, is the closer null; it was added there after Gemini's review
+(board thread 203, #4440) and misses them by 2.1 to 31 times. Two nulls tie
+with the model. The first was declared
 in advance (board thread 164) and is informative: Fig. 4's solid line is the
 observed temperature, and Sellers' computed circles lie on it. Offered as the
 solution, the observed line scores as well as the model (0.55 against
@@ -425,8 +435,9 @@ states of Figs 5–7 and Table 3.
 The second tie and the weak cases are perturbations that move the profile
 little. On Fig. 5 curve 1, holding the albedo fixed where the paper let it vary
 ties (0.58 against 0.59 °C), and no change misses by only 2.4 times (1.40 °C).
-On Fig. 7 the no-change null misses curves b and f by 3.6 and 5.9 times. Fixed
-albedo misses the other Fig. 5 curves by 3–15 times.
+On Fig. 7 b fixed albedo misses by 2.1 times (1.81 against 0.86 °C) and no
+change by 3.6; on f by 4.8 and 5.9 times. Fixed albedo misses the other Fig. 5
+curves by 3–15 times.
 
 RMSE in °C unless stated; faithful in the first column
 ([`fidelity/sellers1969_fidelity.csv`](fidelity/sellers1969_fidelity.csv)):
@@ -443,15 +454,16 @@ RMSE in °C unless stated; faithful in the first column
 | Fig. 5 curves 5, 6 | 0.25, 0.17 | – | 5.6, 7.4 | 2.1, 2.6 | – |
 | Fig. 6, 0.009 and 0.005 laws | 0.75, 0.91 | – | 57, 36 | 54, 28 | – |
 | Fig. 6 fixed albedo line | 0.30 | – | 7.8 | – | – |
-| Fig. 6 K×2 squares, K×0.5 triangle | 0.66, 1.48 | – | 7.9, 17.3 | – | – |
+| Fig. 6 K×2 squares, K×0.5 triangle | 0.66, 1.48 | – | 7.9, 17.3 | 5.4, 16.7 | – |
 | Fig. 7 a (present) | 0.52 | 80.1 | – | – | – |
-| Fig. 7 b, c, d, e | 0.86, 0.49, 0.65, 0.69 | – | 3.1, 12.3, 20.0, 4.7 | – | – |
-| Fig. 7 f, g, h, i | 2.45, 0.33, 1.16, 0.61 | – | 14.4, 10.2, 32.6, 10.5 | – | – |
-| Table 3 ΔT₁, ΔT₂ | 0.24, 0.45 | – | 18.2, 16.9 | – | – |
+| Fig. 7 b, c, d, e | 0.86, 0.49, 0.65, 0.69 | – | 3.1, 12.3, 20.0, 4.7 | 1.8, 6.1, 7.9, 3.4 | – |
+| Fig. 7 f, g, h, i | 2.45, 0.33, 1.16, 0.61 | – | 14.4, 10.2, 32.6, 10.5 | 11.7, 5.3, 22.6, 6.6 | – |
+| Table 3 ΔT₁, ΔT₂ | 0.24, 0.45 | – | 18.2, 16.9 | 7.5, 6.9 | – |
 
 "No transport" puts every belt in radiative balance, so every transport and
 transport divergence, and R_s, is zero. "No change" offers today's state (or
-today's T̄ for Fig. 6) as the perturbed one.
+today's T̄ for Fig. 6) as the perturbed one. "Fixed albedo" solves the
+perturbed state with today's albedo held in every belt.
 
 **Rejected and indistinguishable readings.**
 - T in °C in eq. (12) fails everywhere: Fig. 4 T 14 °C, Fig. 3 P 35 kcal cm⁻¹ s⁻¹.
@@ -481,16 +493,24 @@ today's T̄ for Fig. 6) as the perturbed one.
 | Fixed albedo +10%: warming | about 12 °C | 12.3 °C |
 | K×2: warming | about 5 °C | 5.2 °C |
 | K×0.5: polar belts / 40–50° | below −70 / below −10 °C | −70.2 / −13.6 °C |
-| −3% and K×2 (plotted equilibrium): equator cooling / NH equator–pole difference | about 16 / 26 °C | 16.0 / 26.3 °C |
-| NH equator–pole difference today, belt centres (5N–85N) / extrapolated to 0–90N | 48 °C (text) | 45.8 / 48.4 °C |
-| K×2: NH equator–pole difference, belt centres / extrapolated | 28 °C (text); printed g 20.3 / 20.9 °C | 19.7 / 20.8 °C |
+| −3% and K×2 (plotted equilibrium): equator cooling | about 16 °C | 16.0 °C |
+| NH equator–pole difference today, belt centres (5N–85N) / equator to pole | 48 °C (text) | 45.8 / 47.9 °C |
+| K×2: NH equator–pole difference, belt centres / equator to pole | 28 °C (text); printed g 20.3 / 20.9 °C | 19.7 / 20.6 °C |
+| −3% and K×2: NH equator–pole difference, belt centres / equator to pole | 26 °C (text); printed i 25.4 / 26.7 °C | 26.3 / 27.4 °C |
 | Untreated Arctic: case 3 (80–90N, 70–80N); case 4 (70–80N) | 0.61, 0.58; 0.57 | 0.605, 0.571; 0.563 |
 | Untreated Antarctic, cases 1 and 2 (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.781, 0.822; 0.769, 0.808 |
 | Case 2: warming poleward of 70N / in the tropics | at most about 7 / about 1 °C | 7.7 / 1.0 °C |
-| Case 2: warming at 70–90S | 1–3 °C (text); 3.10 °C at 75S (Fig. 5 trace) | 3.57 / 4.02 °C (70–80S / 80–90S) |
+| Cases 1 and 2: warming at 70–90S | 1–3 °C (text, both cases); 1.05 / 3.10 °C at 75S (Fig. 5 traces) | 2.15, 2.41 / 3.57, 4.02 °C (70–80S, 80–90S) |
+| Cases 1 and 2: untreated Antarctic albedo implied by the traced warming under the 0.009 law (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.791, 0.834; 0.773, 0.816 |
 | Case 3: warming at 80–90S / 80–90N | 12–15 / about 4 °C | 12.7 / 4.8 °C |
 | Cases 5 and 6: Arctic / Antarctic / tropics | 7–10 / 13–17 / never above 2 °C | 7.3–10.7 / 13.5–17.1 / at most 2.06 °C |
 | Table 3 ΔT₁, area mean | about 15 °C (table: 14.8) | 14.7 °C |
+
+Equator to pole: the equator midway between the 5N and 5S belts, the pole
+extrapolated from the two northernmost belts. Until Gemini's review (board
+thread 203, #4439) the equator was extrapolated from 15N and 5N, which
+overshoots where T peaks near 5N. The printed curves are read from the
+equator to their ends at 88.8N.
 
 ![Sellers (1969) fidelity overlay](fidelity/sellers1969_overlay.png)
 
@@ -509,14 +529,17 @@ today's T̄ for Fig. 6) as the perturbed one.
 - **The perturbed states follow the figures.** T₁.₀ and T₁.₅ lie within 0.84
   and 0.50 °C RMSE, Fig. 5's T_p within 0.64 °C and its ice edge within 1.47°,
   and the ice-free planet of Fig. 6 within 1.09 °C. The no-feedback and
-  no-change nulls miss the same curves by factors of 3 to 18.
+  no-change nulls miss the same curves by factors of 3 to 18. On the ice-free
+  planet, where holding the edge is no change, removing the ice locally with
+  T_p held misses by 2.1 times (2.34 against 1.09 °C).
 - **The global balance closes only under the reading the paper derives.**
   Budyko's eqs (4)–(5) follow from zero net transport for the Earth as a whole,
   which holds exactly for today's profile with the insolation-weighted
   planetary albedo (tested). A reading that fits two curves better leaves
-  0.6 °C of imbalance and is rejected on that ground. Closure is tested for
-  today's profile only; for the perturbed states, eq. (6) and the local profile
-  count the albedo change differently (see the choices table).
+  0.6 °C of imbalance and is rejected on that ground. For the perturbed
+  states, eq. (6) and the local profile count the albedo change differently,
+  and the area mean of each perturbed profile lies 0.25–0.26 °C above its T_p
+  (at −1.0% and −1.5%, and for the ice-free planet; see the choices table).
 - **The stated sensitivity holds:** 1.54 °C per 1% of radiation at fixed albedo
   0.33, against the text's 1.5 °C.
 
@@ -542,8 +565,9 @@ today's T̄ for Fig. 6) as the perturbed one.
   Table 3 within 0.24 and 0.45 °C. On each of these items at least one null
   misses, by 2.4 to 77 times. The weakest discrimination is on the smallest
   perturbations: on Fig. 5 curve 1 fixed albedo ties (0.58 against 0.59 °C)
-  and no change misses by 2.4 times, and on Fig. 7 b no change misses by 3.6
-  times.
+  and no change misses by 2.4 times, and on Fig. 7 b fixed albedo misses by 2.1
+  times (1.81 against 0.86 °C) and no change by 3.6. Fixed albedo misses the
+  other coupled perturbations by 4.8 to 31 times.
 - **The ice-covered planet comes where Sellers puts it.** Under the 0.009 law
   the model jumps to ice cover at S = 1.9573 (−2.1%), against 1.9544 on
   Fig. 6, 0.15% of S apart, and the frozen planet sits at −102 to −99 °C,
@@ -554,14 +578,21 @@ today's T̄ for Fig. 6) as the perturbed one.
   Fixed albedo −10% cools 0–20° and 50–60° by 14.31 °C (text 14.3), +10% warms
   by 12.3 °C (about 12), and doubled exchange warms by 5.2 °C (about 5). At the
   poles fixed albedo −10% cools by 12.55 °C, 0.45 °C less than the text's
-  13.0. The untreated polar albedos of Fig. 5's inset are reproduced to within
-  0.02, beyond their printed rounding at 80–90S (0.822 against 0.84 for case 1,
-  0.808 against 0.82 for case 2). Case 2's south-polar warming is "1–3 °C" in
-  the text and 3.10 °C at 75S on the traced Fig. 5 curve, against 3.57 and
-  4.02 °C in the model's 70–80S and 80–90S belts.
+  13.0. Removing the north polar ice warms the south pole by "1–3C" in the
+  text, which spans cases 1 and 2: Fig. 5 draws 1.05 and 3.10 °C at 75S, and
+  the model gives 2.15–2.41 and 3.57–4.02 °C in the 70–80S and 80–90S belts.
+  The inset's untreated Antarctic albedos follow from the same difference.
+  Under the 0.009 law Sellers' traced warming implies them to within 0.007
+  (0.791, 0.834; 0.773, 0.816 against 0.79, 0.84; 0.78, 0.82), and the model's
+  larger warming puts its albedos 0.009–0.018 below them (0.781, 0.822; 0.769,
+  0.808).
 - **The text's 48 °C equator–pole difference today is an endpoint value.** The
-  model gives 48.4 °C extrapolated from the belt centres to the equator and
-  pole, and 45.8 °C between the belt centres.
+  model gives 47.9 °C from the equator, midway between the 5N and 5S belts, to
+  the pole extrapolated from the two northernmost belts, and 45.8 °C between
+  the belt centres. The text's 26 °C for S − 3% with doubled exchange does not
+  settle the definition: the model gives 26.3 °C between the belt centres and
+  27.4 °C from the equator to the pole, and Sellers' own curve i gives 25.4 and
+  26.7 °C.
 - **Beyond the paper: once frozen, the planet stays frozen.** Continuing from
   the ice-covered state, T̄ is still −78 °C at S = 3.00, 50% above today.
 
@@ -585,8 +616,8 @@ today's T̄ for Fig. 6) as the perturbed one.
 - **The text's equator–pole difference with doubled exchange disagrees with
   the paper's own figure.** The text gives 28 °C. Fig. 7 curve g gives 20.9 °C
   from the equator to its end at 88.8N, and 20.3 °C between the belt centres;
-  the model gives 20.8 °C extrapolated to 0–90N and 19.7 °C between the belt
-  centres, and matches curve g to 0.33 °C RMSE.
+  the model gives 20.6 °C from the equator to the pole and 19.7 °C between the
+  belt centres, and matches curve g to 0.33 °C RMSE.
 - **Curve i is one of at least three equilibria, and the paper does not say
   so.** For S − 3% with doubled exchange the model has at least three steady
   states, found from today's state and from uniform starts: T̄ = 13.0 °C
@@ -596,7 +627,11 @@ today's T̄ for Fig. 6) as the perturbed one.
   every belt is given the same positive heat capacity, the plotted root is
   locally unstable (one positive eigenvalue, +1.12) and the other two are
   stable. Sellers computes steady states only, so the stability rests on that
-  assumption.
+  assumption. The paper assumes a single equilibrium: the present state is
+  "the only possible equilibrium state" while Table 2's variables are
+  unchanged (p. 397), and several would need "a more complex model" (p. 395,
+  citing Lorenz 1968). Its equations also hold an ice-covered planet at
+  today's S, at T̄ = −97.7 °C beside 14.1 °C.
 
 ## What stays open
 

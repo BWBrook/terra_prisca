@@ -182,9 +182,11 @@ def key_numbers(scan, m: Budyko1969) -> list[dict]:
     rows += [
         ("critical dQ_p/Q_p (runaway)", "-1.6% (text)", float(scan.frames["fig5"].x.value(np.median(vert[:, 0]))), crit["eps"]),
         ("ice edge at the critical point (deg)", "about 50 (text)", None, crit["edge"]),
-        ("ice-free polar mean, 80-90 deg (deg C)", "several degrees below zero (text)",
+        # Both means over 80-85 deg, where the printed curve is drawn (review #4438 on board
+        # thread 203; the reconstruction was averaged over 80-90 deg until then).
+        ("ice-free polar mean, 80-85 deg (deg C)", "several degrees below zero (text)",
          float(np.mean(np.interp(np.linspace(80, 85, 6), *med[("fig6", "Tq")][np.argsort(med[("fig6", "Tq")][:, 0])].T))),
-         float(m.ice_free(np.linspace(80, 90, 101)).mean())),
+         float(m.ice_free(np.linspace(80, 85, 6)).mean())),
     ]
     # The paper gives no Q(phi); the build takes obliquity 23.45 deg. How far the runaway moves with obliquity, a
     # sensitivity and not a scored reading (README, "What stays open"; committed for the snapshot, board thread 203).
@@ -195,6 +197,21 @@ def key_numbers(scan, m: Budyko1969) -> list[dict]:
     # edge's position (BU-O01; review #4410 on board thread 203).
     rows.append(("T_p at -1.5% (deg C)", "Fig. 5", printed_at(tp_ink, -0.015),
                  m.tp_now + m.delta_tp(-0.015, m.stable_edge(-0.015))))
+    # Global balance of the perturbed states, which eq. (6) sets (review #4438 on board thread
+    # 203). Today's profile closes exactly (budyko1969_readings.csv); here the area mean of
+    # each perturbed profile is set against its T_p. For the ice-free planet, T_p from
+    # eq. (6) counts only the ice poleward of 72 deg, and eq. (5) with albedo 0.32 everywhere
+    # counts the whole change, including the present profile's higher albedo at 60-72 deg.
+    for eps in (-0.010, -0.015):
+        edge = m.stable_edge(eps)
+        rows.append((f"area mean of T minus T_p at {eps:.1%} (deg C)", "0 if the state closes (eqs 4-5)", None,
+                     hemispheric_mean(m.profile(GRID, eps)) - (m.tp_now + m.delta_tp(eps, edge))))
+    tp_free = m.tp_now + m.delta_tp(0.0, 90.0)
+    rows += [("area mean of T_q minus T_p, ice-free planet (deg C)", "0 if the state closes (eqs 4-5)", None,
+              hemispheric_mean(m.ice_free(GRID)) - tp_free),
+             ("ice-free planet: T_p from eq. (6) (deg C)", "Fig. 6", None, tp_free),
+             ("ice-free planet: T_p from eq. (5) with albedo 0.32 everywhere (deg C)", "Fig. 6", None,
+              m.planetary_temperature(m.p.albedo_free))]
     return [{"quantity": q, "stated": s, "printed": None if p is None else round(p, 4), "reconstruction": round(r, 4)}
             for q, s, p, r in rows]
 
@@ -263,6 +280,12 @@ def main(pdf: Path, outdir: Path) -> None:
     m = model()
     for control in ("no feedback", "no change"):
         rows += score(scan, model_curves(m, control), f"null: {control}", skip=PRESENT)
+    # Added after review #4438 (board thread 203). Holding the edge at 72 deg is no change for
+    # the ice-free planet, so the no-feedback null cannot test Fig. 6's T_q. This null keeps
+    # the local albedo of 0.32 and holds T_p at today's value: the ice-free profile without
+    # the planetary warming that eq. (6) adds.
+    local = m.zonal_temperature(m.insolation(LAT), np.full_like(LAT, m.p.albedo_free), m.tp_now)
+    rows += score(scan, {("fig6", "Tq"): np.column_stack([LAT, local])}, "null: ice removed locally, T_p held")
     rows += score(scan, {("fig3", "T0"): column_median(scan.curves[("fig3", "T observed")], scan.frames["fig3"])},
                   "null: observed T offered as T0")
     # Added for the uniform snapshot (board thread 203): the present-day profiles get a

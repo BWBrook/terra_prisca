@@ -16,6 +16,13 @@ keyed lum, a_w, a_b, t_e. The faithful build in `wl1983.py` is not changed.
   - ramp: luminosity rising continuously at dL/dt = r from the sweep start,
     with no reseeding (and falling at the same rate for the down sweep).
     The rate is fitted to Fig. 1a, so its scores are post hoc.
+  - floored ramp, added after Gemini's review (board thread 203, #4437), so post
+    hoc as well: the same ramp with each species held at the seed abundance 0.01
+    wherever it would otherwise fall below it, the continuous counterpart of the
+    paper's reseeding. Without the floor a seed planted at L = 0.6 decays through
+    the cold interval, and in log abundance its recovery after establishment
+    takes as long in L as the decay at any rate, so even slow ramps establish
+    late.
 """
 
 from __future__ import annotations
@@ -127,12 +134,15 @@ def loose(name: str, eps: float, chunk: float = 0.5, t_max: float = 1e4) -> tupl
     return _stepped_sweeps(name, settle)
 
 
-def _ramp(p: Params, y0: np.ndarray, lum0: float, lum1: float, rate: float) -> tuple[dict, np.ndarray]:
+def _ramp(p: Params, y0: np.ndarray, lum0: float, lum1: float, rate: float,
+          floor: bool = False) -> tuple[dict, np.ndarray]:
     """Integrate eq. (1) while L moves at `rate`, in log abundance, so that a population
     decaying through a cold interval stays resolved however small it gets and recovers as
-    the equations say (review DWP-1, board thread 203). Returns the sweep and the final
-    log abundances."""
+    the equations say (review DWP-1, board thread 203). With `floor`, a species at the
+    seed abundance does not decline below it. Returns the sweep and the final log
+    abundances."""
     present = np.array([p.white, p.black])
+    log_seed = np.log(p.seed)
     sign = 1.0 if lum1 > lum0 else -1.0
     lums = np.round(np.arange(lum0, lum1 + sign * RAMP_STEP / 2, sign * RAMP_STEP), 7)
     t_eval = (lums - lum0) / (sign * rate)
@@ -141,19 +151,22 @@ def _ramp(p: Params, y0: np.ndarray, lum0: float, lum1: float, rate: float) -> t
         a = np.where(present, np.exp(np.minimum(y, 0.0)), 0.0)  # trial stages only ever exceed a = 1
         s = state(a[0], a[1], lum0 + sign * rate * t, p)
         g = s["x"] * growth_rate(np.array([s["t_w"], s["t_b"]]), p) - p.death_rate
+        if floor:
+            g = np.where((y <= log_seed) & (g < 0.0), 0.0, g)
         return np.where(present, g, 0.0)
 
     sol = solve_ivp(rhs, (0.0, t_eval[-1]), y0, t_eval=t_eval, method="DOP853", rtol=1e-10, atol=1e-10,
                     max_step=STEP / rate)
-    a = np.where(present[:, None], np.exp(sol.y), 0.0).T
-    return _pack(lums, a[:, 0], a[:, 1], p), sol.y[:, -1]
+    y = np.maximum(sol.y, log_seed) if floor else sol.y
+    a = np.where(present[:, None], np.exp(y), 0.0).T
+    return _pack(lums, a[:, 0], a[:, 1], p), y[:, -1]
 
 
-def ramp(name: str, rate: float) -> tuple[dict, dict]:
+def ramp(name: str, rate: float, floor: bool = False) -> tuple[dict, dict]:
     p = EXPERIMENTS[name]
     y0 = np.full(2, np.log(p.seed))
-    up, y_end = _ramp(p, y0, SWEEP_START, LUM_MAX, rate)
-    down, _ = _ramp(p, y_end, LUM_MAX, SWEEP_START, rate)
+    up, y_end = _ramp(p, y0, SWEEP_START, LUM_MAX, rate, floor)
+    down, _ = _ramp(p, y_end, LUM_MAX, SWEEP_START, rate, floor)
     return up, down
 
 
@@ -174,4 +187,6 @@ def readings(name: str) -> dict[str, tuple[dict, dict, str]]:
         out[f"1a hypothesis: loose {eps:g}"] = (*loose(name, eps), "hypothesis")
     for r in RATES:
         out[f"1a hypothesis: ramp {r:g}"] = (*ramp(name, r), "post hoc")
+    for r in RATES:
+        out[f"1a hypothesis: floored ramp {r:g}"] = (*ramp(name, r, floor=True), "post hoc")
     return out

@@ -27,6 +27,8 @@ from .sellers1969 import (AREA, BELT_LAT, CIRC_LAT, ICE_GUESS, KLY_YR, NB, Scena
 FIG5_CASES = {"1": {0: .50, 1: .50}, "2": {0: .40, 1: .40}, "3": {16: .50, 17: .50},
               "4": {16: .44, 17: .40}, "5": {0: .50, 1: .50, 16: .50, 17: .50},
               "6": {0: .40, 1: .40, 16: .44, 17: .40}}
+# The albedos Fig. 5's inset prints for the untreated Antarctic belts (70-80S, 80-90S).
+CASE_INSET = {"1": (0.79, 0.84), "2": (0.78, 0.82)}
 FIG7_CURVES = {"a": dict(s=2.00), "b": dict(s=2.02), "c": dict(s=2.10), "d": dict(s=2.20),
                "e": dict(s=1.98), "f": dict(s=1.96), "g": dict(k_mult=2.0), "h": dict(k_mult=0.5),
                "i": dict(s=1.94, k_mult=2.0)}
@@ -212,6 +214,16 @@ def null_rows(scan, ex):
             rows.append(("no transport", fig, curve, x, printed, np.interp(-x, -BELT_LAT, rad["Tc"])))
         elif fig == "fig6" and curve in ("K x2", "K x0.5", "fixed"):
             rows.append(("no change", fig, curve, x, printed, np.full_like(printed, p["Tbar"])))
+    # Added after review #4440 (board thread 203): fixed albedo on the coupled perturbations as
+    # well (Fig. 7 b-i, Table 3 and Fig. 6's K points), where only no change was scored until
+    # then. Each perturbation acts with today's albedo held in every belt.
+    heat, dqs = TABLE3_H * LAND * KLY_YR, TABLE3_DQ * LAND * KLY_YR
+    fixed = dict(ex, fig7={k: m.solve(Scenario(**kw, law="fixed")) for k, kw in FIG7_CURVES.items()},
+                 table3=[m.solve(Scenario(heat=heat, law="fixed")), m.solve(Scenario(heat=heat, dqs=dqs, law="fixed"))])
+    coupled = {("fig6", "K x2"), ("fig6", "K x0.5"), ("table3", "dT1"), ("table3", "dT2")}
+    for fig, curve, x, printed, modelled in scan_targets(scan, fixed) + table_targets(fixed):
+        if (fig == "fig7" and curve != "a") or (fig, curve) in coupled:
+            rows.append(("fixed albedo", fig, curve, x, printed, modelled))
     out = []
     for name, *r in rows:
         out += summarise([tuple(r)], name)
@@ -260,16 +272,29 @@ def near_threshold(ex, alternatives, scan) -> list[tuple[str, str, float]]:
 
 def review_rows(ex, scan) -> list[tuple[str, str, float | str]]:
     """Added after Codex's review of the snapshot candidate (board thread 203, #4408 and
-    #4409): case 2's south-polar warming in each belt beside the traced Fig. 5 curve, and
-    the jump to ice under the faithful reading and the two supplied inputs located to
-    1e-6 in S, where critical_s's default bracket of 1e-4 cannot separate them."""
+    #4409): the south-polar warming of cases 1 and 2 in each untreated belt beside the
+    traced Fig. 5 curves, and the jump to ice under the faithful reading and the two
+    supplied inputs located to 1e-6 in S, where critical_s's default bracket of 1e-4
+    cannot separate them. The text's "1-3C near the south pole" (p. 397) covers both
+    cases, which remove the north polar ice (case 1 was added after Gemini's review,
+    #4441). Under the 0.009 law an untreated belt's albedo falls by 0.009 per deg C of
+    warming, so the traced warming implies the inset's albedos: today's albedo minus
+    0.009 times the traced warming at the belt centre."""
     p = ex["present"]
-    lat, val = trace_columns(scan.traces[("fig5", "2")][1], -85, 85)
-    o = np.argsort(lat)
-    d = ex["fig5"]["2"]["Tc"] - p["Tc"]
-    out = [("case 2: warming at 75S, Fig. 5 curve 2 traced (deg C)", "1-3 (text)", float(np.interp(-75.0, lat[o], val[o]))),
-           ("case 2: warming 70-80S, belt centre 75S (deg C)", "1-3 (text)", float(d[16])),
-           ("case 2: warming 80-90S, belt centre 85S (deg C)", "1-3 (text)", float(d[17]))]
+    out = []
+    for k in ("1", "2"):
+        lat, val = trace_columns(scan.traces[("fig5", k)][1], -85, 85)
+        o = np.argsort(lat)
+        d = ex["fig5"][k]["Tc"] - p["Tc"]
+        traced = {c: float(np.interp(c, lat[o], val[o])) for c in (-75.0, -85.0)}
+        text = "1-3 (text, cases 1 and 2)"
+        out += [(f"case {k}: warming at 75S, Fig. 5 curve {k} traced (deg C)", text, traced[-75.0]),
+                (f"case {k}: warming at 85S, Fig. 5 curve {k} traced (deg C)", text, traced[-85.0]),
+                (f"case {k}: warming 70-80S, belt centre 75S (deg C)", text, float(d[16])),
+                (f"case {k}: warming 80-90S, belt centre 85S (deg C)", text, float(d[17]))]
+        for i, c, belt in ((16, -75.0, "70-80S"), (17, -85.0, "80-90S")):
+            label = f"case {k}: {belt} albedo implied by the traced warming at {-c:.0f}S, 0.009 law"
+            out.append((label, f"{CASE_INSET[k][i - 16]} (Fig. 5 inset)", float(p["albedo"][i] - 0.009 * traced[c])))
     for name, kw in (("0.009 law", {}), ("ocean band mean", READINGS["ocean band mean"]),
                      ("Tetens vapour pressure", READINGS["Tetens vapour pressure"])):
         out.append((f"{name}: S at the jump to ice cover (ly/min, bracket 1e-6)", "1.9544 (Fig. 6 vertical)",
@@ -296,8 +321,17 @@ def key_numbers(ex, scan):
         return float(np.interp(lat, g[:, 0], g[:, 1]))
 
     def ends(t):
-        """Equator-pole difference, linearly extrapolated from the two belts nearest each end."""
-        return float((t[8] + 0.5 * (t[8] - t[7])) - (t[0] + 0.5 * (t[0] - t[1])))
+        """Equator-pole difference: the equator midway between the 5N and 5S belts, the pole
+        extrapolated linearly from the two belts nearest it. Until review #4439 (board thread
+        203) the equator was extrapolated from 15N through 5N, which overshoots where T peaks
+        near 5N."""
+        return float(0.5 * (t[8] + t[9]) - (t[0] + 0.5 * (t[0] - t[1])))
+
+    i_tr = scan.traces[("fig7", "i")][1]
+    i_tr = i_tr[np.argsort(i_tr[:, 0])]
+
+    def i_at(lat):
+        return float(np.interp(lat, i_tr[:, 0], i_tr[:, 1]))
 
     s005 = S_GRID[np.nanargmax(np.where(S_GRID < 1.95, np.abs(np.gradient(f6["0.005-anchored"])), -1))]
     return [
@@ -320,7 +354,10 @@ def key_numbers(ex, scan):
          f"28 (text); {g_at(0) - g_at(90):.1f} (Fig. 7 g, 0N to its end at {g[-1, 0]:.1f}N)", ends(f7["g"]["Tc"])),
         ("K x0.5: polar belts (deg C)", "below -70 (text)", float(max(f7["h"]["Tc"][0], f7["h"]["Tc"][17]))),
         ("K x0.5: 40-50N and 40-50S (deg C)", "below -10 (text)", float(max(f7["h"]["Tc"][4], f7["h"]["Tc"][13]))),
-        ("-3% and K x2: NH equator-pole difference (deg C)", "26 (text)", f7["i"]["Tc"][8] - f7["i"]["Tc"][0]),
+        ("-3% and K x2: NH difference, belt centres 5N-85N (deg C)", f"26 (text); {i_at(5) - i_at(85):.1f} (Fig. 7 i)",
+         f7["i"]["Tc"][8] - f7["i"]["Tc"][0]),
+        ("-3% and K x2: NH difference, extrapolated to 0-90N (deg C)",
+         f"26 (text); {i_at(0) - i_at(90):.1f} (Fig. 7 i, 0N to its end at {i_tr[-1, 0]:.1f}N)", ends(f7["i"]["Tc"])),
         ("-3% and K x2: equatorial cooling (deg C)", "about 16 (text)", p["Tc"][8] - f7["i"]["Tc"][8]),
         ("-3% and K x2: T-bar on the warm equilibrium (deg C)", "not reported", ex["i warm"]["Tbar"]),
         ("-3% and K x2: T-bar on the cold equilibrium (deg C)", f"{scan.points[('fig6', 'K x2')][1, 1]:.1f} (Fig. 6 square)",

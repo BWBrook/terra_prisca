@@ -12,7 +12,12 @@ dQ_p/Q_p holding the ice edge at 60 deg,Fig. 5,-0.0115,-0.0115
 dQ_p/Q_p holding the ice edge at 55 deg,Fig. 5,-0.0145,-0.0155
 critical dQ_p/Q_p (runaway),-1.6% (text),-0.0163,-0.0165
 ice edge at the critical point (deg),about 50 (text),,51.45
-"ice-free polar mean, 80-90 deg (deg C)",several degrees below zero (text),-2.056,-4.0579
+"ice-free polar mean, 80-85 deg (deg C)",several degrees below zero (text),-2.056,-3.8702
 "critical dQ_p/Q_p (runaway), obliquity 22 deg (sensitivity)",-1.6% (text); Q(phi) not given,,-0.0219
 "critical dQ_p/Q_p (runaway), obliquity 24.5 deg (sensitivity)",-1.6% (text); Q(phi) not given,,-0.0126
 T_p at -1.5% (deg C),Fig. 5,5.8919,7.2687
+area mean of T minus T_p at -1.0% (deg C),0 if the state closes (eqs 4-5),,0.2526
+area mean of T minus T_p at -1.5% (deg C),0 if the state closes (eqs 4-5),,0.2574
+"area mean of T_q minus T_p, ice-free planet (deg C)",0 if the state closes (eqs 4-5),,0.2613
+ice-free planet: T_p from eq. (6) (deg C),Fig. 6,,16.8394
+ice-free planet: T_p from eq. (5) with albedo 0.32 everywhere (deg C),Fig. 6,,17.7831

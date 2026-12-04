@@ -44,7 +44,7 @@ constant over a wide range of solar luminosity, as the paper shows. The
 occupied branches of Figs 1b–d and 2 lie on the printed curves (each traced
 curve within a median of 0.13–0.66 % area or °C, and 0.5–1.8 px), and the
 lifeless and no-contrast nulls miss the eight curves that carry regulation by
-19–280 times on the median. The analytical coexistence temperatures, 27.5 °C and
+19–290 times on the median. The analytical coexistence temperatures, 27.5 °C and
 17.5 °C, are reproduced to 10⁻⁶ °C.
 
 **What the printed paper cannot reproduce on its own.**
@@ -52,7 +52,10 @@ lifeless and no-contrast nulls miss the eight curves that carry regulation by
   neutral daisies persist only between luminosities 0.769 and 1.144 (in units
   of today's Sun). The printed hump has the right height but extends to 1.23,
   where the planet is at 42 °C and no daisy can grow. No numerical procedure
-  tested reproduces it while keeping the other panels.
+  tested reproduces it while keeping the other panels. A continuous sweep that
+  holds each species at the paper's 0.01 seed, at a rate fitted to Fig. 1a
+  alone, follows the hump to 3.9 points RMSE, but at that rate it misses
+  Fig. 1b by 32.
 - The exact luminosities of the transitions. Establishment agrees to 0.001;
   collapses come 0.007–0.022 later in the paper than in the model, and white
   daisies re-establish 0.037 later on the way down. Incomplete settling would
@@ -87,7 +90,7 @@ sends the ice to the equator.
   1.34 kly yr⁻¹ with band-mean ocean fractions) and changes no conclusion.
   His text gives 28 °C for the equator-to-pole temperature difference with
   doubled heat exchange, where his own Fig. 7 shows 20.9 °C and the model
-  20.8 °C. His curve i, with 3% less sunlight and doubled heat exchange, is
+  20.6 °C. His curve i, with 3% less sunlight and doubled heat exchange, is
   the middle of at least three equilibria; with equal heat capacity in every belt,
   that middle root is unstable, and the paper presents it as a climate. Near
   the jump to ice his states run about 2 °C colder than the model's. Neither
@@ -507,7 +510,7 @@ reconstruction sides with the computed result:
 
 | Paper | Prose, caption or label | The paper's own figure or equations | Reconstruction |
 |---|---|---|---|
-| Sellers | doubled-exchange equator–pole difference, 28 °C | Fig. 7 shows 20.9 °C | 20.8 °C |
+| Sellers | doubled-exchange equator–pole difference, 28 °C | Fig. 7 shows 20.9 °C | 20.6 °C |
 | WHK | ΔT = −18 K "or T = 265 K" | eq. (6) gives 267 K | 267.0 K |
 | WHK | runoff axis in cm yr⁻¹ | agrees with Table 1 only in mm yr⁻¹ | mm yr⁻¹ |
 | Lovelock & Whitfield | starting CO₂ 7,000 ppm | line starts at 71,900 ppm | 70,000 ppm fits |

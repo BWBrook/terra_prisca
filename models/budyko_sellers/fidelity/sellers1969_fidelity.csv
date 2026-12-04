@@ -80,6 +80,18 @@ no change,fig6,fixed,80,7.8136,13.7778
 no change,fig6,K x2,2,7.9237,10.2359
 no change,fig6,K x0.5,1,17.2802,17.2802
 no transport,fig7,a,18,80.061,111.6558
+fixed albedo,fig6,K x2,2,5.361,6.302
+fixed albedo,fig6,K x0.5,1,16.6682,16.6682
+fixed albedo,fig7,b,69,1.8092,3.2829
+fixed albedo,fig7,c,69,6.1268,12.6221
+fixed albedo,fig7,d,69,7.8921,17.6779
+fixed albedo,fig7,e,69,3.4234,6.1459
+fixed albedo,fig7,f,69,11.7193,16.2833
+fixed albedo,fig7,g,59,5.313,8.8295
+fixed albedo,fig7,h,51,22.6105,32.0005
+fixed albedo,fig7,i,69,6.5982,7.496
+fixed albedo,table3,dT1,18,7.5048,14.3717
+fixed albedo,table3,dT2,18,6.9242,13.1966
 ocean band mean,fig4,T,18,0.5755,1.1601
 ocean band mean,fig4,v,17,0.2651,0.4451
 ocean band mean,fig4,albedo,18,0.0024,0.0072

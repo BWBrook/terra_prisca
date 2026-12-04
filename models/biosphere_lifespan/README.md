@@ -900,9 +900,9 @@ Of the other two ingredients:
 
 ### Caldeira & Kasting (1992)
 
-- **"From 50 °C to 100 °C in <0.2 Gyr."** The paper's own figure takes
-  0.226 Gyr to go from 50 to 97 °C, the highest level the trace reaches; the
-  reconstruction takes 0.225 Gyr.
+- **"From 50 °C to 100 °C in <0.2 Gyr."** The paper's own figure already
+  takes 0.226 Gyr to warm from 50 to 97 °C (370 K); the reconstruction takes
+  0.225 Gyr.
 - **"The present level of 350 p.p.m."** appears in the text, but the model
   uses 320 ppm.
 

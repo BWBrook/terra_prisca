@@ -132,15 +132,21 @@ residuals are below 0.005 in L. One pixel of the 300-dpi rendering is about
 
 Each printed solid curve is traced on its own, from a seed read off the scan
 and never from model output
-([`wl1983_printed_curves.csv`](fidelity/wl1983_printed_curves.csv)). Fourteen
+([`wl1983_printed_curves.csv`](fidelity/wl1983_printed_curves.csv)). Fifteen
 curves are traced: the area and temperature curves of each panel, with Fig. 1c's
 temperature split into its lower branch (increasing L, by the printed arrows)
-and its upper branch (decreasing L), and the hot temperature branches of Figs 1d
-and 2 after the collapse traced as separate segments. Each of those two starts
-where the vertical stroke of the jump thins to the line (a column whose ink is
-taller than 8 px belongs to the stroke; the line is 3–5 px thick), at L = 1.582
-and 1.530, and runs to the panel-top mask at 1.667 and 1.659. It is scored on
-its own and joined to the regulated segment before it ("both segments").
+and its upper branch (decreasing L), and the hot temperature branches of Figs
+1c, 1d and 2 after the collapse traced as separate segments. Above Fig. 1c's
+collapse the upper branch is also the increasing sweep's path, so that stretch
+is traced twice, as the upper branch and as the hot branch. Every trace starts
+and ends where the vertical stroke of a printed jump thins to the line: a
+column whose ink is taller than 8 px belongs to the stroke (the line is 3–5 px
+thick), and the tracker's value there does not read the curve. Such columns
+occur only at trace ends that meet a printed jump. Until Gemini's review (board
+thread 203, #4436) only the hot branches were trimmed this way. Each hot branch
+starts after the stroke of its collapse, at L = 1.581, 1.582 and 1.530, and
+runs to the panel-top mask at 1.651, 1.667 and 1.659. It is scored on its own
+and joined to the regulated segment before it ("both segments").
 Before tracing, the dotted lifeless line,
 isolated specks, the "BLACK" and "WHITE" lettering, and the hand-drawn line and
 marks on Fig. 1b are removed. Area within 5% of the axis is masked. The cut
@@ -187,16 +193,17 @@ points and temperature in °C.
 | 1a area | **12.7** (26.9) | 50.7 (49.7) | – | 7.0 (19.4) | 25.7 (34.9) |
 | 1a temperature | 0.18 (0.35) | 0.18 (0.35) | – | 3.5 (3.7) | 3.2 (3.3) |
 | 1b area | 0.66 (0.86) | 41.2 (44.4) | 42.4 (43.4) | 10.3 (24.6) | 11.2 (10.6) |
-| 1b temperature | 0.19 (0.35) | 0.30 (8.4) | 0.30 (8.4) | 3.0 (5.9) | 2.6 (2.5) |
-| 1c area | 0.51 (0.60) | 58.7 (55.1) | 58.7 (55.9) | 4.9 (6.0) | 3.9 (17.9) |
-| 1c temperature, lower | 0.27 (0.34) | 22.8 (23.2) | 22.8 (23.2) | 0.96 (2.1) | 1.5 (8.2) |
-| 1c temperature, upper | 0.30 (6.4) | 0.30 (0.41) | 0.30 (0.41) | 2.6 (11.7) | 3.2 (3.2) |
-| 1d area, black | 0.45 (0.55) | 26.7 (35.4) | 8.3 (23.4) | 5.2 (17.9) | 5.3 (6.3) |
-| 1d area, white | 0.29 (0.47) | 55.0 (53.3) | 55.0 (48.6) | 4.4 (5.0) | 3.8 (17.2) |
-| 1d temperature, regulated | 0.46 (0.52) | 18.9 (21.8) | 18.9 (21.8) | 0.35 (5.8) | 1.2 (8.5) |
+| 1b temperature | 0.19 (0.27) | 0.30 (8.3) | 0.30 (8.3) | 3.0 (5.5) | 2.6 (2.5) |
+| 1c area | 0.51 (0.60) | 58.7 (55.1) | 58.7 (55.8) | 5.0 (6.0) | 3.9 (17.6) |
+| 1c temperature, lower | 0.27 (0.33) | 22.6 (23.1) | 22.6 (23.1) | 0.94 (2.0) | 1.5 (7.8) |
+| 1c temperature, upper | 0.30 (5.9) | 0.29 (0.36) | 0.29 (0.36) | 2.6 (11.5) | 3.2 (3.2) |
+| 1c temperature, after collapse | 0.26 (0.29) | 0.26 (0.29) | 0.26 (0.29) | 2.5 (23.9) | 2.9 (2.9) |
+| 1d area, black | 0.44 (0.51) | 26.3 (34.9) | 8.3 (22.4) | 5.2 (16.5) | 5.3 (6.2) |
+| 1d area, white | 0.29 (0.47) | 55.0 (53.3) | 55.0 (48.5) | 4.4 (5.0) | 3.8 (16.7) |
+| 1d temperature, regulated | 0.46 (0.52) | 18.7 (21.8) | 18.7 (21.8) | 0.34 (5.4) | 1.2 (8.1) |
 | 1d temperature, after collapse | 0.47 (0.49) | 0.47 (0.49) | 0.47 (0.49) | 3.2 (21.1) | 2.1 (2.2) |
-| 2 area, black | 0.50 (7.2) | 58.2 (55.0) | 42.0 (48.3) | 4.7 (5.7) | 3.5 (20.0) |
-| 2 temperature, regulated | 0.13 (5.3) | 37.1 (36.1) | 37.1 (36.1) | 1.1 (1.5) | 1.3 (15.2) |
+| 2 area, black | 0.50 (4.6) | 58.1 (54.9) | 40.6 (48.2) | 4.7 (5.7) | 3.5 (19.3) |
+| 2 temperature, regulated | 0.13 (4.2) | 37.0 (36.1) | 37.0 (36.1) | 1.1 (1.5) | 1.3 (14.9) |
 | 2 temperature, after collapse | 1.3 (1.3) | 1.3 (1.3) | 1.3 (1.3) | 4.0 (15.7) | 1.4 (1.4) |
 
 - **On Figs 1b–d and 2 the faithful reading follows every printed curve but
@@ -206,52 +213,57 @@ points and temperature in °C.
   the collapse, where the faithful reading is the lifeless curve: the printed
   branch lies a median of 1.3 °C (4.7 px) from it, and at most 1.5 °C.
 - **The lifeless and no-contrast nulls miss the eight curves that carry
-  regulation by factors of 19 to 280 on the median**: the area curves of Figs
+  regulation by factors of 19 to 290 on the median**: the area curves of Figs
   1b–d and 2 and the regulated temperatures of Figs 1c, 1d and 2, on each
   reading's own columns and on the columns the controls share. No albedo
   contrast is the closest null, on Fig. 1d's black daisies, at 8.3 points
-  against 0.45. Fig. 1b's temperature trace runs mostly along the lifeless line
-  above L = 1.07, so it separates the nulls on RMSE (8.4 against 0.35 °C)
+  against 0.44. Fig. 1b's temperature trace runs mostly along the lifeless line
+  above L = 1.07, so it separates the nulls on RMSE (8.3 against 0.27 °C)
   rather than on the median (0.30 against 0.19 °C, a factor of 1.6). After the
-  collapses of Figs 1d and 2 the faithful reading is lifeless too, so there the
-  lifeless null scores the same.
+  collapses of Figs 1c, 1d and 2 the faithful reading is lifeless too, so there
+  the lifeless null scores the same.
 - **Fig. 1a's temperature ties with the lifeless null by construction.** It is
   the bare planet's temperature, because neutral daisies leave the albedo
   unchanged, so it cannot discriminate.
 - **Fig. 1c's upper temperature branch agrees with the lifeless null where both
   are lifeless, and the lifeless null wins on RMSE.** The down-sweep stays
-  lifeless until white daisies return, so the two medians agree (0.30 °C). The
-  printed branch stays lifeless down to 1.188, while the model's white daisies
-  return at 1.225, so the lifeless null scores 0.41 °C RMSE against the
-  faithful 6.4.
+  lifeless until white daisies return, so the two medians agree (0.30 and
+  0.29 °C). The printed branch stays lifeless down to 1.188, while the model's
+  white daisies return at 1.225, so the lifeless null scores 0.36 °C RMSE
+  against the faithful 5.9.
 - **A shift of 0.05 in L misses the area curves by 3.5–11 points**, against
   0.29–0.66. On the nearly flat regulated temperatures it discriminates less: on
-  Fig. 1d's temperature the +0.05 shift has the smaller median (0.35 against
-  0.46 °C), and loses on RMSE (5.8 against 0.52 °C) mostly through the
+  Fig. 1d's temperature the +0.05 shift has the smaller median (0.34 against
+  0.46 °C), and loses on RMSE (5.4 against 0.52 °C) mostly through the
   transitions, where its error reaches 26 °C; the faithful reading's never
-  exceeds 1.1 °C. The shifted model stays regulated to L = 1.611 and misses
-  Fig. 1d's hot branch after the collapse by a median of 3.2 °C, against 0.47.
+  exceeds 1.1 °C. The shifted models stay regulated to L = 1.613 in Fig. 1c and
+  1.611 in Fig. 1d, and miss the hot branches after those collapses by medians
+  of 2.5 and 3.2 °C, against 0.26 and 0.47.
 - **Where a printed transition lies inside a trace, the RMSE measures the
   transition offset, not the curve.** Fig. 2's collapse comes at 1.517 on the
   scan and 1.495 in the model. One traced column falls inside the model's jump
-  and is left out; the next 5, to the end of the regulated traces at 1.503, lie
-  where the model has collapsed: maximum errors of 70 points and 42 °C, RMSE 7.2
-  and 5.3, against medians of 0.50 and 0.13. The +0.05 shift moves the model's
-  collapse past the printed one, to 1.545, and has the lower RMSE on those
-  traces (5.7 and 1.5) but medians 9.4 and 8.5 times larger. The printed
-  temperature continues as a hot branch from 1.530, where the shifted model is
-  still regulated: over both temperature segments, on the 378 columns all the
-  controls keep, the faithful reading has the lower RMSE, 4.75 against 7.27 °C.
+  and is left out; the next two on the area and three on the temperature, to
+  the ends of the regulated traces at 1.498 and 1.500, lie where the model has
+  collapsed: maximum errors of 70 points and 42 °C, RMSE 4.6 and 4.2, against
+  medians of 0.50 and 0.13. The +0.05 shift moves the model's collapse past the
+  printed one, to 1.545. It has the lower RMSE on the regulated temperature
+  (1.5 °C) but not on the area (5.7 points), with medians 9.5 and 8.5 times
+  larger. The printed temperature continues as a hot branch from 1.530, where
+  the shifted model is still regulated: over both temperature segments, on the
+  376 columns all the controls keep, the faithful reading has the lower RMSE,
+  3.75 against 7.28 °C.
   Either RMSE order rests on the few columns between the printed collapse and a
   reading's own. Without them the faithful reading is closer on every segment:
   0.17 against 1.26 °C before the collapse (267 columns) and 0.57 against
   2.03 °C over both segments (326). Fig. 1c's upper branch has the same
-  effect at the re-establishment, 1.188 printed against 1.225: 18 traced
+  effect at the re-establishment, 1.188 printed against 1.225: 15 traced
   columns lie below 1.225, one inside the model's jump, and the error reaches
   26.5 °C.
 - **Fig. 2's cloud reading is fixed by the figure.** With no cloud, the medians
-  are 47.6 points and 12.7 °C; with the cloud in the local temperature as well,
-  58.2 points and 9.1 °C; the faithful reading gives 0.50 and 0.13.
+  are 47.4 points, and 12.7 °C on the regulated temperature; with the cloud in
+  the local temperature as well, 58.1 points and 9.1 °C; the faithful reading
+  gives 0.50 and 0.13. With the hot branch after the collapse, the temperature
+  medians are 11.5, 9.4 and 0.18 °C.
 
 ### Transitions
 
@@ -284,9 +296,9 @@ and skewed against the model, which misses it by a median of 12.7 points (RMSE
 temperature matches the lifeless temperature to a median of 0.18 °C, which
 rules out a calibration error.
 
-The three numerical hypotheses, each run on every panel. Each family's best
+The four numerical hypotheses, each run on every panel. Each family's best
 setting is chosen on Fig. 1a's area over the columns the whole family keeps,
-the same choice as on each setting's own columns, and the four readings are
+the same choice as on each setting's own columns, and the five readings are
 compared on the columns all of them keep: 219 on Fig. 1a and 196 on Fig. 1b
 (RMSE in % area;
 [`wl1983_common_support.csv`](fidelity/wl1983_common_support.csv); each
@@ -296,27 +308,44 @@ setting's own-column scores are in `wl1983_readings.csv`):
 |---|---|---|---|
 | Faithful equilibrium | 26.4 | 0.86 | – |
 | Fixed time per step | 12.9 (τ = 1) | 36.8 | 0.75 (τ = 50, where 1a is 26.7) |
-| Loose criterion | 13.0 (ε = 10⁻²) | 34.6 | 28.0 (ε = 3 × 10⁻³, where 1a is 22.0) |
+| Loose criterion | 13.0 (ε = 10⁻²) | 34.6 | 28.0 (ε = 3 × 10⁻³, where 1a is 21.2) |
 | Continuous ramp (fitted, post hoc) | 7.7 (r = 0.0053) | 35.3 | 33.2 (r = 0.001, where 1a is 15.8) |
+| Continuous ramp with the 0.01 seed as a floor (fitted, post hoc) | 3.9 (r = 0.012) | 32.4 | 13.7 (r = 0.001, where 1a is 25.5) |
 
-The best 1b score in each family is on the columns that family keeps (179,
-190 and 202). Fixed time and the loose criterion are nearly tied on 1a. On
+The best 1b score in each family, and the 1a score beside it, are on the
+columns that family keeps (179, 190, 202 and 202 on 1b; 225, 213, 225 and 225
+on 1a). Fixed time and the loose criterion are nearly tied on 1a. On
 its own columns the loose criterion scores lower, 13.0 against 13.3, because
 it leaves out six columns inside its jump that fixed time keeps; on the shared
 columns fixed time is lower, 12.9 against 13.0. Every setting that brings
-Fig. 1a's RMSE below 20 leaves Fig. 1b's area RMSE above 25 (tested). With the
-area cut at 10% instead of 5%, the order on the shared columns is unchanged:
-the fitted ramp 7.8, fixed time 13.4, the loose criterion 13.6, the faithful
-equilibrium 22.4. Under the protocols tested, none of the three explains
-Fig. 1a while keeping the other panels. The fitted ramp is the closest on 1a;
-it captures the steep rise but not the long low foot or the tail.
+Fig. 1a's RMSE below 20 leaves Fig. 1b's area RMSE above 25 (tested; 27.5 at
+least, the floored ramp at r = 0.0071). With the area cut at 10% instead of 5%,
+the order on the shared columns is unchanged: the floored ramp 4.0, the
+unfloored ramp 7.8, fixed time 13.4, the loose criterion 13.6, the faithful
+equilibrium 22.4. Under the protocols tested, none of the four explains
+Fig. 1a while keeping the other panels. Run for Fig. 1a alone, the floored
+ramp comes close: at r = 0.012 it follows the printed hump to 3.9 points on the
+shared columns, against 26.4 for the equilibrium, but at that rate Fig. 1b's
+area misses by 32.4. The unfloored ramp captures the steep rise but not the
+long low foot or the tail.
 
 The stepped results depend on the protocol: both stepped families move L in
 steps of 0.01, and where a setting places a jump moves its score by whole
 columns. Fig. 1b's area RMSE is 0.82 at τ = 50 but 6.7 at τ = 100 on their
 own columns, which differ at the establishment; on the 179 columns the family
-keeps, both score 0.75. Finer steps, and ramps seeded on the warm side of the
-cold interval (above L = 0.769) rather than at 0.6, were not tested.
+keeps, both score 0.75.
+
+The floored ramp was added after Gemini's review (board thread 203, #4437).
+Without the floor, the seed planted at L = 0.6 decays through the cold
+interval, and in log abundance its recovery after establishment takes as long
+in L as the decay did, at any rate. Even slow unfloored ramps therefore
+establish late, and that family does no better than 33.2 on Fig. 1b. Holding
+each species at the 0.01 seed, the continuous counterpart of the paper's
+reseeding, removes the delay: the floored ramp's 1b score falls as r falls, to
+13.7 at r = 0.001. Gemini also ran the fixed-time family with steps of 0.005 in
+L and the loose criterion with a per-capita stopping rule (#4437); in both, the
+settings that bring Fig. 1a below 20 leave Fig. 1b above 25. Those two checks
+are held only in that record and were not rerun here.
 
 ## What holds
 
@@ -325,12 +354,12 @@ cold interval (above L = 0.769) rather than at 0.6, were not tested.
   or °C) of the reconstruction, and the traces lie a median of 0.5–1.8 px from
   it. The lifeless and no-contrast nulls miss the eight curves that carry
   regulation (the area curves, and the regulated temperatures of Figs 1c, 1d
-  and 2) by factors of 19–280 on the median, on the columns each comparison
+  and 2) by factors of 19–290 on the median, on the columns each comparison
   shares; Fig. 1b's temperature, which runs mostly along the lifeless line,
   separates them on RMSE only. A shift of 0.05 in L misses the area curves by
-  3.5–11 points. The hot branches after the collapses of Figs 1d and 2 lie a
-  median of 0.47 and 1.3 °C from the lifeless temperature the reconstruction
-  reaches there.
+  3.5–11 points. The hot branches after the collapses of Figs 1c, 1d and 2 lie
+  a median of 0.26, 0.47 and 1.3 °C from the lifeless temperature the
+  reconstruction reaches there.
 - **Establishment comes where the paper draws it.** Black establishes at 0.713
   in Figs 1b and 1d, against 0.714 and 0.713 printed.
 - **Regulation is the paper's mechanism.** Daisies of the bare ground's albedo
@@ -342,8 +371,10 @@ cold interval (above L = 0.769) rather than at 0.6, were not tested.
   eq. (14): 27.5 °C for black and 17.5 °C for white, to 10⁻⁶ °C.
 - **Fig. 2's cloud acts on the planetary albedo only.** Cloud over the black
   stands with their local temperature unchanged fits Fig. 2 to a median of 0.50
-  points and 0.13 °C. With no cloud, or with the cloud in the local temperature
-  too, it misses by 48–58 points and 9–13 °C.
+  points, and 0.13 °C on the regulated temperature (0.18 °C with the hot branch
+  after the collapse). With no cloud, or with the cloud in the local
+  temperature too, it misses by 47–58 points, and 9–13 °C on the regulated
+  temperature (9–11 °C with the hot branch).
 - **Fig. 1c's hysteresis is real in the model.** On the way down, white daisies
   return at 1.225, against 1.563 on the way up; the scan draws 1.188 and 1.570.
 
@@ -365,17 +396,21 @@ cold interval (above L = 0.769) rather than at 0.6, were not tested.
 
 ## What stays open
 
-- **The cause of the Fig. 1a discrepancy.** Three numerical hypotheses were
+- **The cause of the Fig. 1a discrepancy.** Four numerical hypotheses were
   run on every panel: a fixed integration time per step, a loose steady-state
-  criterion, and a continuous ramp fitted to 1a. On the 219 columns the four
-  readings share, the best brings 1a's RMSE from 26.4 to 7.7 points (the ramp,
-  post hoc) or 12.9–13.0 (the other two), but each setting that improves 1a
-  below 20 leaves Fig. 1b's area above 25 points, against 0.86. That rules
-  them out only as tested: steps of 0.01 in L for the stepped families, on
-  which their scores depend, and ramps seeded at L = 0.6. Finer steps and
-  later ramp seeds are untested. The other candidates are incomplete settling
-  in a separate run, a model or procedure the paper does not state, and a
-  coding or plotting error in the original. A bounded literature search
+  criterion, and two continuous ramps fitted to 1a, one holding each species at
+  the paper's 0.01 seed. On the 219 columns the five readings share, the best
+  brings 1a's RMSE from 26.4 to 3.9 points (the floored ramp at r = 0.012, post
+  hoc), 7.7 (the unfloored ramp) or 12.9–13.0 (the stepped families), but each
+  setting that improves 1a below 20 leaves Fig. 1b's area above 25 points
+  (27.5 at least), against 0.86. The stepped families were run with steps of
+  0.01 in L, on which their scores depend; Gemini's checks with steps of 0.005
+  and a per-capita stopping rule (board thread 203, #4437) found the same. One
+  protocol run on every panel therefore does not explain Fig. 1a. The
+  candidates left are a separate run for Fig. 1a, such as the floored ramp at
+  r = 0.012, which follows its hump to 3.9 points (one rate fitted to it); a
+  model or procedure the paper does not state; and a coding or plotting error
+  in the original. A bounded literature search
   (Codex, 8 November 2026, including Wood et al. 2008,
   [doi:10.1029/2006RG000217](https://doi.org/10.1029/2006RG000217)) found no
   earlier discussion of the discrepancy. That is a negative result from a

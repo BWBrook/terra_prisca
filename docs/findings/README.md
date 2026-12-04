@@ -79,7 +79,13 @@ code, the section letter and the bullet's position in that section, so
   `partial` or `none` (the numbers not held are named in `note`), or `na` when
   the bullet reports no result of its own. A number can be held by a
   committed file that no command writes, such as a board snapshot; the `kind`
-  and `note` say so.
+  and `note` say so. Codex's review of the next candidate, `c2276ca` (board
+  thread 203, #4425–4435), read the six bullets reworded after the fourth audit
+  and confirmed GC-O02, GC-O03 and CP-O09. The 17 rows revised after that
+  review and Gemini's (#4436–4442) postdate all four audits, and their
+  `coverage` is carried over until they are reviewed: DW-H01, DW-H03, DW-H05,
+  DW-O01, BU-H03, BU-H04, SE-H03, SE-H06, SE-H07, SE-W01, SE-W02, CK-W01,
+  GLW-W01, LW-O04, CP-H04, CP-O02 and CP-W01.
 - `note`: what a reader should know about the row.
 
 [`anchors.csv`](anchors.csv) gives, for most computed and mixed rows, some of

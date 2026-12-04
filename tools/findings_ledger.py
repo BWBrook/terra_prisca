@@ -331,7 +331,12 @@ def run(rev: str, sources: Path, workdir: Path, write: bool) -> int:
             elif e not in written:
                 reasons.append(f"{e} not written by {r['command_id']}")
         for a in anchors:
-            if a["id"] == r["id"] and a["text"] not in (workdir / a["file"]).read_text(errors="replace"):
+            if a["id"] != r["id"]:
+                continue
+            path = workdir / a["file"]
+            if not path.is_file():
+                reasons.append(f"anchor file {a['file']} missing")
+            elif a["text"] not in path.read_text(errors="replace"):
                 reasons.append(f"anchor {a['text']!r} missing from {a['file']}")
         findings.append({"id": r["id"], "kind": r["kind"], "status": "fail" if reasons else "pass",
                          "reason": "; ".join(reasons)})
