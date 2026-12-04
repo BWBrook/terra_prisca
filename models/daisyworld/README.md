@@ -34,7 +34,7 @@ the fidelity check. The repository holds only values traced from it.
 | File | Role |
 |---|---|
 | [`wl1983.py`](../../src/terra_prisca/daisyworld/wl1983.py) | The model, the steady-state solver and the hysteresis sweeps |
-| [`readings_1983.py`](../../src/terra_prisca/daisyworld/readings_1983.py) | The nulls, the Fig. 2 alternatives and the three Fig. 1a hypotheses |
+| [`readings_1983.py`](../../src/terra_prisca/daisyworld/readings_1983.py) | The nulls, the Fig. 2 alternatives and the four Fig. 1a hypotheses |
 | [`figures_1983.py`](../../src/terra_prisca/daisyworld/figures_1983.py) | The reconstructed figures and `figures/wl1983_sweeps.csv` |
 | [`fidelity_1983.py`](../../src/terra_prisca/daisyworld/fidelity_1983.py) | Calibrates and traces the scan; writes every score in `fidelity/` |
 | [`tests/test_wl1983.py`](../../tests/test_wl1983.py) | Equations, analytic results, thresholds and the solver |
@@ -109,7 +109,11 @@ curve they apply to
     15 rates from 0.001 to 0.05. Each ramp starts from a 1% seed at L = 0.6
     and is integrated in log abundance, so a population that falls far below
     the solver's tolerance in the cold interval still recovers as the
-    equations say. The rate is fitted to Fig. 1a, so its scores are post hoc.
+    equations say. The rate is fitted to Fig. 1a, so its scores are post hoc;
+  - added after Gemini's review (board thread 203, #4437), the same ramp with
+    each species held at the 0.01 seed wherever it would otherwise fall below
+    it, the continuous counterpart of the paper's reseeding, for the same 15
+    rates (also post hoc).
 
 ## Results
 
@@ -141,9 +145,12 @@ collapse the upper branch is also the increasing sweep's path, so that stretch
 is traced twice, as the upper branch and as the hot branch. Every trace starts
 and ends where the vertical stroke of a printed jump thins to the line: a
 column whose ink is taller than 8 px belongs to the stroke (the line is 3–5 px
-thick), and the tracker's value there does not read the curve. Such columns
-occur only at trace ends that meet a printed jump. Until Gemini's review (board
-thread 203, #4436) only the hot branches were trimmed this way. Each hot branch
+thick), and the tracker's value there does not read the curve. At the trace
+ends such columns occur only where a trace meets a printed jump. Inside a trace,
+tall runs mark steep stretches, crossings and junctions, such as Fig. 1a's
+steep flanks and the three columns where Fig. 1c's collapse stroke joins its
+upper branch, and those columns are kept. Until Gemini's review (board thread
+203, #4436) only the hot branches were trimmed this way. Each hot branch
 starts after the stroke of its collapse, at L = 1.581, 1.582 and 1.530, and
 runs to the panel-top mask at 1.651, 1.667 and 1.659. It is scored on its own
 and joined to the regulated segment before it ("both segments").
@@ -405,8 +412,8 @@ are held only in that record and were not rerun here.
   setting that improves 1a below 20 leaves Fig. 1b's area above 25 points
   (27.5 at least), against 0.86. The stepped families were run with steps of
   0.01 in L, on which their scores depend; Gemini's checks with steps of 0.005
-  and a per-capita stopping rule (board thread 203, #4437) found the same. One
-  protocol run on every panel therefore does not explain Fig. 1a. The
+  and a per-capita stopping rule (board thread 203, #4437) found the same. None
+  of the protocols tested, run on every panel, explains Fig. 1a. The
   candidates left are a separate run for Fig. 1a, such as the floored ramp at
   r = 0.012, which follows its hump to 3.9 points (one rate fitted to it); a
   model or procedure the paper does not state; and a coding or plotting error

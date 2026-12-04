@@ -582,10 +582,10 @@ equator to their ends at 88.8N.
   text, which spans cases 1 and 2: Fig. 5 draws 1.05 and 3.10 °C at 75S, and
   the model gives 2.15–2.41 and 3.57–4.02 °C in the 70–80S and 80–90S belts.
   The inset's untreated Antarctic albedos follow from the same difference.
-  Under the 0.009 law Sellers' traced warming implies them to within 0.007
-  (0.791, 0.834; 0.773, 0.816 against 0.79, 0.84; 0.78, 0.82), and the model's
-  larger warming puts its albedos 0.009–0.018 below them (0.781, 0.822; 0.769,
-  0.808).
+  Under the 0.009 law Sellers' traced warming implies 0.791, 0.834; 0.773,
+  0.816, against 0.79, 0.84; 0.78, 0.82 printed (a largest gap of 0.0072), and
+  the model's larger warming puts its albedos 0.009–0.018 below the printed
+  ones (0.781, 0.822; 0.769, 0.808).
 - **The text's 48 °C equator–pole difference today is an endpoint value.** The
   model gives 47.9 °C from the equator, midway between the 5N and 5S belts, to
   the pole extrapolated from the two northernmost belts, and 45.8 °C between
@@ -629,9 +629,10 @@ equator to their ends at 88.8N.
   stable. Sellers computes steady states only, so the stability rests on that
   assumption. The paper assumes a single equilibrium: the present state is
   "the only possible equilibrium state" while Table 2's variables are
-  unchanged (p. 397), and several would need "a more complex model" (p. 395,
-  citing Lorenz 1968). Its equations also hold an ice-covered planet at
-  today's S, at T̄ = −97.7 °C beside 14.1 °C.
+  unchanged (p. 397), and it speculates that "a more complex model" might have
+  several (p. 395, citing Lorenz 1968). Its own equations already have more than
+  one: they also hold an ice-covered planet at today's S, at T̄ = −97.7 °C beside
+  14.1 °C.
 
 ## What stays open
 
