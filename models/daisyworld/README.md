@@ -245,9 +245,10 @@ points and temperature in °C.
   Either RMSE order rests on the few columns between the printed collapse and a
   reading's own. Without them the faithful reading is closer on every segment:
   0.17 against 1.26 °C before the collapse (267 columns) and 0.57 against
-  2.03 °C over both segments (326). Fig. 1c's upper branch has the same effect at the re-establishment,
-  1.188 printed against 1.225: 18 traced columns lie below 1.225, one inside
-  the model's jump, and the error reaches 26.5 °C.
+  2.03 °C over both segments (326). Fig. 1c's upper branch has the same
+  effect at the re-establishment, 1.188 printed against 1.225: 18 traced
+  columns lie below 1.225, one inside the model's jump, and the error reaches
+  26.5 °C.
 - **Fig. 2's cloud reading is fixed by the figure.** With no cloud, the medians
   are 47.6 points and 12.7 °C; with the cloud in the local temperature as well,
   58.2 points and 9.1 °C; the faithful reading gives 0.50 and 0.13.
@@ -369,13 +370,13 @@ cold interval (above L = 0.769) rather than at 0.6, were not tested.
   criterion, and a continuous ramp fitted to 1a. On the 219 columns the four
   readings share, the best brings 1a's RMSE from 26.4 to 7.7 points (the ramp,
   post hoc) or 12.9–13.0 (the other two), but each setting that improves 1a
-  below 20 leaves Fig. 1b's area above 25 points, against 0.86. That rules them out only as tested: steps of 0.01 in L
-  for the stepped families, on which their scores depend, and ramps seeded at
-  L = 0.6. Finer steps and later ramp seeds are untested. The other candidates
-  are incomplete settling in a separate run, a model or procedure the paper
-  does not state, and a coding or plotting error in the original. A bounded
-  literature search (Codex, 8 November 2026,
-  including Wood et al. 2008,
+  below 20 leaves Fig. 1b's area above 25 points, against 0.86. That rules
+  them out only as tested: steps of 0.01 in L for the stepped families, on
+  which their scores depend, and ramps seeded at L = 0.6. Finer steps and
+  later ramp seeds are untested. The other candidates are incomplete settling
+  in a separate run, a model or procedure the paper does not state, and a
+  coding or plotting error in the original. A bounded literature search
+  (Codex, 8 November 2026, including Wood et al. 2008,
   [doi:10.1029/2006RG000217](https://doi.org/10.1029/2006RG000217)) found no
   earlier discussion of the discrepancy. That is a negative result from a
   limited search.

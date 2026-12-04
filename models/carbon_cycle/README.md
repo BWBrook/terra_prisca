@@ -610,8 +610,9 @@ Each cell gives my trace / Codex's blind trace. The paired column uses
 - **The first no-tectonics step** (GC-R69). Berner's stars fall from 3.41 to
   1.30 between 570 and 560 Ma on the blind trace (3.40 to 1.33 on the
   primary), while every model start predicts almost no change (2.24 to 2.25
-  for frozen rocks). This is a sharp test for any proposed initial state. The standard curve's first point matching Table 1's
-  5.0 cannot by itself identify one.
+  for frozen rocks). This is a sharp test for any proposed initial state. The
+  standard curve's first point matching Table 1's 5.0 cannot by itself
+  identify one.
 
 ### R1e: α_c fitted to Table 3's young rows
 

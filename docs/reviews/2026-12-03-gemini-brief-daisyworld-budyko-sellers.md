@@ -92,8 +92,9 @@ git status --short   # every committed output should be unchanged
    stronger than its numbers?
 2. Are the Daisyworld traces on their own curves, and are the exclusions
    (dotted lifeless line, lettering, the hand marks on Fig. 1b, area below 5%
-   on the printed axis) fair, and is any printed curve left untraced? The overlay `local/fidelity/wl1983_traces.png`,
-   written by the fidelity command, shows them on the scan.
+   on the printed axis) fair, and is any printed curve left untraced? The
+   overlay `local/fidelity/wl1983_traces.png`, written by the fidelity
+   command, shows them on the scan.
 3. Are the nulls the right controls, and are the ties and weak cases reported
    fairly? In particular: Fig. 1a's temperature ties with the lifeless null by
    construction, and on Fig. 1c's upper temperature branch the lifeless null

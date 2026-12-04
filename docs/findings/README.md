@@ -97,8 +97,9 @@ the paths the scripts expect under `local/sources/`. Those files are
 copyrighted and are not in the repository. [`sources.csv`](sources.csv) lists
 each one with its size and SHA-256; `same_file_as` marks byte-identical copies
 held under a second name. `run` checks every listed file's size and SHA-256
-before it runs any command, and runs none if one differs. The GEOCARB digitiser also needs page images, which
-command C22 extracts from the PDFs exactly as the carbon-cycle page describes.
+before it runs any command, and runs none if one differs. The GEOCARB
+digitiser also needs page images, which command C22 extracts from the PDFs
+exactly as the carbon-cycle page describes.
 COPSE's two tracing commands (C27, C28) read the PDF directly.
 
 ## Checking and running
