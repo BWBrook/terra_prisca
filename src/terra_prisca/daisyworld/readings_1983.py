@@ -20,9 +20,11 @@ keyed lum, a_w, a_b, t_e. The faithful build in `wl1983.py` is not changed.
     hoc as well: the same ramp with each species held at the seed abundance 0.01
     wherever it would otherwise fall below it, the continuous counterpart of the
     paper's reseeding. Without the floor a seed planted at L = 0.6 decays through
-    the cold interval, and in log abundance its recovery after establishment
-    takes as long in L as the decay at any rate, so even slow ramps establish
-    late.
+    the cold interval and regains the seed abundance only when the per-capita
+    growth accumulated after its minimum offsets the loss before it. While the
+    population is rare that growth depends almost entirely on L, so the ramp rate
+    nearly cancels from the balance and even slow ramps establish late (review
+    #4448).
 """
 
 from __future__ import annotations

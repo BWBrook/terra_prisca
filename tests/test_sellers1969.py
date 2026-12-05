@@ -106,3 +106,20 @@ def test_fidelity_against_scan(m):
     assert nulls[("no transport", "fig4", "T")] > 20 * rows[("fig4", "T")]
     assert nulls[("no change", "fig5", "6")] > 10 * rows[("fig5", "6")]
     assert nulls[("fixed albedo", "fig6", "0.009")] > 10 * rows[("fig6", "0.009")]
+
+
+def test_traced_reading_crosses_a_break_and_never_clamps():
+    # Review #4449 (board thread 203): Fig. 5 curve 2 has no column at 85S, where np.interp had
+    # returned its 82.5S column. A break is crossed between the trace points either side of it;
+    # a latitude the trace does not reach from both sides, or off the column grid, raises.
+    from terra_prisca.budyko_sellers.fidelity_sellers1969 import traced_at
+    x = np.r_[np.linspace(-89.0, -87.4, 9), np.linspace(-82.1, -60.0, 90)]
+    data = np.column_stack([x, 0.1 * x])
+    value, brk = traced_at(data, -85.0)
+    assert brk == pytest.approx((-87.4, -82.1)) and value == pytest.approx(-8.5)
+    value, brk = traced_at(data, -75.0)
+    assert brk is None and value == pytest.approx(-7.5, abs=0.02)
+    short = np.array([[-84.9, 10.0], [-84.0, 30.0], [-70.0, 0.0]])
+    for d, lat in ((data, -50.0), (short, -85.0), (data, -76.0)):
+        with pytest.raises(ValueError):
+            traced_at(d, lat)

@@ -343,16 +343,19 @@ own columns, which differ at the establishment; on the 179 columns the family
 keeps, both score 0.75.
 
 The floored ramp was added after Gemini's review (board thread 203, #4437).
-Without the floor, the seed planted at L = 0.6 decays through the cold
-interval, and in log abundance its recovery after establishment takes as long
-in L as the decay did, at any rate. Even slow unfloored ramps therefore
-establish late, and that family does no better than 33.2 on Fig. 1b. Holding
-each species at the 0.01 seed, the continuous counterpart of the paper's
-reseeding, removes the delay: the floored ramp's 1b score falls as r falls, to
-13.7 at r = 0.001. Gemini also ran the fixed-time family with steps of 0.005 in
-L and the loose criterion with a per-capita stopping rule (#4437); in both, the
-settings that bring Fig. 1a below 20 leave Fig. 1b above 25. Those two checks
-are held only in that record and were not rerun here.
+Without the floor, the seed planted at L = 0.6 decays through the cold interval
+and regains the seed abundance only when the per-capita growth accumulated
+after its minimum offsets the loss before it. While the population is rare its
+per-capita growth depends almost entirely on L, so the ramp rate nearly cancels
+from that balance: a slower ramp deepens the decline but barely moves the
+luminosity at which the seed abundance returns. Even slow unfloored ramps
+therefore establish late, and that family does no better than 33.2 on Fig. 1b.
+Holding each species at the 0.01 seed, the continuous counterpart of the
+paper's reseeding, removes the delay: the floored ramp's 1b score falls as r
+falls, to 13.7 at r = 0.001. Gemini also ran the fixed-time family with steps
+of 0.005 in L and the loose criterion with a per-capita stopping rule (#4437);
+in both, the settings that bring Fig. 1a below 20 leave Fig. 1b above 25. Those
+two checks are held only in that record and were not rerun here.
 
 ## What holds
 

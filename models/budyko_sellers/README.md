@@ -326,7 +326,7 @@ south pole closed.
 | Eq. (5) at the switch | α = max(b − 0.009T_g, α_d) | Table 1 gives b − α_d = 2.548 where 0.009 × 283.16 = 2.54844. The 0.0004 step leaves no equilibrium when a belt sits on the switch (40–50S does near S = 2.005). Taking the maximum moves the switch by 0.05 K. |
 | The 0.005 law, "b being adjusted accordingly" | b re-anchored in each belt so that today's albedo is unchanged: α = α_now − 0.005(T_g − T_g,now) below 283.16 K; computed for cooling only (S ≤ 2.00) | Fig. 6 draws the 0.005 curve through today's T̄. Keeping α_d at the switch instead makes today 4 °C warmer (18.0 °C). The anchoring leaves α_d unchanged above 283.16 K, so warming a cold belt past the switch drops its albedo by up to 0.22 (80–90S; 0.16 at 70–80S, 0.12 and 0.10 at 80–90N and 70–80N). Sellers computed this law only for cooling (his 0.005 points stop at S = 2.00), which never crosses those switches, so the reported sweep leaves it undefined above S = 2.00 rather than invent a warm-side law. A direct `solve` with this law above S = 2.00 still runs, and those jumps then apply |
 | Fixed albedo (Fig. 6) | Today's computed α_s, held in every belt | "Held fixed at its current values (Fig. 4)". |
-| Fig. 5 cases | Listed albedos imposed in the treated polar belts; every other belt free under eq. (5) | The inset lists computed values for the untreated poles. The reconstruction reproduces them (key numbers below). |
+| Fig. 5 cases | Listed albedos imposed in the treated polar belts; every other belt free under eq. (5) | The inset lists computed values for the untreated poles. The reconstruction's values lie 0.005–0.018 below them (key numbers below). |
 | K changes (Figs 6, 7) | a, K_h, K_w and K₀ multiplied together | "Exchange coefficients and eddy diffusivities". |
 | Curve i (−3%, K×2) | The middle of at least three equilibria | At least three steady states exist: T̄ = 13.0, 3.1 and −99.1 °C. The paper's text (equator 16 °C colder, NH equator–pole difference 26 °C), its Fig. 6 square (3.8 °C) and its Fig. 7 curve all match the 3.1 °C root. We reach it from a uniform 250 K start. |
 | Year, T̄ | 365.25 days; T̄ is the area-weighted belt mean | The table's Q_s averages to S/4 at 365.25 days. |
@@ -463,7 +463,8 @@ RMSE in °C unless stated; faithful in the first column
 "No transport" puts every belt in radiative balance, so every transport and
 transport divergence, and R_s, is zero. "No change" offers today's state (or
 today's T̄ for Fig. 6) as the perturbed one. "Fixed albedo" solves the
-perturbed state with today's albedo held in every belt.
+perturbed state with today's albedo held in every belt, except that on Fig. 5
+the treated polar belts keep the albedos each case prescribes.
 
 **Rejected and indistinguishable readings.**
 - T in °C in eq. (12) fails everywhere: Fig. 4 T 14 °C, Fig. 3 P 35 kcal cm⁻¹ s⁻¹.
@@ -493,7 +494,7 @@ perturbed state with today's albedo held in every belt.
 | Fixed albedo +10%: warming | about 12 °C | 12.3 °C |
 | K×2: warming | about 5 °C | 5.2 °C |
 | K×0.5: polar belts / 40–50° | below −70 / below −10 °C | −70.2 / −13.6 °C |
-| −3% and K×2 (plotted equilibrium): equator cooling | about 16 °C | 16.0 °C |
+| −3% and K×2 (plotted equilibrium): cooling at the equator, midway between 5N and 5S | about 16 °C | 15.9 °C |
 | NH equator–pole difference today, belt centres (5N–85N) / equator to pole | 48 °C (text) | 45.8 / 47.9 °C |
 | K×2: NH equator–pole difference, belt centres / equator to pole | 28 °C (text); printed g 20.3 / 20.9 °C | 19.7 / 20.6 °C |
 | −3% and K×2: NH equator–pole difference, belt centres / equator to pole | 26 °C (text); printed i 25.4 / 26.7 °C | 26.3 / 27.4 °C |
@@ -501,7 +502,7 @@ perturbed state with today's albedo held in every belt.
 | Untreated Antarctic, cases 1 and 2 (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.781, 0.822; 0.769, 0.808 |
 | Case 2: warming poleward of 70N / in the tropics | at most about 7 / about 1 °C | 7.7 / 1.0 °C |
 | Cases 1 and 2: warming at 70–90S | 1–3 °C (text, both cases); 1.05 / 3.10 °C at 75S (Fig. 5 traces) | 2.15, 2.41 / 3.57, 4.02 °C (70–80S, 80–90S) |
-| Cases 1 and 2: untreated Antarctic albedo implied by the traced warming under the 0.009 law (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.791, 0.834; 0.773, 0.816 |
+| Cases 1 and 2: untreated Antarctic albedo implied by the traced warming under the 0.009 law, from the reconstruction's present albedos (70–80S, 80–90S) | 0.79, 0.84; 0.78, 0.82 | 0.791, 0.834; 0.773, 0.817 |
 | Case 3: warming at 80–90S / 80–90N | 12–15 / about 4 °C | 12.7 / 4.8 °C |
 | Cases 5 and 6: Arctic / Antarctic / tropics | 7–10 / 13–17 / never above 2 °C | 7.3–10.7 / 13.5–17.1 / at most 2.06 °C |
 | Table 3 ΔT₁, area mean | about 15 °C (table: 14.8) | 14.7 °C |
@@ -581,11 +582,14 @@ equator to their ends at 88.8N.
   13.0. Removing the north polar ice warms the south pole by "1–3C" in the
   text, which spans cases 1 and 2: Fig. 5 draws 1.05 and 3.10 °C at 75S, and
   the model gives 2.15–2.41 and 3.57–4.02 °C in the 70–80S and 80–90S belts.
-  The inset's untreated Antarctic albedos follow from the same difference.
-  Under the 0.009 law Sellers' traced warming implies 0.791, 0.834; 0.773,
-  0.816, against 0.79, 0.84; 0.78, 0.82 printed (a largest gap of 0.0072), and
-  the model's larger warming puts its albedos 0.009–0.018 below the printed
-  ones (0.781, 0.822; 0.769, 0.808).
+  Under the 0.009 law the untreated Antarctic belts' albedo falls by 0.009 per
+  °C of that warming, so Sellers' traced warming gives estimates of the inset's
+  printed albedos. From the reconstruction's present albedos (0.801 at 70–80S,
+  0.844 at 80–90S) they are 0.791, 0.834; 0.773, 0.817, against 0.79, 0.84;
+  0.78, 0.82 printed, at most 0.0072 apart. Curve 2's trace breaks from 87.4S
+  to 82.1S, so its warming at 85S, 3.03 °C, is interpolated across the break.
+  The model's larger warming lowers its own albedos by a further 0.004–0.012,
+  to 0.009–0.018 below the printed ones (0.781, 0.822; 0.769, 0.808).
 - **The text's 48 °C equator–pole difference today is an endpoint value.** The
   model gives 47.9 °C from the equator, midway between the 5N and 5S belts, to
   the pole extrapolated from the two northernmost belts, and 45.8 °C between

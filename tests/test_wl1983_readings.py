@@ -73,10 +73,11 @@ def test_slow_neutral_ramp_matches_the_scalar_solution():
 
 
 def test_the_seed_floor_removes_the_cold_interval_delay():
-    # Without the floor a seed planted at L = 0.6 decays through the cold interval, and its
-    # recovery takes as long in L as the decay at any rate, so even a slow ramp establishes
-    # black late; held at the 0.01 seed it establishes near the equilibrium's 0.713 (review
-    # #4437 on board thread 203).
+    # Without the floor a seed planted at L = 0.6 decays through the cold interval and regains
+    # the seed abundance only when its accumulated per-capita growth offsets the earlier loss,
+    # a balance from which the ramp rate nearly cancels while it is rare, so even a slow ramp
+    # establishes black late; held at the 0.01 seed it establishes near the equilibrium's 0.713
+    # (reviews #4437 and #4448 on board thread 203).
     first = {}
     for floor in (False, True):
         up, _ = R.ramp("fig1b_black", 0.001, floor=floor)

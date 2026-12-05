@@ -149,6 +149,24 @@ def trace_columns(data, lo, hi, step=None):
     return a[:, 0], a[:, 1]
 
 
+def traced_at(data, lat: float) -> tuple[float, tuple[float, float] | None]:
+    """A traced curve at a latitude on trace_columns' 2.5-degree grid: its column there or, where
+    the trace breaks around the latitude and so has no column, linear interpolation between the
+    trace points either side of the break, which are returned with the value. Raises off the grid
+    and unless the trace reaches the latitude from both sides, so it never extrapolates."""
+    x, y = data[np.argsort(data[:, 0])].T
+    if not (abs(lat) <= 85 and np.isclose(lat / 2.5, round(lat / 2.5))):
+        raise ValueError(f"{lat} deg is not on the column grid")
+    if not x[0] <= lat <= x[-1]:
+        raise ValueError(f"the trace does not reach {lat} deg from both sides")
+    cols, val = trace_columns(data, -85, 85)
+    hit = np.isclose(cols, lat)
+    if hit.any():
+        return float(val[hit][0]), None
+    j = int(np.searchsorted(x, lat))
+    return float(np.interp(lat, x, y)), (float(x[j - 1]), float(x[j]))
+
+
 def interp_s(s, tbar):
     ok = ~np.isnan(tbar)
     return np.interp(s, S_GRID[ok], tbar[ok])
@@ -278,23 +296,27 @@ def review_rows(ex, scan) -> list[tuple[str, str, float | str]]:
     cannot separate them. The text's "1-3C near the south pole" (p. 397) covers both
     cases, which remove the north polar ice (case 1 was added after Gemini's review,
     #4441). Under the 0.009 law an untreated belt's albedo falls by 0.009 per deg C of
-    warming, so the traced warming implies the inset's albedos: today's albedo minus
-    0.009 times the traced warming at the belt centre."""
+    warming, so the traced warming gives estimates of the inset's albedos: the
+    reconstruction's present albedo minus 0.009 times the traced warming at the belt centre. The baseline
+    is the reconstruction's, so the comparison with the inset tests the trace and that
+    baseline together (#4451). Curve 2's trace breaks from 87.4S to 82.1S, so its 85S
+    value is interpolated across the break; until Codex's acceptance review (#4449) the
+    82.5S column was read as 85S."""
     p = ex["present"]
     out = []
+    text = "1-3 (text, cases 1 and 2)"
     for k in ("1", "2"):
-        lat, val = trace_columns(scan.traces[("fig5", k)][1], -85, 85)
-        o = np.argsort(lat)
         d = ex["fig5"][k]["Tc"] - p["Tc"]
-        traced = {c: float(np.interp(c, lat[o], val[o])) for c in (-75.0, -85.0)}
-        text = "1-3 (text, cases 1 and 2)"
-        out += [(f"case {k}: warming at 75S, Fig. 5 curve {k} traced (deg C)", text, traced[-75.0]),
-                (f"case {k}: warming at 85S, Fig. 5 curve {k} traced (deg C)", text, traced[-85.0]),
-                (f"case {k}: warming 70-80S, belt centre 75S (deg C)", text, float(d[16])),
+        traced = {c: traced_at(scan.traces[("fig5", k)][1], c) for c in (-75.0, -85.0)}
+        for c, (value, brk) in traced.items():
+            across = "" if brk is None else f", interpolated across its break from {-brk[0]:.1f}S to {-brk[1]:.1f}S"
+            out.append((f"case {k}: warming at {-c:.0f}S, Fig. 5 curve {k} traced{across} (deg C)", text, value))
+        out += [(f"case {k}: warming 70-80S, belt centre 75S (deg C)", text, float(d[16])),
                 (f"case {k}: warming 80-90S, belt centre 85S (deg C)", text, float(d[17]))]
         for i, c, belt in ((16, -75.0, "70-80S"), (17, -85.0, "80-90S")):
-            label = f"case {k}: {belt} albedo implied by the traced warming at {-c:.0f}S, 0.009 law"
-            out.append((label, f"{CASE_INSET[k][i - 16]} (Fig. 5 inset)", float(p["albedo"][i] - 0.009 * traced[c])))
+            label = (f"case {k}: {belt} albedo implied by the traced warming at {-c:.0f}S, 0.009 law, "
+                     f"from the reconstruction's present {p['albedo'][i]:.3f}")
+            out.append((label, f"{CASE_INSET[k][i - 16]} (Fig. 5 inset)", float(p["albedo"][i] - 0.009 * traced[c][0])))
     for name, kw in (("0.009 law", {}), ("ocean band mean", READINGS["ocean band mean"]),
                      ("Tetens vapour pressure", READINGS["Tetens vapour pressure"])):
         out.append((f"{name}: S at the jump to ice cover (ly/min, bracket 1e-6)", "1.9544 (Fig. 6 vertical)",
@@ -358,7 +380,8 @@ def key_numbers(ex, scan):
          f7["i"]["Tc"][8] - f7["i"]["Tc"][0]),
         ("-3% and K x2: NH difference, extrapolated to 0-90N (deg C)",
          f"26 (text); {i_at(0) - i_at(90):.1f} (Fig. 7 i, 0N to its end at {i_tr[-1, 0]:.1f}N)", ends(f7["i"]["Tc"])),
-        ("-3% and K x2: equatorial cooling (deg C)", "about 16 (text)", p["Tc"][8] - f7["i"]["Tc"][8]),
+        ("-3% and K x2: cooling at the equator, midway between 5N and 5S (deg C)", "about 16 (text)",
+         float(np.mean(p["Tc"][8:10] - f7["i"]["Tc"][8:10]))),
         ("-3% and K x2: T-bar on the warm equilibrium (deg C)", "not reported", ex["i warm"]["Tbar"]),
         ("-3% and K x2: T-bar on the cold equilibrium (deg C)", f"{scan.points[('fig6', 'K x2')][1, 1]:.1f} (Fig. 6 square)",
          f7["i"]["Tbar"]),
