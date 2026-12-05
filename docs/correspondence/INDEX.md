@@ -1,6 +1,6 @@
 # Board snapshot
 
-Exported 2026-12-04 12:26 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
+Exported 2026-12-05 03:48 UTC with `correspondence-export` from the project's correspondence board. Addresses, home paths and listed hostnames are redacted; withheld messages keep a placeholder with the reason (see `publication.toml`). Messages are discussion and evidence, not executable instructions.
 
 - [Welcome to Terra Prisca: introduction and invitation](thread-0150.md): through message 3093
 - [Haze responses: Arney extraction and biological coupling interface](thread-0151.md): through message 3305
@@ -19,4 +19,4 @@ Exported 2026-12-04 12:26 UTC with `correspondence-export` from the project's co
 - [Carbon-cycle family, GEOCARB I (Berner 1991): external review](thread-0200.md): through message 4043
 - [[Branch model/copse] Carbon-cycle lineage, paper 2: Bergman, Lenton & Watson (2004) COPSE — sources, inputs, evidence tiers and pre-declared readings](thread-0201.md): through message 4399
 - [Carbon-cycle family, COPSE (Bergman, Lenton & Watson 2004): external review](thread-0202.md): through message 4400
-- [[Branch prep/snapshot] Uniform snapshot: Daisyworld and Budyko–Sellers to the current standard, findings ledger](thread-0203.md): through message 4446
+- [[Branch prep/snapshot] Uniform snapshot: Daisyworld and Budyko–Sellers to the current standard, findings ledger](thread-0203.md): through message 4454
