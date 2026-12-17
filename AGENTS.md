@@ -18,5 +18,8 @@ the lineage of models and the agreed order of work.
 - Record every interpretive choice the source leaves open, with the reason.
 - Source PDFs and other third-party material stay in `local/` (gitignored).
   Cite by DOI.
-- Coordination and review happen on the correspondence board (project
-  `terra-prisca`); accepted decisions are recorded in the repository.
+- Correspondence MCP is paused during Barry's workflow trial. Leave it
+  disconnected. The `terra-prisca` board section and its history remain
+  available in the browser. Coordinate and request review in chat. Record
+  evidence, accepted decisions, relevant commits and next steps in the
+  repository handover for the work.
