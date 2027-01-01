@@ -1,0 +1,7 @@
+evidence,parameter,worlds,r2,low,high
+fossil ranges,g,3109,0.1518,0.1337,0.171
+fossil ranges,c,3512,0.372,0.3481,0.394
+perfect ranges,g,3109,0.4298,0.4082,0.4502
+perfect ranges,c,3512,0.6567,0.6374,0.677
+fossil ranges + environmental proxy,g,3109,0.6892,0.6731,0.7051
+fossil ranges + environmental proxy,c,3512,0.3915,0.3679,0.4126

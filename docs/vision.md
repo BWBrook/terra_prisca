@@ -190,6 +190,16 @@ Geophysics*; Lenton & Lovelock (2001), "Daisyworld revisited"; Lenton et al.
 (2018), "Selection for Gaia across multiple scales", *Trends in Ecology &
 Evolution*; Tyrrell (2013), *On Gaia*.
 
+## Cronus: speciation and extinction as a zero-sum game
+
+Added 1 January 2027 at Barry's request. Bradshaw & Brook (2009) placed a
+zero-sum balance of speciation and extinction between Gaia and Medea. The essay
+prints no equations, so [`models/cronus`](../models/cronus/README.md) formalises
+it rather than reconstructing it. It asks the biotic side of this project's
+question: if life steadied or wrecked its own environment, could the record show
+it? It reaches beyond the early Phanerozoic because its test data, Sepkoski's
+marine genera, span the whole eon. Review pending.
+
 ## Languages and outputs
 
 Decided 8 November 2026. Barry: "Python sounds right to me too, with Julia and

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cronus world</title>
+<meta name="claude:search" content="A live simulation of life on a planet where species are born by speciation and die by extinction while sharing a fixed energy supply. Drag a slider from Medea to Gaia, set how strongly species compete, and drop asteroids. Shows a scrolling stacked chart of four coloured realms over deep time. Also known as a macroevolution toy or biodiversity simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07191e);--ink:light-dark(#0c2329,#eaf6f7);--soft:light-dark(#47626a,#a3bfc5);--line:light-dark(#c4d6da,#24434b);--hot:light-dark(#d92a14,#ff6a4d);--sky:light-dark(#d5f0f5,#0d2f37);--btn:light-dark(#0c2329,#eaf6f7);--btnink:light-dark(#ffffff,#07191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0;font-weight:800;font-stretch:125%}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:22px}
+p{margin:0;max-width:66ch}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:20px 14px}header p{margin-top:8px;color:var(--soft)}
+#sea{display:block;width:100%;height:clamp(250px,42vh,460px);background:var(--sky);touch-action:manipulation}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:12px}
+.read b{display:block;font-size:clamp(22px,6vw,34px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.read span{font-size:14px;color:var(--soft)}
+#mood{font-weight:600;min-height:3em}
+</style>
+<header class="wrap">
+  <h1>Cronus world</h1>
+  <p>Species are born and die, sharing one fixed budget of energy across four realms. The sky reddens as the environment worsens.</p>
+</header>
+<canvas id="sea" role="img" aria-label="Scrolling chart of living populations in four realms through deep time"></canvas>
+<section class="wrap" aria-live="off">
+  <div class="read">
+    <div><b id="age">0</b><span>million years</span></div>
+    <div><b id="lin">0</b><span>living lineages</span></div>
+    <div><b id="full">0%</b><span>of a full biosphere</span></div>
+  </div>
+  <p id="mood"></p>
+</section>
+
+<style>
+.ctl{display:grid;gap:18px;padding-block:16px 28px}
+.act{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+button{font:600 16px Archivo,system-ui,sans-serif;min-height:48px;border-radius:8px;border:2px solid var(--btn);background:none;color:var(--ink);cursor:pointer;padding:0 10px}
+#rock{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#07191e)}
+button:focus-visible,input:focus-visible{outline:3px solid #2aa7bd;outline-offset:3px}
+label{font-weight:600;display:flex;justify-content:space-between;gap:12px}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:-6px}
+@media(min-width:760px){.ctl{grid-template-columns:1fr 1fr}.act{grid-column:1/-1}}
+</style>
+<section class="wrap ctl">
+  <div class="act">
+    <button id="rock">Drop an asteroid</button>
+    <button id="play">Pause</button>
+    <button id="fresh">Restart</button>
+  </div>
+  <div>
+    <label for="g">What life does to its environment <output id="gv">0.0</output></label>
+    <input id="g" type="range" min="-3" max="3" step="0.1" value="0">
+    <div class="ends"><span>Medea: worsens it</span><span>Cronus</span><span>Gaia: heals it</span></div>
+  </div>
+  <div>
+    <label for="c">How hard species compete for energy <output id="cv">0.5</output></label>
+    <input id="c" type="range" min="0" max="1.2" step="0.05" value="0.5">
+    <div class="ends"><span>Not at all</span><span>Fierce zero-sum game</span></div>
+  </div>
+</section>
+
+<style>
+.try{background:var(--sky);padding-block:28px 32px}
+.try ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:18px}
+.try b{display:block;font-size:18px}
+@media(min-width:760px){.try ol{grid-template-columns:repeat(3,1fr)}}
+footer{padding-block:22px 36px;font-size:14px;color:var(--soft)}
+</style>
+<section class="try"><div class="wrap">
+  <h2>Three things to try</h2>
+  <ol>
+    <li><b>Hit Cronus with a rock</b>Richness crashes, then climbs back. Nobody programmed a recovery: survivors inherit the energy, so they speciate faster and die less.</li>
+    <li><b>Slide past −1 towards Medea</b>Life now poisons itself faster than the planet can heal. It does not die out. It stalls at a poorer level, close to 1 divided by the setting.</li>
+    <li><b>Turn competition off</b>With no shared budget, nothing holds richness steady. It wanders, booms or fades by luck alone.</li>
+  </ol>
+</div></section>
+<footer class="wrap">
+  <p>A small version of the model behind the Python package, with about 300 populations in place of thousands. The idea is from <a href="https://conservationbytes.com/wp-content/uploads/2009/11/bradshaw-brook-2009-j-cosmology.pdf">Bradshaw and Brook (2009), The Cronus hypothesis</a>.</p>
+</footer>
+
+<script>
+/*ENGINE*/
+function makeWorld(opt, rand) {
+  const p = Object.assign({c:.5, g:0, s:.7, lam:.05, mu:.05, K:600, R:4, m:.02, kappa:.5, sigEnv:.1, sigN:.1, dt:.5}, opt);
+  const ZMAX = 3, sq = Math.sqrt(p.dt);
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  let pops, z, next, ref = 1, count, pending = 0;
+  function seed() {
+    pops = []; count = new Map(); next = 0; z = new Array(p.R).fill(0); pending = 0;
+    for (let i = 0; i < p.K / 2; i++) { pops.push({n: -Math.log(1 - rand()), l: next, r: i % p.R}); count.set(next++, 1); }
+  }
+  function step(calm) {
+    const B = pops.length / ref, decay = Math.exp(-p.kappa * (1 + p.g * B) * p.dt), common = gauss();
+    const sgn = rand() < .5 ? -1 : 1, eps = [], tot = new Array(p.R).fill(0);
+    for (let r = 0; r < p.R; r++) {
+      z[r] = z[r] * decay + p.sigEnv * sq * .7071 * (common + gauss());
+      if (pending) z[r] += sgn * pending * Math.exp(.3 * gauss());
+      z[r] = calm ? 0 : Math.max(-ZMAX, Math.min(ZMAX, z[r]));
+      eps.push(Math.exp(-.5 * z[r] * z[r]));
+    }
+    pending = 0;
+    for (const a of pops) { a.n *= Math.exp(p.sigN * sq * gauss()); tot[a.r] += a.n; }
+    for (const a of pops) a.n *= p.K / p.R / tot[a.r];
+    const out = [], here = new Set(pops.map(a => a.l * 8 + a.r));
+    for (const a of pops) {
+      const f = Math.pow(eps[a.r], p.s) * Math.pow(a.n, p.c), lam = p.lam * f, mu = p.mu / f;
+      const any = 1 - Math.exp(-(lam + mu) * p.dt), u = rand();
+      if (u < any * mu / (lam + mu)) {
+        const k = count.get(a.l) - 1; k ? count.set(a.l, k) : count.delete(a.l);
+        here.delete(a.l * 8 + a.r); continue;
+      }
+      if (u < any) { const h = rand(); out.push({n: a.n * h, l: next, r: a.r}); count.set(next++, 1); a.n *= 1 - h; }
+      if (rand() < 1 - Math.exp(-p.m * p.dt)) {
+        const to = Math.floor(rand() * p.R), key = a.l * 8 + to;
+        if (!here.has(key)) { here.add(key); out.push({n: a.n * .1, l: a.l, r: to}); count.set(a.l, count.get(a.l) + 1); }
+      }
+      out.push(a);
+    }
+    pops = out;
+    const by = new Array(p.R).fill(0); for (const a of pops) by[a.r]++;
+    return {by, stress: 1 - eps.reduce((x, y) => x + y) / p.R, lineages: count.size, total: pops.length};
+  }
+  function calibrate() {
+    const g = p.g; p.g = 0; ref = p.K; let sum = 0, k = 0;
+    const n = p.c > 0 ? Math.min(400, Math.max(120, Math.round(3 / (2 * p.c * p.lam) / p.dt))) : 0;
+    for (let i = 0; i < n; i++) { const t = step(true).total; if (i > n * 2 / 3) { sum += t; k++; } }
+    ref = k ? sum / k : pops.length; p.g = g;
+  }
+  seed(); calibrate();
+  return {step: () => step(false), hit: m => { pending = m; }, set: (k, v) => { p[k] = v; }, get ref() { return ref; }, p};
+}
+/*END*/
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), cv = $('sea'), ctx = cv.getContext('2d');
+const REALM = ['#2aa7bd', '#7b3f98', '#f0592a', '#8cc63f'], SPAN = 240, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const saved = window.claude?.hot?.data ?? {};
+if (saved.g !== undefined) { $('g').value = saved.g; $('c').value = saved.c; }
+let world, hist, age, on = !still, wait = 0, rocks;
+const G = () => +$('g').value, C = () => +$('c').value;
+const ceiling = () => C() > 0 && G() < -1 ? 1 / -G() : 1;
+function tick() {
+  const s = world.step(); age += .5;
+  if (s.total > world.ref * 6 || s.total < 8) { start(); return; }
+  hist.push({v: s.by.map(n => n / world.ref), stress: s.stress, lineages: s.lineages, total: s.total / world.ref, age});
+  if (hist.length > SPAN * 2) hist.shift();
+}
+function start() {
+  world = makeWorld({c: C(), g: G(), s: 1.2}, Math.random); hist = []; rocks = []; age = 0;
+  for (let i = 0; i < SPAN * 2 * .7; i++) { tick(); if (!hist.length) break; }
+}
+const css = (n, el = document.body) => { const d = document.createElement('i'); d.style.color = `var(${n})`; el.append(d); const v = getComputedStyle(d).color; d.remove(); return v; };
+let ink, sky, hot;
+function theme() { ink = css('--ink'); sky = css('--sky'); hot = css('--hot'); }
+function draw() {
+  const W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  const top = Math.max(1.5, ...hist.map(h => h.total * 1.1)), dx = W / (SPAN * 2 - 1), y = v => H - v / top * H;
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = hot;
+  hist.forEach((h, i) => { ctx.globalAlpha = Math.min(.9, h.stress); ctx.fillRect(i * dx, 0, dx + .6, H); });
+  ctx.globalAlpha = 1;
+  const base = hist.map(() => 0);
+  REALM.forEach((col, k) => {
+    ctx.beginPath(); hist.forEach((h, i) => ctx.lineTo(i * dx, y(base[i])));
+    for (let i = hist.length - 1; i >= 0; i--) { base[i] += hist[i].v[k]; ctx.lineTo(i * dx, y(base[i])); }
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  });
+  ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.font = '600 14px Archivo,system-ui,sans-serif';
+  const line = (v, t) => { ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(0, y(v)); ctx.lineTo(W, y(v)); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = 'right'; ctx.fillText(t, W - 10, y(v) - 7); };
+  line(1, 'Full biosphere');
+  if (ceiling() < .95) line(ceiling(), 'Medean ceiling');
+  ctx.textAlign = 'center';
+  rocks = rocks.filter(t => age - t < SPAN);
+  for (const t of rocks) { const i = hist.findIndex(h => h.age >= t); if (i >= 0) { const x = Math.max(8, i * dx); ctx.beginPath(); ctx.moveTo(x - 7, 6); ctx.lineTo(x + 7, 6); ctx.lineTo(x, 20); ctx.fill(); } }
+  const h = hist[hist.length - 1]; if (!h) return;
+  $('age').textContent = Math.round(h.age); $('lin').textContent = h.lineages; $('full').textContent = Math.round(h.total * 100) + '%';
+}
+function say() {
+  const g = G(), c = C(); $('gv').textContent = g.toFixed(1).replace('-', '−'); $('cv').textContent = c.toFixed(2);
+  $('mood').textContent = c === 0 ? 'No shared budget. Richness drifts by luck, and a world that booms or fades away starts again.'
+    : g < -1 ? `Medea. Expect richness to stall near ${Math.round(100 / -g)}% of what the energy could support.`
+    : g < -.3 ? 'Mildly Medean. Life slows the healing after a crisis, but the planet still wins.'
+    : g <= .3 ? 'Cronus. Births and deaths balance because every species draws on the same budget.'
+    : 'Gaian. Life speeds the healing after each crisis, most of all when it is abundant.';
+}
+function loop() { if (on && ++wait % 2 === 0) { tick(); draw(); } requestAnimationFrame(loop); }
+$('rock').onclick = () => { world.hit(3); rocks.push(age + .5); if (!on) { for (let i = 0; i < 60; i++) tick(); draw(); } };
+$('play').textContent = on ? 'Pause' : 'Run';
+$('play').onclick = () => { on = !on; $('play').textContent = on ? 'Pause' : 'Run'; };
+$('fresh').onclick = () => { start(); draw(); };
+$('g').oninput = () => { world.set('g', G()); say(); draw(); };
+$('c').oninput = () => { say(); }; $('c').onchange = () => { start(); draw(); };
+window.claude?.hot?.snapshot?.(() => ({g: $('g').value, c: $('c').value}));
+new MutationObserver(() => { theme(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { theme(); draw(); });
+const ro = new ResizeObserver(() => draw());
+theme(); say(); start(); draw(); ro.observe(cv); loop();
+}
+</script>
+</body>
+</html>
