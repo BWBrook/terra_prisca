@@ -1,0 +1,3354 @@
+{
+  "generation": {
+    "base": 27010204,
+    "observations": {
+      "calibration": {
+        "dense1.npy": "d7aaef539dffcadbb1b9315dedae1582f987991e9a4141b2a155b16b3a46738f",
+        "dense4.npy": "b5f86c34aa758ee2693c21f3f9c69d753a5974316f9853f4941197c2ec0d3406",
+        "dense_repeat.npy": "2031730c1e7fb1aeb64070b438f8813a10739d1defea8e0a92e0eeca2674cf2a",
+        "full1.npy": "2c31b79592c39103f0b82bdf13a31baaeaf1a4a00904b06378184a8a15c1acc4",
+        "full4.npy": "86e55bb1c782195d6b159ab816432b85ac0059d57a4337fcda2398e7109e7397",
+        "richness.npy": "085e07fe4087a54c110a2591fc93ed9fe33c48ec4ec31fb0e889f3e75820a587",
+        "sparse1.npy": "e6c10e80f634fcd72ae969e3243405b041f10e275df6f2aadfc8baf1a07adfc4",
+        "sparse4.npy": "897f4656b028b75cfbf0ff421dfbbd916be441bca9c2dcf6f5aa03766783e34b",
+        "sparse8.npy": "5270e22adbadf26fac303067416d287bf9c495f80e903cbdcca4235fdefb8ab2",
+        "sparse_repeat.npy": "0947df56f4af945065079972b5b7e4abd4d6f8bd56893a9aca7515f048f62cbe",
+        "tag_dense.npy": "ae0b51769772736639491dd414969e4b040ac2c220e4adb5cf0a960dd93af3cf",
+        "tag_full.npy": "d7400ec7f8b47caea74dff74da374b252de7c85bb3c2c48e3345231986a923c1",
+        "tag_sparse.npy": "3242c93d9630b78c4fe342d7b0b82d693ac3c95a8790bb8cad4e3e1e6d1cb785"
+      },
+      "dip": {
+        "dense1.npy": "ef02f0b0babdc57bd4c7bac4cef96d5c2ac5060b0c6791881e12527b396bb9eb",
+        "dense4.npy": "f69cdadf49fbcdbf5cc52f67a78b1f9259dab6ffa7ce32f289d871443cab6941",
+        "dense_repeat.npy": "d19dfbb49b5b14b861d29b32f7351588718be1e0f2028cc5886ae8d89b17e3cc",
+        "full1.npy": "8e316d323afb366aadef5793431983e895beb7d5e5d4231b50bef8d876b882df",
+        "full4.npy": "dad76edd61f2f6ff5d7b6096d6a5825a02dc947f5899efff8a56409edbcdb59b",
+        "richness.npy": "323ad01f7334ebcfe3ecdd7bd9507d6ad6564614b14ef92d16782dc81f9bd660",
+        "sparse1.npy": "2654b33ab333638a7c198c8081c4298c6a6d9109efd3c0ffff14db4e165073cb",
+        "sparse4.npy": "3baa00f1d9df94c9902a1903b59724a75e36b38275678335b4fa5f775d8a45d0",
+        "sparse8.npy": "5183cfb60dea3790e4a1e197e9ed80be539a05846946dbdd4d40d1002f8d841c",
+        "sparse_repeat.npy": "564ee02a892a0a90bdf4e0e4b1a3f3130c62adcbb7dea877b64b33aa81cf758c",
+        "tag_dense.npy": "1c845850afa29dbe67bfbb23f5fa59a17d28e02bc296c73e45f13cd5048bd182",
+        "tag_full.npy": "a6b1ba96e8d7bb243c75eb370462ee97b318b06ee9543511191c88de2daf6668",
+        "tag_sparse.npy": "3aa68d91711d078f1c4fa0648ad9f5399c4a549fbde34ba7fc66357d67b779e8"
+      },
+      "equal": {
+        "dense1.npy": "bae1d523a23869354ec25033fdca8f7f74c6d68161acc9a4f0d7d3a7705e2c4c",
+        "dense4.npy": "6ffb4bde6023b21b0080c20a9318704303296204cbf3389aa751589a28e34484",
+        "dense_repeat.npy": "0ed3bebfb63de7bbd91a8f7138af62131f1289b2d76f03060e0e01746855ecbd",
+        "full1.npy": "efe72a98b4a563f5149dd36107c98f0e4e076711a9fd422562bbbffd8b967a11",
+        "full4.npy": "90ae7dfb11d53453f776c764a82c22260daaece05b8004128fb391ef6817b01f",
+        "richness.npy": "1828eb0f096960ccf0ced79b9a2e9fef26ec475fef62b776ec8d11bcb7460c24",
+        "sparse1.npy": "42f1b6a810a1882d49486acdf9dbe1c10e231458e966520393ea1a330871eae7",
+        "sparse4.npy": "c921d9fd1f2af41a68b79a5e5f461bebf6aed578f1f4f73f76f9c5c0c0ae2399",
+        "sparse8.npy": "b0db9d87b952466183d22798b955c043b98fff78d1101dd74c02415c0c0dc57d",
+        "sparse_repeat.npy": "c28cd3d4df3139c1d52853ba5419b73812934e5ce32e9ad2da16d5dcf718612f",
+        "tag_dense.npy": "3dc4f623fa29788cfe769f02951beaaf729fb3027042f78ba49802bc2cf04ef6",
+        "tag_full.npy": "990f349b11d5cb1aa8cd19b3283301d5a84cb4cea26c94cfcd704410a008b9f1",
+        "tag_sparse.npy": "87d144591cd99c50ad3233fc5bf7b32f7873f371039fecce9d544641ec771837"
+      },
+      "fit": {
+        "dense1.npy": "bbd05f6cdc7775bcc2c5de35bcb9fa63662a03567d114cc6054efd506f014ab2",
+        "dense4.npy": "629eb497e6016eb0dc9728f6d6be0b9b66f223f1f45c3348eb2cee6518314bd2",
+        "dense_repeat.npy": "b7d76d8d7f032d40d5dc8a1fbeffea948b79fd1449eb5112911d3f43c5ae60db",
+        "full1.npy": "05365af685d3e64c8e7ce7623d4e67d434cf27c25b41b9cf8648c4f9e7deefe6",
+        "full4.npy": "a2f7647d0b47e4e3d02477abfc10e63714027f50f6e38984a54412b32a4a4859",
+        "richness.npy": "9ff69e442cc4753fb394411c6a2871784c85135293059a1ff72e9ed2f1808699",
+        "sparse1.npy": "0b8d05eb458460f83c07867fa78598e8fa4feaf3de4972845f3729881a2502e7",
+        "sparse4.npy": "b3f49c51f31169df9ab1df9421f1953d3faeff3acc7d593e906cbd14d9a806cb",
+        "sparse8.npy": "36f7d347ebf43163909d245fc423496458f521e8b434bdb5da6dc807d7145e52",
+        "sparse_repeat.npy": "5fe09a28d8959da7e378ecb911b6a0ccf2f34793b4ee166d6c3c16443d6655fb",
+        "tag_dense.npy": "fb4a2e98f4befecb6000b1d946eacb16ce99e3d6db2106c3f8371da91b68449e",
+        "tag_full.npy": "0a414d04dd27be664452a166ef0d59990910fbde62c7181e8f32e02cd9a1fbe0",
+        "tag_sparse.npy": "2523c9820aac021301e01f641254a71ee3442c644679db6a43ebc8286e611311"
+      },
+      "tails": {
+        "dense1.npy": "a96392cab9fd820b8302627a7e0c8adfb3756af93833e0affb6c19410ba409a0",
+        "dense4.npy": "7a71dde04a4e2b4d9904365c525bdf97367828b7e40af1618f7849b236890839",
+        "dense_repeat.npy": "7949ecabae0475b2d5eb81dde7277c3c9673e3de3796345a3b4b4ffe05d7e87b",
+        "full1.npy": "b53ef3fe7d72ee1b4706abf615ff8df2e3034d23d56e78498a8579483ce84f0e",
+        "full4.npy": "740721f153c11d1561e85dd2350a18c0675cb19aae848b60d571a7a6feb26c0a",
+        "richness.npy": "dc10c3e65ad09f6e8a9c5722a2aba8b3812027f18ca5cb712619a33eb4b65c0c",
+        "sparse1.npy": "d92dfbfdc4ef2365b19c5c53290b83e374bf41df80d9c064f7e9cecfdc73ca03",
+        "sparse4.npy": "481a6b1baf748934e0c44d3fdb9f437c65df04de74bd9ef467bac53fa2321e2d",
+        "sparse8.npy": "e185c03c8f7dc2c61357799b62671c00b8dc4ec53fec15272dc0645ed749d2f8",
+        "sparse_repeat.npy": "e4c93677671bb89ec21a7a77b75095989915584d1f9974cc008254bec33140eb",
+        "tag_dense.npy": "514d389d50d4895065b0246e548da575ba3c6be90c19b1b57af6fb3a8cbed8fe",
+        "tag_full.npy": "065c1caf9dd6e8211310195c81ce751a9096447e9c08254c2e628ef8256f7558",
+        "tag_sparse.npy": "86410a3a1efd5aa609820b3d76da101ffcfa97670fe03f834fa6716c6c9b4ec7"
+      },
+      "test": {
+        "dense1.npy": "05bda8c0b36d4c121c9554ce7fc5e3013ce9ecada5a31a667b124c67812458d1",
+        "dense4.npy": "1f48b4c89983bb93eb9d45f060571fc4ed277b06bc0f6594db124b7c69c59e0d",
+        "dense_repeat.npy": "d545798595a602803d2b353398c19c7627735fbb8a415209cfe280732a225196",
+        "full1.npy": "91146b67288ebdd5809fe03b9c4d76c595b4269ead0e18ab06dcccfa40b4af3b",
+        "full4.npy": "8af76e13d2852273ccfcc63757b375c40198b3fa001d5b59d343be441427fe08",
+        "richness.npy": "5a49769e84d1b9c0275b6e7ae650a5324c124c1e8f9afa3ff1f9e89ff3188ccc",
+        "sparse1.npy": "1f15de2ad23e49cbbc0f3bc17fac0e7f017863e35680c3d0d8ec28a5ccd1ff66",
+        "sparse4.npy": "91cbe3bce86ec4c1e0a2e72566899b3c0329d34f2f6fa4c704a3bc44c75d5572",
+        "sparse8.npy": "eabca31c2ebf3e0e1e380cc1adab98dfdd33900cb71d07ba5395e8e9f7be5497",
+        "sparse_repeat.npy": "9095c8842c5ba3872815636890e4bcee5b99fc5ed52855ee2829dc9a07541e32",
+        "tag_dense.npy": "06fcf7b3b92b7ba91c4d23c347d5aef30cdf5e6c03aa5d2eb07ab09e3a2f5653",
+        "tag_full.npy": "05b08617f26800c66953a520d457f86a795620ea9b3b348c7743b3dd437d340b",
+        "tag_sparse.npy": "dbc1dd5d53b1d4750a58907277156c19bf68aabeb718ce76b1745b31623c9799"
+      },
+      "weak": {
+        "dense1.npy": "e3e06a56c0ee416ec8a307fa882a89f3db0e566a72dfd9391f2b6e8b8dd98e41",
+        "dense4.npy": "d1b784948ee9abdc78c687a3e2ba7edc1edac2b14e6779cea5135dc0bba8ca49",
+        "dense_repeat.npy": "eecd62c35e5029b66ff9743c9bcc1ffba88d0d3fbaf0a34c262271ac57f56039",
+        "full1.npy": "5f1fc80a1baa5723855c012ccd3a3adfafcc780e4ab6fa765508900d8c7dfd82",
+        "full4.npy": "e298586bcc4a9111149f3cb10259b76e386dd786e7da3ac7fbda8bbd852cea42",
+        "richness.npy": "24d705a29dedac24d29d32499d0a7b0df855aa5faf08027f7f8948876285fee5",
+        "sparse1.npy": "cecb8207daa6e63f61d676c751f4a8a4293e3f53bb03e8dcef403fb8874fdef9",
+        "sparse4.npy": "74453b400fa21479b817b43cd04a0bca571f55cebd65292468833d3a2f69843d",
+        "sparse8.npy": "a217ac0ec37ec6d01978e8e3167476ddc33d882983295e9f2bc2a974bc075989",
+        "sparse_repeat.npy": "162a5c969b8715c51dae1c13133d3dfe0df7519c9121afa5d25e25e0563fcfc5",
+        "tag_dense.npy": "687e4b18f6e1b4a9e4ed56afaeacd7ab527d0cb60522a21eb60a677d2ba0d171",
+        "tag_full.npy": "3c17883893d2cdea182cccd6362d7eea71f5541a3355fe1d49ae8a2f0f6e9e62",
+        "tag_sparse.npy": "6a5c4b5bc8e28f1f8eadb5798382205d09a46a1e21a5ed347e2f7ab7fba81d60"
+      }
+    },
+    "sealed": {
+      "calibration": {
+        "metrics.npy": "df483ffc38a6d65619fae06a1c357ad1c70a2f7a04152c0677e581ce0edfc2d3",
+        "order.npy": "62a8834dbf32608feb38a35764aa26d5255e07000edff316c77912a9d2d21f74"
+      },
+      "dip": {
+        "metrics.npy": "6b1bad1d6795d846242b7942ee6b67d6cff2badbaac8449fdf565fc9b859d084",
+        "order.npy": "8204f898a477057b6bccb401adb4e0117ac38a11a655c1a5ff7f1d06bb8c9618"
+      },
+      "equal": {
+        "metrics.npy": "54295c0e396a74cfa0ac041c40ac44c7921b66b5fabfbaf1df0d49e4c18d2479",
+        "order.npy": "544b48aa3968f5bd861d5ac02e0747b504e4a2a0ed8ed43ccc3858e04b61784e"
+      },
+      "fit": {
+        "metrics.npy": "60606cd6a9350d0fa3e3d5414437fd852a899ef610b957302e0560e305fbc51b",
+        "order.npy": "45d0833da59dc1d1a0d47b516a8b015935a280c2fd69ba4ef4f52970a916ded7"
+      },
+      "tails": {
+        "metrics.npy": "498bbae35b122e4048e335d142fb9421463a4e726cb6fc3bc95f5c59da27e1ca",
+        "order.npy": "2babba356e1542e57d933067f9470745da661c715714ab3bfb0fb7db4a60a261"
+      },
+      "test": {
+        "metrics.npy": "af750661a3a2b14a314da170c1b98d9c58e594837288eebcbd0202fe62b57f83",
+        "order.npy": "9fbd62d766a42536fd884b8a17263ba520aa60e5b30c4deabbe8d874900c1009"
+      },
+      "weak": {
+        "metrics.npy": "f1a78d56ef1c2d9ae818d9455c56e512f36de0cf356e00091b1e12e0683feeb9",
+        "order.npy": "7f4b704b01dc907c702ff370ef0584aa93755972b1cc1012221d4da752961126"
+      }
+    },
+    "sizes": {
+      "calibration": 4800,
+      "dip": 4800,
+      "equal": 1200,
+      "fit": 9600,
+      "tails": 4800,
+      "test": 9600,
+      "weak": 4800
+    },
+    "source": {
+      "__init__.py": "f3cf37b623962d2916d2ea6bd9ab08b90dfc4985c8a8fb7f3b6d4e82a7b26e20",
+      "__main__.py": "d30dcfce4930399d6287985a6b11626ab54a1ecb8b39172a612de1991385a06f",
+      "experiment.py": "d40fdf73b1f47db6c571012ad03ace2daa525499dc5264a4599e3bb8c80b16ac",
+      "observation.py": "2ee399737e16edd7e6451a6ff5c89d58cf3815ff81d0a643915cb4954258b329",
+      "panel.py": "84b070c5708bc6e75bc1a85f59f15febdccc6328ab83575f084554e1e67449d6",
+      "process.py": "0013ef671243fcf90a95a2d91a1b431991b6be7946b5892b786b2123d67764a4",
+      "report.py": "9628e441fa25c0e5c26f05c72c86a9d005d1b240f7ac1a3ef88bf7bf80bd21ae",
+      "score.py": "1a7aaf3482ff0b06bde13bc35903240e8dbcb55f73872ec7acf062d8f6722b62"
+    }
+  },
+  "prediction_receipt_sha256": "d2d3735926fe30c34ff88d6d96e5ba864382484a144c8f2b1d7e2e865444da0c",
+  "predictions": {
+    "cutoffs": {
+      "dense1/linear/both/count/1": [
+        -1.1399166494860349,
+        1.0906289487519825
+      ],
+      "dense1/linear/both/count/8": [
+        -0.061024760113504925,
+        0.1624611085898723
+      ],
+      "dense1/linear/both/delay/1": [
+        -0.8319451547977478,
+        1.132070112118708
+      ],
+      "dense1/linear/both/delay/8": [
+        1.0349937639973064,
+        -0.9131608066329054
+      ],
+      "dense1/linear/both/habitat/1": [
+        -1.072043664832155,
+        1.1240573915167553
+      ],
+      "dense1/linear/both/habitat/8": [
+        -0.09154542548198394,
+        0.20587539814553718
+      ],
+      "dense1/linear/both/quality/1": [
+        -0.5028900737154272,
+        0.7052307384221772
+      ],
+      "dense1/linear/both/quality/8": [
+        1.859192116331334,
+        -1.839386441740819
+      ],
+      "dense1/linear/both/replay/1": [
+        -1.1592279879565388,
+        1.190953026136103
+      ],
+      "dense1/linear/both/replay/8": [
+        -0.026712234711042865,
+        0.10323267618514403
+      ],
+      "dense1/linear/paired/count/1": [
+        -0.4747803892658107,
+        0.44260802595265936
+      ],
+      "dense1/linear/paired/count/8": [
+        -0.14949246426676321,
+        0.132105349034848
+      ],
+      "dense1/linear/paired/delay/1": [
+        -1.086429311549467,
+        1.3395314950905886
+      ],
+      "dense1/linear/paired/delay/8": [
+        0.9296293086885189,
+        -0.7915135579530848
+      ],
+      "dense1/linear/paired/habitat/1": [
+        -0.3997840336819971,
+        0.4666100844510523
+      ],
+      "dense1/linear/paired/habitat/8": [
+        -0.12239494949770546,
+        0.14750181962642933
+      ],
+      "dense1/linear/paired/quality/1": [
+        -0.7952565535703386,
+        0.8899502906561061
+      ],
+      "dense1/linear/paired/quality/8": [
+        1.6613333770137937,
+        -1.5482154679638882
+      ],
+      "dense1/linear/paired/replay/1": [
+        -0.28231177860208256,
+        0.2753055191000602
+      ],
+      "dense1/linear/paired/replay/8": [
+        -0.09655446295111791,
+        0.08725631930594271
+      ],
+      "dense1/linear/single/count/1": [
+        -0.8254858731951096,
+        0.8667094593555165
+      ],
+      "dense1/linear/single/count/8": [
+        -0.1430258401347665,
+        0.31443107214400184
+      ],
+      "dense1/linear/single/delay/1": [
+        -0.11915688155443503,
+        0.1104238695184042
+      ],
+      "dense1/linear/single/delay/8": [
+        -0.039981378853162136,
+        0.04049990393260904
+      ],
+      "dense1/linear/single/habitat/1": [
+        -0.7873063929406331,
+        0.9124975806554353
+      ],
+      "dense1/linear/single/habitat/8": [
+        -0.14428797359891365,
+        0.344060784040224
+      ],
+      "dense1/linear/single/quality/1": [
+        -0.67007857486071,
+        0.6705745137834248
+      ],
+      "dense1/linear/single/quality/8": [
+        -0.15986699600280724,
+        0.1968293771907491
+      ],
+      "dense1/linear/single/replay/1": [
+        -0.9696304971296791,
+        1.0801480679278903
+      ],
+      "dense1/linear/single/replay/8": [
+        -0.10023143636909246,
+        0.31012020533577245
+      ],
+      "dense1/tree/both/count/1": [
+        -0.7046679388229024,
+        0.6156482733939679
+      ],
+      "dense1/tree/both/count/8": [
+        -0.07774010455772656,
+        0.11680575010040213
+      ],
+      "dense1/tree/both/delay/1": [
+        -0.6390084880960973,
+        0.7676061439962092
+      ],
+      "dense1/tree/both/delay/8": [
+        0.3800120949828774,
+        -0.2083588156881953
+      ],
+      "dense1/tree/both/habitat/1": [
+        -0.6758628299317617,
+        0.6479452929129713
+      ],
+      "dense1/tree/both/habitat/8": [
+        -0.061700209314500744,
+        0.13086533018119534
+      ],
+      "dense1/tree/both/quality/1": [
+        -0.3501040842071562,
+        0.43192189389902297
+      ],
+      "dense1/tree/both/quality/8": [
+        0.5369184497521768,
+        -0.515414773707223
+      ],
+      "dense1/tree/both/replay/1": [
+        -0.76509608917788,
+        0.7332627693043812
+      ],
+      "dense1/tree/both/replay/8": [
+        -0.016285337414442297,
+        0.15088928775250865
+      ],
+      "dense1/tree/paired/count/1": [
+        -0.37620820773796376,
+        0.43794555296050836
+      ],
+      "dense1/tree/paired/count/8": [
+        -0.13353165778806397,
+        0.10626635079989398
+      ],
+      "dense1/tree/paired/delay/1": [
+        -0.9002367983630487,
+        1.227358988600315
+      ],
+      "dense1/tree/paired/delay/8": [
+        0.6618620421358063,
+        -0.5008518403311011
+      ],
+      "dense1/tree/paired/habitat/1": [
+        -0.4120185465887068,
+        0.41265779334080016
+      ],
+      "dense1/tree/paired/habitat/8": [
+        -0.08546921216901489,
+        0.15260509851433351
+      ],
+      "dense1/tree/paired/quality/1": [
+        -0.6463614657502111,
+        0.8466263950352775
+      ],
+      "dense1/tree/paired/quality/8": [
+        1.1015915179262097,
+        -0.9951909868146892
+      ],
+      "dense1/tree/paired/replay/1": [
+        -0.2344412742732615,
+        0.3166427228700829
+      ],
+      "dense1/tree/paired/replay/8": [
+        -0.09483138835409134,
+        0.09646800554205125
+      ],
+      "dense1/tree/single/count/1": [
+        -0.6468270809960022,
+        0.6000504495148696
+      ],
+      "dense1/tree/single/count/8": [
+        -0.08394357808233341,
+        0.2290219699016684
+      ],
+      "dense1/tree/single/delay/1": [
+        -0.1635137644358688,
+        0.1631129514411625
+      ],
+      "dense1/tree/single/delay/8": [
+        -0.05444550207512501,
+        0.054256956460214015
+      ],
+      "dense1/tree/single/habitat/1": [
+        -0.622503214085553,
+        0.5958712518662085
+      ],
+      "dense1/tree/single/habitat/8": [
+        -0.07142793042021371,
+        0.2084862100568101
+      ],
+      "dense1/tree/single/quality/1": [
+        -0.49367151100169787,
+        0.5103694015900997
+      ],
+      "dense1/tree/single/quality/8": [
+        -0.08307685058399028,
+        0.09554694974384362
+      ],
+      "dense1/tree/single/replay/1": [
+        -0.7620277762343385,
+        0.7317316709126703
+      ],
+      "dense1/tree/single/replay/8": [
+        -0.06029646986929152,
+        0.27403831468576423
+      ],
+      "dense4/linear/both/count/1": [
+        -1.054651850225836,
+        0.9540647316225938
+      ],
+      "dense4/linear/both/count/8": [
+        -0.12344202680051525,
+        0.12387909035741833
+      ],
+      "dense4/linear/both/delay/1": [
+        -0.8407448174136851,
+        1.0851798826026897
+      ],
+      "dense4/linear/both/delay/8": [
+        0.8686963976101425,
+        -0.667588462339582
+      ],
+      "dense4/linear/both/habitat/1": [
+        -0.955916846727625,
+        1.0162873848956486
+      ],
+      "dense4/linear/both/habitat/8": [
+        -0.12706062408993887,
+        0.17657925156735638
+      ],
+      "dense4/linear/both/quality/1": [
+        -0.5532961755236583,
+        0.7364328298330163
+      ],
+      "dense4/linear/both/quality/8": [
+        1.5762983291561494,
+        -1.476407400347938
+      ],
+      "dense4/linear/both/replay/1": [
+        -1.0748868906599516,
+        1.0932430212999875
+      ],
+      "dense4/linear/both/replay/8": [
+        -0.07725326206740388,
+        0.14695893833496107
+      ],
+      "dense4/linear/paired/count/1": [
+        -0.42080835351408535,
+        0.3953697204347353
+      ],
+      "dense4/linear/paired/count/8": [
+        -0.1297189174555092,
+        0.12003361024424761
+      ],
+      "dense4/linear/paired/delay/1": [
+        -1.0687898553917705,
+        1.3375967735824377
+      ],
+      "dense4/linear/paired/delay/8": [
+        0.8171622839306322,
+        -0.6944576570449682
+      ],
+      "dense4/linear/paired/habitat/1": [
+        -0.3495513118681944,
+        0.40781381363867114
+      ],
+      "dense4/linear/paired/habitat/8": [
+        -0.09539473499843454,
+        0.14381540387316294
+      ],
+      "dense4/linear/paired/quality/1": [
+        -0.7710304988471489,
+        0.8725119361505056
+      ],
+      "dense4/linear/paired/quality/8": [
+        1.5983236510535062,
+        -1.4613336447583356
+      ],
+      "dense4/linear/paired/replay/1": [
+        -0.20353428462866835,
+        0.1982676616703787
+      ],
+      "dense4/linear/paired/replay/8": [
+        -0.07302504574056377,
+        0.06904990080436756
+      ],
+      "dense4/linear/single/count/1": [
+        -0.7609020041013274,
+        0.791910645211892
+      ],
+      "dense4/linear/single/count/8": [
+        -0.158104949358536,
+        0.25393557785937726
+      ],
+      "dense4/linear/single/delay/1": [
+        -0.04004720657319214,
+        0.04021888456359519
+      ],
+      "dense4/linear/single/delay/8": [
+        -0.0143178861294431,
+        0.014372160115989999
+      ],
+      "dense4/linear/single/habitat/1": [
+        -0.7207217308966513,
+        0.8532237505440793
+      ],
+      "dense4/linear/single/habitat/8": [
+        -0.15941381041971295,
+        0.2543391271143989
+      ],
+      "dense4/linear/single/quality/1": [
+        -0.41692124102153444,
+        0.4111153196665994
+      ],
+      "dense4/linear/single/quality/8": [
+        -0.1295278079900381,
+        0.16006572057690088
+      ],
+      "dense4/linear/single/replay/1": [
+        -0.9105440292681264,
+        0.9777007991850599
+      ],
+      "dense4/linear/single/replay/8": [
+        -0.11434638364523164,
+        0.2638175038968722
+      ],
+      "dense4/tree/both/count/1": [
+        -0.8255794692775051,
+        0.6980822872055102
+      ],
+      "dense4/tree/both/count/8": [
+        -0.09728850466318067,
+        0.09212990891584391
+      ],
+      "dense4/tree/both/delay/1": [
+        -0.7103181506719345,
+        0.8654452967916448
+      ],
+      "dense4/tree/both/delay/8": [
+        0.5070560366598008,
+        -0.24423904572590052
+      ],
+      "dense4/tree/both/habitat/1": [
+        -0.8160571072821295,
+        0.7395084774949033
+      ],
+      "dense4/tree/both/habitat/8": [
+        -0.0674752397291251,
+        0.11299135366657262
+      ],
+      "dense4/tree/both/quality/1": [
+        -0.5548723958007435,
+        0.6147369102215509
+      ],
+      "dense4/tree/both/quality/8": [
+        1.0557740526189023,
+        -0.9030374773661725
+      ],
+      "dense4/tree/both/replay/1": [
+        -0.890192250659991,
+        0.7922246639602354
+      ],
+      "dense4/tree/both/replay/8": [
+        -0.030904183333259255,
+        0.13020185588745287
+      ],
+      "dense4/tree/paired/count/1": [
+        -0.38627850241632233,
+        0.47851511496517435
+      ],
+      "dense4/tree/paired/count/8": [
+        -0.13529595311211282,
+        0.1301787499395179
+      ],
+      "dense4/tree/paired/delay/1": [
+        -1.257061022651768,
+        1.5249076891674314
+      ],
+      "dense4/tree/paired/delay/8": [
+        0.7682748781430359,
+        -0.6170151734882932
+      ],
+      "dense4/tree/paired/habitat/1": [
+        -0.5173909358374129,
+        0.48246757301094684
+      ],
+      "dense4/tree/paired/habitat/8": [
+        -0.09313551749763119,
+        0.19557428240888414
+      ],
+      "dense4/tree/paired/quality/1": [
+        -1.0611546586078828,
+        1.0605052397469645
+      ],
+      "dense4/tree/paired/quality/8": [
+        1.5403753448844375,
+        -1.3910919210278112
+      ],
+      "dense4/tree/paired/replay/1": [
+        -0.22314459335453563,
+        0.3250650580931853
+      ],
+      "dense4/tree/paired/replay/8": [
+        -0.09039199000502819,
+        0.10235706375068346
+      ],
+      "dense4/tree/single/count/1": [
+        -0.7526131505776814,
+        0.7010602189907412
+      ],
+      "dense4/tree/single/count/8": [
+        -0.09598089252172809,
+        0.22495207974547465
+      ],
+      "dense4/tree/single/delay/1": [
+        -0.1406516008086736,
+        0.14613744893912575
+      ],
+      "dense4/tree/single/delay/8": [
+        -0.052137511085923766,
+        0.05411906320975701
+      ],
+      "dense4/tree/single/habitat/1": [
+        -0.7794596668817095,
+        0.6850450033936157
+      ],
+      "dense4/tree/single/habitat/8": [
+        -0.10298519553616392,
+        0.1889009726531448
+      ],
+      "dense4/tree/single/quality/1": [
+        -0.47148453045073613,
+        0.48657907021667973
+      ],
+      "dense4/tree/single/quality/8": [
+        -0.09958130689705003,
+        0.1522064127153576
+      ],
+      "dense4/tree/single/replay/1": [
+        -0.89015733148517,
+        0.8527413671115315
+      ],
+      "dense4/tree/single/replay/8": [
+        -0.07170440598770769,
+        0.2756152041224451
+      ],
+      "dense_repeat/linear/both/count/1": [
+        -1.2663923377610842,
+        1.1617868176396624
+      ],
+      "dense_repeat/linear/both/count/8": [
+        -0.1877050113773049,
+        0.13952257220392997
+      ],
+      "dense_repeat/linear/both/delay/1": [
+        -0.894787800616681,
+        1.12114626801919
+      ],
+      "dense_repeat/linear/both/delay/8": [
+        1.1243765786931201,
+        -1.0352304883672274
+      ],
+      "dense_repeat/linear/both/habitat/1": [
+        -1.1562910821096284,
+        1.1218687058041659
+      ],
+      "dense_repeat/linear/both/habitat/8": [
+        -0.19967647034680186,
+        0.13053371587953005
+      ],
+      "dense_repeat/linear/both/quality/1": [
+        -0.4512552825975864,
+        0.5907912875021648
+      ],
+      "dense_repeat/linear/both/quality/8": [
+        2.136675698078747,
+        -2.164752463028629
+      ],
+      "dense_repeat/linear/both/replay/1": [
+        -1.1925714763874482,
+        1.3010740836098489
+      ],
+      "dense_repeat/linear/both/replay/8": [
+        -0.01933970285907491,
+        0.10254440840545878
+      ],
+      "dense_repeat/linear/paired/count/1": [
+        -0.5755224710904212,
+        0.5640376256359203
+      ],
+      "dense_repeat/linear/paired/count/8": [
+        -0.1824376371597128,
+        0.14431874851941728
+      ],
+      "dense_repeat/linear/paired/delay/1": [
+        -1.0949484957272633,
+        1.3576047288125133
+      ],
+      "dense_repeat/linear/paired/delay/8": [
+        0.94907748081235,
+        -0.8963244915181486
+      ],
+      "dense_repeat/linear/paired/habitat/1": [
+        -0.4918072525393684,
+        0.5740655780802869
+      ],
+      "dense_repeat/linear/paired/habitat/8": [
+        -0.15558072827916733,
+        0.16730278487750272
+      ],
+      "dense_repeat/linear/paired/quality/1": [
+        -0.737355713646485,
+        0.9239601361880811
+      ],
+      "dense_repeat/linear/paired/quality/8": [
+        1.825600884352519,
+        -1.8625203161594424
+      ],
+      "dense_repeat/linear/paired/replay/1": [
+        -0.3992810992817316,
+        0.4491044333670744
+      ],
+      "dense_repeat/linear/paired/replay/8": [
+        -0.13806813974806323,
+        0.14571897803341757
+      ],
+      "dense_repeat/linear/single/count/1": [
+        -1.021973696795362,
+        1.0360031611451685
+      ],
+      "dense_repeat/linear/single/count/8": [
+        -0.27229548504047485,
+        0.3541667813390458
+      ],
+      "dense_repeat/linear/single/delay/1": [
+        -0.13565548540444308,
+        0.12622247957588364
+      ],
+      "dense_repeat/linear/single/delay/8": [
+        -0.0462018270442804,
+        0.04592464825241055
+      ],
+      "dense_repeat/linear/single/habitat/1": [
+        -0.9720663683637298,
+        1.0701934676154898
+      ],
+      "dense_repeat/linear/single/habitat/8": [
+        -0.2736304932784462,
+        0.3740805614978032
+      ],
+      "dense_repeat/linear/single/quality/1": [
+        -0.8474169414641938,
+        0.8113944425734697
+      ],
+      "dense_repeat/linear/single/quality/8": [
+        -0.13492763806527716,
+        0.12204018827117313
+      ],
+      "dense_repeat/linear/single/replay/1": [
+        -1.1419265730649604,
+        1.1797674667955016
+      ],
+      "dense_repeat/linear/single/replay/8": [
+        -0.1851805230609233,
+        0.22786965544058163
+      ],
+      "dense_repeat/tree/both/count/1": [
+        -0.45588363267922627,
+        0.5666510027156126
+      ],
+      "dense_repeat/tree/both/count/8": [
+        -0.011456125945334707,
+        0.1664690932570998
+      ],
+      "dense_repeat/tree/both/delay/1": [
+        -0.8364501293543719,
+        0.9871298825615433
+      ],
+      "dense_repeat/tree/both/delay/8": [
+        0.6305997486596561,
+        -0.47804824391099177
+      ],
+      "dense_repeat/tree/both/habitat/1": [
+        -0.4674317980235542,
+        0.6448947201646497
+      ],
+      "dense_repeat/tree/both/habitat/8": [
+        0.003551728327351962,
+        0.15228176245494007
+      ],
+      "dense_repeat/tree/both/quality/1": [
+        -0.570088214542338,
+        0.6846028143058002
+      ],
+      "dense_repeat/tree/both/quality/8": [
+        1.1245555380097374,
+        -1.04330670915381
+      ],
+      "dense_repeat/tree/both/replay/1": [
+        -0.4765657807059508,
+        0.6776826937703339
+      ],
+      "dense_repeat/tree/both/replay/8": [
+        0.03938176156817759,
+        0.20654421667711614
+      ],
+      "dense_repeat/tree/paired/count/1": [
+        -0.47787544655242814,
+        0.5447635596773177
+      ],
+      "dense_repeat/tree/paired/count/8": [
+        -0.13399222376154965,
+        0.16381619945452483
+      ],
+      "dense_repeat/tree/paired/delay/1": [
+        -1.0868660673572048,
+        1.3326073568592522
+      ],
+      "dense_repeat/tree/paired/delay/8": [
+        0.7827626263896403,
+        -0.6965311834243753
+      ],
+      "dense_repeat/tree/paired/habitat/1": [
+        -0.6418729335002284,
+        0.5898606332599406
+      ],
+      "dense_repeat/tree/paired/habitat/8": [
+        -0.07857333998454531,
+        0.1843737496826964
+      ],
+      "dense_repeat/tree/paired/quality/1": [
+        -0.9639551659311755,
+        1.040908759848672
+      ],
+      "dense_repeat/tree/paired/quality/8": [
+        1.4411471514998655,
+        -1.3848712619858095
+      ],
+      "dense_repeat/tree/paired/replay/1": [
+        -0.34525915708430605,
+        0.4347962698154924
+      ],
+      "dense_repeat/tree/paired/replay/8": [
+        -0.06487718824533227,
+        0.14650722851504866
+      ],
+      "dense_repeat/tree/single/count/1": [
+        -0.41987615001327666,
+        0.5966353347327484
+      ],
+      "dense_repeat/tree/single/count/8": [
+        0.00991807853304117,
+        0.25284815099895785
+      ],
+      "dense_repeat/tree/single/delay/1": [
+        -0.16704819467703835,
+        0.15630948600200018
+      ],
+      "dense_repeat/tree/single/delay/8": [
+        -0.05732028675575732,
+        0.056973062612188985
+      ],
+      "dense_repeat/tree/single/habitat/1": [
+        -0.4627439747026459,
+        0.6162564740102924
+      ],
+      "dense_repeat/tree/single/habitat/8": [
+        -0.03383163580517316,
+        0.23732755202352585
+      ],
+      "dense_repeat/tree/single/quality/1": [
+        -0.5890704383884418,
+        0.5722249192667002
+      ],
+      "dense_repeat/tree/single/quality/8": [
+        -0.02038602182803198,
+        0.13503813111562415
+      ],
+      "dense_repeat/tree/single/replay/1": [
+        -0.47556079595313583,
+        0.7068155862746661
+      ],
+      "dense_repeat/tree/single/replay/8": [
+        0.05663963535129291,
+        0.2738270402623397
+      ],
+      "full1/linear/both/count/1": [
+        -1.2432330698290017,
+        1.1881840811171998
+      ],
+      "full1/linear/both/count/8": [
+        0.47674894016973685,
+        -0.5991520430926582
+      ],
+      "full1/linear/both/delay/1": [
+        -0.3599548462291514,
+        0.44719427611315443
+      ],
+      "full1/linear/both/delay/8": [
+        2.115567891285452,
+        -2.1410259829323706
+      ],
+      "full1/linear/both/habitat/1": [
+        -1.1235586166930254,
+        1.271172145501026
+      ],
+      "full1/linear/both/habitat/8": [
+        0.5635675372750812,
+        -0.5320859387735166
+      ],
+      "full1/linear/both/quality/1": [
+        0.5118823165443767,
+        -0.4533003685050998
+      ],
+      "full1/linear/both/quality/8": [
+        3.4348299357687626,
+        -3.426764676278477
+      ],
+      "full1/linear/both/replay/1": [
+        -1.139094561515843,
+        1.3096391094616957
+      ],
+      "full1/linear/both/replay/8": [
+        0.5214208778329962,
+        -0.482251863859434
+      ],
+      "full1/linear/paired/count/1": [
+        -0.580782114269475,
+        0.5242310574958352
+      ],
+      "full1/linear/paired/count/8": [
+        -0.15897521295311495,
+        0.13992823230087076
+      ],
+      "full1/linear/paired/delay/1": [
+        -0.5954543928102617,
+        0.740289410407375
+      ],
+      "full1/linear/paired/delay/8": [
+        1.6473286832345657,
+        -2.0573818429305955
+      ],
+      "full1/linear/paired/habitat/1": [
+        -0.42151050015229885,
+        0.5362245821708183
+      ],
+      "full1/linear/paired/habitat/8": [
+        -0.11245692611250525,
+        0.16811054658187854
+      ],
+      "full1/linear/paired/quality/1": [
+        -0.1274601585324464,
+        0.38372283610424174
+      ],
+      "full1/linear/paired/quality/8": [
+        2.7203031425128152,
+        -2.898761136440378
+      ],
+      "full1/linear/paired/replay/1": [
+        -0.2311050671398058,
+        0.22757559307576042
+      ],
+      "full1/linear/paired/replay/8": [
+        -0.07833098641624588,
+        0.08248985010969337
+      ],
+      "full1/linear/single/count/1": [
+        -1.3341778668388389,
+        1.0730916064788651
+      ],
+      "full1/linear/single/count/8": [
+        0.011874568790290183,
+        -0.10630101097631513
+      ],
+      "full1/linear/single/delay/1": [
+        -0.173135910085463,
+        0.18006364353218782
+      ],
+      "full1/linear/single/delay/8": [
+        -0.0589249487197072,
+        0.062054331606445974
+      ],
+      "full1/linear/single/habitat/1": [
+        -1.2425122143474703,
+        1.1597348581489066
+      ],
+      "full1/linear/single/habitat/8": [
+        0.02295059457069959,
+        -0.14225521766454496
+      ],
+      "full1/linear/single/quality/1": [
+        -1.375466324885018,
+        1.011000469440573
+      ],
+      "full1/linear/single/quality/8": [
+        0.45062434779340266,
+        -0.6813952776374463
+      ],
+      "full1/linear/single/replay/1": [
+        -1.2334957312228862,
+        1.2228748277307462
+      ],
+      "full1/linear/single/replay/8": [
+        -0.021396334000529177,
+        -0.1109067065221216
+      ],
+      "full1/tree/both/count/1": [
+        -0.5899868219705915,
+        0.5609549222002089
+      ],
+      "full1/tree/both/count/8": [
+        0.13719100460853176,
+        -0.16965038015953132
+      ],
+      "full1/tree/both/delay/1": [
+        -0.387392544530986,
+        0.6006325682864925
+      ],
+      "full1/tree/both/delay/8": [
+        1.2521094225098988,
+        -1.2181025743035658
+      ],
+      "full1/tree/both/habitat/1": [
+        -0.4875861571200878,
+        0.5819001969242565
+      ],
+      "full1/tree/both/habitat/8": [
+        0.21522989621319383,
+        -0.18039419417111502
+      ],
+      "full1/tree/both/quality/1": [
+        0.06915627536220026,
+        -0.25132982904070655
+      ],
+      "full1/tree/both/quality/8": [
+        2.3559196257301678,
+        -2.331070614073183
+      ],
+      "full1/tree/both/replay/1": [
+        -0.519184013691961,
+        0.673231796136631
+      ],
+      "full1/tree/both/replay/8": [
+        0.18449844668449522,
+        -0.15183566092927803
+      ],
+      "full1/tree/paired/count/1": [
+        -0.5216259093405454,
+        0.5272239850746906
+      ],
+      "full1/tree/paired/count/8": [
+        -0.14134723979159178,
+        0.11562488940962647
+      ],
+      "full1/tree/paired/delay/1": [
+        -0.7360323206680709,
+        0.9454508844361488
+      ],
+      "full1/tree/paired/delay/8": [
+        1.4999795534559215,
+        -1.575757153037934
+      ],
+      "full1/tree/paired/habitat/1": [
+        -0.6502836185713742,
+        0.7744043559073241
+      ],
+      "full1/tree/paired/habitat/8": [
+        -0.037960330154640856,
+        0.1965435364973746
+      ],
+      "full1/tree/paired/quality/1": [
+        -0.1968241488240253,
+        0.515207570024711
+      ],
+      "full1/tree/paired/quality/8": [
+        2.2691708394852195,
+        -2.286521084304382
+      ],
+      "full1/tree/paired/replay/1": [
+        -0.328405295104363,
+        0.412069228513117
+      ],
+      "full1/tree/paired/replay/8": [
+        -0.10433737068286421,
+        0.12729163901483503
+      ],
+      "full1/tree/single/count/1": [
+        -0.7313769235706429,
+        0.650289440290636
+      ],
+      "full1/tree/single/count/8": [
+        0.017267708744835603,
+        -0.049664832355179225
+      ],
+      "full1/tree/single/delay/1": [
+        -0.1941789280094931,
+        0.18697149735154855
+      ],
+      "full1/tree/single/delay/8": [
+        -0.06660647463204959,
+        0.06602242489662052
+      ],
+      "full1/tree/single/habitat/1": [
+        -0.7262087853760719,
+        0.6503420659845593
+      ],
+      "full1/tree/single/habitat/8": [
+        0.0785018452663906,
+        -0.10619935220482458
+      ],
+      "full1/tree/single/quality/1": [
+        -1.2869568638183653,
+        1.0258001798615535
+      ],
+      "full1/tree/single/quality/8": [
+        0.35382082503326595,
+        -0.48619113278849774
+      ],
+      "full1/tree/single/replay/1": [
+        -0.778941155480067,
+        0.7450004056137122
+      ],
+      "full1/tree/single/replay/8": [
+        0.01902281436579964,
+        -0.0487119915176762
+      ],
+      "full4/linear/both/count/1": [
+        -1.2401110148047427,
+        1.1341174906091342
+      ],
+      "full4/linear/both/count/8": [
+        0.3951246639120942,
+        -0.4304301235042609
+      ],
+      "full4/linear/both/delay/1": [
+        -0.3722713206503976,
+        0.40200693999048354
+      ],
+      "full4/linear/both/delay/8": [
+        1.7243352516599348,
+        -1.7675964114785256
+      ],
+      "full4/linear/both/habitat/1": [
+        -1.1593020635526785,
+        1.1063335077565206
+      ],
+      "full4/linear/both/habitat/8": [
+        0.3837913059605063,
+        -0.4116938445783175
+      ],
+      "full4/linear/both/quality/1": [
+        0.309204820320806,
+        -0.28193342607832794
+      ],
+      "full4/linear/both/quality/8": [
+        2.804378452903776,
+        -2.895528160404177
+      ],
+      "full4/linear/both/replay/1": [
+        -1.0516463302434402,
+        1.235342276014798
+      ],
+      "full4/linear/both/replay/8": [
+        0.3465668847476069,
+        -0.31851851434797235
+      ],
+      "full4/linear/paired/count/1": [
+        -0.5154096308635645,
+        0.48771704852103304
+      ],
+      "full4/linear/paired/count/8": [
+        -0.15442564412242693,
+        0.12966557068231155
+      ],
+      "full4/linear/paired/delay/1": [
+        -0.5453617806298383,
+        0.6882491990453876
+      ],
+      "full4/linear/paired/delay/8": [
+        1.5535647112366409,
+        -1.8662007310526547
+      ],
+      "full4/linear/paired/habitat/1": [
+        -0.36775985445613574,
+        0.48839943564696814
+      ],
+      "full4/linear/paired/habitat/8": [
+        -0.11175106261230369,
+        0.1503705550349249
+      ],
+      "full4/linear/paired/quality/1": [
+        -0.21771040344567189,
+        0.502498560759137
+      ],
+      "full4/linear/paired/quality/8": [
+        2.3843120666447746,
+        -2.5775371031793237
+      ],
+      "full4/linear/paired/replay/1": [
+        -0.16142201850168333,
+        0.15773062074617689
+      ],
+      "full4/linear/paired/replay/8": [
+        -0.05468953616794085,
+        0.05458511838429584
+      ],
+      "full4/linear/single/count/1": [
+        -1.1747815650360536,
+        1.0429640413871446
+      ],
+      "full4/linear/single/count/8": [
+        -0.0730091687888215,
+        0.006347635475094343
+      ],
+      "full4/linear/single/delay/1": [
+        -0.08050225494920403,
+        0.08201219574921151
+      ],
+      "full4/linear/single/delay/8": [
+        -0.027773596978736353,
+        0.028282596562972488
+      ],
+      "full4/linear/single/habitat/1": [
+        -1.1231023354984015,
+        1.072786290472549
+      ],
+      "full4/linear/single/habitat/8": [
+        -0.08559323390616935,
+        -0.018259501476678458
+      ],
+      "full4/linear/single/quality/1": [
+        -1.303101543938999,
+        1.0322867014338721
+      ],
+      "full4/linear/single/quality/8": [
+        0.3495096626934526,
+        -0.47149072208063975
+      ],
+      "full4/linear/single/replay/1": [
+        -1.125607502919069,
+        1.0462805143212766
+      ],
+      "full4/linear/single/replay/8": [
+        -0.09968402497849373,
+        0.0068080888529903905
+      ],
+      "full4/tree/both/count/1": [
+        -0.8233294358480572,
+        0.7219183425227023
+      ],
+      "full4/tree/both/count/8": [
+        0.2686674684686941,
+        -0.33392574806255104
+      ],
+      "full4/tree/both/delay/1": [
+        -0.42987664434013373,
+        0.6341001950103434
+      ],
+      "full4/tree/both/delay/8": [
+        1.547307981963801,
+        -1.585693918313423
+      ],
+      "full4/tree/both/habitat/1": [
+        -0.6960851208144915,
+        0.6984983172411925
+      ],
+      "full4/tree/both/habitat/8": [
+        0.32847082215019363,
+        -0.3649451094085312
+      ],
+      "full4/tree/both/quality/1": [
+        0.1921753664281842,
+        -0.4032616973790931
+      ],
+      "full4/tree/both/quality/8": [
+        2.554644842310317,
+        -2.5640565340064945
+      ],
+      "full4/tree/both/replay/1": [
+        -0.8552021263560892,
+        0.91927437390482
+      ],
+      "full4/tree/both/replay/8": [
+        0.29187544785625447,
+        -0.2623031403686852
+      ],
+      "full4/tree/paired/count/1": [
+        -0.5407351840350381,
+        0.5600976079467488
+      ],
+      "full4/tree/paired/count/8": [
+        -0.1504023974686418,
+        0.13641369204488676
+      ],
+      "full4/tree/paired/delay/1": [
+        -0.7498896922662351,
+        0.8842786197368347
+      ],
+      "full4/tree/paired/delay/8": [
+        1.72174885684265,
+        -1.9108537461120276
+      ],
+      "full4/tree/paired/habitat/1": [
+        -0.7022158685873174,
+        0.7501416027182186
+      ],
+      "full4/tree/paired/habitat/8": [
+        -0.06776708952711075,
+        0.18796885893201132
+      ],
+      "full4/tree/paired/quality/1": [
+        -0.3885258427221333,
+        0.6353652576808069
+      ],
+      "full4/tree/paired/quality/8": [
+        2.4112928348519027,
+        -2.4151655516546002
+      ],
+      "full4/tree/paired/replay/1": [
+        -0.22683053250487276,
+        0.28255602258544565
+      ],
+      "full4/tree/paired/replay/8": [
+        -0.08711035540941335,
+        0.08552772041909229
+      ],
+      "full4/tree/single/count/1": [
+        -1.071281586800904,
+        0.891376885737743
+      ],
+      "full4/tree/single/count/8": [
+        -0.00561168545419348,
+        -0.011709239368136422
+      ],
+      "full4/tree/single/delay/1": [
+        -0.17717736992644714,
+        0.16901705446253004
+      ],
+      "full4/tree/single/delay/8": [
+        -0.057202547096737374,
+        0.0576799428418544
+      ],
+      "full4/tree/single/habitat/1": [
+        -0.9894983584407592,
+        0.9139076183352147
+      ],
+      "full4/tree/single/habitat/8": [
+        0.03460530737895375,
+        -0.07830034637216035
+      ],
+      "full4/tree/single/quality/1": [
+        -1.3489952912941925,
+        1.0612939631765836
+      ],
+      "full4/tree/single/quality/8": [
+        0.38235490482076706,
+        -0.45187156025150976
+      ],
+      "full4/tree/single/replay/1": [
+        -1.1230026967882103,
+        1.0342115426753948
+      ],
+      "full4/tree/single/replay/8": [
+        -0.050628239981655235,
+        -0.012881429898684293
+      ],
+      "richness/linear/both/count/1": [
+        -1.152436743180354,
+        0.8157966389742618
+      ],
+      "richness/linear/both/count/8": [
+        -0.2199549301987659,
+        0.12586414016719588
+      ],
+      "richness/linear/both/delay/1": [
+        -0.37718957770498673,
+        0.5064954927656655
+      ],
+      "richness/linear/both/delay/8": [
+        2.1515651456594087,
+        -2.23211491018821
+      ],
+      "richness/linear/both/habitat/1": [
+        -0.8169702419773778,
+        0.8531239097370875
+      ],
+      "richness/linear/both/habitat/8": [
+        -0.1563954738795366,
+        0.1520530238288494
+      ],
+      "richness/linear/both/quality/1": [
+        -0.15379078517930606,
+        0.3047407020492021
+      ],
+      "richness/linear/both/quality/8": [
+        2.7648019837414752,
+        -2.956924414082784
+      ],
+      "richness/linear/both/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/linear/both/replay/8": [
+        0.0,
+        0.0
+      ],
+      "richness/linear/paired/count/1": [
+        -0.5097250568553215,
+        0.4897418127355686
+      ],
+      "richness/linear/paired/count/8": [
+        -0.14675745937990994,
+        0.15150672393304443
+      ],
+      "richness/linear/paired/delay/1": [
+        -0.5480553038434222,
+        0.871537637456316
+      ],
+      "richness/linear/paired/delay/8": [
+        1.6795469428868446,
+        -1.9205924290293017
+      ],
+      "richness/linear/paired/habitat/1": [
+        -0.267791931561724,
+        0.4722846899953951
+      ],
+      "richness/linear/paired/habitat/8": [
+        -0.07453778364310171,
+        0.1407464582207084
+      ],
+      "richness/linear/paired/quality/1": [
+        -0.40906682486457924,
+        0.6989107363037318
+      ],
+      "richness/linear/paired/quality/8": [
+        2.3812838416459092,
+        -2.536700909947622
+      ],
+      "richness/linear/paired/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/linear/paired/replay/8": [
+        0.0,
+        0.0
+      ],
+      "richness/linear/single/count/1": [
+        -0.8924795113370082,
+        0.6209343713549481
+      ],
+      "richness/linear/single/count/8": [
+        -0.20225935224572048,
+        0.15285094448818998
+      ],
+      "richness/linear/single/delay/1": [
+        -0.09045920732148419,
+        0.08863944013450571
+      ],
+      "richness/linear/single/delay/8": [
+        -0.02861583016809581,
+        0.03276274458600366
+      ],
+      "richness/linear/single/habitat/1": [
+        -0.5552266099318757,
+        0.6539919724054503
+      ],
+      "richness/linear/single/habitat/8": [
+        -0.13373306692312315,
+        0.18379586127762437
+      ],
+      "richness/linear/single/quality/1": [
+        -1.29651651026032,
+        1.2320404972675763
+      ],
+      "richness/linear/single/quality/8": [
+        0.1877037484902422,
+        -0.34646201988865766
+      ],
+      "richness/linear/single/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/linear/single/replay/8": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/both/count/1": [
+        -0.9550625263177996,
+        0.9652517971534449
+      ],
+      "richness/tree/both/count/8": [
+        -0.17332513593694127,
+        0.12312146506591948
+      ],
+      "richness/tree/both/delay/1": [
+        -0.5740612319044784,
+        0.6438223225298497
+      ],
+      "richness/tree/both/delay/8": [
+        2.044698024656989,
+        -2.242041104230208
+      ],
+      "richness/tree/both/habitat/1": [
+        -0.9063104771785251,
+        0.9862567825027361
+      ],
+      "richness/tree/both/habitat/8": [
+        -0.05100785388840593,
+        0.12795358490088582
+      ],
+      "richness/tree/both/quality/1": [
+        -0.3799804271850415,
+        0.26731464805774635
+      ],
+      "richness/tree/both/quality/8": [
+        2.653602335914168,
+        -2.5600977598809918
+      ],
+      "richness/tree/both/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/both/replay/8": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/paired/count/1": [
+        -0.5186840120542409,
+        0.47657495383586695
+      ],
+      "richness/tree/paired/count/8": [
+        -0.1580616335482742,
+        0.15347422580719533
+      ],
+      "richness/tree/paired/delay/1": [
+        -0.6898627752608646,
+        0.7965357591657136
+      ],
+      "richness/tree/paired/delay/8": [
+        1.9413363176457414,
+        -2.1834908690266945
+      ],
+      "richness/tree/paired/habitat/1": [
+        -0.7051789499157608,
+        0.67877754094803
+      ],
+      "richness/tree/paired/habitat/8": [
+        -0.062310345441469066,
+        0.19520484876534214
+      ],
+      "richness/tree/paired/quality/1": [
+        -0.4645229532412335,
+        0.8515428733397951
+      ],
+      "richness/tree/paired/quality/8": [
+        2.2826183756919045,
+        -2.367915321911511
+      ],
+      "richness/tree/paired/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/paired/replay/8": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/single/count/1": [
+        -0.6480129130808181,
+        0.8428281367716844
+      ],
+      "richness/tree/single/count/8": [
+        -0.18604031657094855,
+        0.12827409519794747
+      ],
+      "richness/tree/single/delay/1": [
+        -0.21606368214856203,
+        0.17886123391318368
+      ],
+      "richness/tree/single/delay/8": [
+        -0.07121547220102792,
+        0.06469779395964635
+      ],
+      "richness/tree/single/habitat/1": [
+        -0.6663980071468752,
+        0.6207048792655017
+      ],
+      "richness/tree/single/habitat/8": [
+        -0.14915814925030543,
+        0.19398244897786557
+      ],
+      "richness/tree/single/quality/1": [
+        -1.281808297303751,
+        1.330410412044989
+      ],
+      "richness/tree/single/quality/8": [
+        0.21859591446038001,
+        -0.337948412813549
+      ],
+      "richness/tree/single/replay/1": [
+        0.0,
+        0.0
+      ],
+      "richness/tree/single/replay/8": [
+        0.0,
+        0.0
+      ],
+      "sparse1/linear/both/count/1": [
+        -0.6415635211240129,
+        0.694258761060712
+      ],
+      "sparse1/linear/both/count/8": [
+        -0.18492731085029143,
+        0.284484395513116
+      ],
+      "sparse1/linear/both/delay/1": [
+        -1.0952800577068365,
+        1.2449771675207408
+      ],
+      "sparse1/linear/both/delay/8": [
+        0.05396246427454707,
+        0.13730451343139607
+      ],
+      "sparse1/linear/both/habitat/1": [
+        -0.6328020100107031,
+        0.7024732055690792
+      ],
+      "sparse1/linear/both/habitat/8": [
+        -0.17595646694156852,
+        0.27152021727549586
+      ],
+      "sparse1/linear/both/quality/1": [
+        -1.1835349208313575,
+        1.2302071088103534
+      ],
+      "sparse1/linear/both/quality/8": [
+        0.4546868520154842,
+        -0.35419135378075284
+      ],
+      "sparse1/linear/both/replay/1": [
+        -0.7427952446614835,
+        0.8174498720658051
+      ],
+      "sparse1/linear/both/replay/8": [
+        -0.1738788387938023,
+        0.321913842507943
+      ],
+      "sparse1/linear/paired/count/1": [
+        -0.2670256951470621,
+        0.2644355159028763
+      ],
+      "sparse1/linear/paired/count/8": [
+        -0.09464991407411376,
+        0.09308303211961494
+      ],
+      "sparse1/linear/paired/delay/1": [
+        -1.1248639781914935,
+        1.255918334615241
+      ],
+      "sparse1/linear/paired/delay/8": [
+        -0.029401603284687612,
+        0.19032136958513174
+      ],
+      "sparse1/linear/paired/habitat/1": [
+        -0.22350844625906718,
+        0.24039228307568675
+      ],
+      "sparse1/linear/paired/habitat/8": [
+        -0.07990681492613243,
+        0.08466171001038582
+      ],
+      "sparse1/linear/paired/quality/1": [
+        -1.2230027210394376,
+        1.3135135159860687
+      ],
+      "sparse1/linear/paired/quality/8": [
+        0.258025489078463,
+        -0.08793376251127877
+      ],
+      "sparse1/linear/paired/replay/1": [
+        -0.2254778666385142,
+        0.22326037891229986
+      ],
+      "sparse1/linear/paired/replay/8": [
+        -0.08504330419342061,
+        0.07356872892662257
+      ],
+      "sparse1/linear/single/count/1": [
+        -0.48141863653822126,
+        0.5695269592017547
+      ],
+      "sparse1/linear/single/count/8": [
+        -0.12416559415326932,
+        0.2492401095755291
+      ],
+      "sparse1/linear/single/delay/1": [
+        -0.12569284683077955,
+        0.12586347691734798
+      ],
+      "sparse1/linear/single/delay/8": [
+        -0.047901961253010404,
+        0.04831660727776138
+      ],
+      "sparse1/linear/single/habitat/1": [
+        -0.4694130267954144,
+        0.6041283068898343
+      ],
+      "sparse1/linear/single/habitat/8": [
+        -0.12600726797039818,
+        0.2738847430479428
+      ],
+      "sparse1/linear/single/quality/1": [
+        -0.28763565562356863,
+        0.27164296210879524
+      ],
+      "sparse1/linear/single/quality/8": [
+        -0.09495674830380835,
+        0.09069883661338818
+      ],
+      "sparse1/linear/single/replay/1": [
+        -0.6343347831825459,
+        0.7050771085315668
+      ],
+      "sparse1/linear/single/replay/8": [
+        -0.13606166717815615,
+        0.31158913887787715
+      ],
+      "sparse1/tree/both/count/1": [
+        -0.4956459537118524,
+        0.45658288797793206
+      ],
+      "sparse1/tree/both/count/8": [
+        -0.09349874011663523,
+        0.17974586924617975
+      ],
+      "sparse1/tree/both/delay/1": [
+        -0.5651546112887951,
+        0.5936217699396064
+      ],
+      "sparse1/tree/both/delay/8": [
+        -0.05469087855157889,
+        0.1253166003187924
+      ],
+      "sparse1/tree/both/habitat/1": [
+        -0.5284566904054872,
+        0.47618417847723377
+      ],
+      "sparse1/tree/both/habitat/8": [
+        -0.12096541645397141,
+        0.18681401875214454
+      ],
+      "sparse1/tree/both/quality/1": [
+        -0.5012105266932895,
+        0.5194947125417199
+      ],
+      "sparse1/tree/both/quality/8": [
+        0.07735520832183236,
+        -0.05366586912276429
+      ],
+      "sparse1/tree/both/replay/1": [
+        -0.5732186807644098,
+        0.5405877480703541
+      ],
+      "sparse1/tree/both/replay/8": [
+        -0.11009524045987595,
+        0.2311109231158658
+      ],
+      "sparse1/tree/paired/count/1": [
+        -0.24019199279265846,
+        0.32490327276718484
+      ],
+      "sparse1/tree/paired/count/8": [
+        -0.0972643164573201,
+        0.09409898983056669
+      ],
+      "sparse1/tree/paired/delay/1": [
+        -0.8147138921467748,
+        0.9421733970781777
+      ],
+      "sparse1/tree/paired/delay/8": [
+        0.0015457131304663224,
+        0.1659894238360236
+      ],
+      "sparse1/tree/paired/habitat/1": [
+        -0.22885814869666837,
+        0.25942893155663094
+      ],
+      "sparse1/tree/paired/habitat/8": [
+        -0.09367919754878683,
+        0.0833117620699909
+      ],
+      "sparse1/tree/paired/quality/1": [
+        -0.8286055090962184,
+        0.976969485502631
+      ],
+      "sparse1/tree/paired/quality/8": [
+        0.1715620637383419,
+        -0.016466974087654337
+      ],
+      "sparse1/tree/paired/replay/1": [
+        -0.2399598096346385,
+        0.31304148625342243
+      ],
+      "sparse1/tree/paired/replay/8": [
+        -0.09638143187663445,
+        0.10039725566851303
+      ],
+      "sparse1/tree/single/count/1": [
+        -0.4545212710277254,
+        0.42920072782741325
+      ],
+      "sparse1/tree/single/count/8": [
+        -0.12148617859194195,
+        0.20478388562645222
+      ],
+      "sparse1/tree/single/delay/1": [
+        -0.15686896777101136,
+        0.17271978987850592
+      ],
+      "sparse1/tree/single/delay/8": [
+        -0.05589077026491633,
+        0.06349632984533178
+      ],
+      "sparse1/tree/single/habitat/1": [
+        -0.4840441296978207,
+        0.4458939269776696
+      ],
+      "sparse1/tree/single/habitat/8": [
+        -0.11381638758317879,
+        0.21477567760500008
+      ],
+      "sparse1/tree/single/quality/1": [
+        -0.34479405300230187,
+        0.2951294831633388
+      ],
+      "sparse1/tree/single/quality/8": [
+        -0.09239542070727536,
+        0.10531603229102054
+      ],
+      "sparse1/tree/single/replay/1": [
+        -0.5433958013549354,
+        0.5425581614732576
+      ],
+      "sparse1/tree/single/replay/8": [
+        -0.12251745790192035,
+        0.2392455646957612
+      ],
+      "sparse4/linear/both/count/1": [
+        -0.523066529096602,
+        0.5822719930234008
+      ],
+      "sparse4/linear/both/count/8": [
+        -0.14885475235708837,
+        0.226073982870307
+      ],
+      "sparse4/linear/both/delay/1": [
+        -1.0381111963516971,
+        1.1557573995987376
+      ],
+      "sparse4/linear/both/delay/8": [
+        0.03200356476723737,
+        0.18479183011364056
+      ],
+      "sparse4/linear/both/habitat/1": [
+        -0.5065215922860244,
+        0.5675264768215995
+      ],
+      "sparse4/linear/both/habitat/8": [
+        -0.14272720286956136,
+        0.23339620634473124
+      ],
+      "sparse4/linear/both/quality/1": [
+        -1.0976039499787011,
+        1.1724129608506861
+      ],
+      "sparse4/linear/both/quality/8": [
+        0.46158543809579133,
+        -0.2532221966546537
+      ],
+      "sparse4/linear/both/replay/1": [
+        -0.6081812040638022,
+        0.6675823796708276
+      ],
+      "sparse4/linear/both/replay/8": [
+        -0.14415068171218032,
+        0.2603320738093709
+      ],
+      "sparse4/linear/paired/count/1": [
+        -0.20502164437310333,
+        0.20053873595998536
+      ],
+      "sparse4/linear/paired/count/8": [
+        -0.06842834383336492,
+        0.0727355359689094
+      ],
+      "sparse4/linear/paired/delay/1": [
+        -1.1038364551738744,
+        1.2296844872808135
+      ],
+      "sparse4/linear/paired/delay/8": [
+        -0.034428184401959695,
+        0.20565592897627066
+      ],
+      "sparse4/linear/paired/habitat/1": [
+        -0.18014831181557553,
+        0.19048106153651492
+      ],
+      "sparse4/linear/paired/habitat/8": [
+        -0.07064455964117074,
+        0.06924022440141936
+      ],
+      "sparse4/linear/paired/quality/1": [
+        -1.1883991835880985,
+        1.2978170220761311
+      ],
+      "sparse4/linear/paired/quality/8": [
+        0.25663423477077896,
+        -0.06264053483498369
+      ],
+      "sparse4/linear/paired/replay/1": [
+        -0.16109537532925983,
+        0.16263683163202033
+      ],
+      "sparse4/linear/paired/replay/8": [
+        -0.06111539053470709,
+        0.05956727489941715
+      ],
+      "sparse4/linear/single/count/1": [
+        -0.3989112933821159,
+        0.46888126155930526
+      ],
+      "sparse4/linear/single/count/8": [
+        -0.10408242183769997,
+        0.21485333484943228
+      ],
+      "sparse4/linear/single/delay/1": [
+        -0.0458604005455152,
+        0.044564248566706814
+      ],
+      "sparse4/linear/single/delay/8": [
+        -0.018092286746835624,
+        0.0156504244313031
+      ],
+      "sparse4/linear/single/habitat/1": [
+        -0.38578009216840575,
+        0.4953784948994291
+      ],
+      "sparse4/linear/single/habitat/8": [
+        -0.10302088427991732,
+        0.2305430403711797
+      ],
+      "sparse4/linear/single/quality/1": [
+        -0.1629864678205871,
+        0.15921774312837797
+      ],
+      "sparse4/linear/single/quality/8": [
+        -0.054383277549183213,
+        0.05493017687070082
+      ],
+      "sparse4/linear/single/replay/1": [
+        -0.5288422773670554,
+        0.5954111670581281
+      ],
+      "sparse4/linear/single/replay/8": [
+        -0.12343008667102781,
+        0.25064274435829154
+      ],
+      "sparse4/tree/both/count/1": [
+        -0.5655652367591326,
+        0.5157048789095682
+      ],
+      "sparse4/tree/both/count/8": [
+        -0.10654733048691374,
+        0.1653022477203301
+      ],
+      "sparse4/tree/both/delay/1": [
+        -0.777045262528517,
+        0.8351924811897106
+      ],
+      "sparse4/tree/both/delay/8": [
+        -0.061739470273207114,
+        0.15754763352607845
+      ],
+      "sparse4/tree/both/habitat/1": [
+        -0.5992257847426278,
+        0.5122656641923559
+      ],
+      "sparse4/tree/both/habitat/8": [
+        -0.11146259790815209,
+        0.17202640053960622
+      ],
+      "sparse4/tree/both/quality/1": [
+        -0.7695581495478373,
+        0.8618413642215323
+      ],
+      "sparse4/tree/both/quality/8": [
+        0.2260963660311519,
+        -0.12199749932274453
+      ],
+      "sparse4/tree/both/replay/1": [
+        -0.6552313856420543,
+        0.581096050785177
+      ],
+      "sparse4/tree/both/replay/8": [
+        -0.14429688608816355,
+        0.20353131861533455
+      ],
+      "sparse4/tree/paired/count/1": [
+        -0.22335230584845586,
+        0.3525772092916263
+      ],
+      "sparse4/tree/paired/count/8": [
+        -0.0905953730579307,
+        0.0955624112071694
+      ],
+      "sparse4/tree/paired/delay/1": [
+        -1.0914449065945506,
+        1.2368446435653526
+      ],
+      "sparse4/tree/paired/delay/8": [
+        -0.05016506930950723,
+        0.25830641995373677
+      ],
+      "sparse4/tree/paired/habitat/1": [
+        -0.3057527228601576,
+        0.2717652631291799
+      ],
+      "sparse4/tree/paired/habitat/8": [
+        -0.1236834250884101,
+        0.11682979827209201
+      ],
+      "sparse4/tree/paired/quality/1": [
+        -1.2477415637953753,
+        1.3630196145071056
+      ],
+      "sparse4/tree/paired/quality/8": [
+        0.2664388697465232,
+        -0.027407403164076166
+      ],
+      "sparse4/tree/paired/replay/1": [
+        -0.2049843680426943,
+        0.25757520010630675
+      ],
+      "sparse4/tree/paired/replay/8": [
+        -0.08156467227855983,
+        0.08461185776811588
+      ],
+      "sparse4/tree/single/count/1": [
+        -0.5206944237855962,
+        0.46565826592390225
+      ],
+      "sparse4/tree/single/count/8": [
+        -0.11557731267879118,
+        0.1809320316295694
+      ],
+      "sparse4/tree/single/delay/1": [
+        -0.15973364243403704,
+        0.13800743931487916
+      ],
+      "sparse4/tree/single/delay/8": [
+        -0.05750066748050186,
+        0.05376099219352141
+      ],
+      "sparse4/tree/single/habitat/1": [
+        -0.5583754898377797,
+        0.48803907002295766
+      ],
+      "sparse4/tree/single/habitat/8": [
+        -0.12181240228393693,
+        0.1859553993177429
+      ],
+      "sparse4/tree/single/quality/1": [
+        -0.3338619497378101,
+        0.2888361198571623
+      ],
+      "sparse4/tree/single/quality/8": [
+        -0.09428547567845981,
+        0.11234362552582784
+      ],
+      "sparse4/tree/single/replay/1": [
+        -0.5907412293719848,
+        0.5583579261540464
+      ],
+      "sparse4/tree/single/replay/8": [
+        -0.1282405725802403,
+        0.2207092538107484
+      ],
+      "sparse8/linear/both/count/1": [
+        -0.4812126933127684,
+        0.4920766925197177
+      ],
+      "sparse8/linear/both/count/8": [
+        -0.13182552946335574,
+        0.17394789599329918
+      ],
+      "sparse8/linear/both/delay/1": [
+        -1.0024907487335748,
+        1.1121163730152317
+      ],
+      "sparse8/linear/both/delay/8": [
+        0.015739219555735,
+        0.21894231158880317
+      ],
+      "sparse8/linear/both/habitat/1": [
+        -0.46355270225193645,
+        0.4690443667486829
+      ],
+      "sparse8/linear/both/habitat/8": [
+        -0.1330060577636472,
+        0.17248402907202648
+      ],
+      "sparse8/linear/both/quality/1": [
+        -1.004889908440856,
+        1.1047421078644601
+      ],
+      "sparse8/linear/both/quality/8": [
+        0.40717130478365365,
+        -0.16399562268795587
+      ],
+      "sparse8/linear/both/replay/1": [
+        -0.5471055453592701,
+        0.5903221090647766
+      ],
+      "sparse8/linear/both/replay/8": [
+        -0.13640502502578256,
+        0.20760327612056892
+      ],
+      "sparse8/linear/paired/count/1": [
+        -0.16957699188686767,
+        0.15815530665262165
+      ],
+      "sparse8/linear/paired/count/8": [
+        -0.055594235933154094,
+        0.057416210221189326
+      ],
+      "sparse8/linear/paired/delay/1": [
+        -1.0699578342175249,
+        1.2223385962516395
+      ],
+      "sparse8/linear/paired/delay/8": [
+        -0.05190004098666742,
+        0.2757664220271572
+      ],
+      "sparse8/linear/paired/habitat/1": [
+        -0.14769972897518766,
+        0.1614489922231983
+      ],
+      "sparse8/linear/paired/habitat/8": [
+        -0.056013105940632774,
+        0.056761973676646926
+      ],
+      "sparse8/linear/paired/quality/1": [
+        -1.1743807337402918,
+        1.2929224923179512
+      ],
+      "sparse8/linear/paired/quality/8": [
+        0.24159361012939606,
+        -0.03238234508752377
+      ],
+      "sparse8/linear/paired/replay/1": [
+        -0.14283791977432592,
+        0.14769850024635606
+      ],
+      "sparse8/linear/paired/replay/8": [
+        -0.056552619986545365,
+        0.05602276916507183
+      ],
+      "sparse8/linear/single/count/1": [
+        -0.3860913459395184,
+        0.4492427347791708
+      ],
+      "sparse8/linear/single/count/8": [
+        -0.11824284284812904,
+        0.19157668607357786
+      ],
+      "sparse8/linear/single/delay/1": [
+        -0.014773331764754614,
+        0.014244768154602535
+      ],
+      "sparse8/linear/single/delay/8": [
+        -0.006490113887417868,
+        0.006628552070601853
+      ],
+      "sparse8/linear/single/habitat/1": [
+        -0.37636156328025666,
+        0.47126948913553285
+      ],
+      "sparse8/linear/single/habitat/8": [
+        -0.11627686251943402,
+        0.21091658393147747
+      ],
+      "sparse8/linear/single/quality/1": [
+        -0.06842890100817124,
+        0.07164792690069693
+      ],
+      "sparse8/linear/single/quality/8": [
+        -0.025755830345309972,
+        0.022439247435052604
+      ],
+      "sparse8/linear/single/replay/1": [
+        -0.49966819938670254,
+        0.5647273637936574
+      ],
+      "sparse8/linear/single/replay/8": [
+        -0.1455700940212601,
+        0.21354404001481583
+      ],
+      "sparse8/tree/both/count/1": [
+        -0.543546957052423,
+        0.517315328241285
+      ],
+      "sparse8/tree/both/count/8": [
+        -0.12954617873897617,
+        0.1539227501236324
+      ],
+      "sparse8/tree/both/delay/1": [
+        -0.8585716924296853,
+        0.9196514011205418
+      ],
+      "sparse8/tree/both/delay/8": [
+        -0.018273229857474725,
+        0.2683060262445256
+      ],
+      "sparse8/tree/both/habitat/1": [
+        -0.5842623463412412,
+        0.5423673747294079
+      ],
+      "sparse8/tree/both/habitat/8": [
+        -0.12549456435406958,
+        0.14584814288339498
+      ],
+      "sparse8/tree/both/quality/1": [
+        -0.9469758389926045,
+        0.9941462363551301
+      ],
+      "sparse8/tree/both/quality/8": [
+        0.24456370309038844,
+        -0.0683024942602887
+      ],
+      "sparse8/tree/both/replay/1": [
+        -0.6186625153098002,
+        0.6098697660963972
+      ],
+      "sparse8/tree/both/replay/8": [
+        -0.15002688101035053,
+        0.17414827632141142
+      ],
+      "sparse8/tree/paired/count/1": [
+        -0.1845982295648351,
+        0.29979332161326416
+      ],
+      "sparse8/tree/paired/count/8": [
+        -0.07651273304329219,
+        0.10234666555991027
+      ],
+      "sparse8/tree/paired/delay/1": [
+        -1.0897102031082626,
+        1.2435600667523874
+      ],
+      "sparse8/tree/paired/delay/8": [
+        -0.014639282999424713,
+        0.24923558929148948
+      ],
+      "sparse8/tree/paired/habitat/1": [
+        -0.38122910777022884,
+        0.2832896109776674
+      ],
+      "sparse8/tree/paired/habitat/8": [
+        -0.12265644623921002,
+        0.13020405357713596
+      ],
+      "sparse8/tree/paired/quality/1": [
+        -1.2340953680313098,
+        1.3371441249988218
+      ],
+      "sparse8/tree/paired/quality/8": [
+        0.24571829848601123,
+        -0.06636595622006024
+      ],
+      "sparse8/tree/paired/replay/1": [
+        -0.21193841453001397,
+        0.2613939745210782
+      ],
+      "sparse8/tree/paired/replay/8": [
+        -0.0756818824336155,
+        0.09299898831301717
+      ],
+      "sparse8/tree/single/count/1": [
+        -0.5059476689208183,
+        0.4758241289891512
+      ],
+      "sparse8/tree/single/count/8": [
+        -0.12986338959897226,
+        0.18867293519214304
+      ],
+      "sparse8/tree/single/delay/1": [
+        -0.16039278823537956,
+        0.14557956299986513
+      ],
+      "sparse8/tree/single/delay/8": [
+        -0.0556667474445615,
+        0.04966623538636859
+      ],
+      "sparse8/tree/single/habitat/1": [
+        -0.5529295554878605,
+        0.5277458919231675
+      ],
+      "sparse8/tree/single/habitat/8": [
+        -0.1352012741925427,
+        0.20975806448571252
+      ],
+      "sparse8/tree/single/quality/1": [
+        -0.29073804022222693,
+        0.262482626556145
+      ],
+      "sparse8/tree/single/quality/8": [
+        -0.08919786360932443,
+        0.09817225109055623
+      ],
+      "sparse8/tree/single/replay/1": [
+        -0.5799516424353285,
+        0.5704904808927537
+      ],
+      "sparse8/tree/single/replay/8": [
+        -0.13442901832957965,
+        0.18978416852456026
+      ],
+      "sparse_repeat/linear/both/count/1": [
+        -0.9541200409049806,
+        0.9624618548745185
+      ],
+      "sparse_repeat/linear/both/count/8": [
+        -0.25363738978852746,
+        0.34536465169436414
+      ],
+      "sparse_repeat/linear/both/delay/1": [
+        -1.133498432674063,
+        1.2393449533857428
+      ],
+      "sparse_repeat/linear/both/delay/8": [
+        0.05935637678425686,
+        0.0775093942978605
+      ],
+      "sparse_repeat/linear/both/habitat/1": [
+        -0.8974653423662561,
+        0.9856559490897513
+      ],
+      "sparse_repeat/linear/both/habitat/8": [
+        -0.2397358618353876,
+        0.3668928567640257
+      ],
+      "sparse_repeat/linear/both/quality/1": [
+        -1.164203316782534,
+        1.318509170509369
+      ],
+      "sparse_repeat/linear/both/quality/8": [
+        0.5734001612793803,
+        -0.38972919792618593
+      ],
+      "sparse_repeat/linear/both/replay/1": [
+        -1.0056414100270596,
+        1.1473904930554983
+      ],
+      "sparse_repeat/linear/both/replay/8": [
+        -0.19453676335473208,
+        0.42734522572034617
+      ],
+      "sparse_repeat/linear/paired/count/1": [
+        -0.3918383287181821,
+        0.43940659560685674
+      ],
+      "sparse_repeat/linear/paired/count/8": [
+        -0.12575037882975912,
+        0.15236229156270176
+      ],
+      "sparse_repeat/linear/paired/delay/1": [
+        -1.145163674001762,
+        1.293044096579731
+      ],
+      "sparse_repeat/linear/paired/delay/8": [
+        -0.01558147872165172,
+        0.13978380632872595
+      ],
+      "sparse_repeat/linear/paired/habitat/1": [
+        -0.34952363688131144,
+        0.4187564167763048
+      ],
+      "sparse_repeat/linear/paired/habitat/8": [
+        -0.11733436676729712,
+        0.13716132528098768
+      ],
+      "sparse_repeat/linear/paired/quality/1": [
+        -1.183818764259811,
+        1.3995706813259998
+      ],
+      "sparse_repeat/linear/paired/quality/8": [
+        0.3380874443272489,
+        -0.18347000108103587
+      ],
+      "sparse_repeat/linear/paired/replay/1": [
+        -0.3125596194672446,
+        0.3929717747913836
+      ],
+      "sparse_repeat/linear/paired/replay/8": [
+        -0.0962751608349362,
+        0.12549227994774165
+      ],
+      "sparse_repeat/linear/single/count/1": [
+        -0.7863357446707144,
+        0.8478091562588788
+      ],
+      "sparse_repeat/linear/single/count/8": [
+        -0.17808543618295175,
+        0.3773260795237281
+      ],
+      "sparse_repeat/linear/single/delay/1": [
+        -0.1591121540632369,
+        0.15791883953771357
+      ],
+      "sparse_repeat/linear/single/delay/8": [
+        -0.0569753162852884,
+        0.058754257214923694
+      ],
+      "sparse_repeat/linear/single/habitat/1": [
+        -0.7478503497440779,
+        0.9204798312174218
+      ],
+      "sparse_repeat/linear/single/habitat/8": [
+        -0.16214626106423272,
+        0.3889416948891497
+      ],
+      "sparse_repeat/linear/single/quality/1": [
+        -0.510430907805491,
+        0.5084498262371479
+      ],
+      "sparse_repeat/linear/single/quality/8": [
+        -0.16478696165299145,
+        0.19311917036728207
+      ],
+      "sparse_repeat/linear/single/replay/1": [
+        -0.9403465003105527,
+        1.01341796773436
+      ],
+      "sparse_repeat/linear/single/replay/8": [
+        -0.15827645041706495,
+        0.37539160615559586
+      ],
+      "sparse_repeat/tree/both/count/1": [
+        -0.3781631461916256,
+        0.46816480722758047
+      ],
+      "sparse_repeat/tree/both/count/8": [
+        -0.023851638453717773,
+        0.21915387429953662
+      ],
+      "sparse_repeat/tree/both/delay/1": [
+        -0.6006330452298325,
+        0.6275666953496606
+      ],
+      "sparse_repeat/tree/both/delay/8": [
+        -0.019924940647475173,
+        0.07922959071300884
+      ],
+      "sparse_repeat/tree/both/habitat/1": [
+        -0.40033768696887717,
+        0.5075976305705173
+      ],
+      "sparse_repeat/tree/both/habitat/8": [
+        -0.024363961426395075,
+        0.24798635599136695
+      ],
+      "sparse_repeat/tree/both/quality/1": [
+        -0.5939802062038196,
+        0.6038982065804853
+      ],
+      "sparse_repeat/tree/both/quality/8": [
+        0.14138522112678104,
+        -0.015418519490341058
+      ],
+      "sparse_repeat/tree/both/replay/1": [
+        -0.4216533643760702,
+        0.5649750362226391
+      ],
+      "sparse_repeat/tree/both/replay/8": [
+        -0.0045217991085197695,
+        0.25301663304963495
+      ],
+      "sparse_repeat/tree/paired/count/1": [
+        -0.3729782536615858,
+        0.4188017416448898
+      ],
+      "sparse_repeat/tree/paired/count/8": [
+        -0.08109049171574972,
+        0.1460677319126542
+      ],
+      "sparse_repeat/tree/paired/delay/1": [
+        -0.9889458653995851,
+        1.115447615995816
+      ],
+      "sparse_repeat/tree/paired/delay/8": [
+        -0.0011560728003788129,
+        0.1329878559901811
+      ],
+      "sparse_repeat/tree/paired/habitat/1": [
+        -0.5132406416897948,
+        0.3994355315094654
+      ],
+      "sparse_repeat/tree/paired/habitat/8": [
+        -0.09631909597617379,
+        0.17917686815497985
+      ],
+      "sparse_repeat/tree/paired/quality/1": [
+        -1.055836421999453,
+        1.1775810939072004
+      ],
+      "sparse_repeat/tree/paired/quality/8": [
+        0.3126186074189919,
+        -0.12030181475332127
+      ],
+      "sparse_repeat/tree/paired/replay/1": [
+        -0.3811514026524736,
+        0.3934910516813522
+      ],
+      "sparse_repeat/tree/paired/replay/8": [
+        -0.08237092873027453,
+        0.14845252181677954
+      ],
+      "sparse_repeat/tree/single/count/1": [
+        -0.3875739679773405,
+        0.4652765306100863
+      ],
+      "sparse_repeat/tree/single/count/8": [
+        -0.0003627424255631499,
+        0.21980561783655683
+      ],
+      "sparse_repeat/tree/single/delay/1": [
+        -0.17973974080732266,
+        0.17240923765339303
+      ],
+      "sparse_repeat/tree/single/delay/8": [
+        -0.06735616576648301,
+        0.0596224467745308
+      ],
+      "sparse_repeat/tree/single/habitat/1": [
+        -0.4259472056484143,
+        0.48200900498703464
+      ],
+      "sparse_repeat/tree/single/habitat/8": [
+        0.0035821850572915898,
+        0.23338711233769666
+      ],
+      "sparse_repeat/tree/single/quality/1": [
+        -0.4135427105309218,
+        0.3527916351158248
+      ],
+      "sparse_repeat/tree/single/quality/8": [
+        -0.1114937629072654,
+        0.18361496344824915
+      ],
+      "sparse_repeat/tree/single/replay/1": [
+        -0.4572778688405571,
+        0.5797701986593976
+      ],
+      "sparse_repeat/tree/single/replay/8": [
+        0.0027846118259791455,
+        0.24629980522889192
+      ],
+      "tag_dense/linear/both/count/1": [
+        -1.0965370366505338,
+        1.1876795083506677
+      ],
+      "tag_dense/linear/both/count/8": [
+        -0.00951450389691981,
+        0.04454074194174281
+      ],
+      "tag_dense/linear/both/delay/1": [
+        -0.7726056889965903,
+        0.7844724300459038
+      ],
+      "tag_dense/linear/both/delay/8": [
+        -0.1366319584521507,
+        0.162137168024233
+      ],
+      "tag_dense/linear/both/habitat/1": [
+        -1.0795035523811058,
+        1.1795602446993216
+      ],
+      "tag_dense/linear/both/habitat/8": [
+        -0.03805291242481837,
+        0.053658922341015686
+      ],
+      "tag_dense/linear/both/quality/1": [
+        -0.911291172524954,
+        0.9069199305126475
+      ],
+      "tag_dense/linear/both/quality/8": [
+        -0.12925702115652576,
+        0.18842993013071307
+      ],
+      "tag_dense/linear/both/replay/1": [
+        -1.1472565551600236,
+        1.292190283979371
+      ],
+      "tag_dense/linear/both/replay/8": [
+        0.049196881739166545,
+        0.12704851727942496
+      ],
+      "tag_dense/linear/paired/count/1": [
+        -1.0976400397561847,
+        1.1931149019777547
+      ],
+      "tag_dense/linear/paired/count/8": [
+        -0.06895488460291783,
+        0.13505000864746533
+      ],
+      "tag_dense/linear/paired/delay/1": [
+        -0.7152189597587637,
+        0.793894989360305
+      ],
+      "tag_dense/linear/paired/delay/8": [
+        -0.1656396712368456,
+        0.17592946737964124
+      ],
+      "tag_dense/linear/paired/habitat/1": [
+        -1.0780296221362913,
+        1.152391190229828
+      ],
+      "tag_dense/linear/paired/habitat/8": [
+        -0.07320809683072123,
+        0.1078557981677139
+      ],
+      "tag_dense/linear/paired/quality/1": [
+        -0.8947937692567327,
+        0.9364754387549443
+      ],
+      "tag_dense/linear/paired/quality/8": [
+        -0.13861157961000864,
+        0.19600483935887575
+      ],
+      "tag_dense/linear/paired/replay/1": [
+        -1.1327216564327345,
+        1.2362244711299855
+      ],
+      "tag_dense/linear/paired/replay/8": [
+        -0.019203846667449537,
+        0.14652727212779845
+      ],
+      "tag_dense/linear/single/count/1": [
+        -0.5448538657559189,
+        0.5778115149507844
+      ],
+      "tag_dense/linear/single/count/8": [
+        -0.16065647619643872,
+        0.2306701345274817
+      ],
+      "tag_dense/linear/single/delay/1": [
+        -0.03695606439307136,
+        0.03796702537183863
+      ],
+      "tag_dense/linear/single/delay/8": [
+        -0.01487953734012605,
+        0.014198403071392182
+      ],
+      "tag_dense/linear/single/habitat/1": [
+        -0.5559133868694074,
+        0.5754589093872802
+      ],
+      "tag_dense/linear/single/habitat/8": [
+        -0.1677313110277779,
+        0.21998589163494522
+      ],
+      "tag_dense/linear/single/quality/1": [
+        -0.24958764440676656,
+        0.23638695021165781
+      ],
+      "tag_dense/linear/single/quality/8": [
+        -0.09910391892701964,
+        0.10426919481256065
+      ],
+      "tag_dense/linear/single/replay/1": [
+        -0.6341113653346195,
+        0.6742633206945777
+      ],
+      "tag_dense/linear/single/replay/8": [
+        -0.16907170700296886,
+        0.22061724887932002
+      ],
+      "tag_dense/tree/both/count/1": [
+        -1.045373980777255,
+        1.119928409633376
+      ],
+      "tag_dense/tree/both/count/8": [
+        0.003851563427424154,
+        0.06603294309155222
+      ],
+      "tag_dense/tree/both/delay/1": [
+        -0.742435296810622,
+        0.6671228594561178
+      ],
+      "tag_dense/tree/both/delay/8": [
+        -0.13619402381647855,
+        0.12671708871942555
+      ],
+      "tag_dense/tree/both/habitat/1": [
+        -1.0257589545159578,
+        1.0844922051419132
+      ],
+      "tag_dense/tree/both/habitat/8": [
+        -0.03603225411039492,
+        0.08078145365224929
+      ],
+      "tag_dense/tree/both/quality/1": [
+        -0.8159343814903229,
+        0.8191257050307232
+      ],
+      "tag_dense/tree/both/quality/8": [
+        -0.1279269261119364,
+        0.20651413851233408
+      ],
+      "tag_dense/tree/both/replay/1": [
+        -1.09805730304988,
+        1.2353010206985702
+      ],
+      "tag_dense/tree/both/replay/8": [
+        0.046904658502398486,
+        0.1339031604403195
+      ],
+      "tag_dense/tree/paired/count/1": [
+        -1.0945335072858944,
+        1.1766862321027782
+      ],
+      "tag_dense/tree/paired/count/8": [
+        -0.05333562883886156,
+        0.1703702167317473
+      ],
+      "tag_dense/tree/paired/delay/1": [
+        -0.7362923627769329,
+        0.7518334289032969
+      ],
+      "tag_dense/tree/paired/delay/8": [
+        -0.18288534577993876,
+        0.19294140803013124
+      ],
+      "tag_dense/tree/paired/habitat/1": [
+        -1.0780367717582147,
+        1.121512447102729
+      ],
+      "tag_dense/tree/paired/habitat/8": [
+        -0.0461289305870533,
+        0.12411377621722072
+      ],
+      "tag_dense/tree/paired/quality/1": [
+        -0.9227044576462167,
+        0.9273900271005348
+      ],
+      "tag_dense/tree/paired/quality/8": [
+        -0.14406771014180578,
+        0.20080031783276858
+      ],
+      "tag_dense/tree/paired/replay/1": [
+        -1.1199537264987687,
+        1.2667293971398506
+      ],
+      "tag_dense/tree/paired/replay/8": [
+        -0.022159099045239966,
+        0.1505771828360235
+      ],
+      "tag_dense/tree/single/count/1": [
+        -0.5175181425975887,
+        0.39078789652809653
+      ],
+      "tag_dense/tree/single/count/8": [
+        -0.11417185552825723,
+        0.1716712582536097
+      ],
+      "tag_dense/tree/single/delay/1": [
+        -0.15065373206805124,
+        0.16301253279196468
+      ],
+      "tag_dense/tree/single/delay/8": [
+        -0.056665140733396555,
+        0.06641974703255357
+      ],
+      "tag_dense/tree/single/habitat/1": [
+        -0.5332443958713886,
+        0.4494340562809305
+      ],
+      "tag_dense/tree/single/habitat/8": [
+        -0.12436028706545746,
+        0.18841219150042043
+      ],
+      "tag_dense/tree/single/quality/1": [
+        -0.29958684966173593,
+        0.2089664857468345
+      ],
+      "tag_dense/tree/single/quality/8": [
+        -0.10435133522539417,
+        0.10633633476510634
+      ],
+      "tag_dense/tree/single/replay/1": [
+        -0.6186167982047215,
+        0.4831450323718171
+      ],
+      "tag_dense/tree/single/replay/8": [
+        -0.151076692549434,
+        0.18478150150893627
+      ],
+      "tag_full/linear/both/count/1": [
+        -1.254130870481011,
+        1.313401509091587
+      ],
+      "tag_full/linear/both/count/8": [
+        0.14588946251447127,
+        -0.0764188334178105
+      ],
+      "tag_full/linear/both/delay/1": [
+        -1.0262340965242176,
+        1.0095930647425562
+      ],
+      "tag_full/linear/both/delay/8": [
+        -0.09881425762191358,
+        0.15448631175323357
+      ],
+      "tag_full/linear/both/habitat/1": [
+        -1.2099831676017054,
+        1.2514122834186037
+      ],
+      "tag_full/linear/both/habitat/8": [
+        0.1270785985722665,
+        -0.11998186328895336
+      ],
+      "tag_full/linear/both/quality/1": [
+        -1.0932628552330306,
+        1.0326989704173957
+      ],
+      "tag_full/linear/both/quality/8": [
+        -0.10750419944855943,
+        0.11035927281426977
+      ],
+      "tag_full/linear/both/replay/1": [
+        -1.2987500867797752,
+        1.2959776698360748
+      ],
+      "tag_full/linear/both/replay/8": [
+        0.24782574300288684,
+        -0.14780081982771948
+      ],
+      "tag_full/linear/paired/count/1": [
+        -1.2840569908925727,
+        1.3122481620714244
+      ],
+      "tag_full/linear/paired/count/8": [
+        0.06386432631195832,
+        -0.031496933008322986
+      ],
+      "tag_full/linear/paired/delay/1": [
+        -1.0187570467077898,
+        1.0338886273653773
+      ],
+      "tag_full/linear/paired/delay/8": [
+        -0.10034464207769205,
+        0.14927051141518197
+      ],
+      "tag_full/linear/paired/habitat/1": [
+        -1.2392944658403995,
+        1.2504351716892175
+      ],
+      "tag_full/linear/paired/habitat/8": [
+        0.06015595454977579,
+        -0.05456350086570952
+      ],
+      "tag_full/linear/paired/quality/1": [
+        -1.0883209011558117,
+        1.0485981515624545
+      ],
+      "tag_full/linear/paired/quality/8": [
+        -0.1382902870579964,
+        0.12963951084475114
+      ],
+      "tag_full/linear/paired/replay/1": [
+        -1.313668143552337,
+        1.2757745163382392
+      ],
+      "tag_full/linear/paired/replay/8": [
+        0.1378188585536955,
+        -0.13395621319014545
+      ],
+      "tag_full/linear/single/count/1": [
+        -0.4657440431258986,
+        0.48171957916484587
+      ],
+      "tag_full/linear/single/count/8": [
+        -0.11852430273030978,
+        0.1318843505767446
+      ],
+      "tag_full/linear/single/delay/1": [
+        -0.04997993807037658,
+        0.06003753688179366
+      ],
+      "tag_full/linear/single/delay/8": [
+        -0.01966008275944671,
+        0.020615292215325626
+      ],
+      "tag_full/linear/single/habitat/1": [
+        -0.4647297484748923,
+        0.4791383612905894
+      ],
+      "tag_full/linear/single/habitat/8": [
+        -0.11964678437505923,
+        0.1333340977149242
+      ],
+      "tag_full/linear/single/quality/1": [
+        -0.08949634498763454,
+        0.09034783830281465
+      ],
+      "tag_full/linear/single/quality/8": [
+        -0.03021835883697972,
+        0.03287978744542989
+      ],
+      "tag_full/linear/single/replay/1": [
+        -0.5832831562645044,
+        0.6196381817515545
+      ],
+      "tag_full/linear/single/replay/8": [
+        -0.1386821537518834,
+        0.15500284607543854
+      ],
+      "tag_full/tree/both/count/1": [
+        -1.325456896436189,
+        1.3966692761745296
+      ],
+      "tag_full/tree/both/count/8": [
+        0.124001351022053,
+        -0.03271269168494609
+      ],
+      "tag_full/tree/both/delay/1": [
+        -1.0597142545304932,
+        1.0150883206424535
+      ],
+      "tag_full/tree/both/delay/8": [
+        -0.12577730061218168,
+        0.15473698598417818
+      ],
+      "tag_full/tree/both/habitat/1": [
+        -1.3198218307015674,
+        1.3597314659393285
+      ],
+      "tag_full/tree/both/habitat/8": [
+        0.10160457760276177,
+        -0.10169474681567871
+      ],
+      "tag_full/tree/both/quality/1": [
+        -1.077543759155607,
+        1.0536004632419298
+      ],
+      "tag_full/tree/both/quality/8": [
+        -0.12864028134889707,
+        0.10574159633094726
+      ],
+      "tag_full/tree/both/replay/1": [
+        -1.3733555918583236,
+        1.4011699817476562
+      ],
+      "tag_full/tree/both/replay/8": [
+        0.21613761179315039,
+        -0.11043171992621015
+      ],
+      "tag_full/tree/paired/count/1": [
+        -1.31980751460179,
+        1.3511277833996636
+      ],
+      "tag_full/tree/paired/count/8": [
+        0.06966424203694789,
+        -0.0135997683196247
+      ],
+      "tag_full/tree/paired/delay/1": [
+        -1.0118927279926582,
+        1.0316101513481988
+      ],
+      "tag_full/tree/paired/delay/8": [
+        -0.09962702134970562,
+        0.1590119612775432
+      ],
+      "tag_full/tree/paired/habitat/1": [
+        -1.282206650798633,
+        1.3250329419910425
+      ],
+      "tag_full/tree/paired/habitat/8": [
+        0.04289814581529264,
+        -0.06522323289418741
+      ],
+      "tag_full/tree/paired/quality/1": [
+        -1.035194801453376,
+        1.103553407188119
+      ],
+      "tag_full/tree/paired/quality/8": [
+        -0.11771687902903935,
+        0.12602413031932214
+      ],
+      "tag_full/tree/paired/replay/1": [
+        -1.3448441387166878,
+        1.338224387855421
+      ],
+      "tag_full/tree/paired/replay/8": [
+        0.131051454007948,
+        -0.079150173106519
+      ],
+      "tag_full/tree/single/count/1": [
+        -0.5386932308111625,
+        0.44647041410925076
+      ],
+      "tag_full/tree/single/count/8": [
+        -0.12990980632297836,
+        0.13820382240017753
+      ],
+      "tag_full/tree/single/delay/1": [
+        -0.16867413579833027,
+        0.15164572418003236
+      ],
+      "tag_full/tree/single/delay/8": [
+        -0.06499950006526517,
+        0.060786980750622235
+      ],
+      "tag_full/tree/single/habitat/1": [
+        -0.6032071388375323,
+        0.43764412114194323
+      ],
+      "tag_full/tree/single/habitat/8": [
+        -0.14650315984943535,
+        0.13216909462120197
+      ],
+      "tag_full/tree/single/quality/1": [
+        -0.2006587702462449,
+        0.1717526906074047
+      ],
+      "tag_full/tree/single/quality/8": [
+        -0.06892809187847303,
+        0.07037382961383341
+      ],
+      "tag_full/tree/single/replay/1": [
+        -0.6204641412064396,
+        0.644778796217881
+      ],
+      "tag_full/tree/single/replay/8": [
+        -0.14300713011408903,
+        0.16900084623854988
+      ],
+      "tag_sparse/linear/both/count/1": [
+        -0.7088100752742827,
+        0.7848935009573739
+      ],
+      "tag_sparse/linear/both/count/8": [
+        -0.1770229263962107,
+        0.24140674523925784
+      ],
+      "tag_sparse/linear/both/delay/1": [
+        -0.34848638826475353,
+        0.341988398393142
+      ],
+      "tag_sparse/linear/both/delay/8": [
+        -0.1008709351201256,
+        0.10264015373453841
+      ],
+      "tag_sparse/linear/both/habitat/1": [
+        -0.6809399267512252,
+        0.7896742753643152
+      ],
+      "tag_sparse/linear/both/habitat/8": [
+        -0.1644166969611146,
+        0.23197030140724426
+      ],
+      "tag_sparse/linear/both/quality/1": [
+        -0.4891076246941038,
+        0.5350619846721324
+      ],
+      "tag_sparse/linear/both/quality/8": [
+        -0.12713188798770775,
+        0.18523593507336575
+      ],
+      "tag_sparse/linear/both/replay/1": [
+        -0.7453123002430349,
+        0.878324878493865
+      ],
+      "tag_sparse/linear/both/replay/8": [
+        -0.17623579602388587,
+        0.21491023190130193
+      ],
+      "tag_sparse/linear/paired/count/1": [
+        -0.7061201255831641,
+        0.7701347721519893
+      ],
+      "tag_sparse/linear/paired/count/8": [
+        -0.15770925036070788,
+        0.23133837665133417
+      ],
+      "tag_sparse/linear/paired/delay/1": [
+        -0.3351665613250012,
+        0.31445612796468136
+      ],
+      "tag_sparse/linear/paired/delay/8": [
+        -0.09612983219170758,
+        0.10069710274292609
+      ],
+      "tag_sparse/linear/paired/habitat/1": [
+        -0.6959006498188717,
+        0.761068082038122
+      ],
+      "tag_sparse/linear/paired/habitat/8": [
+        -0.15096870630192227,
+        0.21321795978304875
+      ],
+      "tag_sparse/linear/paired/quality/1": [
+        -0.5153077021352863,
+        0.5233695351230571
+      ],
+      "tag_sparse/linear/paired/quality/8": [
+        -0.14042935075883625,
+        0.18024479645838182
+      ],
+      "tag_sparse/linear/paired/replay/1": [
+        -0.7484652177962596,
+        0.8054694571959866
+      ],
+      "tag_sparse/linear/paired/replay/8": [
+        -0.14728156831577038,
+        0.23507145020339731
+      ],
+      "tag_sparse/linear/single/count/1": [
+        -0.32531593625478883,
+        0.4031111800595304
+      ],
+      "tag_sparse/linear/single/count/8": [
+        -0.1391456215483373,
+        0.17133468512092354
+      ],
+      "tag_sparse/linear/single/delay/1": [
+        -0.043896332277753844,
+        0.04840349902656619
+      ],
+      "tag_sparse/linear/single/delay/8": [
+        -0.016817088545523783,
+        0.017686606978769608
+      ],
+      "tag_sparse/linear/single/habitat/1": [
+        -0.30593620342049166,
+        0.39248759837610747
+      ],
+      "tag_sparse/linear/single/habitat/8": [
+        -0.1453248040424704,
+        0.17076441383413998
+      ],
+      "tag_sparse/linear/single/quality/1": [
+        -0.19179363044419756,
+        0.1819333920306323
+      ],
+      "tag_sparse/linear/single/quality/8": [
+        -0.09150254949857083,
+        0.08176283190072108
+      ],
+      "tag_sparse/linear/single/replay/1": [
+        -0.38350915712208833,
+        0.48473351505703854
+      ],
+      "tag_sparse/linear/single/replay/8": [
+        -0.1493475650957496,
+        0.208840644853695
+      ],
+      "tag_sparse/tree/both/count/1": [
+        -0.7456535874451682,
+        0.7538211045296278
+      ],
+      "tag_sparse/tree/both/count/8": [
+        -0.11785469540540325,
+        0.2861585624329071
+      ],
+      "tag_sparse/tree/both/delay/1": [
+        -0.31773068691042783,
+        0.25968951824579595
+      ],
+      "tag_sparse/tree/both/delay/8": [
+        -0.10304719297600219,
+        0.1013976015167842
+      ],
+      "tag_sparse/tree/both/habitat/1": [
+        -0.7185176368970789,
+        0.7073695627333367
+      ],
+      "tag_sparse/tree/both/habitat/8": [
+        -0.12640368227522142,
+        0.2812273645039085
+      ],
+      "tag_sparse/tree/both/quality/1": [
+        -0.5486677773666342,
+        0.4812007397780393
+      ],
+      "tag_sparse/tree/both/quality/8": [
+        -0.15581592793924076,
+        0.2196722252330912
+      ],
+      "tag_sparse/tree/both/replay/1": [
+        -0.743219151506054,
+        0.7955861006573621
+      ],
+      "tag_sparse/tree/both/replay/8": [
+        -0.12248438715954446,
+        0.27119278261166463
+      ],
+      "tag_sparse/tree/paired/count/1": [
+        -0.7742871941004739,
+        0.7678963937546722
+      ],
+      "tag_sparse/tree/paired/count/8": [
+        -0.15115603585115361,
+        0.29409013916611915
+      ],
+      "tag_sparse/tree/paired/delay/1": [
+        -0.3709897453559776,
+        0.3285804753628164
+      ],
+      "tag_sparse/tree/paired/delay/8": [
+        -0.12523179098194423,
+        0.12015481086566898
+      ],
+      "tag_sparse/tree/paired/habitat/1": [
+        -0.8151490679583958,
+        0.7357070124272639
+      ],
+      "tag_sparse/tree/paired/habitat/8": [
+        -0.14994920166550563,
+        0.26789386596510384
+      ],
+      "tag_sparse/tree/paired/quality/1": [
+        -0.6075410265770433,
+        0.549261323792528
+      ],
+      "tag_sparse/tree/paired/quality/8": [
+        -0.1672254879573353,
+        0.22826041025521557
+      ],
+      "tag_sparse/tree/paired/replay/1": [
+        -0.8159991140855803,
+        0.8212750511478722
+      ],
+      "tag_sparse/tree/paired/replay/8": [
+        -0.13162147232806226,
+        0.26688999295629867
+      ],
+      "tag_sparse/tree/single/count/1": [
+        -0.4214937171701465,
+        0.325181985244933
+      ],
+      "tag_sparse/tree/single/count/8": [
+        -0.15619802657533424,
+        0.15509651747067985
+      ],
+      "tag_sparse/tree/single/delay/1": [
+        -0.128536508527112,
+        0.15977042887125012
+      ],
+      "tag_sparse/tree/single/delay/8": [
+        -0.054225848241489655,
+        0.05885574764269422
+      ],
+      "tag_sparse/tree/single/habitat/1": [
+        -0.43090652671060875,
+        0.3052592712857475
+      ],
+      "tag_sparse/tree/single/habitat/8": [
+        -0.16202126852899343,
+        0.16442613231930076
+      ],
+      "tag_sparse/tree/single/quality/1": [
+        -0.28612751516629414,
+        0.21529455913173046
+      ],
+      "tag_sparse/tree/single/quality/8": [
+        -0.11299972323181247,
+        0.10663964675316363
+      ],
+      "tag_sparse/tree/single/replay/1": [
+        -0.45913094001367544,
+        0.3910996234578907
+      ],
+      "tag_sparse/tree/single/replay/8": [
+        -0.15464269934947067,
+        0.18278840312945083
+      ]
+    },
+    "input": "604881763e938e2c418710431b014f49cd8b4963207fd7d7b586d63fe5b9a1b1",
+    "scores": {
+      "dip_dense1.npy": "2c49436cd376577275a0f9566c37ef2863eff5957cf5cc42059a769fe335c288",
+      "dip_dense4.npy": "b557a346cb071f6e0d59d183fd496c6b04831bb86658b4148b1ce4b4011536a8",
+      "dip_dense_repeat.npy": "66bc4a80fb46885006a75e94f63369f4c68c43f6cc835739baee2dcd318a9071",
+      "dip_full1.npy": "2654f11b24d3fc1e3576f9aed3082bd8019bfc416f1014672830366b32f05ee6",
+      "dip_full4.npy": "4fa5cfe6855889f926c18d8460ba0c5859b5b4ee11669c9bfd29667db4346554",
+      "dip_richness.npy": "06481ed76ddc149cf6d945b897e6ca13d37d9d5e66d26ea0595b9b21c94b5353",
+      "dip_sparse1.npy": "7336f6d7c19d8e80abf637c4ed9ccf508174fa9d97bfcea7ca7fcfd9f3fc7e21",
+      "dip_sparse4.npy": "6a367630d06025f5df95ac4e2f398093a4f818835e7e7f7ab2db8098f25570c2",
+      "dip_sparse8.npy": "3ec9fa8b718650b53113e4e9a07833b6ed12f01623c60c869622971b6551c3ce",
+      "dip_sparse_repeat.npy": "7e604703c9c524859db591c48799e637114e267c5c006b2a56a938563620e9a8",
+      "dip_tag_dense.npy": "c95b07bc28e71ba6425faf1e88c0961d1d490ef59ce675a7bc4243f77bd9fb86",
+      "dip_tag_full.npy": "e81d208d057c8342f2d17386943bca42d44e274c8b564e889aa13d88688c4ef3",
+      "dip_tag_sparse.npy": "5283facce682b82a0230f8835cc4aa3a3c1f5b3927cc557a37a2feb7be9b6e31",
+      "equal_dense1.npy": "2a3a9860c4c665411456e331a4b208039d716c364692adb4daf5a2def8fcd8fc",
+      "equal_dense4.npy": "9ba2be6cb9141c3e21ce59eda9c0735cd47b9741a13ee8916189b1d8da22f7c5",
+      "equal_dense_repeat.npy": "1e86346b28ce57cf33af23f6fe1770fa37bf4c03e8b63da871072a83d81f3990",
+      "equal_full1.npy": "c37e6873cf9936e88aac7f757c4fd18a2f00f9b88e6ccc4ee48189fb71fe4593",
+      "equal_full4.npy": "b8b59d91e8fd2aae930239ef80262c354f11a986b19797afbf02e5e60073ce2b",
+      "equal_richness.npy": "b023de371247f78734bcea26c3107b6792959b8500e2b6193a862a8294a98ca8",
+      "equal_sparse1.npy": "b7ee1c926a254bf8c4f60948509d24d736398c616e8e49e761f897021c8ac6b8",
+      "equal_sparse4.npy": "fb0322b2e6d08231001057a6a65139d2ee39f71ed5e14038c02702a387187b92",
+      "equal_sparse8.npy": "0fb9335894d60923aedd442aa0e577e8103324d3af41e870ad46d56e3f08efea",
+      "equal_sparse_repeat.npy": "1d04c92f2ae7c1d9d9c26f103c4a77c9acf712c615a79b75b56daa90a310e710",
+      "equal_tag_dense.npy": "a3285a9b2a11a9a6b119ac708fc46e3f11455151ddedfdbde40e56a6682df055",
+      "equal_tag_full.npy": "bc853218029cb0a0e8e3e402d79ec335fcc7b317e1f17f5d61f47e577dbe6008",
+      "equal_tag_sparse.npy": "e945556b5859634f42ea48983e1a2210ab01670cdf45a910c532eb88ba294170",
+      "tails_dense1.npy": "29fe2961430e6f6123022cceb03563f775e6223543687adc2542de986b313d6c",
+      "tails_dense4.npy": "f2ca3888ed6f860d7f5026760d03adae36b4616903977486b08d74a12b2d198a",
+      "tails_dense_repeat.npy": "4309213134ea714374f47fdf7f9999a8b594bf812873250ab418a934875a9eff",
+      "tails_full1.npy": "ee2afaad0320248edafbb9add067985f18a3d7bb4234495ececd7f1b6caab133",
+      "tails_full4.npy": "ee04ceb400d7716161417314b9c8c6a6ba95e40db2d2b1795c83d734f6389f3a",
+      "tails_richness.npy": "d6cbb17b704b9820a80ffcebd677ae9bce785e8ad31bcfe372fa5c1bc39b6c19",
+      "tails_sparse1.npy": "6af6570819540939c1ae1d90dc8c20b039220baab10626c4985ae83ab2baf635",
+      "tails_sparse4.npy": "e07fd006602e58bec699c788b539ba3bef01a647f886c242ce18348cfc00624e",
+      "tails_sparse8.npy": "591281c7588d57d5884bfda6faf4d618b720aba393b29a9c7fbd50309245cd16",
+      "tails_sparse_repeat.npy": "99737cbf2e7ccb3017e09f9df38f26a729911b5d635b812d9abb0e48885043c3",
+      "tails_tag_dense.npy": "857d08acca03366d89e6d6f08639e862bfcdc7e0fd7133bbbfb30f33bc00ea06",
+      "tails_tag_full.npy": "6d10ed5dda5ee6fa770c8e9a532576ed8dbc64c253d894767c0ab791793b1c27",
+      "tails_tag_sparse.npy": "03cd238d1458019804d4640ba6940330da4cb39f08a98b9ba64a5b0f5ab7a3f5",
+      "test_dense1.npy": "2c39e723d539af9e2aa02a28c94e07f46d7698f92e4b52f2c885ce6c3d304fde",
+      "test_dense4.npy": "818e075888ff459b442ecc38b3f2fdcdb39942eda158d0e5b3c7dbeaaf8f8c5d",
+      "test_dense_repeat.npy": "4d1388c0e015f65414e0e773a91743b08e12d563a5117fec7918b28da97dddfd",
+      "test_full1.npy": "46fb5e0338e4577c56a03d43fb86aeaa531d8550d1e0bd7702cff3c2bfe61552",
+      "test_full4.npy": "98f95a4a959da5549364baec5a703e77071a0726d68cdd71d6df24c73d81b7a0",
+      "test_richness.npy": "13d923543fd8c5e148d8bd531da3a7478cded6a59b135bc3bf4e98a8e71eb75c",
+      "test_sparse1.npy": "1cbae8745c743c208580bf79540f19c961fe744b6c6a2ae2dce471c03fa9eee3",
+      "test_sparse4.npy": "f82b4eb9ef580b78623341633b1ae4ff7928c381bae63b4822f29500e4928476",
+      "test_sparse8.npy": "b6638d1694e7ab53bae1909aa889d872572fe2d70cf17589a4c023d30c4bfc25",
+      "test_sparse_repeat.npy": "6db2ed3813cf0fc20e248acd45ce0dd552b718e7cd2f431d3b3bba358cb056b4",
+      "test_tag_dense.npy": "85afa0e2d0a1b6614af58571ea223c92965f887e51f01b6588d4ab88c9b58492",
+      "test_tag_full.npy": "3134416116f25eb17dbb0ad0592c06d2472cfd0a8d2a94e6f2b28e439c7a30b6",
+      "test_tag_sparse.npy": "a0880cb06ac07bbe040ae1d5f51841b12886a00be3c0b593e5d0ae1463ac5e44",
+      "weak_dense1.npy": "c6201e01611ea5209a1e755af03b79d6c48370d963b7dfcdf4dabbc067b30fd3",
+      "weak_dense4.npy": "dd9612a84856f655d76829cec54ccf08bb5f1305c3d0033d61894afab3233ee0",
+      "weak_dense_repeat.npy": "84126ec3a7463d2894a2a24d8d099b49d5087910b897f135528a40beddb375e9",
+      "weak_full1.npy": "6a97f178c27c105afa876a44da4a16ffddb1d40db1f71d982d938354f75a1e24",
+      "weak_full4.npy": "220c0c5749755e15fb1659f0d4baa5698259283b6264e9530b44824e79624428",
+      "weak_richness.npy": "f3b4d46a7c09aed1f8681b4b52d392fa390140bde658b55d6d421be8efddad97",
+      "weak_sparse1.npy": "bafab3afe09b459b05003dbf7bab29c067653b514bd9354b2af151c0e6494a49",
+      "weak_sparse4.npy": "87b56cad4ca21704e4e9bc318f8720a913777c7487afbd5563a0e22f92af84ba",
+      "weak_sparse8.npy": "c10855efc5259c05a21aace037c11892fa044d1fad29c977f8a51c27b8a8f7c7",
+      "weak_sparse_repeat.npy": "a3ae7b8e995e61aca90bc44be3b4485fc4fc2da7d7e966c9772b68193ff05733",
+      "weak_tag_dense.npy": "3e93397a7efc94e3e827e6e94f0d4d3d530d84416df2bfca387c6d3825e1fe65",
+      "weak_tag_full.npy": "51ee1a044ff3877b7bedc407c66be8f508fa01d30fa2d99411605629db6a56b5",
+      "weak_tag_sparse.npy": "fd67f88f34eb3df6f5eb64f7f4b0447567e61dabc985efa0ed112316cd82918b"
+    }
+  }
+}

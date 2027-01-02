@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronus · What survives fossilisation?</title>
+<style>
+:root{--ink:#142e32;--teal:#00665f;--rust:#ae411d;--muted:#476163;--line:#cdd8d3;--paper:#faf9f4;--wash:#e8f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main,header,footer{width:min(1010px,92%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:21px 0}
+header{font-size:.86rem;font-weight:700}
+header span,.eyebrow{font-size:.76rem;letter-spacing:.13em;font-weight:740;text-transform:uppercase;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+footer{border-top:1px solid var(--line);margin-top:2rem;color:var(--muted);font-size:.87rem}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(2.3rem,5.7vw,4.2rem)/1.02 Georgia,serif;letter-spacing:-.034em;text-wrap:balance}
+h1{margin-bottom:1.3rem;max-width:16em}
+h2{font-size:clamp(1.85rem,4vw,2.7rem);margin:0 0 1rem}
+h3{font-size:1.14rem;line-height:1.25;margin:0 0 .3rem}
+.lead{font:normal clamp(1.1rem,2.2vw,1.35rem)/1.46 Georgia,serif;max-width:46em}
+.opening,section{padding:2.2rem 0;border-bottom:1px solid var(--line)}
+p{max-width:73ch}
+.eyebrow{margin:0 0 1rem}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);margin-top:1.65rem;background:var(--line)}
+.bridge>div{padding:1.3rem;background:#fff}
+.big{display:block;color:var(--teal);font:bold 2.15rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.bridge>div+div .big{color:var(--rust)}
+.note,.explain{color:var(--muted);font-size:.91rem;margin-top:.8rem}
+.choices{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0}
+button,select{border:1px solid #94aba6;background:#fff;padding:.64rem .75rem;border-radius:4px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+button{font-size:.9rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #cc6300;outline-offset:3px}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.86rem 1rem}
+label{display:block;font-size:.8rem;font-weight:710;color:var(--muted);grid-column:span 2}
+label:nth-last-of-type(-n+2){grid-column:span 3}
+select{display:block;margin-top:4px;width:100%;font-size:1rem;font-weight:500;min-width:0}
+#setup{background:var(--wash);padding:1rem 1.2rem;margin:1rem 0;color:#174a43;font-size:.94rem;max-width:none}
+#warning{color:var(--rust);font-weight:650;padding-bottom:.8rem}
+#results{scroll-margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:.88rem .9rem .88rem 0}
+th:first-child{width:31%}
+thead th{vertical-align:bottom;font-size:.93rem;border-bottom:2px solid var(--ink)}
+tbody th{font-size:.94rem;font-weight:630}
+tr.hit{color:var(--teal)}
+td b{display:inline-block;font-size:1.18rem}
+td small{color:var(--muted);margin-left:.55rem;white-space:nowrap}
+.rail{display:block;height:7px;background:#e5e8e3;margin-top:6px}
+.fill{display:block;height:100%;background:var(--rust)}
+.hit .fill{background:var(--teal)}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;padding:1.2rem 0 .4rem}
+.verdict p{font-size:.98rem}
+.verdict strong{display:block}
+details{padding:.75rem 0;border-bottom:1px solid var(--line)}
+details p{margin-top:.6rem}
+summary{cursor:pointer;font-weight:650}
+section:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:690px){
+ form{grid-template-columns:1fr 1fr;gap:.55rem}
+ label:nth-of-type(n){grid-column:span 2}
+ .bridge,.verdict{grid-template-columns:1fr}
+ .bridge>div{padding:1rem}
+ header,footer{gap:6px}
+ header{font-size:.79rem}
+ header span{letter-spacing:.06em}
+ .opening,section{padding:1.5rem 0}
+ .big{font-size:1.86rem}
+ th,td{padding:.65rem .3rem .65rem 0}
+ tbody th,thead th{font-size:.81rem;overflow-wrap:anywhere}
+ td b{font-size:1rem}
+ td small{display:block;margin:0;font-size:.735rem}
+ .verdict{gap:.75rem}
+ button{padding:.42rem .6rem}
+}
+@media print{button,form,header a,footer a{display:none}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span>Terra Prisca &nbsp; / &nbsp; Cronus</span><a href="#compare">Compare records ↓</a></header>
+<main>
+<div class="opening">
+<p class="eyebrow">One realm &nbsp; · &nbsp; Synthetic experiment</p>
+<h1>What survives fossilisation?</h1>
+<p class="lead">Remove half of 240 species. If those lost held most of the resources, do their neighbours fare better? We followed the same 48 survivors after removing either the rarest or the most abundant of their neighbours.</p>
+<div class="bridge">
+<div><h3>What actually happened</h3>
+<span class="big">14.9% → 10.2%</span>
+<p>Mortality over two million years fell when more resources were freed. When only the number of species mattered, mortality stayed near 12.8%.</p></div>
+<div><h3>What a sparse record showed</h3>
+<span class="big">+4.05 vs +3.92</span>
+<p>The chance of seeing a focal survivor rose by almost the same number of percentage points under both rules. Abundance could improve detection under both rules.</p></div>
+</div>
+<p class="note">Means across 9,600 matched starting communities. We know which lineages survived the initial shock here. The main fossil test hides that information.</p>
+</div>
+<section id="compare">
+<p class="eyebrow">Results explorer</p>
+<h2>Could we tell the mechanisms apart?</h2>
+<p>Choose a record and a design. The results below come from fixed tests on independent simulations. Change one setting at a time to isolate what helps.</p>
+<div class="choices">
+<button type="button" data-preset="base">One sparse record</button>
+<button type="button" data-preset="contrast">Selective losses</button>
+<button type="button" data-preset="dense">Eight dense pairs</button>
+<button type="button" data-preset="dip">Deeper sampling gap</button>
+</div>
+<form id="controls">
+<label>Evidence
+<select id="tier">
+<optgroup label="Fossil ranges and occurrences">
+<option value="sparse4">Sparse ranges · 4 Myr</option>
+<option value="sparse8">Sparse ranges · 8 Myr</option>
+<option value="sparse1">Sparse ranges · 1 Myr</option>
+<option value="sparse_repeat">Sparse + repeat finds</option>
+<option value="dense4">Dense ranges · 4 Myr</option>
+<option value="dense1">Dense ranges · 1 Myr</option>
+<option value="dense_repeat">Dense + repeat finds</option>
+</optgroup>
+<optgroup label="Complete histories">
+<option value="full4">Complete ranges · 4 Myr</option>
+<option value="full1">Complete ranges · 1 Myr</option>
+<option value="richness">True richness curve</option>
+</optgroup>
+<optgroup label="Extra information required">
+<option value="tag_full">Known survivors · true status</option>
+<option value="tag_sparse">Known survivors · sparse finds</option>
+<option value="tag_dense">Known survivors · dense finds</option>
+</optgroup>
+</select></label>
+<label>Losses observed
+<select id="layout">
+<option value="single">Random loss</option>
+<option value="paired">Selective pair · difference</option>
+<option value="both">Selective pair · both records</option>
+</select></label>
+<label>Independent communities
+<select id="units"><option value="1">One</option><option value="8">Eight</option></select></label>
+<label>Test conditions
+<select id="run">
+<option value="test">Original assumptions</option>
+<option value="dip">Longer, deeper sampling gap</option>
+<option value="tails">Exponential starting shares</option>
+<option value="weak">Less selective losses</option>
+<option value="equal">Equal shares throughout</option>
+</select></label>
+<label>Classifier
+<select id="method"><option value="linear">Logistic regression</option><option value="tree">Boosted trees</option></select></label>
+</form>
+<div id="results" aria-live="polite">
+<p id="setup"></p>
+<p id="warning" hidden></p>
+<table aria-label="Calls of immediate resource release under each true mechanism">
+<thead><tr><th>True mechanism</th><th>Test against count alone</th><th>Require all five tests</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="verdict" id="decision"></div>
+</div>
+<p class="note">Each percentage is the share of cases called immediate release. Green shows sensitivity. Orange shows false calls. Bars span 0–100%. Smaller figures give marginal 95% Monte Carlo intervals in percent. Inconclusive outcomes count against sensitivity.</p>
+</section>
+<section>
+<p class="eyebrow">Interpretation</p>
+<h2>Why the distinction matters</h2>
+<details open><summary>How can survivors do better while recovery slows?</summary>
+<p>When the largest neighbours disappear, the same 48 survivors gain resources. The other 72 species left alive are smaller and more vulnerable. The second effect outweighs the first. Under release, 82.8% of communities recovered half their loss within 16 Myr after losing the largest neighbours, compared with 88.2% after losing the smallest.</p></details>
+<details><summary>How can a false call occur?</summary>
+<p>Both main models give surviving lineages a larger share of a fixed budget. In one, the share affects birth and death. In the other, only the number left affects those rates. In both models a larger share can improve preservation. A lineage that reappears could simply have been easier to detect.</p>
+<p>The first column uses a classifier trained only against the count response. The second requires simultaneous support against all five rivals, each with its own classifier. The count-only rule can mistake a different rival for immediate release even if it rarely misclassifies count-driven worlds.</p></details>
+<details><summary>What are the alternative explanations?</summary>
+<p><b>Fixed quality</b> gives lineages persistent differences in risk that can change the mix of survivors. <b>External recovery</b> follows time alone. <b>Delayed dose</b> suppresses the effect of unequal removals on rates for four million years. <b>Event replay</b> keeps every birth and death time from the resource model but assigns events to living lineages at random.</p></details>
+<details><summary>How were the records made?</summary>
+<p>Half the lineages disappear at time zero. Fossils span eight million years before the shock and 16 after. Sampling depends on effort, species and a temporary post-crisis dip. Across the simulated worlds abundance has no effect on preservation, a square-root effect or a proportional effect in equal proportions. Dense sampling has eight times the expected number of finds. Complete ranges bypass sampling.</p>
+<p>Sparse 4 Myr ranges with logistic regression were the main tests for a random loss and the difference between two selective removals. Changing the conditions explores secondary tests. Pooling eight selective pairs requires 16 records. These are synthetic replays of shocks, with no demonstrated equivalent in the geological record.</p></details>
+<details><summary>How was success judged?</summary>
+<p>We fitted the scores in 9,600 communities and set cutoffs in 4,800 others. Each test can leave the choice unresolved. The rule needs a lower 95% bound of at least 80% for sensitivity and an upper bound of at most 10% for false positives. The count comparison applies the false-positive rule to the count rival. The stricter decision applies it to each rival. A high ranking score alone cannot meet this test.</p></details>
+</section>
+</main>
+<footer>
+<span>Terra Prisca &nbsp; · &nbsp; 2 January 2027 &nbsp; · &nbsp; Simulated records</span>
+<a href="https://github.com/BWBrook/terra_prisca/tree/main/models/cronus/release">Methods, tables and code ↗</a>
+</footer>
+<script>
+const data = /*MEASUREMENTS*/;
+const names = {hit:'Immediate release',count:'Count response',quality:'Fixed quality',habitat:'External recovery',delay:'Delayed dose',replay:'Event replay'};
+const byId = id => document.getElementById(id);
+const fields = ['run','layout','units','method','tier'];
+const presets = {
+  base:['test','single','1','linear','sparse4'],
+  contrast:['test','paired','1','linear','sparse4'],
+  dense:['test','both','8','linear','dense_repeat'],
+  dip:['dip','both','8','linear','dense_repeat']
+};
+const fmt = value => {
+ const p=100*value;
+ return p.toFixed((p>0 && p<0.1) || (p<100 && p>99.9) ? 2 : 1);
+};
+function cell(x) {
+  if(!x) return '<td>—</td>';
+  return '<td><b>'+fmt(x[0])+'%</b><small>'+fmt(x[1])+'–'+fmt(x[2])+'</small><span class="rail"><span class="fill" style="width:'+fmt(x[0])+'%"></span></span></td>';
+}
+function update(){
+ const state=fields.map(id=>byId(id).value);
+ const [run,layout,units,method,tier]=state;
+ const key=state.join('|');
+ const one=data[key+'|count_only'], all=data[key+'|all'];
+ document.querySelectorAll('[data-preset]').forEach(el=>el.setAttribute('aria-pressed',presets[el.dataset.preset].join('|')===key));
+ const layoutNote={single:'One record per community, after a random loss.',paired:'Only the difference between dominant and rare removal records enters the test.',both:'Both selective records enter the test separately for each community.'};
+ byId('setup').textContent=one.n.toLocaleString('en-US')+' independent test cases per mechanism. '+layoutNote[layout]+(units==='8'?' Each case pools eight communities.':'')+(tier.startsWith('tag')?' The identities of all 48 focal survivors are supplied.':'');
+ const warning = byId('warning');
+ warning.hidden=run!=='equal';
+ warning.textContent=run==='equal'?'Both generators give identical records here. Any apparent successes are matched by equally many false calls. Only the count comparison applies.':'';
+ byId('rows').innerHTML=Object.keys(names).filter(k=>one[k]).map(k=>'<tr class="'+(k==='hit'?'hit':'')+'"><th scope="row">'+names[k]+'</th>'+cell(one[k])+cell(all?.[k])+'</tr>').join('');
+ const accepts = one.hit[1]>=.8 && one.count[2]<=.1;
+ const strict = all && all.hit[1]>=.8 && Object.keys(names).filter(k=>k!=='hit').every(k=>all[k][2]<=.1);
+ const summary=(label,pass)=>'<p><strong>'+label+'</strong>'+(pass?'Meets both error limits.':'Does not meet both error limits.')+'</p>';
+ byId('decision').innerHTML=summary('Against counts', accepts)+(all?summary('Against every rival together',strict):'');
+}
+document.querySelectorAll('[data-preset]').forEach(el=>el.addEventListener('click',()=>{
+  fields.forEach((id,i)=>{byId(id).value=presets[el.dataset.preset][i]});
+  update();
+  byId('results').scrollIntoView({block:'nearest'});
+}));
+byId('controls').addEventListener('change',update);
+update();
+</script>
+</body>
+</html>
