@@ -18,7 +18,7 @@ In 9,600 held-out starting communities, one sparse range record gave **7.75% sen
 
 C. J. A. Bradshaw & B. W. Brook (2009), *The Cronus hypothesis – extinction as a necessary and dynamic balance to evolutionary diversification*, Journal of Cosmology **2**, 221–229. [Author-hosted paper](https://conservationbytes.com/wp-content/uploads/2009/11/bradshaw-brook-2009-j-cosmology.pdf) · [Institutional record](https://digital.library.adelaide.edu.au/items/7b3c6aac-13e6-46cd-abee-45a1a533134d). No DOI was found on the paper or in the catalogue record.
 
-The authors propose a metapopulation in which speciation and extinction play the roles of birth and death. They describe a finite energy supply, replacement after loss and the possibility of destabilisation as functions disappear. In `7 they place both stabilising and destabilising behaviour within Cronus. The paper has no equations to reconstruct. Both simulations are **interpretations**. Neither implements the entire proposal.
+The authors propose a metapopulation in which speciation and extinction play the roles of birth and death. They describe a finite energy supply, replacement after loss and the possibility of destabilisation as functions disappear. In section 7 they place both stabilising and destabilising behaviour within Cronus. The paper has no equations to reconstruct. Both simulations are **interpretations**. Neither implements the entire proposal.
 
 | Version | Scope | Interpretation |
 |---|---|---|

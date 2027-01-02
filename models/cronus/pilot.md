@@ -21,8 +21,8 @@ A daughter takes a random part of the parent's share. Colonisation of another re
 
 | Choice in the pilot | Relationship to the published hypothesis |
 |---|---|
-| Species as individuals, four equal realms and random colonisation | The analogy and local versus global loss follow ``3–4. The number of realms, equal productivity and connectivity are choices. |
-| Division of finite energy and proportional rescaling | A literal version of `6. Fixed total energy alone cannot specify how much energy a taxon requires or how richness responds. |
+| Species as individuals, four equal realms and random colonisation | The analogy and distinction between local and global loss follow section 3 and Figure 1. The number of realms, equal productivity and connectivity are choices. |
+| Division of finite energy and proportional rescaling | Section 6 proposes a fixed budget. Proportional rescaling is a modelling choice. Fixed total energy alone cannot specify how much energy a taxon requires or how richness responds. |
 | The same exponent on both hazards with opposite signs | One way to express two proposed causal arrows. The paper gives no such equation, symmetry or timing. |
 | A single signed stress coefficient per history | Figure 3 motivates a continuum. The text on pp. 226–227 also places different phases within Cronus. The pilot's three intervals of $g$ are convenient labels. |
 | Colonisation, small-share risk and an optional Allee multiplier | The multiplier is off in these analyses. Stress amplification at high occupancy differs from loss of essential functions as diversity declines. |

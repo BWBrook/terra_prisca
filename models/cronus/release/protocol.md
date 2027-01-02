@@ -1,6 +1,6 @@
 # Can a fossil record distinguish resource release from a response to richness?
 
-**One-realm experiment, 2 January 2027.** Prospective internal protocol for the main simulations. Development histories used a different seed. This is a synthetic test of a proposed interpretation of [Bradshaw & Brook (2009)](https://conservationbytes.com/wp-content/uploads/2009/11/bradshaw-brook-2009-j-cosmology.pdf), ``3, 6–7. The essay supplies the analogy between species and individuals sharing a budget. We specify the equations, clocks, disturbance, preservation and inferential rules here. There is no empirical calibration or new use of Sepkoski's compendium.
+**One-realm experiment, 2 January 2027.** Prospective internal protocol for the main simulations. Development histories used a different seed. This is a synthetic test of a proposed interpretation of [Bradshaw & Brook (2009)](https://conservationbytes.com/wp-content/uploads/2009/11/bradshaw-brook-2009-j-cosmology.pdf), sections 3 and 6–7. The essay supplies the analogy between species and individuals sharing a budget. We specify the equations, clocks, disturbance, preservation and inferential rules here. There is no empirical calibration or new use of Sepkoski's compendium.
 
 ## The question and the potential refutation
 
