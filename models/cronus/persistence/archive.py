@@ -52,7 +52,7 @@ def compact(src, dst):
                     calls.append(row)
                     if pairs == 8:
                         effects.append(row)
-        for x in ("instruments", "surveys"):
+        for x in ("instruments", "surveys", "balance"):
             filename = f"{group}-{x}.csv"
             shutil.copyfile(src / filename, dst / filename)
     write(dst / "cases.csv", specs.values(), DESIGN)

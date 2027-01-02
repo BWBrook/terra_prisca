@@ -1,0 +1,22 @@
+{
+  "anonymous": "d53bb1c02cfae906283e8ac4c2e413e8c77057cbaeb1f6781c522ff9e1d7d121",
+  "extinct": 0,
+  "paths": 393216,
+  "seed": 27010279,
+  "source": {
+    "persistence/__init__.py": "d74f8463c16227b221478daeffd1e45de99ebbda955ff6aef0d05151c7f8a9c3",
+    "persistence/__main__.py": "e1ccc77114a0dccefd898df25747e724420c6a715b6ebedb2965982720ad41bb",
+    "persistence/design.py": "c552766f94a498072ee053a289e0c8d6516dde6c521723675fd74d2341c33e01",
+    "persistence/dynamics.py": "c067df1497eb82c86631db7e225974b53b94fa2073b962373453ddfc95497c84",
+    "persistence/experiment.py": "12cb64160fd702d91d6bbe304c53d5d170b60698d487e735633d5fac6ac5ae26",
+    "persistence/mixing.py": "5d8daee9062a18d0060db93faad55958e45a60e6627aaa9627854dbb542ee17d",
+    "persistence/records.py": "fa09ee2a074b995ae2af61aa554cadc46c1e3b60e6d86e2982da2f08e69a4cc6",
+    "persistence/report.py": "826db9f6e4e01a965ee6883476304461a18b57add764d90f23e0c61be60812e5",
+    "persistence/score.py": "c4740025e64e15805d532bdd52029a8b79a5a1bf90127d256b1472094cd1245c",
+    "release/process.py": "0013ef671243fcf90a95a2d91a1b431991b6be7946b5892b786b2123d67764a4"
+  },
+  "tables": {
+    "earlier_finds.csv": "5f57ca9c50ecebdf76775169074ea82f53bf033de2e7182f9e6288af6b3a9881",
+    "timing.csv": "52ebbe3a16bd0440fc6a743a361485d546dde671edca0cc87abf76c453bef10f"
+  }
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Cronus · Detecting a survival benefit</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f38;--sea:#006962;--dark:#004c52;--rust:#9a401d;--muted:#486069;--edge:#cbdad6;--paper:#f5f6f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,94vw);margin:auto}
+header{padding:30px 0 20px}
+.topline, .legend, .brow,.spread{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topline,.brow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--sea)}
+.topline{border-bottom:1px solid var(--edge);padding-bottom:13px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2rem,4.8vw,3.65rem);margin:22px 0 12px}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0}
+h3{font-size:1.15rem;letter-spacing:-.015em}
+p{color:var(--muted);max-width:86ch}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c26b21;outline-offset:3px}
+select, button.reset{display:block;background:white;border:1px solid #97afa9;border-radius:6px;min-height:43px;padding:6px 10px;margin-top:5px;width:100%;font-size:1rem;letter-spacing:0;font-weight:500}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+label,legend{display:block;min-width:0;color:var(--ink);font-size:.88rem;font-weight:650}
+.controls{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;align-items:end;gap:15px;margin:4px 0 10px}
+.reset{color:var(--sea);padding-inline:17px!important}
+.reset:hover{background:#dfefea}
+.small,.legend,small,footer{font-size:.86rem;color:var(--muted);line-height:1.45}
+.panel{background:white;border:1px solid var(--edge);border-radius:14px;padding:clamp(16px,2.2vw,26px)}
+.layout{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px;margin:20px 0}
+.map{grid-row:1;grid-column:1}
+.maprow{display:grid;grid-template-columns:25px minmax(0,1fr);gap:7px;margin-top:8px}
+.axis{font-weight:650;font-size:.84rem;text-align:center;align-self:center}
+.vertical{writing-mode:vertical-rl;transform:rotate(180deg)}
+#grid{display:grid;grid-template-columns:34px repeat(13,minmax(0,1fr));align-items:center;gap:2px;padding:7px 3px 6px 0;min-width:0}
+.tick{font-size:.73rem;text-align:right;padding-right:4px;color:var(--muted)}
+.xtick{text-align:center;padding:0;margin-top:4px}
+button.square{width:100%;height:clamp(23px,2.63vw,33px);border:0;border-radius:2px;padding:0;font-size:.78rem;line-height:1;font-weight:600}
+button.square:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+button.square[aria-pressed=true]{outline:3px solid #f8ad2c;outline-offset:0;box-shadow:inset 0 0 0 2px var(--ink);z-index:1}
+.axis.horizontal{margin-left:60px}
+#cellnote{font-weight:650;color:var(--sea);margin-top:10px}.legend{justify-content:flex-start;flex-wrap:wrap;margin-top:13px;gap:8px 15px;font-size:.78rem}
+.marker{height:11px;width:11px;border-radius:2px;display:inline-block;vertical-align:baseline;background:var(--sea);margin-right:4px}
+.marker.sel{border:2px solid #e49a1b;background:white}
+.passnote{margin-top:14px}
+label output{float:right;color:var(--sea);font-weight:700}
+input[type=range]{width:100%;height:27px;margin:6px 0}
+.metrics{margin:10px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.metric{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.055em;line-height:1.25;display:block;font-weight:670}
+.metric:first-child{color:var(--sea)}
+#false{color:var(--rust)}
+#decision{border-radius:6px;padding:12px 15px;margin:10px 0;background:#e4f1ec}
+#decision.fail{background:#f7ecdf}
+#decision strong{display:block;margin-bottom:4px}
+.table{margin-top:14px}
+.item{display:flex;justify-content:space-between;gap:6px;font-size:.87rem;padding:4px 0;border-bottom:1px solid #e1ebe7}
+.item:last-child{border-bottom:0}
+.number{font-weight:650}
+summary{font-weight:650;cursor:pointer}
+details{margin-top:14px}
+#context{max-width:none}
+.secondary{margin-top:28px;border-top:1px solid var(--edge);padding-top:26px}
+.secondary>p{max-width:88ch}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:22px}
+.study label{margin-bottom:15px}
+.track{background:#eef2ee;border-radius:2px;height:14px;position:relative}
+.track:after{content:"";width:1px;background:#324b54;position:absolute;left:80%;top:-2px;bottom:-2px}
+.bar{height:100%;background:var(--sea);border-radius:2px}
+.mixline{display:grid;grid-template-columns:56px auto 57px;align-items:center;gap:8px;margin:5px 0;font-size:.87rem;text-align:right}
+#outcome{color:var(--sea);margin:18px 0 6px;display:block;font-size:1.05rem}
+hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+footer{padding:20px 0 36px}
+footer p{max-width:100ch}
+#definition{padding-left:0;margin-top:10px}
+#definition p{margin:.7rem 0}
+@media(max-width:900px){
+.layout,.study{grid-template-columns:minmax(0,1fr)}.map{grid-row:auto}.controls{grid-template-columns:1fr 1fr}
+.metrics{margin-bottom:10px}button.square{height:35px}.tick{font-size:.78rem}
+}
+@media(max-width:560px){
+.date{display:none}
+header{padding:18px 0 10px}.topline{font-size:.67rem;letter-spacing:.07em}.brow{font-size:.7rem}
+h1{margin:15px 0 10px}.topline>span:last-child{text-align:right}
+main,header,footer{width:93vw}.panel{padding:15px}
+body{font-size:15px}.controls{gap:10px;grid-template-columns:1.5fr 1fr}.reset{font-size:.92rem!important}
+select{padding:5px;min-width:0;font-size:1rem}.metrics{gap:12px}
+input[type=range]{height:33px}.layout{gap:13px;margin:12px 0}.maprow{grid-template-columns:minmax(0,1fr);gap:1px}
+.vertical{writing-mode:horizontal-tb;transform:none;text-align:left;margin-top:5px}
+.axis{font-size:.75rem}.axis.horizontal{margin-left:24px}
+#grid{grid-template-columns:24px repeat(13,minmax(0,1fr));gap:1px}
+.tick{font-size:.61rem;padding-right:2px;letter-spacing:-.03em}.xtick{padding:0}
+button.square{height:26px;font-size:.64rem;letter-spacing:-.06em}
+.legend{font-size:.72rem}
+}
+@media(max-width:370px){.tick{font-size:.54rem}.xtick:nth-child(even){visibility:hidden}button.square{font-size:.55rem}.controls{grid-template-columns:1fr}.panel{padding:12px}}
+</style></head>
+<body>
+<header>
+<div class="topline"><span>Terra Prisca &nbsp; / &nbsp; Cronus</span><span>Synthetic records <span class="date">&nbsp;·&nbsp; 02 Jan 2027</span></span></div>
+<h1>Can fossils reveal a survival benefit?</h1>
+<p>Two crises each remove half the species. One frees more of the community’s resources. Can we tell whether this helped the same surviving lineages persist for another two million years?</p>
+</header>
+<main>
+<fieldset class="controls">
+<label>Starting community
+<select id="group"><option value="main-240">240 species</option><option value="main-960">960 species</option><option value="main-3840" selected>3,840 species</option><option value="weak-3840">3,840 · less selective</option></select></label>
+<label>Matched pairs
+<select id="pairs"><option>8</option><option>16</option><option>32</option></select></label>
+<label>Survey depth
+<select id="depth"><option>4</option><option>6</option><option selected>8</option><option>12</option><option>16</option></select></label>
+<button class="reset" id="reset">Reset study</button>
+</fieldset>
+<p class="small" id="context"></p>
+<div class="layout">
+<section class="panel">
+<div class="brow" style="margin-bottom:14px">Measurement errors</div>
+<label for="share">Error in fraction released <output for="share" id="aNow"></output></label>
+<input type="range" id="share" min="0" max="12" step="1" value="4">
+<label for="effort">Relative error in effort <output for="effort" id="eNow"></output></label>
+<input type="range" id="effort" min="0" max="12" step="1" value="2">
+<div aria-live="polite">
+<div class="metrics"><div><span class="metric" id="power"></span><b>Release detected</b><p class="small" id="trueN"></p></div>
+<div><span class="metric" id="false"></span><b>Worst false calls</b><p class="small" id="falseN"></p></div></div>
+<div id="decision"><strong id="label"></strong><p id="range" class="small"></p></div>
+</div>
+<div class="table" id="rivals"></div>
+</section>
+<section class="panel map">
+<h3>Detection across the precision grid</h3>
+<p class="small">Each cell gives the percentage of true release cases identified. Select a cell to see the comparison.</p>
+<div class="maprow"><span class="axis vertical">Resource fraction error (percentage points)</span>
+<div id="grid" aria-label="Detection across errors in abundance and effort"></div></div>
+<div class="axis horizontal">Effort error (%)</div>
+<div class="legend"><span><i class="marker"></i>Passes all checks</span><span><i class="marker sel"></i>Selected</span><span>Cell values rounded to whole %</span></div>
+<p class="small" id="cellnote"></p>
+<p class="small passnote">Both axes show root mean square errors. Each step is a tested value. The controls assume independent measurement errors and a single, well-dated fossil horizon.</p>
+</section>
+</div>
+<details class="panel" id="notes"><summary>How to interpret the numbers</summary>
+<div id="definition">
+<p>One fifth of the starting species are known independently to have survived the crisis itself. Other species disappear according to their pre-crisis resource shares. In the strong comparison the two losses release about 25% and 69% of resources. Weaker selectivity gives about 39% and 59%.</p>
+<p>The first error is in the fraction of community resources held by all species that disappeared. A 4-point error is the distance between 30% and 34%. The second is the relative error in effective fossil recovery, including collection effort. Both summarise variation across simulated records.</p>
+<p>Depth is the expected number of finds for a living species of unit abundance and preservability at unit effort. Detection scales with the square root of current abundance. The test uses pre-crisis measurements to try to equalise that advantage by thinning the richer record.</p>
+<p>The study calls release when the difference in balanced rediscovery clears one percentage point plus the one-sided Student margin across pairs. Passing the grid requires at least 80% sensitivity and no more than 10% false calls against every rival after allowing for uncertainty across the search. Every tested combination with both errors as small or smaller must also pass.</p>
+<p>The six checks cover a response to species count, a fixed individual vulnerability, an external recovery clock, delayed release of the extra share, the same richness history with events reassigned and the lineages surviving both histories. The last is a detection control with no survival contrast. The data are synthetic and the counterfactual pairs are an optimistic design.</p>
+</div></details>
+<div class="secondary">
+<div class="brow">Separate validation &nbsp; / &nbsp; fixed design</div>
+<h2>What if some finds are older?</h2>
+<p>A fresh simulation holds the design at 3,840 species, eight pairs and depth 8. Replace part of the endpoint sample with sampling spread over the preceding two million years. A fossil can now be found even if its species had died by the endpoint.</p>
+<section class="panel study">
+<div>
+<label>Resource fraction error and effort error
+<select id="accuracy"><option value="0">Perfect estimates</option><option value="0.2" selected>4 points and 5%</option><option value="0.3">6 points and 10%</option><option value="0.4">8 points and 10%</option></select></label>
+<label>Systematic error in the high-to-low effort ratio
+<select id="bias"><option value="-0.05">4.9% too low</option><option value="0" selected>No bias</option><option value="0.05">5.1% too high</option></select></label>
+<div aria-live="polite"><strong id="outcome"></strong><p id="summary" class="small"></p></div>
+<hr>
+<p class="small">This is the fraction of sampling opportunity assigned to earlier times. The realised fraction of older specimens can differ. Each row covers 4,096 synthetic studies per mechanism.</p>
+</div>
+<div><div class="spread small"><b>Earlier share</b><b>Release detected</b></div>
+<div id="bars"></div><p class="small">The vertical mark is 80%. Teal indicates a pass here and at all smaller tested fractions.</p></div>
+</section>
+</div>
+</main>
+<footer><p>Terra Prisca · Bradshaw &amp; Brook’s Cronus hypothesis · Survival experiment, January 2027. All values come from saved simulations. Changing a setting selects a result without fitting a new model.</p></footer>
+<script>
+'use strict';
+const D=/*DATA*/;
+const get=id=>document.getElementById(id);
+const set=(id,v)=>get(id).textContent=v;
+const pct=x=>x.toFixed(1)+'%';
+const num=x=>x.toLocaleString('en-AU');
+const labels=['Count response','Fixed vulnerability','Habitat clock','Delayed response','Reassigned events','Survived both losses'];
+function context(){
+  const series=get('group').value, pairs=get('pairs').value, depth=get('depth').value;
+  const d=D.inputs[series], s=D.settings[[series,pairs,depth].join('/')];
+  return {series,pairs,depth,d,s};
+}
+function draw(){
+  const {series,pairs,depth,d,s}=context(), g=get('grid');
+  const [amount,low,high]=d.surveys[depth];
+  set('context',num(Number(series.split('-')[1])/5)+' focal species per pair. With release, the surveys found '+low.toFixed(1)+'% to '+high.toFixed(1)+'% of endpoint survivors across the two arms, averaging '+num(amount)+' finds per pair.');
+  g.replaceChildren();
+  const tick=(v,bot=false)=>{const t=document.createElement('span');t.textContent=v;t.className='tick'+(bot?' xtick':'');g.append(t)};
+  for(let i=12;i>=0;i--){
+    tick(d.a[i].toFixed(1));
+    for(let j=0;j<13;j++){
+      const n=i*13+j,c=s.z[n],p=100*c[0]/s.n;
+      const b=document.createElement('button');
+      b.className='square';b.id='cell'+n;b.textContent=Math.round(p);
+      b.title=d.a[i].toFixed(1)+' points, '+d.e[j].toFixed(1)+'% effort error. Detected '+pct(p)+(c[7]?'. Pass.':'. Below threshold.');
+      b.setAttribute('aria-label',b.title);
+      b.style.backgroundColor=c[7]?'#006962':'hsl('+(38+1.31*p)+' 29% '+(96-.24*p)+'%)';
+      b.style.color=c[7]?'white':'#193843';
+      b.addEventListener('click',()=>{get('share').value=i;get('effort').value=j;select()});
+      b.addEventListener('keydown',ev=>{
+        const off={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowUp:[1,0],ArrowDown:[-1,0]}[ev.key];
+        if(off){ev.preventDefault();const x=i+off[0],y=j+off[1];if(x>=0&&x<=12&&y>=0&&y<=12){const next=get('cell'+(13*x+y));next.click();next.focus()}}
+      });
+      g.append(b);
+    }
+  }
+  tick('');d.e.forEach(v=>tick(v.toFixed(1),true));select();
+}
+function select(){
+  const {d,s}=context(),i=Number(get('share').value),j=Number(get('effort').value),n=i*13+j;
+  const z=s.z[n],f=z.slice(1,7),worst=Math.max(...f);
+  for(const b of document.querySelectorAll('#grid button')){
+    const selected=b.id==='cell'+n;
+    b.setAttribute('aria-pressed',String(selected));b.tabIndex=selected?0:-1;
+  }
+  set('aNow',d.a[i].toFixed(1)+' points');set('eNow',pct(d.e[j]));
+  get('share').setAttribute('aria-valuetext',d.a[i]+' percentage points');
+  get('effort').setAttribute('aria-valuetext',pct(d.e[j]));
+  set('cellnote',d.a[i].toFixed(1)+' points and '+pct(d.e[j])+' effort error. Detected '+pct(100*z[0]/s.n)+', with up to '+pct(100*worst/s.n)+' false calls.');
+  set('power',pct(100*z[0]/s.n));set('trueN',num(z[0])+' of '+num(s.n));
+  set('false',pct(100*worst/s.n));set('falseN',num(worst)+' of '+num(s.n));
+  get('decision').classList.toggle('fail',!z[7]);
+  set('label',z[7]?'Passes the accuracy test':'Does not clear the accuracy test');
+  set('range','The adjusted lower bound for detection here is '+z[8].toFixed(2)+'%. The upper bound for false calls is '+z[9].toFixed(2)+'%. The targets are 80% and 10%.');
+  const list=get('rivals');list.replaceChildren();
+  const heading=document.createElement('b');heading.className='small';heading.textContent='False release calls by control';list.append(heading);
+  f.forEach((v,k)=>{
+    const row=document.createElement('div');row.className='item';
+    const name=document.createElement('span');name.textContent=labels[k];
+    const val=document.createElement('span');val.className='number';val.textContent=(100*v/s.n).toFixed(2)+'%';row.append(name,val);list.append(row)
+  });
+}
+function mix(){
+  const f=D.timing[get('accuracy').value+'/'+get('bias').value];
+  const pass=f.filter(v=>v[2]);
+  set('outcome',pass.length?'Passed through '+pass.at(-1)[0]+'% earlier sampling opportunity.':'Failed even at an unmixed endpoint.');
+  set('summary','At a clean endpoint the test detects '+pct(f[0][1])+' of release cases. The worst false positive rate is '+pct(f[0][3])+'. With 10% earlier sampling it detects '+pct(f.find(v=>v[0]===10)[1])+'.');
+  const bars=get('bars');bars.replaceChildren();
+  for(const [amount,rate,passes,err] of f){
+    const line=document.createElement('div');line.className='mixline';
+    const a=document.createElement('span');a.textContent=amount+'%';
+    const track=document.createElement('div');track.className='track';
+    const bar=document.createElement('div');bar.className='bar';bar.style.width=rate+'%';
+    if(!passes)bar.style.backgroundColor='#8ca4a7';track.append(bar);
+    const v=document.createElement('span');v.textContent=pct(rate);line.append(a,track,v);
+    line.title='Highest false positive rate '+pct(err);bars.append(line);
+  }
+}
+for(const key of ['pairs','group','depth'])get(key).addEventListener('change',draw);
+for(const key of ['share','effort'])get(key).addEventListener('input',select);
+for(const key of ['accuracy','bias'])get(key).addEventListener('change',mix);
+get('reset').addEventListener('click',()=>{
+  get('group').value='main-3840';get('pairs').value='8';get('depth').value='8';
+  get('share').value=4;get('effort').value=2;draw()
+});
+draw();mix();
+</script>
+</body></html>

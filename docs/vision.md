@@ -195,7 +195,7 @@ Evolution*; Tyrrell (2013), *On Gaia*.
 Bradshaw & Brook (2009) model species conceptually as individuals in a
 planetary metapopulation. Their essay leaves the equations open. The
 [shift between stability and destabilisation](../models/cronus/README.md)
-motivates a four-realm pilot and a narrower one-realm test. The pilot's
+motivates a four-realm pilot and two narrower one-realm tests. The pilot's
 comparison to marine genera spans most of the Phanerozoic. Its fitted
 weights do not establish the history of biological feedback on Earth.
 
@@ -204,8 +204,16 @@ fossilisation preserves a distinction between the amount of resource freed
 and the number of species lost. Sparse ranges failed the practical criterion.
 Dense repeat observations in replicated synthetic interventions could
 separate release from simple diversity dependence, with important limits
-under other preservation regimes and competing mechanisms. Establishing
-what observations can identify is the priority before fitting Earth.
+under other preservation regimes and competing mechanisms.
+
+A [survival study](../models/cronus/persistence/README.md) follows the same
+lineages through replicated synthetic losses. In the large, densely sampled
+design, estimating the aggregate resource fraction to about 4 percentage
+points and effective effort to 5% detected release in 95.6% of cases.
+The result was sensitive to older finds, the assumed link between abundance
+and preservation, and whether the two losses were observed in matched or
+independent communities. Check these conditions before choosing any new
+empirical holdout.
 
 ## Languages and outputs
 
