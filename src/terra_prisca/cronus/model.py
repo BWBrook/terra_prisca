@@ -4,7 +4,7 @@ Bradshaw & Brook (2009) sketch, in words, a biosphere whose "individuals" are
 species, whose births are speciations, whose deaths are extinctions, whose
 subpopulations are biogeographic realms, and whose resource is a fixed energy
 supply. The essay prints no equations or model parameters, so every rule here is
-our formalisation. The choices and reasons are in models/cronus/README.md.
+our formalisation. The choices and reasons are in models/cronus/pilot.md. This is the historical fixed-step pilot.
 
 Three knobs carry the argument:
 
@@ -15,8 +15,8 @@ g  biotic feedback on the environment. g > 0 damps environmental excursions
    (Gaia); g < 0 amplifies them (Medea); g = 0 leaves them alone (Cronus).
 s  sensitivity of all rates to environmental stress, whatever the diversity.
 
-Nothing here imposes a logistic or a carrying capacity on species number. Any
-equilibrium that appears comes from splitting a fixed energy budget.
+Nothing here imposes a logistic or a carrying capacity on species number. The
+share-dependent hazards supply a restoring force when c is positive.
 """
 from __future__ import annotations
 
@@ -263,9 +263,11 @@ def _run(seed, c, g, s, lam0, mu0, K, R, m, kappa, sig_env, shock_rate, shock_me
                     j += 1
             P = j
 
-        if exploded or P == 0:
-            break
+        if exploded:
+            break  # incomplete step, the world is flagged
         if burning:
+            if P == 0:
+                break
             continue
         shocks[step] = M
         richness[step] = alive
@@ -274,6 +276,8 @@ def _run(seed, c, g, s, lam0, mu0, K, R, m, kappa, sig_env, shock_rate, shock_me
         stress_out[step] = z.mean()
         n_spec[step] = ns
         n_ext[step] = ne
+        if P == 0:
+            break  # record the final deaths before stopping
 
     # Survivors take up the energy freed in the last step, so the books close.
     tot[:] = 0.0

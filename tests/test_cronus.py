@@ -69,3 +69,12 @@ def test_perfect_sampling_returns_true_ranges():
     assert np.array_equal(f, pf) and np.array_equal(l, pl)
     assert np.array_equal(f, np.minimum((w.birth // 5).astype(int), 19))
     assert (l == 20).sum() == w.richness[-1]
+
+
+def test_pilot_records_the_terminal_extinction():
+    p = Params(c=0, K=4, R=1, m=0, T=3, dt=0.5, lam0=0, mu0=1e5, **QUIET)
+    w = simulate(p, seed=12)
+    assert not w.exploded and w.richness.sum() == 0
+    assert w.n_ext[0] == w.n_ext.sum() == len(w.death) == 2
+    assert np.all(w.death < p.dt)
+    assert w.energy[0] == 1

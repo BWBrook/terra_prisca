@@ -19,7 +19,7 @@ lineage of models and the agreed order of work are in
 | Two-habitat refuges | Reviewed model of endogenous rescue; physiology limits prevent the paired invasion test in this geometry | [Refuge coupling](models/haze_world/refuge-coupling.md) |
 | Temperature-buffered refuges | Reviewed: both refuge types restore a mixed community from opposing invasions; one-refuge outcomes expose demographic bottlenecks | [Buffered refuges](models/haze_world/buffered-refuges.md) |
 | Demographic bottlenecks | Backward survival checked against stochastic simulations; exchange continuation and conditional per-guild diagnostics; scientific review pending | [Bottleneck test](models/haze_world/bottleneck-test.md) |
-| Cronus, Bradshaw & Brook (2009) | Prototype formalisation of an essay that prints no equations; Sepkoski's genera cannot separate Cronus, Gaia and Medea, and a noisy environmental proxy would help more than perfect fossils; review pending | [`models/cronus`](models/cronus/README.md) |
+| Cronus, Bradshaw & Brook (2009) | Four-realm pilot and a separate one-realm experiment. Sparse synthetic fossil ranges weakly distinguish resource release from a direct response to richness. Dense replicated records improve discrimination under specified sampling assumptions. | [Cronus](models/cronus/README.md) · [experiment](models/cronus/release/README.md) |
 
 ## Getting started
 

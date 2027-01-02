@@ -2,7 +2,7 @@
 
     uv run python -m terra_prisca.cronus.library [n_worlds]
 
-Writes local/cronus/library.npz (gitignored; about 3 MB, 11 minutes on two cores). Seeds are
+Writes local/cronus/pilot-whole.npz (gitignored; about 3 MB, 11 minutes on two cores). Seeds are
 fixed, so the file regenerates.
 """
 
@@ -16,22 +16,20 @@ import numpy as np
 
 from . import fossil, inference, sepkoski
 
-PATH = Path("local/cronus/library.npz")
-K_PG = 66.0
+PATH = Path("local/cronus/pilot-whole.npz")
 
 
 def main(n: int = 4500) -> None:
     first, last, edges, ma, tally = sepkoski.range_table(sepkoski.fetch())
     nb = len(edges) - 1
-    tails = (2, nb - int(np.argmin(abs(ma - K_PG))))  # whole record; record up to the K-Pg boundary
-    obs = np.array([fossil.summary(first, last, edges, tail=k) for k in tails])
+    obs = fossil.summary(first, last, edges)
     t0 = time.time()
-    theta, stats, perfect, env = inference.build_library(n, edges, tails)
+    theta, stats, perfect, env = inference.build_library(n, edges)
     PATH.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(PATH, theta=theta, stats=stats, perfect=perfect, env=env, obs=obs,
                         edges=edges, ma=ma, first=first, last=last)
     print(tally, f"{nb} bins; {n} worlds in {time.time() - t0:.0f} s; "
-          f"usable {np.isfinite(stats[:, 0, 0]).mean():.2f}")
+          f"usable {np.isfinite(stats[:, 0]).mean():.2f}")
 
 
 if __name__ == "__main__":

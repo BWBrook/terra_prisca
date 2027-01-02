@@ -192,13 +192,20 @@ Evolution*; Tyrrell (2013), *On Gaia*.
 
 ## Cronus: speciation and extinction as a zero-sum game
 
-Added 1 January 2027 at Barry's request. Bradshaw & Brook (2009) placed a
-zero-sum balance of speciation and extinction between Gaia and Medea. The essay
-prints no equations, so [`models/cronus`](../models/cronus/README.md) formalises
-it rather than reconstructing it. It asks the biotic side of this project's
-question: if life steadied or wrecked its own environment, could the record show
-it? It reaches beyond the early Phanerozoic because its test data, Sepkoski's
-marine genera, span the whole eon. Review pending.
+Bradshaw & Brook (2009) model species conceptually as individuals in a
+planetary metapopulation. Their essay leaves the equations open. The
+[shift between stability and destabilisation](../models/cronus/README.md)
+motivates a four-realm pilot and a narrower one-realm test. The pilot's
+comparison to marine genera spans most of the Phanerozoic. Its fitted
+weights do not establish the history of biological feedback on Earth.
+
+The [one-realm experiment](../models/cronus/release/README.md) asks whether
+fossilisation preserves a distinction between the amount of resource freed
+and the number of species lost. Sparse ranges failed the practical criterion.
+Dense repeat observations in replicated synthetic interventions could
+separate release from simple diversity dependence, with important limits
+under other preservation regimes and competing mechanisms. Establishing
+what observations can identify is the priority before fitting Earth.
 
 ## Languages and outputs
 

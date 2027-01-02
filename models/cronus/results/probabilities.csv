@@ -1,9 +1,5 @@
 record,statement,prior,posterior
 whole record,c > 0.1,0.8442,0.8829
 whole record,Medea (g < -1),0.3477,0.2091
-whole record,Cronus (-1 to 1),0.3437,0.3817
-whole record,Gaia (g > 1),0.3087,0.4092
-to end-Cretaceous,c > 0.1,0.8438,0.9195
-to end-Cretaceous,Medea (g < -1),0.348,0.1876
-to end-Cretaceous,Cronus (-1 to 1),0.3435,0.3889
-to end-Cretaceous,Gaia (g > 1),0.3085,0.4235
+whole record,Cronus (-1 to 1),0.3437,0.3816
+whole record,Gaia (g > 1),0.3087,0.4093

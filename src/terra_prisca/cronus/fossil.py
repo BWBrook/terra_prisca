@@ -1,8 +1,7 @@
 """Turn a simulated world into a fossil record, and any fossil record into statistics.
 
-Simulated and real ranges go through the same `rates` and `summary` code, so the
-biases of an incomplete record (Signor-Lipps smearing, spurious peaks from uneven
-preservation, the Pull of the Recent) are shared by both sides of a comparison.
+The pilot computes the same summaries for both records. How closely simulated
+sampling reproduces actual preservation biases is a separate question.
 """
 from __future__ import annotations
 
@@ -129,7 +128,11 @@ def _slope(x, y):
 
 
 def summary(first, last, edges, skip=2, tail=2):
-    """Statistics of a range table. The first `skip` and last `tail` bins are edge-affected."""
+    """Whole-record pilot summaries.
+
+    skip and tail trim edge-affected rates. The single-bin fraction describes
+    the entire input table. Neither setting implements a temporal holdout.
+    """
     N, p, q = rates(first, last, edges)
     nb = len(N)
     sel = slice(skip, nb - tail)

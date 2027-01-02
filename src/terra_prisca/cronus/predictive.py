@@ -33,11 +33,11 @@ def job(a):
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     z = np.load(PATH)
-    theta, stats, obs, edges, ma = z["theta"], z["stats"][:, 0], z["obs"][0], z["edges"], z["ma"]
+    theta, stats, obs, edges, ma = z["theta"], z["stats"], z["obs"], z["edges"], z["ma"]
     ok = np.flatnonzero(np.isfinite(stats).all(axis=1))
     near = ok[np.argsort((((stats[ok] - obs) / stats[ok].std(0)) ** 2).sum(1))[:100]]
     jobs = [(theta[i], edges, 9_000_000 + 10 * int(i) + k) for i in near for k in range(4)]
-    with get_context("fork").Pool(2) as pool:
+    with get_context("spawn").Pool(2) as pool:
         out = [r for r in pool.map(job, jobs, chunksize=8) if r is not None]
     S, N = np.array([r[0] for r in out]), np.array([r[1] for r in out])
     write("predictive_stats.csv", [

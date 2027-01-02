@@ -3,8 +3,9 @@
 A library of worlds is drawn from a broad prior, fossilised, and reduced to the
 statistics in `fossil.summary`. Random forests trained on the library then map
 statistics to parameters. Weighting library worlds by how often they share a leaf
-with the observed record gives an approximate posterior (ABC random forests,
-Raynal et al. 2019).
+with the observed record gives the pilot's conditional weights. Unlike the
+bootstrap-multiplicity weighting in Raynal et al. (2019), the implementation
+weights all training rows sharing a leaf. See models/cronus/pilot.md.
 """
 from __future__ import annotations
 
@@ -49,26 +50,22 @@ def fossilise(theta, edges, seed, dt=0.5):
 
 
 def _one(args):
-    seed, edges, tails = args
+    seed, edges = args
     theta = draw_prior(np.random.default_rng([seed, 1]))
     rec, w = fossilise(theta, edges, seed)
     if rec is None or len(rec[0]) < 100:
         blank = np.full(len(STAT_NAMES), np.nan)
-        return theta, np.tile(blank, (len(tails), 1)), blank, np.full(len(ENV_NAMES), np.nan)
+        return theta, blank, blank, np.full(len(ENV_NAMES), np.nan)
     rng = np.random.default_rng([seed, 2])
     env = env_summary(w.stress, w.params.dt, *rec, edges, rng.uniform(0.1, 0.5), rng)
-    return (theta, np.array([summary(*rec, edges, tail=k) for k in tails]),
+    return (theta, summary(*rec, edges),
             summary(*perfect_record(w.birth, w.death, edges), edges), env)
 
 
-def build_library(n, edges, tails=(2,), seed0=1_000_000, workers=2):
-    """Simulate `n` prior worlds; `tails` lists how many late bins each fossil statistic set ignores.
-
-    Returns parameters, fossil statistics (one set per tail), statistics of the same
-    worlds' perfect records, and statistics of a noisy environmental proxy.
-    """
-    jobs = [(seed0 + i, edges, tails) for i in range(n)]
-    with get_context("fork").Pool(workers) as pool:
+def build_library(n, edges, seed0=1_000_000, workers=2):
+    """Simulate the pilot's whole-record comparison, including unusable draws as NaNs."""
+    jobs = [(seed0 + i, edges) for i in range(n)]
+    with get_context("spawn").Pool(workers) as pool:
         out = pool.map(_one, jobs, chunksize=20)
     return tuple(np.array([o[k] for o in out]) for k in range(4))
 

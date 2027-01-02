@@ -30,9 +30,9 @@ def draw():
     g = np.linspace(-3.1, 3.1, 400)
     a.plot(g, np.where(g < -1, 1 / np.maximum(-g, 1), 1), color=GREY, lw=1.5, zorder=1)
     a.errorbar(r.index, r["mean"], [r["mean"] - r["min"], r["max"] - r["mean"]], fmt="o", ms=4.5, color=BLUE, lw=1)
-    a.text(-1.55, 0.44, "theory: 1/|g|", color=GREY)
-    a.set(ylim=(0, 1.15), xlim=(-3.3, 3.3), ylabel="Richness (full biosphere = 1)",
-          xlabel="Biotic feedback, g", xticks=range(-3, 4), title="A Medean world stalls")
+    a.text(-1.55, 0.44, "1/|g|", color=GREY)
+    a.set(ylim=(0, 1.15), xlim=(-3.3, 3.3), ylabel="Relative populations",
+          xlabel="Biotic feedback, g", xticks=range(-3, 4), title="Pilot without external shocks")
     for x, t in ((-2, "Medea"), (0, "Cronus"), (2, "Gaia")):
         a.text(x, 0.06, t, ha="center")
 
@@ -55,19 +55,19 @@ def draw():
     c.stairs(h.posterior, bins, fill=True, color=RED, alpha=0.35)
     c.stairs(h.prior, bins, color=GREY, lw=1.8, ls="--")
     c.set(ylim=(0, 0.36), xlabel="Biotic feedback, g", ylabel="Probability density", xticks=range(-3, 4),
-          title="Real record barely constrains g")
-    c.text(-2.9, 0.325, "given Sepkoski's genera", color="#a32413")
-    c.text(-2.9, 0.295, "prior (dashed)", color=GREY)
+          title="Pilot weights for feedback")
+    c.text(-2.9, 0.325, "after matching fossil ranges", color="#a32413")
+    c.text(-2.9, 0.295, "retained draws (dashed)", color=GREY)
 
     # Which evidence would settle it
     e = pd.read_csv(RES / "evidence.csv")
-    names = ["Fossil ranges", "Perfect\nfossil ranges", "Fossil ranges +\nnoisy climate"]
+    names = ["Fossil ranges", "Perfect\nfossil ranges", "Fossil ranges +\nstress proxy"]
     for p, col, mk, off, lab in (("g", RED, "o", 0.14, "feedback, g"), ("c", BLUE, "s", -0.14, "coupling, c")):
         v = e[e.parameter == p]
         d.errorbar(v.r2, np.arange(3)[::-1] + off, xerr=[v.r2 - v.low, v.high - v.r2], fmt=mk, color=col,
                    ms=6, lw=1.4, label=lab)
     d.set(yticks=[2, 1, 0], yticklabels=names, xlim=(0, 1), ylim=(-0.6, 2.9),
-          xlabel="Variance recovered (R²)", title="What would settle it")
+          xlabel="Variance recovered (R²)", title="Prediction in simulations")
     d.grid(axis="x", color="#e2e2e2", lw=0.7)
     d.set_axisbelow(True)
     d.legend(loc="upper right", frameon=False, handletextpad=0.3)

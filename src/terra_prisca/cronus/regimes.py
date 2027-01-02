@@ -56,7 +56,7 @@ def recovery_job(a):
 
 
 if __name__ == "__main__":
-    with get_context("fork").Pool(2) as pool:
+    with get_context("spawn").Pool(2) as pool:
         df = pd.DataFrame(pool.map(feedback_job, [(g, sh, 100 + r) for g in G for sh in (False, True)
                                                   for r in range(12)], chunksize=4))
         rec = pd.DataFrame(pool.map(recovery_job, [(c, lam) for c in (0.25, 0.5, 1.0) for lam in (0.05, 0.1)]))

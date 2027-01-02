@@ -1,4 +1,7 @@
-"""What does Sepkoski's record say about c and g, and what evidence would settle them?
+"""Historical pilot diagnostics. See models/cronus/pilot.md for interpretation.
+
+In the original column names "prior" refers to retained worlds and "posterior"
+to similarity weights. Neither establishes an Earth feedback or its probability.
 
     uv run python -m terra_prisca.cronus.evidence      # needs library.py's output; about 3 minutes
 
@@ -65,39 +68,38 @@ def main() -> None:
 
     # The real record
     posterior, prob, density = [], [], []
-    for k, record in enumerate(["whole record", "to end-Cretaceous"]):
-        ok = np.isfinite(stats[:, k]).all(axis=1)
-        X, th = stats[ok, k], theta[ok]
-        for p in ["c", "g", "s", "lam0", "kappa", "psi", "sig_bin", "shock_rate"]:
-            y = np.log(th[:, col(p)]) if p in LOGGED else th[:, col(p)]
-            back = np.exp if p in LOGGED else (lambda v: v)
-            rf = regressor().fit(X, y)
-            w = inf.rf_weights(rf, X, obs[k])
-            row = dict(record=record, parameter=p, worlds=int(ok.sum()), oob_r2=float(rf.oob_score_))
-            row |= {f"prior_{q}": float(v) for q, v in zip(Q, back(np.quantile(y, Q)))}
-            row |= {f"posterior_{q}": float(v) for q, v in zip(Q, back(inf.weighted_quantile(y, w, Q)))}
-            posterior.append(row)
-            if p == "c":
-                prob.append(dict(record=record, statement="c > 0.1", prior=float((y > 0.1).mean()),
-                                 posterior=float(w[y > 0.1].sum())))
-            if p == "g":
-                for name, m in zip(CLASSES, (y < -1, abs(y) <= 1, y > 1)):
-                    prob.append(dict(record=record, statement=name, prior=float(m.mean()),
-                                     posterior=float(w[m].sum())))
-                if k == 0:
-                    bins = np.linspace(-3, 3, 9)
-                    pr, _ = np.histogram(y, bins, density=True)
-                    po, _ = np.histogram(y, bins, weights=w, density=True)
-                    density = [dict(g_low=float(a), g_high=float(b), prior=float(u), posterior=float(v))
-                               for a, b, u, v in zip(bins[:-1], bins[1:], pr, po)]
+    record = "whole record"
+    ok = np.isfinite(stats).all(axis=1)
+    X, th = stats[ok], theta[ok]
+    for p in ["c", "g", "s", "lam0", "kappa", "psi", "sig_bin", "shock_rate"]:
+        y = np.log(th[:, col(p)]) if p in LOGGED else th[:, col(p)]
+        back = np.exp if p in LOGGED else (lambda v: v)
+        rf = regressor().fit(X, y)
+        w = inf.rf_weights(rf, X, obs)
+        row = dict(record=record, parameter=p, worlds=int(ok.sum()), oob_r2=float(rf.oob_score_))
+        row |= {f"prior_{q}": float(v) for q, v in zip(Q, back(np.quantile(y, Q)))}
+        row |= {f"posterior_{q}": float(v) for q, v in zip(Q, back(inf.weighted_quantile(y, w, Q)))}
+        posterior.append(row)
+        if p == "c":
+            prob.append(dict(record=record, statement="c > 0.1", prior=float((y > 0.1).mean()),
+                             posterior=float(w[y > 0.1].sum())))
+        if p == "g":
+            for name, m in zip(CLASSES, (y < -1, abs(y) <= 1, y > 1)):
+                prob.append(dict(record=record, statement=name, prior=float(m.mean()),
+                                 posterior=float(w[m].sum())))
+            bins = np.linspace(-3, 3, 9)
+            pr, _ = np.histogram(y, bins, density=True)
+            po, _ = np.histogram(y, bins, weights=w, density=True)
+            density = [dict(g_low=float(a), g_high=float(b), prior=float(u), posterior=float(v))
+                       for a, b, u, v in zip(bins[:-1], bins[1:], pr, po)]
     write("posterior.csv", posterior)
     write("probabilities.csv", prob)
     write("feedback_density.csv", density)
 
     # The same worlds under three kinds of evidence. g means little without coupling, so its
     # scores use worlds with c > 0; c is scored on every usable world.
-    sets = {"fossil ranges": stats[:, 0], "perfect ranges": z["perfect"],
-            "fossil ranges + environmental proxy": np.hstack([stats[:, 0], z["env"]])}
+    sets = {"fossil ranges": stats, "perfect ranges": z["perfect"],
+            "fossil ranges + environmental proxy": np.hstack([stats, z["env"]])}
     ok = np.all([np.isfinite(v).all(axis=1) for v in sets.values()], axis=0)
     coupled = ok & (theta[:, col("c")] > 0)
     evidence, confusion = [], []
@@ -119,8 +121,8 @@ def main() -> None:
     write("confusion.csv", confusion)
 
     # Do the intervals mean what they say?
-    ok = np.isfinite(stats[:, 0]).all(axis=1)
-    X, th = stats[ok, 0], theta[ok]
+    ok = np.isfinite(stats).all(axis=1)
+    X, th = stats[ok], theta[ok]
     idx = np.random.default_rng(0).permutation(len(th))
     test, train = idx[:500], idx[500:]
     coverage = []
