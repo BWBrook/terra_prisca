@@ -1,0 +1,92 @@
+{
+  "base": 27010235,
+  "design": {
+    "main-240": {
+      "cases": 1225,
+      "extinct": 0,
+      "mean_fraction_freed": [
+        0.25483187014909714,
+        0.6918335374114006
+      ],
+      "paths": 393216,
+      "peak_ids": 333,
+      "roots": 32768,
+      "simultaneous_bounds": 102900
+    },
+    "main-3840": {
+      "cases": 1225,
+      "extinct": 0,
+      "mean_fraction_freed": [
+        0.25335299686531493,
+        0.6928031141063634
+      ],
+      "paths": 393216,
+      "peak_ids": 5012,
+      "roots": 32768,
+      "simultaneous_bounds": 102900
+    },
+    "main-960": {
+      "cases": 1225,
+      "extinct": 0,
+      "mean_fraction_freed": [
+        0.25402803335907825,
+        0.6924097567882546
+      ],
+      "paths": 393216,
+      "peak_ids": 1271,
+      "roots": 32768,
+      "simultaneous_bounds": 102900
+    },
+    "weak-3840": {
+      "cases": 1225,
+      "extinct": 0,
+      "mean_fraction_freed": [
+        0.3935816707940097,
+        0.5946668169816114
+      ],
+      "paths": 196608,
+      "peak_ids": 4862,
+      "roots": 16384,
+      "simultaneous_bounds": 102900
+    }
+  },
+  "generation": "dcab0d624ac8f943c27a18404e8e170ee4a95e686324bb3d97d3845e71006588",
+  "predictions": "5a81b5e23c7d09ffcc154f4618c3ac974909477785024d07690a102573b5ce13",
+  "source": {
+    "persistence/__init__.py": "d74f8463c16227b221478daeffd1e45de99ebbda955ff6aef0d05151c7f8a9c3",
+    "persistence/__main__.py": "e1ccc77114a0dccefd898df25747e724420c6a715b6ebedb2965982720ad41bb",
+    "persistence/design.py": "c552766f94a498072ee053a289e0c8d6516dde6c521723675fd74d2341c33e01",
+    "persistence/dynamics.py": "c067df1497eb82c86631db7e225974b53b94fa2073b962373453ddfc95497c84",
+    "persistence/experiment.py": "12cb64160fd702d91d6bbe304c53d5d170b60698d487e735633d5fac6ac5ae26",
+    "persistence/records.py": "fa09ee2a074b995ae2af61aa554cadc46c1e3b60e6d86e2982da2f08e69a4cc6",
+    "persistence/report.py": "826db9f6e4e01a965ee6883476304461a18b57add764d90f23e0c61be60812e5",
+    "persistence/score.py": "c4740025e64e15805d532bdd52029a8b79a5a1bf90127d256b1472094cd1245c",
+    "release/process.py": "0013ef671243fcf90a95a2d91a1b431991b6be7946b5892b786b2123d67764a4"
+  },
+  "tables": {
+    "main-240-16.csv": "0ddd4949514e9923bbfbe23081760cd7e503471e7eced44200b13cc20565d560",
+    "main-240-32.csv": "9e159d440d4094c9c12603a1ecd0604c8b6b8c736481075abd6a51ba0a2467f5",
+    "main-240-8.csv": "e3f3d8d73627c30399b9d0a3a5ab93e07a478c2e03678492d45b931a50b7d70c",
+    "main-240-balance.csv": "43743f7756b5180fdbdc1a52c2a38447fed0d2a20be9f19179cc8f0fde72ec4d",
+    "main-240-instruments.csv": "53d43a8e789acab66824fdef7d5c8c0be3e500ce1bdd3cf01ddb517d69866981",
+    "main-240-surveys.csv": "fa3187249012c5e7287a90c0addee8d8bc795f5d47adfddfa2c39bc69cd9264b",
+    "main-3840-16.csv": "82283689874f65322eb8c9dfc460f625da8c0174f06a51fb3206e422ca522dff",
+    "main-3840-32.csv": "87875d311abafcc803a4b1d6bda7070130cca0d3208d09741344751f6e912f2d",
+    "main-3840-8.csv": "b7245551427ff7842344d6e50fe9d5771c7f3caee00e7597a82f959fff2a7200",
+    "main-3840-balance.csv": "78138ad633f047c31b1c6b5aa4a0d33459b24bbccbe1ab9965e57db5882c37e9",
+    "main-3840-instruments.csv": "edf2982b9310ca1c36dbff6b70e609c8ab59d7def166d0024c05f015c1c426fa",
+    "main-3840-surveys.csv": "62744546802111aeda58709511672213159c36306e381b2fb224b35f5b2b1a41",
+    "main-960-16.csv": "46467443a40ca269498da0b2af345ae285ff379c9afad91a75bf2fcd36e66197",
+    "main-960-32.csv": "d3aeefc7b58abcf5be091ff7d30abdc0676199d0b26ae19dc8aa876af301eddf",
+    "main-960-8.csv": "7e932bec015c3abd7cfca3182c6168d236ea2e9dcfb623b3e2683b3d3ab8111a",
+    "main-960-balance.csv": "e3b7742097c67df0af7328ac6500ff3a6e119e37ad5a781254422e351d8329a5",
+    "main-960-instruments.csv": "b47d359e6e7325de0e5e37bff56ff57c543076a17ec0f971f4cd8a9267aa6932",
+    "main-960-surveys.csv": "ae7c4b9c1bd5c45e5ada23453776ab8cbd8a6a0f76c36fc644f32393a64277ed",
+    "weak-3840-16.csv": "e9fe05b04e0971db16dc9fe3eb4f9a006328e97b2634823afee6943ff86a2ae3",
+    "weak-3840-32.csv": "44fa00ec6619e56491999ffbb2bc8c51017ace78b69fd900771d7c3b27b0ca63",
+    "weak-3840-8.csv": "0430d18c6ec67120548775bef994b963206ab0cabe028748e916780b92616abe",
+    "weak-3840-balance.csv": "f9d6d429e5ca3b642971d8f29c19e0dc67c788ab516372316ac3ae75c3701a85",
+    "weak-3840-instruments.csv": "258f887d1a44df63901b2d4aab88cbc2a91d70e1b8ffca3d0a4cfc5885c6bac8",
+    "weak-3840-surveys.csv": "ea3dc994f94baa29b8e4994736c0cf6452ccd659bd464c3eca0bb293bd37a655"
+  }
+}
