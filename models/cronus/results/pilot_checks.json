@@ -1,0 +1,32 @@
+{
+  "fixed_step": [
+    {
+      "step": 0.5,
+      "runs": 256,
+      "extinct": 120,
+      "ledger_errors": 0
+    },
+    {
+      "step": 0.25,
+      "runs": 256,
+      "extinct": 16,
+      "ledger_errors": 0
+    },
+    {
+      "step": 0.125,
+      "runs": 256,
+      "extinct": 0,
+      "ledger_errors": 0
+    }
+  ],
+  "coupling": {
+    "draws": 4500,
+    "retained": 3512,
+    "fraction_c_gt_0.1_drawn": 0.7331111111111112,
+    "fraction_c_gt_0.1_retained": 0.844248291571754,
+    "fossil_weight": 0.8829188954641773,
+    "control_n": 256,
+    "mean_control_weight": 0.8825600664858306,
+    "controls_at_least_fossil": 181
+  }
+}

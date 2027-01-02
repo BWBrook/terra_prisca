@@ -190,6 +190,23 @@ Geophysics*; Lenton & Lovelock (2001), "Daisyworld revisited"; Lenton et al.
 (2018), "Selection for Gaia across multiple scales", *Trends in Ecology &
 Evolution*; Tyrrell (2013), *On Gaia*.
 
+## Cronus: speciation and extinction as a zero-sum game
+
+Bradshaw & Brook (2009) model species conceptually as individuals in a
+planetary metapopulation. Their essay leaves the equations open. The
+[shift between stability and destabilisation](../models/cronus/README.md)
+motivates a four-realm pilot and a narrower one-realm test. The pilot's
+comparison to marine genera spans most of the Phanerozoic. Its fitted
+weights do not establish the history of biological feedback on Earth.
+
+The [one-realm experiment](../models/cronus/release/README.md) asks whether
+fossilisation preserves a distinction between the amount of resource freed
+and the number of species lost. Sparse ranges failed the practical criterion.
+Dense repeat observations in replicated synthetic interventions could
+separate release from simple diversity dependence, with important limits
+under other preservation regimes and competing mechanisms. Establishing
+what observations can identify is the priority before fitting Earth.
+
 ## Languages and outputs
 
 Decided 8 November 2026. Barry: "Python sounds right to me too, with Julia and

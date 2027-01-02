@@ -17,6 +17,14 @@ dependencies = [
 dev = [
     "pdfminer-six>=20260107",
     "pytest>=8",
+    { include-group = "cronus" },
+]
+# Needed only by terra_prisca.cronus
+cronus = [
+    "numba>=0.61",
+    "pandas>=2.2",
+    "rdata>=0.11",
+    "scikit-learn>=1.5",
 ]
 
 [build-system]

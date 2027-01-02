@@ -1,0 +1,10 @@
+evidence,truth,called Medea (g < -1),called Cronus (-1 to 1),called Gaia (g > 1)
+fossil ranges,Medea (g < -1),0.5879,0.2293,0.1827
+fossil ranges,Cronus (-1 to 1),0.2929,0.3368,0.3703
+fossil ranges,Gaia (g > 1),0.2222,0.373,0.4048
+perfect ranges,Medea (g < -1),0.7493,0.1584,0.09232
+perfect ranges,Cronus (-1 to 1),0.1679,0.4058,0.4263
+perfect ranges,Gaia (g > 1),0.07639,0.3631,0.5605
+fossil ranges + environmental proxy,Medea (g < -1),0.8727,0.1147,0.01263
+fossil ranges + environmental proxy,Cronus (-1 to 1),0.139,0.5084,0.3526
+fossil ranges + environmental proxy,Gaia (g > 1),0.003968,0.2778,0.7183

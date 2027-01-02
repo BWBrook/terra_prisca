@@ -1,0 +1,5 @@
+record,statement,prior,posterior
+whole record,c > 0.1,0.8442,0.8829
+whole record,Medea (g < -1),0.3477,0.2091
+whole record,Cronus (-1 to 1),0.3437,0.3816
+whole record,Gaia (g > 1),0.3087,0.4093
